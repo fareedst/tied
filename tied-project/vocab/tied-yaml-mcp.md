@@ -55,6 +55,9 @@
 | **methodology index duplication** | index pollution, duplicated methodology row | Identical copy of an inherited methodology index row in a project index file; prune candidate; not an **override row** |
 | **override row** | project override, intentional collision | Single project index row for a token that **differs** from methodology (by design); one key on disk |
 | **merged view** | full yaml read | Methodology + project for read/validate; writes target project only |
+| **index_read_mode** | merge mode, read model | `merged` when methodology root resolves; `project_only` when resolver root is null — surfaced on **`tied_config_get_base_path`** · [REQ-TIED_MCP_INDEX_READ_INTROSPECTION](../requirements/REQ-TIED_MCP_INDEX_READ_INTROSPECTION.yaml) |
+| **methodology_root_source** | bundle provenance, resolver branch | Enum matching **`resolveMethodologyRootWithMetadata`** branch order (`env_bundle`, `store_sibling`, `store_root_env`, `legacy_linked_degraded`, …) · same REQ |
+| **operator_note** | degraded read hint | Optional **`tied_config_get_base_path`** string when **`index_read_mode: project_only`** with actionable refresh/env guidance · same REQ |
 | **consistency validation** | lint only | `tied_validate_consistency` — graph + schema, not just YAML syntax |
 | **MCP config preservation** | MCP config refresh, MCP config merge | `tied-install.sh` creates `.cursor/mcp.json` only when absent; an existing file remains byte-for-byte unchanged |
 | **Claude MCP safe merge** | repo mcp overwrite | Repo-root `.mcp.json` create-if-absent or add `mcpServers.tied-yaml` only when missing; Cursor create-only policy unchanged · [REQ-TIED_CLAUDE_HARNESS](../requirements/REQ-TIED_CLAUDE_HARNESS.yaml); Windows smoke asserts owned by [REQ-TIED_CLAUDE_BOOTSTRAP_OPS](../requirements/REQ-TIED_CLAUDE_BOOTSTRAP_OPS.yaml) |

@@ -302,6 +302,31 @@ describe("resolveMethodologyRoot [REQ-TIED_TWO_FOLDER_LAYOUT]", () => {
     }
   });
 
+  it("U2: TIED_STORE_ROOT fallback before linked null [REQ-TIED_MCP_INDEX_READ_INTROSPECTION]", () => {
+    const saved = snapshotClientPathEnv();
+    const clientRoot = fs.mkdtempSync(path.join(os.tmpdir(), "tied-meth-store-fallback-"));
+    const storeRoot = fs.mkdtempSync(path.join(os.tmpdir(), "tied-meth-store-corpus-"));
+    const tiedDir = path.join(clientRoot, "tied-project");
+    const storeBundle = path.join(storeRoot, "tied-bundle");
+    fs.mkdirSync(tiedDir, { recursive: true });
+    fs.mkdirSync(path.join(tiedDir, ".linked-methodology-view"), { recursive: true });
+    fs.mkdirSync(storeBundle, { recursive: true });
+    fs.writeFileSync(path.join(storeBundle, "requirements.yaml"), "{}\n", "utf8");
+    fs.writeFileSync(path.join(tiedDir, "requirements.yaml"), "{}\n", "utf8");
+    try {
+      useLegacyProjectPathOnly(tiedDir);
+      delete process.env[ENV_CLIENT_BUNDLE_PATH];
+      process.env.TIED_STORE_ROOT = storeRoot;
+      clearBasePathCache();
+      assert.strictEqual(resolveMethodologyRoot(), storeBundle);
+    } finally {
+      restoreClientPathEnv(saved);
+      clearBasePathCache();
+      fs.rmSync(clientRoot, { recursive: true });
+      fs.rmSync(storeRoot, { recursive: true });
+    }
+  });
+
   it("returns null when .linked-methodology-view is present without bundle indexes", () => {
     const saved = snapshotClientPathEnv();
     const clientRoot = fs.mkdtempSync(path.join(os.tmpdir(), "tied-meth-legacy-view-"));

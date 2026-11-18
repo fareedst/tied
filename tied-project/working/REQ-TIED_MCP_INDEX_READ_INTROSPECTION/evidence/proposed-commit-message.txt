@@ -1,0 +1,7 @@
+feat(mcp): MCP index read introspection and linked corpus fallback
+
+Operators get methodology_root_source and index_read_mode on tied_config_get_base_path;
+TIED_STORE_ROOT store corpus fallback before linked null; store-mode server_info corpus health.
+
+REQ-TIED_MCP_INDEX_READ_INTROSPECTION ARCH-TIED_MCP_INDEX_READ_INTROSPECTION IMPL-TIED_MCP_INDEX_READ_INTROSPECTION
+Close-out: close_out allowed; envelope validated (blocking gaps 0); tied_verify promoted REQ/IMPL.

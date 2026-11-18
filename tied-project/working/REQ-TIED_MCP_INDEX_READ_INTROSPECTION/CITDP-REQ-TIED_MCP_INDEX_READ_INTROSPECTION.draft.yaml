@@ -1,0 +1,59 @@
+CITDP-REQ-TIED_MCP_INDEX_READ_INTROSPECTION:
+  change_definition:
+    current_behavior: "Store MCP merges from repo-root tied-bundle while JSDoc claims store null; linked stubs without TIED_CLIENT_BUNDLE_PATH return null methodology root; tied_config_get_base_path does not expose merge vs project_only; RDB GAP-005 (identity.routing) open."
+    desired_behavior: "Single resolveMethodologyRootWithMetadata helper; TIED_STORE_ROOT store corpus fallback before legacy linked null; tied_config_get_base_path and config report expose methodology_root_source and index_read_mode; server_info store health checks sibling tied-bundle; vocab and RDB close GAP-005."
+    non_goals:
+      - "Changing shallow merge or project-only index write semantics"
+      - "Runtime mutation of client mcp.json"
+      - "Shared bootstrap npm package for corpus resolution in v1"
+      - "PROC enrollment in v1"
+    success_criteria:
+      - "SC-IRI-FALLBACK — store_root_env before linked null"
+      - "SC-IRI-METADATA — introspection source matches resolver branch"
+      - "SC-IRI-INTROSPECT — additive tied_config_get_base_path fields"
+      - "SC-IRI-HEALTH — store-mode methodology_corpus not not_applicable when bundle present"
+      - "SC-IRI-DOCS — GAP-005 verified; DAT-011 added"
+      - "SC-IRI-WRITE-ISOLATION — PIWI tests pass"
+    unchanged_behavior:
+      - "[REQ-TIED_PROJECT_INDEX_WRITE_ISOLATION] write paths"
+      - "Env bundle override precedence (branch 1)"
+      - "[REQ-TIED_PROJECT_IDENTITY_MARKER_ROUTING] marker_only writable root"
+  completion_criteria:
+    activation:
+      phase: "verification"
+      request_token: "REQ-TIED_MCP_INDEX_READ_INTROSPECTION"
+      run_id: null
+      scope: []
+    envelope_path: "tied-project/working/REQ-TIED_MCP_INDEX_READ_INTROSPECTION/evidence/request-evidence-envelope.v1.json"
+    tied_validate_consistency: "required"
+    verification_gate_notes: "yaml-loader + server_info tests; tied_validate_consistency after enrollment"
+  evidence:
+    command_seq:
+      - "npm test --prefix mcp-server -- --test-name-pattern 'resolveMethodologyRoot|methodology_root|methodology_corpus'"
+    manifest_reference: "tied-project/working/REQ-TIED_MCP_INDEX_READ_INTROSPECTION/evidence/verification-evidence-manifest.v1.json"
+    proof_boundaries:
+      - "additive-config-json-only"
+      - "read-merge-only-fallback"
+  impact_analysis:
+    modules_or_boundaries: "mcp-server/src/methodology-root-resolution.ts; mcp-server/src/yaml-loader.ts; mcp-server/src/tools/index.ts; mcp-server/src/server-info/health.ts; tools/bootstrap/lib/tied-config-report.mjs; tied-project/vocab/tied-yaml-mcp.md"
+    risks:
+      - id: "R-IRI-WRONG-STORE"
+        tier: "medium"
+        mitigation: "Fallback affects read merge only; identity write binding unchanged"
+      - id: "R-IRI-SOURCE-DRIFT"
+        tier: "low"
+        mitigation: "Single metadata helper + paired unit tests"
+  profile_depth: "minimal"
+  gate_policy: "advisory"
+  depth_tier: "minimal"
+  adversarial_inquiry:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    integrated_activation: false
+    rationale: "Read-path introspection at minimal advisory depth; tracker waives inquiry lists"
+  test_strategy:
+    unit:
+      - "resolveMethodologyRoot metadata matrix U1-U5"
+      - "tied_config_get_base_path JSON contract C1-C2"
+    integration:
+      - "server_info health H1-H2"

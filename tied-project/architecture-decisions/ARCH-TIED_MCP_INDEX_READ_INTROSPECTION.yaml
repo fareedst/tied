@@ -1,0 +1,17 @@
+ARCH-TIED_MCP_INDEX_READ_INTROSPECTION:
+  ARCH-TIED_MCP_INDEX_READ_INTROSPECTION:
+    consequences:
+      negative:
+        - "Small new module surface to maintain"
+      positive:
+        - "Eliminates duplicate resolver logic in tool handler"
+        - "Store self-host health visible in server_info"
+    context: "Composes REQ-TIED_CONFIG_REPORT and REQ-MCP_SERVER_INFO without changing REQ-TIED_PROJECT_INDEX_WRITE_ISOLATION."
+    decision: "Introduce resolveMethodologyRootWithMetadata in mcp-server; yaml-loader delegates; tied_config_get_base_path and server_info health consume same metadata; bootstrap tied-config-report aligns notes only."
+    name: "MCP methodology read metadata and operator introspection"
+    related_implementations:
+      - "IMPL-TIED_MCP_INDEX_READ_INTROSPECTION"
+    related_requirements:
+      - "REQ-TIED_MCP_INDEX_READ_INTROSPECTION"
+      - "REQ-TIED_TWO_FOLDER_LAYOUT"
+    status: "Planned"

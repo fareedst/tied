@@ -1,0 +1,58 @@
+REQ-TIED_MCP_INDEX_READ_INTROSPECTION:
+  metadata:
+    last_updated:
+      author: "refine-plan"
+      date: "2026-11-18"
+      reason: "Enrollment payload after refine"
+  REQ-TIED_MCP_INDEX_READ_INTROSPECTION:
+    category: "Functional"
+    description: "Operators and agents see methodology_root_source and index_read_mode; resolveMethodologyRoot may use TIED_STORE_ROOT store corpus before legacy linked null; documentation closes identity.routing GAP-005."
+    name: "MCP index read introspection and linked corpus fallback"
+    priority: "P2"
+    rationale:
+      benefits:
+        - "Actionable operator_note when degraded"
+        - "Composes existing two-folder layout REQ without write semantic change"
+        - "Single metadata helper prevents introspection drift"
+      problems_solved:
+        - "GAP-005 identity routing undocumented"
+        - "Linked stubs silent project_only without operator hint"
+        - "Store mode mistaken for project-only reads"
+      why: "RDB slice 4 showed CON-021/022 confusion and missing config routing survey."
+    related_requirements:
+      depends_on:
+        - "REQ-TIED_CONFIG_REPORT"
+        - "REQ-TIED_PROJECT_IDENTITY_MARKER_ROUTING"
+        - "REQ-TIED_TWO_FOLDER_LAYOUT"
+      related_to:
+        - "REQ-MCP_SERVER_INFO"
+        - "REQ-TIED_LAYERED_CLIENT_INSTALL"
+        - "REQ-TIED_PROJECT_INDEX_WRITE_ISOLATION"
+    satisfaction_criteria:
+      - criterion: "GAP-005 verified; DAT-011 in RDB."
+        id: "SC-IRI-DOCS"
+        metric: "registry/gaps.yaml + tied-yaml-mcp.md"
+      - criterion: "methodology_root_source matches resolver branch."
+        id: "SC-IRI-METADATA"
+        metric: "methodology-root-resolution tests"
+      - criterion: "No PIWI regression."
+        id: "SC-IRI-WRITE-ISOLATION"
+        metric: "existing yaml-loader write tests"
+      - criterion: "Store layout methodology_corpus checks sibling bundle."
+        id: "SC-IRI-HEALTH"
+        metric: "server-info health H1"
+      - criterion: "store_root_env branch before legacy linked null."
+        id: "SC-IRI-FALLBACK"
+        metric: "yaml-loader.test.ts U2"
+      - criterion: "tied_config_get_base_path additive fields."
+        id: "SC-IRI-INTROSPECT"
+        metric: "tools contract test C1"
+    status: "Planned"
+    traceability:
+      architecture:
+        - "ARCH-TIED_MCP_INDEX_READ_INTROSPECTION"
+      implementation:
+        - "IMPL-TIED_MCP_INDEX_READ_INTROSPECTION"
+      tests:
+        - "mcp-server/src/server-info/health.ts"
+        - "mcp-server/src/yaml-loader.test.ts"

@@ -149,11 +149,24 @@ export async function assembleHealthChecks(
     const bundleRoot = getMethodologyBasePath();
     const bundleOk = bundleRoot !== null && fs.existsSync(bundleRoot);
     const clientMode = fs.existsSync(layout.installConfigPath);
+    const storeBundleSentinel = path.join(layout.projectRoot, "tied-bundle", "requirements.yaml");
+    let corpusStatus: "ok" | "degraded" | "not_applicable";
+    let corpusCode: string | null = null;
+    if (clientMode) {
+      corpusStatus = bundleOk ? "ok" : "degraded";
+      corpusCode = bundleOk ? null : "BUNDLE_MISSING";
+    } else if (fs.existsSync(storeBundleSentinel)) {
+      corpusStatus = bundleOk ? "ok" : "degraded";
+      corpusCode = bundleOk ? null : "STORE_BUNDLE_UNRESOLVED";
+    } else {
+      corpusStatus = "degraded";
+      corpusCode = "STORE_BUNDLE_MISSING";
+    }
     checks.push({
       id: "methodology_corpus",
-      status: clientMode ? (bundleOk ? "ok" : "degraded") : "not_applicable",
+      status: corpusStatus,
       required: false,
-      code: clientMode && !bundleOk ? "BUNDLE_MISSING" : null,
+      code: corpusCode,
       observed_at: observedAt,
     });
   } catch {

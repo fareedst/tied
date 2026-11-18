@@ -3442,6 +3442,13 @@ REQ-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
       id: "SC-LAYOUT-DOC-README-TEST"
       metric: "node test store-readme-structure.test.ts"
   status: "Implemented"
+REQ-TIED_MCP_INDEX_READ_INTROSPECTION:
+  category: "Functional"
+  description: "Expose merge vs project_only read model on tied_config_get_base_path; TIED_STORE_ROOT methodology fallback; store-mode server_info corpus health; close RDB GAP-005."
+  detail_file: "requirements/REQ-TIED_MCP_INDEX_READ_INTROSPECTION.yaml"
+  name: "MCP index read introspection and linked corpus fallback"
+  priority: "P2"
+  status: "Implemented"
 REQ-TIED_MCP_JSON_CANONICAL_OUTPUT:
   category: "Tooling"
   description: "Bootstrap refresh writes mcp.json with alphabetically sorted object keys including env maps."

@@ -1,0 +1,9 @@
+{
+  "phase": "pre_implementation",
+  "allowed": true,
+  "blocking": false,
+  "depth": "minimal",
+  "run_context": "refine-plan 2026-11-18",
+  "tracker_path": "tied-project/working/REQ-TIED_MCP_INDEX_READ_INTROSPECTION/checklist-tracker.yaml",
+  "citdp_path": "tied-project/working/REQ-TIED_MCP_INDEX_READ_INTROSPECTION/CITDP-REQ-TIED_MCP_INDEX_READ_INTROSPECTION.draft.yaml"
+}

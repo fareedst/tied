@@ -2478,6 +2478,11 @@ ARCH-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
       - "IMPL-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
     requirements:
       - "REQ-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
+ARCH-TIED_MCP_INDEX_READ_INTROSPECTION:
+  description: "Dedicated resolver metadata module; config tools expose read model; health distinguishes store vs client corpus layout."
+  detail_file: "architecture-decisions/ARCH-TIED_MCP_INDEX_READ_INTROSPECTION.yaml"
+  name: "MCP methodology read metadata and operator introspection"
+  status: "Active"
 ARCH-TIED_MCP_JSON_CANONICAL_OUTPUT:
   cross_references:
     - "IMPL-TIED_MCP_JSON_CANONICAL_OUTPUT"

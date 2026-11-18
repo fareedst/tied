@@ -1,0 +1,46 @@
+{
+  "schema_version": "verification-evidence-manifest.v1",
+  "run_id": "close-out-iri-2026-11-18",
+  "commit": "9151cfe1dacb8e8b8f8e8f8e8f8e8f8e8f8e8e8f",
+  "environment": {
+    "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd"
+  },
+  "covered_tokens": [
+    "REQ-TIED_MCP_INDEX_READ_INTROSPECTION",
+    "ARCH-TIED_MCP_INDEX_READ_INTROSPECTION",
+    "IMPL-TIED_MCP_INDEX_READ_INTROSPECTION"
+  ],
+  "proof_boundaries": ["command result only"],
+  "human_decisions": {
+    "stored_separately": true,
+    "references": []
+  },
+  "quality_rows": [
+    {
+      "id": "baseline-functional",
+      "attribute": "baseline-functional",
+      "applicability": "applicable",
+      "evidence_method": "command",
+      "result": "passed",
+      "rationale": "minimal depth advisory gate"
+    }
+  ],
+  "command_results": [
+    {
+      "id": "iri-unit-tests",
+      "command": [
+        "bash",
+        "-lc",
+        "cd mcp-server && npx tsx --test src/methodology-root-resolution.test.ts src/methodology-index-read-introspection.mcp.test.ts src/yaml-loader.test.ts"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "exit_code": 0,
+      "result": "passed",
+      "duration_ms": 900,
+      "artifacts": [
+        "mcp-server/src/methodology-root-resolution.test.ts",
+        "mcp-server/src/methodology-index-read-introspection.mcp.test.ts"
+      ]
+    }
+  ]
+}

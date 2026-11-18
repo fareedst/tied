@@ -1,0 +1,9 @@
+{
+  "tokens": [
+    "REQ-TIED_MCP_INDEX_READ_INTROSPECTION",
+    "ARCH-TIED_MCP_INDEX_READ_INTROSPECTION",
+    "IMPL-TIED_MCP_INDEX_READ_INTROSPECTION"
+  ],
+  "related_proc": [],
+  "semantic_tokens_yaml": "append-only at build-plan"
+}

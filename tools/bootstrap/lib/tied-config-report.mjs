@@ -361,7 +361,8 @@ export function buildTiedConfigReport(params = {}) {
     project_config: readProjectConfigDisplay(runtime.clientProjectPath ?? ""),
     notes: [
       "Live corpus routing (marker_only vs env_dual_read): tied-cli.sh tied_config_get_base_path",
-      "Full path authority introspection: tied_config_get_base_path (unchanged JSON shape)",
+      "Methodology read model: tied_config_get_base_path fields methodology_root_source and index_read_mode",
+      "Full path authority introspection: tied_config_get_base_path (additive JSON fields)",
     ],
   };
 }

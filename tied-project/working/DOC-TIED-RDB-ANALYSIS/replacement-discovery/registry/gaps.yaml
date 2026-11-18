@@ -27,8 +27,9 @@ records:
     id: "GAP-005"
     impact_if_wrong: "Wrong write binding in multi-root or identity-routing clients"
     owner: "agent"
+    resolution: "DAT-011 + tied-yaml-mcp.md index read model matrix (REQ-TIED_MCP_INDEX_READ_INTROSPECTION)"
     statement: "tied-project/config.yaml identity_routing modes not fully documented in RDB DAT/INT"
-    status: "unknown"
+    status: "verified"
   - critical_path: true
     id: "GAP-006"
     impact_if_wrong: "Sponsor over-trusts WF trial shell exit"

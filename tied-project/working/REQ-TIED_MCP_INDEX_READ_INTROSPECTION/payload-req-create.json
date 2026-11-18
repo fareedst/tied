@@ -1,0 +1,91 @@
+{
+  "token": "REQ-TIED_MCP_INDEX_READ_INTROSPECTION",
+  "index_record": {
+    "name": "MCP index read introspection and linked corpus fallback",
+    "category": "Functional",
+    "priority": "P2",
+    "status": "Planned",
+    "description": "Expose merge vs project_only read model on tied_config_get_base_path; TIED_STORE_ROOT methodology fallback; store-mode server_info corpus health; close RDB GAP-005."
+  },
+  "detail_record": {
+    "metadata": {
+      "last_updated": {
+        "author": "refine-plan",
+        "date": "2026-11-18",
+        "reason": "Enrollment payload after refine"
+      }
+    },
+    "REQ-TIED_MCP_INDEX_READ_INTROSPECTION": {
+      "category": "Functional",
+      "name": "MCP index read introspection and linked corpus fallback",
+      "priority": "P2",
+      "status": "Planned",
+      "description": "Operators and agents see methodology_root_source and index_read_mode; resolveMethodologyRoot may use TIED_STORE_ROOT store corpus before legacy linked null; documentation closes identity.routing GAP-005.",
+      "rationale": {
+        "why": "RDB slice 4 showed CON-021/022 confusion and missing config routing survey.",
+        "problems_solved": [
+          "Store mode mistaken for project-only reads",
+          "Linked stubs silent project_only without operator hint",
+          "GAP-005 identity routing undocumented"
+        ],
+        "benefits": [
+          "Single metadata helper prevents introspection drift",
+          "Actionable operator_note when degraded",
+          "Composes existing two-folder layout REQ without write semantic change"
+        ]
+      },
+      "related_requirements": {
+        "depends_on": [
+          "REQ-TIED_TWO_FOLDER_LAYOUT",
+          "REQ-TIED_PROJECT_IDENTITY_MARKER_ROUTING",
+          "REQ-TIED_CONFIG_REPORT"
+        ],
+        "related_to": [
+          "REQ-MCP_SERVER_INFO",
+          "REQ-TIED_PROJECT_INDEX_WRITE_ISOLATION",
+          "REQ-TIED_LAYERED_CLIENT_INSTALL"
+        ]
+      },
+      "satisfaction_criteria": [
+        {
+          "id": "SC-IRI-FALLBACK",
+          "criterion": "store_root_env branch before legacy linked null.",
+          "metric": "yaml-loader.test.ts U2"
+        },
+        {
+          "id": "SC-IRI-METADATA",
+          "criterion": "methodology_root_source matches resolver branch.",
+          "metric": "methodology-root-resolution tests"
+        },
+        {
+          "id": "SC-IRI-INTROSPECT",
+          "criterion": "tied_config_get_base_path additive fields.",
+          "metric": "tools contract test C1"
+        },
+        {
+          "id": "SC-IRI-HEALTH",
+          "criterion": "Store layout methodology_corpus checks sibling bundle.",
+          "metric": "server-info health H1"
+        },
+        {
+          "id": "SC-IRI-DOCS",
+          "criterion": "GAP-005 verified; DAT-011 in RDB.",
+          "metric": "registry/gaps.yaml + tied-yaml-mcp.md"
+        },
+        {
+          "id": "SC-IRI-WRITE-ISOLATION",
+          "criterion": "No PIWI regression.",
+          "metric": "existing yaml-loader write tests"
+        }
+      ],
+      "traceability": {
+        "architecture": ["ARCH-TIED_MCP_INDEX_READ_INTROSPECTION"],
+        "implementation": ["IMPL-TIED_MCP_INDEX_READ_INTROSPECTION"],
+        "tests": [
+          "mcp-server/src/yaml-loader.test.ts",
+          "mcp-server/src/server-info/health.ts"
+        ]
+      }
+    }
+  }
+}

@@ -1339,6 +1339,13 @@ ARCH-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
   name: "Legacy layout doc decommission architecture"
   status: "Active"
   type: "ARCH"
+ARCH-TIED_MCP_INDEX_READ_INTROSPECTION:
+  cross_references:
+    - "IMPL-TIED_MCP_INDEX_READ_INTROSPECTION"
+    - "REQ-TIED_MCP_INDEX_READ_INTROSPECTION"
+  description: "MCP methodology read metadata and operator introspection"
+  token: "ARCH-TIED_MCP_INDEX_READ_INTROSPECTION"
+  type: "ARCH"
 ARCH-TIED_MCP_JSON_CANONICAL_OUTPUT:
   category: "Architecture"
   cross_references:
@@ -3439,6 +3446,13 @@ IMPL-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
     registered: "2026-10-19"
   name: "Legacy layout doc decommission implementation"
   status: "Active"
+  type: "IMPL"
+IMPL-TIED_MCP_INDEX_READ_INTROSPECTION:
+  cross_references:
+    - "ARCH-TIED_MCP_INDEX_READ_INTROSPECTION"
+    - "REQ-TIED_MCP_INDEX_READ_INTROSPECTION"
+  description: "Methodology root resolution metadata and config enrichment"
+  token: "IMPL-TIED_MCP_INDEX_READ_INTROSPECTION"
   type: "IMPL"
 IMPL-TIED_MCP_JSON_CANONICAL_OUTPUT:
   category: "Implementation"
@@ -5719,6 +5733,13 @@ REQ-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
     registered: "2026-10-19"
   name: "Legacy layout documentation decommission"
   status: "Active"
+  type: "REQ"
+REQ-TIED_MCP_INDEX_READ_INTROSPECTION:
+  cross_references:
+    - "ARCH-TIED_MCP_INDEX_READ_INTROSPECTION"
+    - "IMPL-TIED_MCP_INDEX_READ_INTROSPECTION"
+  description: "MCP index read introspection and linked corpus fallback"
+  token: "REQ-TIED_MCP_INDEX_READ_INTROSPECTION"
   type: "REQ"
 REQ-TIED_MCP_JSON_CANONICAL_OUTPUT:
   cross_references:

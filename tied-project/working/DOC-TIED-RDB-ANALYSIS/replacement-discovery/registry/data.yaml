@@ -114,4 +114,19 @@ records:
     lifecycle: "One token per file; detail paths follow index token id"
     location: "tied-project/{requirements,architecture-decisions,implementation-decisions}/*.yaml"
     name: "Token detail YAML"
+  - authority: "derived (runtime)"
+    consumers:
+      - "CAP-003"
+      - "INT-001"
+    disposition: "observed"
+    evidence_ids:
+      - "EV-018"
+    id: "DAT-011"
+    lifecycle: "Computed per MCP session via resolveMethodologyRootWithMetadata; identity.routing (config.yaml) affects writable root only, not methodology merge"
+    location: "tied_config_get_base_path: methodology_root_source, index_read_mode; tied-project/config.yaml identity.routing × getBasePath()"
+    name: "Identity routing × methodology read introspection"
+    related_contracts:
+      - "CON-003"
+      - "CON-021"
+      - "CON-022"
 schema_version: 1

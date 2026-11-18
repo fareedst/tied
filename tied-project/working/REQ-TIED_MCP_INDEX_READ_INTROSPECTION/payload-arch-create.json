@@ -1,0 +1,32 @@
+{
+  "token": "ARCH-TIED_MCP_INDEX_READ_INTROSPECTION",
+  "index_record": {
+    "name": "MCP methodology read metadata and operator introspection",
+    "status": "Planned",
+    "description": "Dedicated resolver metadata module; config tools expose read model; health distinguishes store vs client corpus layout."
+  },
+  "detail_record": {
+    "ARCH-TIED_MCP_INDEX_READ_INTROSPECTION": {
+      "name": "MCP methodology read metadata and operator introspection",
+      "status": "Planned",
+      "decision": "Introduce resolveMethodologyRootWithMetadata in mcp-server; yaml-loader delegates; tied_config_get_base_path and server_info health consume same metadata; bootstrap tied-config-report aligns notes only.",
+      "context": "Composes REQ-TIED_CONFIG_REPORT and REQ-MCP_SERVER_INFO without changing REQ-TIED_PROJECT_INDEX_WRITE_ISOLATION.",
+      "consequences": {
+        "positive": [
+          "Eliminates duplicate resolver logic in tool handler",
+          "Store self-host health visible in server_info"
+        ],
+        "negative": [
+          "Small new module surface to maintain"
+        ]
+      },
+      "related_requirements": [
+        "REQ-TIED_MCP_INDEX_READ_INTROSPECTION",
+        "REQ-TIED_TWO_FOLDER_LAYOUT"
+      ],
+      "related_implementations": [
+        "IMPL-TIED_MCP_INDEX_READ_INTROSPECTION"
+      ]
+    }
+  }
+}

@@ -3069,6 +3069,11 @@ IMPL-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
       - "ARCH-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
     requirements:
       - "REQ-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
+IMPL-TIED_MCP_INDEX_READ_INTROSPECTION:
+  description: "methodology-root-resolution.ts; yaml-loader delegate; tied_config_get_base_path enrichment; server_info health store branch."
+  detail_file: "implementation-decisions/IMPL-TIED_MCP_INDEX_READ_INTROSPECTION.yaml"
+  name: "Methodology root resolution metadata and config enrichment"
+  status: "Active"
 IMPL-TIED_MCP_JSON_CANONICAL_OUTPUT:
   cross_references:
     - "ARCH-TIED_MCP_JSON_CANONICAL_OUTPUT"

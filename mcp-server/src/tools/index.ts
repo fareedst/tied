@@ -462,8 +462,22 @@ export const allTools = [
         path.resolve(env_TIED_CLIENT_PROJECT_PATH) !== path.resolve(env_TIED_BASE_PATH);
       const project_root = getClientProjectRoot();
       const layout = resolveTiedLayout(project_root);
-      const bundle_root = getMethodologyBasePath();
+      const { resolveMethodologyRootWithMetadata, deriveIndexReadMode, deriveMethodologyOperatorNote } =
+        await import("../methodology-root-resolution.js");
+      const methodologyMeta = resolveMethodologyRootWithMetadata({
+        basePath: base_path,
+        processEnv: process.env,
+      });
+      const bundle_root = methodologyMeta.root;
+      const index_read_mode = deriveIndexReadMode(methodologyMeta);
+      const methodology_root_source = methodologyMeta.source;
       const installConfigExists = fs.existsSync(layout.installConfigPath);
+      const operator_note = deriveMethodologyOperatorNote({
+        meta: methodologyMeta,
+        processEnv: process.env,
+        installConfigExists,
+        projectRoot: project_root,
+      });
       const env_TIED_STORE_ROOT = process.env.TIED_STORE_ROOT?.trim() || null;
       const { resolveRuntimeIntrospection } = await import("../tied-runtime-introspection.js");
       const runtimeIntrospection = await resolveRuntimeIntrospection(project_root, process.env);
@@ -487,6 +501,9 @@ export const allTools = [
             legacy_project_path_env_ignored,
             project_root,
             bundle_root,
+            index_read_mode,
+            methodology_root_source,
+            ...(operator_note ? { operator_note } : {}),
             store_root: diskStoreRoot,
             mcp_dist_path: runtimeIntrospection.mcp_dist_path,
             config_sources: runtimeIntrospection.config_sources,

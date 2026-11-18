@@ -31,6 +31,7 @@ import {
   type BasePathSource,
   tryResolveMarkerOnlyBaseFromCwd,
 } from "./project-identity-marker-routing.js";
+import { resolveMethodologyRootWithMetadata } from "./methodology-root-resolution.js";
 
 export type IndexName =
   | "requirements"
@@ -222,67 +223,31 @@ export function resolveBundledMethodologyPath(): string | null {
 }
 
 /**
- * [IMPL-TIED_TWO_FOLDER_LAYOUT] RESOLVE_METHODOLOGY_ROOT — env override, install.json,
- * flattened tied-bundle/, legacy tied-bundle/, or store templates/corpus; null in store mode.
+ * [IMPL-TIED_TWO_FOLDER_LAYOUT] [IMPL-TIED_MCP_INDEX_READ_INTROSPECTION] RESOLVE_METHODOLOGY_ROOT
+ * How: Delegates to resolveMethodologyRootWithMetadata (single branch table for reads and introspection).
  */
 export function resolveMethodologyRoot(): string | null {
-  const bundled = resolveBundledMethodologyPath();
-  if (bundled) return bundled;
-
-  const base = getBasePath();
-  const projectRoot = path.dirname(base);
-  const layout = resolveTiedLayout(projectRoot);
-
-  const installConfigPath = layout.installConfigPath;
-  if (fs.existsSync(installConfigPath)) {
-    try {
-      const raw = JSON.parse(fs.readFileSync(installConfigPath, "utf8")) as {
-        bundle_path?: string;
-      };
-      const fromInstall =
-        typeof raw.bundle_path === "string" && raw.bundle_path.trim()
-          ? raw.bundle_path
-          : layout.bundleDir;
-      if (fs.existsSync(path.join(fromInstall, "requirements.yaml"))) {
-        return fromInstall;
-      }
-    } catch {
-      /* fall through */
-    }
-  }
-
-  const bundleSentinel = path.join(layout.bundleDir, "requirements.yaml");
-  if (fs.existsSync(bundleSentinel)) {
-    return layout.bundleDir;
-  }
-
-  const templatesIndex = path.join(projectRoot, "templates", "requirements.yaml");
-  if (fs.existsSync(templatesIndex)) {
-    return path.join(projectRoot, "templates");
-  }
-
-  const storeBundleIndex = path.join(projectRoot, BUNDLE_DIR_NAME, "requirements.yaml");
-  if (fs.existsSync(storeBundleIndex)) {
-    return path.join(projectRoot, BUNDLE_DIR_NAME);
-  }
-
-  if (fs.existsSync(path.join(base, ".linked-methodology-view"))) {
-    return null;
-  }
-
-  const methodologyDir = path.join(base, "methodology");
-  if (fs.existsSync(methodologyDir) && fs.statSync(methodologyDir).isDirectory()) {
-    return methodologyDir;
-  }
-  return null;
+  return resolveMethodologyRootWithMetadata({
+    basePath: getBasePath(),
+    processEnv: process.env,
+  }).root;
 }
 
 /**
- * Path to methodology read root (flattened tied-bundle or legacy tied-bundle/). Null in store mode.
+ * Path to methodology read root (flattened tied-bundle, store sibling, or env fallbacks).
  */
 export function getMethodologyBasePath(): string | null {
   return resolveMethodologyRoot();
 }
+
+export {
+  deriveIndexReadMode,
+  deriveMethodologyOperatorNote,
+  resolveMethodologyRootWithMetadata,
+  type IndexReadMode,
+  type MethodologyRootMetadata,
+  type MethodologyRootSource,
+} from "./methodology-root-resolution.js";
 
 function loadYamlFile(filePath: string): Record<string, unknown> | null {
   try {

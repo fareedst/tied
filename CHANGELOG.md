@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **MCP index read introspection ([REQ-TIED_MCP_INDEX_READ_INTROSPECTION], [ARCH-TIED_MCP_INDEX_READ_INTROSPECTION], [IMPL-TIED_MCP_INDEX_READ_INTROSPECTION])** — `resolveMethodologyRootWithMetadata`, `TIED_STORE_ROOT` fallback before linked null, `tied_config_get_base_path` fields (`index_read_mode`, `methodology_root_source`, `operator_note`), store-mode `server_info` methodology corpus health; RDB **GAP-005** / **DAT-011**. Plan: [PLAN.md](tied-project/working/REQ-TIED_MCP_INDEX_READ_INTROSPECTION/PLAN.md).
+
 ## [4.3.0] - 2026-11-18
 
 ### Added
