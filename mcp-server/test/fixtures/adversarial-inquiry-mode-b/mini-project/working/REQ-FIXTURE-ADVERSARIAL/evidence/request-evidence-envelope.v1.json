@@ -52,9 +52,9 @@
     "tracker_path": null
   },
   "envelope_meta": {
-    "generated_at": "2026-11-18T19:21:32.697Z",
+    "generated_at": "2026-11-18T22:41:04.608Z",
     "generator": "request_evidence_envelope_patch",
-    "revision": 4302
+    "revision": 4312
   },
   "gaps": [],
   "identity": {

@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-11-18T19:21:29.012Z",
-  "content_hash": "16a8ba764ce7a01d52cc851b2dbee531cee20d393711da07e6624a0b3ec24ec2",
+  "built_at": "2026-11-18T22:41:00.042Z",
+  "content_hash": "655b98dde775ab17cd9f3f96d486586e67f4f2773c0466dff232b302c4d9cec8",
   "edges": [
     {
       "from_symbol_id": "mcp-server/packages/agentstream/src/adherence-evidence-resolve.ts#fileContentHash",
@@ -41278,6 +41278,86 @@
       "to_symbol_id": "mcp-server/src/methodology-production-system-enrollment/validate.ts#nonEmptyString"
     },
     {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.test.ts#afterEach",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#afterEach"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.test.ts#deriveIndexReadMode",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/methodology-root-resolution.ts#deriveIndexReadMode"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.test.ts#resolveMethodologyRootWithMetadata",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveMethodologyRootWithMetadata"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.ts#BUNDLE_DIR_NAME",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/tied-layout.ts#BUNDLE_DIR_NAME"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.ts#deriveMethodologyOperatorNote",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/methodology-root-resolution.ts#Boolean"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.ts#deriveMethodologyOperatorNote",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/methodology-root-resolution.ts#pickStoreRootFromEnv"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.ts#deriveMethodologyOperatorNote",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveStoreCorpusRootUnder"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.ts#pickClientBundlePath",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/tied-path-env.ts#pickClientBundlePath"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveEnvBundleOverride",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/tied-path-env.ts#pickClientBundlePath"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveMethodologyRootWithMetadata",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/methodology-root-resolution.ts#pickStoreRootFromEnv"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveMethodologyRootWithMetadata",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveEnvBundleOverride"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveMethodologyRootWithMetadata",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveStoreCorpusRootUnder"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveMethodologyRootWithMetadata",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/tied-layout.ts#resolveTiedLayout"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveTiedLayout",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/tied-layout.ts#resolveTiedLayout"
+    },
+    {
       "from_symbol_id": "mcp-server/src/methodology-surface-experiment-gate/change-class.ts#METHODOLOGY_SURFACE_CHANGE_CLASSES",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/methodology-surface-experiment-gate/constants.ts#METHODOLOGY_SURFACE_CHANGE_CLASSES"
@@ -54625,7 +54705,7 @@
     {
       "from_symbol_id": "mcp-server/src/yaml-loader.ts#resolveMethodologyRoot",
       "kind": "calls",
-      "to_symbol_id": "mcp-server/src/tied-layout.ts#resolveTiedLayout"
+      "to_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveMethodologyRootWithMetadata"
     },
     {
       "from_symbol_id": "mcp-server/src/yaml-loader.ts#resolveMethodologyRoot",
@@ -54633,9 +54713,9 @@
       "to_symbol_id": "mcp-server/src/yaml-loader.ts#getBasePath"
     },
     {
-      "from_symbol_id": "mcp-server/src/yaml-loader.ts#resolveMethodologyRoot",
-      "kind": "calls",
-      "to_symbol_id": "mcp-server/src/yaml-loader.ts#resolveBundledMethodologyPath"
+      "from_symbol_id": "mcp-server/src/yaml-loader.ts#resolveMethodologyRootWithMetadata",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveMethodologyRootWithMetadata"
     },
     {
       "from_symbol_id": "mcp-server/src/yaml-loader.ts#resolveTiedLayout",
@@ -62996,6 +63076,8 @@
     "mcp-server/src/methodology-production-system-enrollment/methodology-production-system-enrollment.mcp.test.ts",
     "mcp-server/src/methodology-production-system-enrollment/methodology-production-system-enrollment.test.ts",
     "mcp-server/src/methodology-production-system-enrollment/validate.ts",
+    "mcp-server/src/methodology-root-resolution.test.ts",
+    "mcp-server/src/methodology-root-resolution.ts",
     "mcp-server/src/methodology-surface-experiment-gate/change-class.ts",
     "mcp-server/src/methodology-surface-experiment-gate/constants.ts",
     "mcp-server/src/methodology-surface-experiment-gate/gate.test.ts",
@@ -78298,6 +78380,48 @@
       "kind": "function",
       "name": "validateProductionSystemEnrollmentObject",
       "symbol_id": "mcp-server/src/methodology-production-system-enrollment/validate.ts#validateProductionSystemEnrollmentObject"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/methodology-root-resolution.ts",
+      "kind": "function",
+      "name": "pickStoreRootFromEnv",
+      "symbol_id": "mcp-server/src/methodology-root-resolution.ts#pickStoreRootFromEnv"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/methodology-root-resolution.ts",
+      "kind": "function",
+      "name": "resolveEnvBundleOverride",
+      "symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveEnvBundleOverride"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/methodology-root-resolution.ts",
+      "kind": "function",
+      "name": "resolveStoreCorpusRootUnder",
+      "symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveStoreCorpusRootUnder"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/methodology-root-resolution.ts",
+      "kind": "function",
+      "name": "deriveIndexReadMode",
+      "symbol_id": "mcp-server/src/methodology-root-resolution.ts#deriveIndexReadMode"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/methodology-root-resolution.ts",
+      "kind": "function",
+      "name": "deriveMethodologyOperatorNote",
+      "symbol_id": "mcp-server/src/methodology-root-resolution.ts#deriveMethodologyOperatorNote"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/methodology-root-resolution.ts",
+      "kind": "function",
+      "name": "resolveMethodologyRootWithMetadata",
+      "symbol_id": "mcp-server/src/methodology-root-resolution.ts#resolveMethodologyRootWithMetadata"
     },
     {
       "exported": false,

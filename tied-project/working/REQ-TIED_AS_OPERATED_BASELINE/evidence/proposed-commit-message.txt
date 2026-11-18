@@ -1,0 +1,9 @@
+chore(workspace): record AOB close-out handoff and clear WIP
+
+Commit close-out and session handoffs for [REQ-TIED_AS_OPERATED_BASELINE]
+after gates allowed (tied_gate_check close_out). Stage incidental repo WIP:
+replacement-discovery baseline plan deltas, WF publish handoffs, gate-test
+CITDP fixtures, graph index refreshes, and benchmark manifest updates.
+
+Machine close-out: pass (tied_gate_check). Process contract: pass. Adherence:
+reconcile grade B (advisory). Upstream feedback: N/A.

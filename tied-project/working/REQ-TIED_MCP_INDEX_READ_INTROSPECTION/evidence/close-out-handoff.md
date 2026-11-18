@@ -1,7 +1,7 @@
 # Close-out handoff — REQ-TIED_MCP_INDEX_READ_INTROSPECTION
 
 **Date:** 2026-11-18  
-**commit:** _(pending — see below)_  
+**commit:** `ed77a71474872d0528cbd3d49e7e77298901c8cf`  
 
 ## Completion signals
 

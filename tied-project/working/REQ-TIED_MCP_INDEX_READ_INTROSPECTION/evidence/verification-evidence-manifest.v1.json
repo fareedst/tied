@@ -1,7 +1,7 @@
 {
   "schema_version": "verification-evidence-manifest.v1",
   "run_id": "close-out-iri-2026-11-18",
-  "commit": "9151cfe1dacb8e8b8f8e8f8e8f8e8f8e8f8e8e8f",
+  "commit": "ed77a71474872d0528cbd3d49e7e77298901c8cf",
   "environment": {
     "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd"
   },
