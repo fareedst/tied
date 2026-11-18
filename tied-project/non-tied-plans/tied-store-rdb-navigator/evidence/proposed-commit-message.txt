@@ -1,0 +1,4 @@
+Add RDB reader's guide for DOC-TIED-RDB-ANALYSIS navigation.
+
+Non-TIED slug tied-store-rdb-navigator: task index, role paths, registry map,
+and LINK-01 checker; vocab See also cross-links.

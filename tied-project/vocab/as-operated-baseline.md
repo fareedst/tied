@@ -4,7 +4,7 @@
 
 **Traceability:** [replacement-discovery-baseline-runbook.md](../../docs/methodologies/replacement-discovery-baseline-runbook.md) · `[REQ-TIED_AS_OPERATED_BASELINE]` · `[REQ-TIED_BROWNFIELD_INTENT_ELEVATION]` · `[ARCH-TIED_AS_OPERATED_BASELINE]` · `[IMPL-TIED_AS_OPERATED_BASELINE]` · `[PROC-TIED_AS_OPERATED_BASELINE]` · `[PROC-AGENT_REQ_CHECKLIST]`
 
-**See also:** [`routing.md`](routing.md) (row **2k**) · [`edpc-comprehension.md`](edpc-comprehension.md) (BFIE compose) · [`fidelity-research.md`](fidelity-research.md) (observed vs declared)
+**See also:** [`routing.md`](routing.md) (row **2k**) · [`edpc-comprehension.md`](edpc-comprehension.md) (BFIE compose) · [`fidelity-research.md`](fidelity-research.md) (observed vs declared) · [`../non-tied-plans/tied-store-rdb-navigator/RDB-READERS-GUIDE.md`](../non-tied-plans/tied-store-rdb-navigator/RDB-READERS-GUIDE.md) (store RDB navigation index)
 
 ---
 
