@@ -134,6 +134,29 @@ Compose guide: [plannotator-sponsor-review-plane-compose.md](../../tied-bundle/d
 
 ---
 
+## External harness arena (MCHC compose)
+
+**AWS-reported** [multi-coding-harness-compare](https://github.com/awslabs/multi-coding-harness-compare) exposes a **harness-adjacent external arena**: the same task run **concurrently** through Claude Code, Codex, and Kiro, then scored with **Strands Evals** and optional Bedrock judge models. This plane supports **empirical harness selection** and sponsor observations; it is **not** Layer 3 **platform-adjacent governance**.
+
+| Plane | Informal label | TIED placement |
+| --- | --- | --- |
+| **Vendor agent harness** | Single harness session | Layer 1 — tools + loop |
+| **External harness arena** | MCHC comparison UI + worker | **Between** Layer 1 and Layer 3 — **compose only** |
+| **TIED governance** | Gates, YAML MCP, verify | Layer 3 — authoritative for delivery proof |
+
+Preferred terms:
+
+| Preferred | Avoid | Notes |
+| --- | --- | --- |
+| **external harness arena** | “the harness” when mean MCHC server | Distinct from **vendor agent harness** |
+| **Strands eval pass** | **`tied_verify`** pass | Attributed bench signal only |
+| **arena export** | REQ/ARCH/IMPL substitute | Client evidence; not token graph |
+| **`AUTO_APPROVE`** | TIED sponsor default | **Costly choice** in client MCHC config |
+
+Compose guide: [aws-mchc-harness-arena-compose.md](../../tied-bundle/docs/aws-mchc-harness-arena-compose.md) ([REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3](../requirements/REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3.yaml)) · comparison: [MCHC × TIED](../../docs/comparisons/aws-multi-coding-harness-compare-vs-tied-agent-management.md).
+
+---
+
 ## Distinct from prompt-type **harness profile**
 
 [`prompt-composer.md`](prompt-composer.md) uses **harness profile** for **bounded turn orchestration** of a leaf prompt type (IDE, Task subagent, or agentstream `--harness`). Same English phrase, two scopes:
@@ -160,6 +183,9 @@ Define prompt-type nuance once in [`prompt-composer.md`](prompt-composer.md); WF
 | platform-adjacent governance | TIED category |
 | sponsor review plane | Sponsor review plane (Plannotator compose) |
 | Plannotator Inbox | Sponsor review plane (Plannotator compose) |
+| external harness arena | External harness arena (MCHC compose) |
+| MCHC arena | External harness arena (MCHC compose) |
+| Strands eval | External harness arena (MCHC compose) |
 | tied agentstream | Where `@tied/agentstream` lives |
 | vendor agent harness | Three-layer placement |
 | vendor platform | Sponsor umbrella terms |

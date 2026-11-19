@@ -78,6 +78,8 @@ docs/comparisons/*
 !docs/comparisons/bend-lang-proof-laws-language-vs-tied-agent-management.md
 !docs/comparisons/plannotator-review-inbox.md
 !docs/comparisons/plannotator-review-inbox-vs-tied-agent-management.md
+!docs/comparisons/aws-multi-coding-harness-compare.md
+!docs/comparisons/aws-multi-coding-harness-compare-vs-tied-agent-management.md
 docs/social/
 docs/visuals/visual-specs.md
 get-prompts.md

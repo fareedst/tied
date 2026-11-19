@@ -2080,6 +2080,11 @@ IMPL-TIED_AS_OPERATED_BASELINE:
   detail_file: "implementation-decisions/IMPL-TIED_AS_OPERATED_BASELINE.yaml"
   name: "As-operated baseline checklist facet"
   status: "Active"
+IMPL-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
+  category: "Methodology"
+  detail_file: "implementation-decisions/IMPL-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3.yaml"
+  name: "AWS MCHC harness arena Wave 3 implementation"
+  status: "Implemented"
 IMPL-TIED_BEND_PROOF_LAWS_WAVE3:
   detail_file: "implementation-decisions/IMPL-TIED_BEND_PROOF_LAWS_WAVE3.yaml"
   status: "Implemented"

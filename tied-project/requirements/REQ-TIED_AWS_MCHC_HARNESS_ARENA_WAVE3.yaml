@@ -1,0 +1,45 @@
+REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
+  REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
+    rationale:
+      benefits:
+        - "External harness arena vs tied_verify literacy"
+        - "HMEP + taxonomy cross-links"
+      problems_solved:
+        - "Strands pass mistaken for tied_verify"
+        - "Wave 3 Phase 1 Defer on MCHC comparison"
+      why: "MCHC × TIED Wave 3 doc-compose per PLAN."
+    related_requirements:
+      depends_on:
+        - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+        - "REQ-TIED_HARNESS_MODEL_EVAL_PLATFORM"
+        - "REQ-TIED_HARNESS_PLATFORM_SEAM"
+        - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+      related_to:
+        - "REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
+    satisfaction_criteria:
+      - criterion: "Client development index Quick reads"
+        id: "SC-MCHC-INDEX"
+        metric: "Same contract test"
+      - criterion: "Comparison Phase 1 Implemented + REQ back-link"
+        id: "SC-MCHC-COMPARE"
+        metric: "Same contract test"
+      - criterion: "Compose guide contract sections"
+        id: "SC-MCHC-GUIDE"
+        metric: "aws-mchc-harness-arena-compose-doc.test.mjs"
+      - criterion: "Harness arena operator checklist"
+        id: "SC-MCHC-CHECKLIST"
+        metric: "Same contract test"
+      - criterion: "Harness platform taxonomy external arena slice"
+        id: "SC-MCHC-TAXONOMY"
+        metric: "Same contract test"
+      - criterion: "HMEP MCHC compose slice"
+        id: "SC-MCHC-HMEP"
+        metric: "Same contract test"
+      - criterion: "tied_validate_consistency after implement"
+        id: "SC-MCHC-TRACE"
+        metric: "tied_validate_consistency"
+    traceability:
+      architecture:
+        - "ARCH-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"
+      implementation:
+        - "IMPL-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"

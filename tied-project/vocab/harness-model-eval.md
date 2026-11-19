@@ -37,12 +37,26 @@
 - Workflow trial **session grading** remains under **`/record-wf-trial`** vocabulary; HMEP supplies **token metrics** and import receipts, not substitute grades.
 - **`tied_validate_consistency`** and checklist gates are unchanged by harness-eval ingest.
 
+## External harness arena (MCHC compose)
+
+[AWS Labs multi-coding-harness-compare](https://github.com/awslabs/multi-coding-harness-compare) (**AWS-reported**) runs **three vendor harnesses** on one task and scores implementations with **Strands Evals**—a **harness-adjacent bench**, not TIED implement-complete proof.
+
+| Arena artifact | HMEP / TIED compose rule |
+| --- | --- |
+| Strands judge report | **`not_measured`** for TIED effectiveness unless evaluation cohort |
+| Arena SQLite / export JSON | Client evidence only; optional scoped HMEP ingest via **`add-feature`** |
+| Configuration fingerprint | Use HMEP **configuration fingerprint** only for comparable **harness-eval** rows when client normalizes fields |
+| Strands acceptance pass | **Does not** substitute **`tied_verify`** |
+
+Compose guide: [aws-mchc-harness-arena-compose.md](../../tied-bundle/docs/aws-mchc-harness-arena-compose.md) ([REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3](../requirements/REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3.yaml)) · comparison: [MCHC × TIED](../../docs/comparisons/aws-multi-coding-harness-compare-vs-tied-agent-management.md).
+
 ## Alphabetical index
 
 | Term | Section |
 | --- | --- |
 | configuration fingerprint | Canonical terms |
 | engineering-suite-v1 | Canonical terms |
+| external harness arena | External harness arena (MCHC compose) |
 | harness-eval | Canonical terms |
 | HARNESS_EVAL_STORE | Canonical terms |
 | manifest-only import | Canonical terms |

@@ -2286,6 +2286,12 @@ REQ-TIED_ASYNC_METHODOLOGY:
     tests:
       - "mcp-server/src/checklist-async-dispositions.test.ts"
       - "mcp-server/src/tools/tied-async-contract-fixtures.test.ts"
+REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
+  category: "Methodology"
+  detail_file: "requirements/REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3.yaml"
+  name: "AWS MCHC harness arena Wave 3 (doc compose)"
+  priority: "P2"
+  status: "Implemented"
 REQ-TIED_BEND_PROOF_LAWS_WAVE3:
   category: "Methodology"
   detail_file: "requirements/REQ-TIED_BEND_PROOF_LAWS_WAVE3.yaml"

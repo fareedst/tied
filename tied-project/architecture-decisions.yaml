@@ -1785,6 +1785,11 @@ ARCH-TIED_AS_OPERATED_BASELINE:
   detail_file: "architecture-decisions/ARCH-TIED_AS_OPERATED_BASELINE.yaml"
   name: "As-operated baseline evidence layout and checklist facet"
   status: "Implemented"
+ARCH-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
+  category: "Methodology"
+  detail_file: "architecture-decisions/ARCH-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3.yaml"
+  name: "AWS MCHC harness arena Wave 3 architecture"
+  status: "Accepted"
 ARCH-TIED_BEND_PROOF_LAWS_WAVE3:
   detail_file: "architecture-decisions/ARCH-TIED_BEND_PROOF_LAWS_WAVE3.yaml"
   status: "Implemented"

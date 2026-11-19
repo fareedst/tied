@@ -1,0 +1,8 @@
+Land AWS MCHC harness arena Wave 3 doc-compose and comparisons.
+
+Adds REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3 (external harness arena compose,
+taxonomy/HMEP slices, comparison Waves 1–2 outreach, contract test 7/7).
+close_out allowed at minimal depth.
+
+Tokens: REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3, ARCH-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3,
+IMPL-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3.

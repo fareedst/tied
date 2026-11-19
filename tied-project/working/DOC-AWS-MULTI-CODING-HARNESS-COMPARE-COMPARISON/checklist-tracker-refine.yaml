@@ -1,0 +1,29 @@
+change_class: "comparisons_doc_only"
+gate_policy: "outreach_doc_only"
+no_req_mint: true
+profile_depth: "minimal"
+request_token: "DOC-AWS-MULTI-CODING-HARNESS-COMPARE-COMPARISON"
+steps:
+  change-definition:
+    notes: "Wave 1 stub + Wave 2 + git allowlist; no project YAML."
+    status: "done"
+  impact-discovery:
+    notes: "PLAN-refine-pass1.md Implement table."
+    status: "done"
+  implement-doc-deliverables:
+    notes: "Waves 1–2 + REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3 Wave 3 compose."
+    status: "done"
+  pre_implementation:
+    notes: "Outreach DOC; tied_checklist_gate_validate not claimed for implement-complete."
+    status: "blocked"
+  risk-assessment:
+    notes: "MCHC judge scores and harness win rates not_measured as TIED proof; AWS cost/sandbox choices are sponsor costly-choice."
+    status: "done"
+  session-bootstrap:
+    status: "done"
+  test-strategy:
+    notes: "14-section parity, labels, links, no README paste."
+    status: "done"
+  translate-sponsor-intent:
+    notes: "AWS multi-coding-harness-compare × TIED agent management; repo read off-repo."
+    status: "done"
