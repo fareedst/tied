@@ -1359,6 +1359,11 @@ ARCH-TIED_MCP_JSON_CANONICAL_OUTPUT:
 ARCH-TIED_MCP_TEST_MCP_JSON_ISOLATION:
   category: "architecture"
   description: "MCP test mcp.json isolation"
+ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
+  category: "architecture"
+  cross_references:
+    - "REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+  description: "clearStoreRootEnv for test and parity disk paths"
 ARCH-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3:
   cross_references:
     - "IMPL-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3"
@@ -1577,6 +1582,17 @@ ARCH-TIED_TOOL_INPUT_NORMALIZATION:
   name: "Tool input normalization architecture"
   source_index: "architecture-decisions.yaml"
   status: "Planned"
+  type: "ARCH"
+ARCH-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3:
+  cross_references:
+    - "IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+    - "REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+  description: "Shared Farley guide extension architecture for Tornhill literacy"
+  detail_file: "architecture-decisions/ARCH-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3.yaml"
+  metadata:
+    last_updated: "2026-11-18"
+    registered: "2026-11-18"
+  name: "Tornhill inspectable boundary compose architecture"
   type: "ARCH"
 ARCH-TIED_UNIFIED_TOOLCHAIN:
   cross_references:
@@ -3467,6 +3483,12 @@ IMPL-TIED_MCP_JSON_CANONICAL_OUTPUT:
 IMPL-TIED_MCP_TEST_MCP_JSON_ISOLATION:
   category: "implementation"
   description: "MCP test mcp.json isolation"
+IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
+  category: "implementation"
+  cross_references:
+    - "ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+    - "REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+  description: "tied-path-env and test beforeEach isolation"
 IMPL-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3:
   cross_references:
     - "ARCH-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3"
@@ -3672,6 +3694,17 @@ IMPL-TIED_TOOL_INPUT_NORMALIZATION:
   name: "Tool input normalization implementation"
   source_index: "implementation-decisions.yaml"
   status: "Planned"
+  type: "IMPL"
+IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3:
+  cross_references:
+    - "ARCH-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+    - "REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+  description: "Tornhill compose slice contract tests and checklist"
+  detail_file: "implementation-decisions/IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3.yaml"
+  metadata:
+    last_updated: "2026-11-18"
+    registered: "2026-11-18"
+  name: "Tornhill inspectable boundary compose implementation"
   type: "IMPL"
 IMPL-TIED_UNIFIED_TOOLCHAIN:
   cross_references:
@@ -5755,6 +5788,9 @@ REQ-TIED_MCP_JSON_CANONICAL_OUTPUT:
 REQ-TIED_MCP_TEST_MCP_JSON_ISOLATION:
   category: "requirement"
   description: "Isolate MCP test mcp.json fixtures from developer store checkout"
+REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
+  category: "requirement"
+  description: "MCP test harness store-root isolation for ephemeral methodology fixtures"
 REQ-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3:
   cross_references:
     - "ARCH-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3"
@@ -6022,6 +6058,17 @@ REQ-TIED_TOOL_INPUT_COMPATIBILITY:
   name: "MCP record input compatibility"
   source_index: "requirements.yaml"
   status: "Planned"
+  type: "REQ"
+REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3:
+  cross_references:
+    - "ARCH-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+    - "IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+  description: "Tornhill inspectable boundary compose on shared Farley guide; no MCM row 22"
+  detail_file: "requirements/REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3.yaml"
+  metadata:
+    last_updated: "2026-11-18"
+    registered: "2026-11-18"
+  name: "Tornhill AI-first workflow Wave 3 compose"
   type: "REQ"
 REQ-TIED_UNIFIED_TOOLCHAIN:
   category: "Tooling"

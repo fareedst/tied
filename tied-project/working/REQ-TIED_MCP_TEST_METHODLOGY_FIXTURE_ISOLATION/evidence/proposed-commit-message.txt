@@ -1,0 +1,6 @@
+Isolate MCP test methodology fixtures from harness store-root env.
+
+When run-mcp-tests sets TIED_MCP_TEST_REPO_ROOT, ephemeral tiedBase/methodology/
+fixtures must clear store roots so parity, sentinel, and vocabulary tests match
+local corpus. Adds clearStoreRootEnv, enrolls REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION,
+and aligns kb-import-curation bootstrap paths for lint-stale-layout.

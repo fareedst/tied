@@ -12,7 +12,11 @@ import {
   ENV_CLIENT_PROJECT_PATH,
   LEGACY_ENV_CLIENT_BUNDLE_PATH,
   LEGACY_ENV_CLIENT_PROJECT_PATH,
+  STORE_ROOT_ENV_KEYS,
+  clearStoreRootEnv,
 } from "../tied-path-env.js";
+
+export { STORE_ROOT_ENV_KEYS, clearStoreRootEnv };
 
 export const CLIENT_PATH_ENV_KEYS = [
   ENV_CLIENT_PROJECT_PATH,
@@ -21,6 +25,19 @@ export const CLIENT_PATH_ENV_KEYS = [
   LEGACY_ENV_CLIENT_BUNDLE_PATH,
   "TIED_PATH_AUTHORITY",
 ] as const;
+
+export function snapshotStoreRootEnv(): Record<string, string | undefined> {
+  const saved: Record<string, string | undefined> = {};
+  for (const k of STORE_ROOT_ENV_KEYS) saved[k] = process.env[k];
+  return saved;
+}
+
+export function restoreStoreRootEnv(saved: Record<string, string | undefined>): void {
+  for (const k of STORE_ROOT_ENV_KEYS) {
+    if (saved[k] === undefined) delete process.env[k];
+    else process.env[k] = saved[k];
+  }
+}
 
 export function snapshotClientPathEnv(): Record<string, string | undefined> {
   const saved: Record<string, string | undefined> = {};

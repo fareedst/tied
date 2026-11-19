@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **MCP test methodology fixture isolation ([REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION], [ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION], [IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION])** — `clearStoreRootEnv` for ephemeral `methodology/` fixtures under `TIED_MCP_TEST_REPO_ROOT` harness; parity, sentinel, vocabulary, kb-import lint/catalog fixes. Plan: [PLAN.md](tied-project/working/REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION/PLAN.md).
+
 - **WF trials public guide ([REQ-WF_TRIAL_EVALUATION_GUIDE], [ARCH-WF_TRIAL_EVALUATION_GUIDE], [IMPL-WF_TRIAL_EVALUATION_GUIDE])** — [workflow-trials-guide.md](../docs/agent-harness-evaluation/workflow-trials-guide.md) explains run · analyze · grade · cohort summaries (Reddit skeleton appendix); `AHE_WORKFLOW_TRIALS_GUIDE_REL` + `wf-trial-evaluation-guide-contract.test.mjs`. Plan: [PLAN.md](tied-project/working/REQ-WF_TRIAL_EVALUATION_GUIDE/PLAN.md).
 
 - **Git worktree × parallel TIED (non-tied plan)** — Analysis and operator checklists for worktrees vs distributed `tied-project/` merge cost, LangGraph P6, and disposable clients; slug [`git-worktree-parallel-tied`](tied-project/non-tied-plans/git-worktree-parallel-tied/PLAN.md) (f20x essay cross-ref).

@@ -3482,6 +3482,13 @@ REQ-TIED_MCP_TEST_MCP_JSON_ISOLATION:
     tests:
       - "mcp-server/src/mcp-http-server.test.ts"
       - "mcp-server/src/test-helpers/client-path-env.test.ts"
+REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
+  category: "Tooling"
+  description: "When mcp-server tests use ephemeral tiedBase/methodology/ or isolated fixture goldens, unset TIED_STORE_ROOT and TIED_MCP_TEST_REPO_ROOT so harness defaults do not resolve store tied-bundle/ ahead of legacy_methodology_dir; share clearStoreRootEnv helper; adjunct bootstrap catalog and lint-stale-layout paths for kb-import-curation skill."
+  detail_file: "requirements/REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION.yaml"
+  name: "MCP test methodology fixture store-root isolation"
+  priority: "P1"
+  status: "Implemented"
 REQ-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3:
   cross_references:
     - "ARCH-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3"
@@ -4438,6 +4445,12 @@ REQ-TIED_TOOL_INPUT_COMPATIBILITY:
       - "parse-content.test.ts"
       - "tied-cli-large-args.test.cjs"
       - "yaml-canonicalization-mcp.test.ts"
+REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3:
+  category: "Methodology"
+  detail_file: "requirements/REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3.yaml"
+  name: "Tornhill AI-first workflow Wave 3 (inspectable boundary compose)"
+  priority: "P2"
+  status: "Implemented"
 REQ-TIED_TWO_FOLDER_LAYOUT:
   category: "Infrastructure"
   description: "Two-folder client layout: committed tied-project traceability store and local tied-bundle methodology/docs; no top-level tied/ after install or migrate."

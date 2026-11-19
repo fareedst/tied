@@ -32,3 +32,11 @@ export function stripLegacyClientPathEnv(env: Record<string, string>): Record<st
   delete out[LEGACY_ENV_CLIENT_BUNDLE_PATH];
   return out;
 }
+
+/** [IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION] [ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION] [REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION] Harness store roots; unset for ephemeral methodology fixtures. */
+export const STORE_ROOT_ENV_KEYS = ["TIED_STORE_ROOT", "TIED_MCP_TEST_REPO_ROOT"] as const;
+
+/** [IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION] [ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION] [REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION] */
+export function clearStoreRootEnv(env: NodeJS.ProcessEnv = process.env): void {
+  for (const k of STORE_ROOT_ENV_KEYS) delete env[k];
+}

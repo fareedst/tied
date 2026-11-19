@@ -1,0 +1,33 @@
+copy_hygiene: "Fresh tracker REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+description: "Tracker — MCP test methodology fixture store-root isolation"
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: ""
+  completed: []
+  envelope_path: "tied-project/working/REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION/evidence/request-evidence-envelope.v1.json"
+  operator_evidence:
+    command_seq: []
+    status: "not_run"
+  request: "REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+metadata:
+  gate_policy: "advisory"
+  profile_depth: "minimal"
+profile:
+  depth_tier: "minimal"
+steps:
+  - disposition: "not_applicable"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION/evidence/not-applicable-receipt.v1.json"
+      - "tied-project/working/REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION/evidence/sub-adversarial-inquiry-pass-na.md"
+    policy: "minimal-depth-no-inquiry"
+    rationale: "Minimal depth; test harness scope."
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION/evidence/not-applicable-receipt.v1.json"
+        - "tied-project/working/REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION/evidence/sub-adversarial-inquiry-pass-na.md"
+      policy: "minimal-depth-no-inquiry"
+      status: "not_applicable"

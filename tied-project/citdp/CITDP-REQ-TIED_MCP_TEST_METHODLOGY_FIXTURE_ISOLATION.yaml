@@ -1,0 +1,41 @@
+CITDP-REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
+  adversarial_inquiry:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    integrated_activation: false
+    rationale: "Test harness store-root isolation; tracker waives inquiry lists"
+    counterexamples:
+      - "Test clears store env but a suite needs store corpus under harness default"
+    falsification_questions:
+      - "Does clearing store env in beforeEach break introspection tests?"
+    disconfirming_observations:
+      - "Full mcp-server npm test fail 0 with TIED_MCP_TEST_REPO_ROOT set"
+    evidence_references:
+      - "tied-project/working/REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION/evidence/not-applicable-receipt.v1.json"
+      - "mcp-server/src/test-helpers/client-path-env.test.ts"
+  change_definition:
+    current_behavior: "mcp-server test harness sets TIED_MCP_TEST_REPO_ROOT to the store root. Ephemeral fixtures that rely on tiedBase/methodology/ or project-only merged views incorrectly resolve methodology from store tied-bundle/, breaking parity, sentinel, and vocabulary golden tests."
+    desired_behavior: "Tests and parity helpers clear harness store-root env when asserting local methodology or isolated fixture behavior; shared clearStoreRootEnv helper; bootstrap catalog and stale-layout prose aligned for kb-import-curation skill."
+    success_criteria:
+      - "npm test --prefix mcp-server with fail 0"
+      - "lint-stale-layout ok on live surfaces"
+      - "client-path-env T-CLEAR-01 passes"
+  completion_criteria:
+    envelope_path: "tied-project/working/REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION/evidence/request-evidence-envelope.v1.json"
+    manifest_reference: "tied-project/working/REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION/evidence/verification-evidence-manifest.v1.json"
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  impact_analysis:
+    modules_or_boundaries: "mcp-server/src/tied-path-env.ts; test-helpers; bundled-methodology-read; sentinel and vocabulary tests; kb-import skill SKILL.md"
+    risks:
+      - id: "over-clearing-env"
+        mitigation: "snapshot/restore in afterEach"
+        severity: "low"
+  profile_depth: "minimal"
+  test_strategy:
+    integration:
+      - "lint-stale-layout.mjs"
+    unit:
+      - "bundled-methodology-read.test.ts"
+      - "detail-loader-sentinel.test.ts"
+      - "client-path-env T-CLEAR-01"

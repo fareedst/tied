@@ -15,6 +15,7 @@ import {
 } from "./yaml-loader.js";
 import { getDetailPath, listDetailTokens, loadDetail } from "./detail-loader.js";
 import type { DetailType } from "./detail-loader.js";
+import { clearStoreRootEnv } from "./tied-path-env.js";
 
 export { resolveBundledMethodologyPath };
 
@@ -163,6 +164,7 @@ export function compareDiskAndBundledParity(
       process.env.TIED_METHODOLOGY_BUNDLE_PATH = bundledCorpusPath;
     } else {
       delete process.env.TIED_METHODOLOGY_BUNDLE_PATH;
+      clearStoreRootEnv();
     }
     clearBasePathCache();
     return captureMethodologyReadProbe(reqTokens);
@@ -221,6 +223,7 @@ export function compareDiskAndBundledParity(
   // Merged index keys for requirements (methodology + project override semantics)
   process.env.TIED_BASE_PATH = tiedBasePath;
   delete process.env.TIED_METHODOLOGY_BUNDLE_PATH;
+  clearStoreRootEnv();
   clearBasePathCache();
   const diskIndexKeys = Object.keys(loadIndex("requirements") ?? {}).filter((k) => !k.startsWith("#"));
   process.env.TIED_METHODOLOGY_BUNDLE_PATH = bundledCorpusPath;

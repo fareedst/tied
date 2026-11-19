@@ -1,0 +1,19 @@
+REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
+  REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
+    metadata:
+      created:
+        author: "build-plan"
+        date: "2026-11-18"
+    related_requirements:
+      depends_on:
+        - "REQ-TIED_MCP_INDEX_READ_INTROSPECTION"
+        - "REQ-TIED_METHODOLOGY_CLIENT_BOUNDARY"
+      related_to:
+        - "REQ-TIED_MCP_TEST_MCP_JSON_ISOLATION"
+        - "REQ-TIED_NODE_TOOLCHAIN_DEFAULT"
+    satisfaction_criteria:
+      - criterion: "compareDiskAndBundledParity disk probe matches bundled under run-mcp-tests harness env."
+      - criterion: "detail-loader sentinel tests methodology-first and write guard pass with harness env."
+      - criterion: "feedback-skill catalog lists kb-import-curation when manifest includes skill."
+      - criterion: "lint-stale-layout zero findings for kb-import skill SKILL.md paths."
+      - criterion: "vocabulary-explorer composition golden stable with harness env."

@@ -11,6 +11,11 @@ import { createHash } from "node:crypto";
 import { collectScopedSourceFiles, runScopedAnalysis } from "../analysis/scoped-analysis.js";
 import { runVocabularyExplorer } from "./pipeline.js";
 import { clearBasePathCache } from "../yaml-loader.js";
+import {
+  clearStoreRootEnv,
+  restoreStoreRootEnv,
+  snapshotStoreRootEnv,
+} from "../test-helpers/client-path-env.js";
 
 const mcpServerRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const fixtureRoot = path.resolve(
@@ -26,10 +31,13 @@ function sha256(text: string): string {
 describe("vocabulary-explorer composition REQ-VOCABULARY_EXPLORER", () => {
   let origCwd: string;
   let origEnv: string | undefined;
+  let savedStoreRootEnv: Record<string, string | undefined>;
 
   beforeEach(() => {
     origCwd = process.cwd();
     origEnv = process.env.TIED_BASE_PATH;
+    savedStoreRootEnv = snapshotStoreRootEnv();
+    clearStoreRootEnv();
     process.chdir(fixtureRoot);
     process.env.TIED_BASE_PATH = path.join(fixtureRoot, "tied-project");
     clearBasePathCache();
@@ -39,6 +47,7 @@ describe("vocabulary-explorer composition REQ-VOCABULARY_EXPLORER", () => {
     process.chdir(origCwd);
     if (origEnv === undefined) delete process.env.TIED_BASE_PATH;
     else process.env.TIED_BASE_PATH = origEnv;
+    restoreStoreRootEnv(savedStoreRootEnv);
     clearBasePathCache();
   });
 

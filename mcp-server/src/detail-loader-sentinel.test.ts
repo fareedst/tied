@@ -3,7 +3,7 @@
  * Sentinel handling, methodology-first reads, project fallback, and project-only writes.
  */
 
-import { describe, it, beforeEach } from "node:test";
+import { describe, it, beforeEach, afterEach } from "node:test";
 import assert from "node:assert";
 import fs from "node:fs";
 import path from "node:path";
@@ -17,8 +17,22 @@ import {
   updateDetail,
 } from "./detail-loader.js";
 import { validateConsistency } from "./consistency-validator.js";
+import {
+  clearStoreRootEnv,
+  restoreStoreRootEnv,
+  snapshotStoreRootEnv,
+} from "./test-helpers/client-path-env.js";
+
+let savedStoreRootEnv: Record<string, string | undefined>;
 
 beforeEach(() => {
+  savedStoreRootEnv = snapshotStoreRootEnv();
+  clearStoreRootEnv();
+  clearBasePathCache();
+});
+
+afterEach(() => {
+  restoreStoreRootEnv(savedStoreRootEnv);
   clearBasePathCache();
 });
 

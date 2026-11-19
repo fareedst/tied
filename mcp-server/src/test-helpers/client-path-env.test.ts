@@ -9,8 +9,11 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, it } from "node:test";
 import {
   bindWritableProjectCorpus,
+  clearStoreRootEnv,
   restoreClientPathEnv,
+  restoreStoreRootEnv,
   snapshotClientPathEnv,
+  snapshotStoreRootEnv,
 } from "./client-path-env.js";
 
 const mcpServerRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -55,6 +58,21 @@ describe("client-path-env mcp.json isolation [REQ-TIED_MCP_TEST_MCP_JSON_ISOLATI
       assert.ok(fs.existsSync(mcpPath));
     } finally {
       fs.rmSync(tempRoot, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("store root env isolation [REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION]", () => {
+  it("T-CLEAR-01 clearStoreRootEnv removes harness store-root keys", () => {
+    const saved = snapshotStoreRootEnv();
+    process.env.TIED_STORE_ROOT = "/fake/store";
+    process.env.TIED_MCP_TEST_REPO_ROOT = "/fake/repo";
+    try {
+      clearStoreRootEnv();
+      assert.strictEqual(process.env.TIED_STORE_ROOT, undefined);
+      assert.strictEqual(process.env.TIED_MCP_TEST_REPO_ROOT, undefined);
+    } finally {
+      restoreStoreRootEnv(saved);
     }
   });
 });

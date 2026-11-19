@@ -39,7 +39,9 @@
     "harness-trace-analyzer",
     "harness-trace-langsmith-compose",
     "external-service-comparison",
-    "prompt-type-router"
+    "prompt-type-router",
+    "kb-import-register",
+    "kb-import-drift-check"
   ],
   "PROMPT_TYPE_SHARED_DIR": "prompt-shared",
   "BUNDLED_STANDALONE_CLIENT_SKILLS": [
@@ -66,6 +68,10 @@
     {
       "skillName": "workflow-visualization",
       "storeDir": "tools/bundled-workflow-visualization-skill"
+    },
+    {
+      "skillName": "kb-import-curation",
+      "storeDir": "tools/bundled-kb-import-curation-skill"
     }
   ],
   "STORE_FACILITATOR_SKILLS": [

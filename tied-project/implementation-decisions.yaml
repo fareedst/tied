@@ -3086,6 +3086,11 @@ IMPL-TIED_MCP_TEST_MCP_JSON_ISOLATION:
   detail_file: "implementation-decisions/IMPL-TIED_MCP_TEST_MCP_JSON_ISOLATION.yaml"
   name: "MCP test mcp.json isolation implementation"
   status: "Implemented"
+IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
+  detail_file: "implementation-decisions/IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION.yaml"
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION-pseudocode.md"
+  name: "clearStoreRootEnv and test beforeEach isolation"
+  status: "Implemented"
 IMPL-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3:
   cross_references:
     - "ARCH-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3"
@@ -3582,6 +3587,10 @@ IMPL-TIED_TOOL_INPUT_NORMALIZATION:
       - "REQ-TIED_TOOL_INPUT_COMPATIBILITY"
   detail_file: "implementation-decisions/IMPL-TIED_TOOL_INPUT_NORMALIZATION.yaml"
   name: "Tool input normalization implementation"
+  status: "Active"
+IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3:
+  detail_file: "implementation-decisions/IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3.yaml"
+  name: "Tornhill inspectable boundary compose implementation"
   status: "Active"
 IMPL-TIED_TWO_FOLDER_LAYOUT:
   description: "Layout resolver, legacy detection, migrate, gitignore v2, config loaders, working-root split."

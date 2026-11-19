@@ -1,0 +1,49 @@
+CITDP-REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
+  change_definition:
+    current_behavior: "mcp-server test harness sets TIED_MCP_TEST_REPO_ROOT to the store root. Ephemeral fixtures that rely on tiedBase/methodology/ or project-only merged views incorrectly resolve methodology from store tied-bundle/, breaking parity, sentinel, and vocabulary golden tests."
+    desired_behavior: "Tests and parity helpers clear harness store-root env when asserting local methodology or isolated fixture behavior; shared clearStoreRootEnv helper; bootstrap catalog and stale-layout prose aligned for kb-import-curation skill."
+    non_goals:
+      - "Change methodology-root resolver precedence for production MCP sessions"
+      - "Remove TIED_MCP_TEST_REPO_ROOT from run-mcp-tests.mjs globally"
+    success_criteria:
+      - "lint-stale-layout ok on live surfaces"
+      - "mcp-server npm test fail count 0 under harness env"
+    unchanged_behavior: "Store-root resolution for linked clients and introspection when env not explicitly cleared"
+  impact_analysis:
+    modules_or_boundaries: "mcp-server/src/tied-path-env.ts; test-helpers/client-path-env.ts; bundled-methodology-read.ts; sentinel and vocabulary-explorer tests; tools/bundled-kb-import-curation-skill/SKILL.md; feedback-skill.test.ts"
+    tied_tokens_new:
+      - "ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+      - "IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+      - "REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+  profile:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+  risk_analysis:
+    adversarial_inquiry:
+      counterexamples:
+        - "A test legitimately needs store corpus while TIED_MCP_TEST_REPO_ROOT is set"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Full mcp-server suite green after change"
+      falsification_questions:
+        - "Does clearing store env in beforeEach break store-introspection tests that depend on harness default?"
+      gate_policy: "advisory"
+      profile_depth: "minimal"
+      rationale: "Test-harness isolation; adjunct skill doc paths."
+    risks:
+      - id: "over-clearing-env"
+        mitigation: "snapshot/restore in afterEach; production code only clears in parity disk branch"
+        reversibility: "reversible"
+        severity: "low"
+  risk_assessment:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+  test_strategy:
+    e2e:
+      - "e2e/feedback-skill.test.ts"
+    integration:
+      - "tools/bootstrap/lint-stale-layout.mjs"
+    unit:
+      - "bundled-methodology-read.test.ts"
+      - "detail-loader-sentinel.test.ts"
+      - "vocabulary-explorer.composition.test.ts"

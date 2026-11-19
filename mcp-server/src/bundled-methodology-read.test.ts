@@ -15,10 +15,12 @@ import {
   writeCopiedTreeFixture,
 } from "./bundled-methodology-read.js";
 import { loadDetail } from "./detail-loader.js";
+import { clearStoreRootEnv } from "./test-helpers/client-path-env.js";
 
 beforeEach(() => {
   delete process.env.TIED_BASE_PATH;
   delete process.env.TIED_METHODOLOGY_BUNDLE_PATH;
+  clearStoreRootEnv();
   clearBasePathCache();
 });
 

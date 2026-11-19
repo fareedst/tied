@@ -2494,6 +2494,10 @@ ARCH-TIED_MCP_TEST_MCP_JSON_ISOLATION:
   detail_file: "architecture-decisions/ARCH-TIED_MCP_TEST_MCP_JSON_ISOLATION.yaml"
   name: "MCP test mcp.json isolation architecture"
   status: "Implemented"
+ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
+  detail_file: "architecture-decisions/ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION.yaml"
+  name: "Harness store-root env cleared for ephemeral methodology fixtures"
+  status: "Implemented"
 ARCH-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3:
   cross_references:
     - "IMPL-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3"
@@ -2982,6 +2986,10 @@ ARCH-TIED_TOOL_INPUT_NORMALIZATION:
   detail_file: "architecture-decisions/ARCH-TIED_TOOL_INPUT_NORMALIZATION.yaml"
   name: "Tool input normalization architecture"
   status: "Planned"
+ARCH-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3:
+  detail_file: "architecture-decisions/ARCH-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3.yaml"
+  name: "Tornhill inspectable boundary compose architecture"
+  status: "Active"
 ARCH-TIED_TWO_FOLDER_LAYOUT:
   description: "Two-folder on-disk layout: tied-project + tied-bundle, working split, flattened bundle, store exception."
   detail_file: "architecture-decisions/ARCH-TIED_TWO_FOLDER_LAYOUT.yaml"

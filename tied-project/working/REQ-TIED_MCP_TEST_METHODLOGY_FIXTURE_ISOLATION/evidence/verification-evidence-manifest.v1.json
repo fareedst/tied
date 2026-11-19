@@ -1,0 +1,50 @@
+{
+  "schema_version": "verification-evidence-manifest.v1",
+  "run_id": "close-out-mcp-test-methodology-fixture-2026-11-18",
+  "commit": "pending",
+  "environment": {
+    "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd"
+  },
+  "covered_tokens": [
+    "REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION",
+    "ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION",
+    "IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+  ],
+  "proof_boundaries": ["command result only"],
+  "human_decisions": {
+    "stored_separately": true,
+    "references": []
+  },
+  "quality_rows": [
+    {
+      "id": "baseline-functional",
+      "attribute": "baseline-functional",
+      "applicability": "applicable",
+      "evidence_method": "command",
+      "result": "passed",
+      "rationale": "minimal depth advisory gate"
+    }
+  ],
+  "command_results": [
+    {
+      "id": "mcp-server-npm-test",
+      "command": ["bash", "-lc", "cd mcp-server && npm run test"],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "exit_code": 0,
+      "result": "passed",
+      "artifacts": []
+    },
+    {
+      "id": "lint-stale-layout",
+      "command": [
+        "bash",
+        "-lc",
+        "node tools/bootstrap/lint-stale-layout.mjs \"$(git rev-parse --show-toplevel)\""
+      ],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "exit_code": 0,
+      "result": "passed",
+      "artifacts": []
+    }
+  ]
+}
