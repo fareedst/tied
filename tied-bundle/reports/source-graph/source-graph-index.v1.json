@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-11-18T22:41:00.042Z",
-  "content_hash": "655b98dde775ab17cd9f3f96d486586e67f4f2773c0466dff232b302c4d9cec8",
+  "built_at": "2026-11-19T00:51:05.648Z",
+  "content_hash": "15cba35fcbde3794c2a3c497ec946883e44ee118dbd3799d0f3066da3d8424bb",
   "edges": [
     {
       "from_symbol_id": "mcp-server/packages/agentstream/src/adherence-evidence-resolve.ts#fileContentHash",
@@ -20708,6 +20708,11 @@
       "to_symbol_id": "mcp-server/src/yaml-loader.ts#clearBasePathCache"
     },
     {
+      "from_symbol_id": "mcp-server/src/bundled-methodology-read.test.ts#clearStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#clearStoreRootEnv"
+    },
+    {
       "from_symbol_id": "mcp-server/src/bundled-methodology-read.test.ts#compareDiskAndBundledParity",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/bundled-methodology-read.ts#compareDiskAndBundledParity"
@@ -20788,6 +20793,11 @@
       "to_symbol_id": "mcp-server/src/yaml-loader.ts#clearBasePathCache"
     },
     {
+      "from_symbol_id": "mcp-server/src/bundled-methodology-read.ts#clearStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/tied-path-env.ts#clearStoreRootEnv"
+    },
+    {
       "from_symbol_id": "mcp-server/src/bundled-methodology-read.ts#compareDiskAndBundledParity",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/bundled-methodology-read.ts#captureMethodologyReadProbe"
@@ -20811,6 +20821,16 @@
       "from_symbol_id": "mcp-server/src/bundled-methodology-read.ts#compareDiskAndBundledParity",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/bundled-methodology-read.ts#stripBase"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/bundled-methodology-read.ts#compareDiskAndBundledParity",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/tied-path-env.ts#clearStoreRootEnv"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/bundled-methodology-read.ts#compareDiskAndBundledParity",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/tied-path-env.ts#clearStoreRootEnv"
     },
     {
       "from_symbol_id": "mcp-server/src/bundled-methodology-read.ts#compareDiskAndBundledParity",
@@ -27418,6 +27438,11 @@
       "to_symbol_id": "mcp-server/src/detail-loader.ts#writeDetail"
     },
     {
+      "from_symbol_id": "mcp-server/src/detail-loader-sentinel.test.ts#afterEach",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#afterEach"
+    },
+    {
       "from_symbol_id": "mcp-server/src/detail-loader-sentinel.test.ts#beforeEach",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/node:test.ts#beforeEach"
@@ -27426,6 +27451,11 @@
       "from_symbol_id": "mcp-server/src/detail-loader-sentinel.test.ts#clearBasePathCache",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/yaml-loader.ts#clearBasePathCache"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/detail-loader-sentinel.test.ts#clearStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#clearStoreRootEnv"
     },
     {
       "from_symbol_id": "mcp-server/src/detail-loader-sentinel.test.ts#describe",
@@ -27461,6 +27491,16 @@
       "from_symbol_id": "mcp-server/src/detail-loader-sentinel.test.ts#loadDetail",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/detail-loader.ts#loadDetail"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/detail-loader-sentinel.test.ts#restoreStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#restoreStoreRootEnv"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/detail-loader-sentinel.test.ts#snapshotStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#snapshotStoreRootEnv"
     },
     {
       "from_symbol_id": "mcp-server/src/detail-loader-sentinel.test.ts#updateDetail",
@@ -40298,6 +40338,51 @@
       "to_symbol_id": "mcp-server/src/methodology-learning-experiment/store.ts#loadMethodologyExperiments"
     },
     {
+      "from_symbol_id": "mcp-server/src/methodology-index-read-introspection.mcp.test.ts#afterEach",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#afterEach"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-index-read-introspection.mcp.test.ts#allTools",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/tools/index.ts#allTools"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-index-read-introspection.mcp.test.ts#assembleHealthChecks",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/health.ts#assembleHealthChecks"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-index-read-introspection.mcp.test.ts#bindWritableProjectCorpus",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#bindWritableProjectCorpus"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-index-read-introspection.mcp.test.ts#clearBasePathCache",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/yaml-loader.ts#clearBasePathCache"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-index-read-introspection.mcp.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-index-read-introspection.mcp.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-index-read-introspection.mcp.test.ts#restoreClientPathEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#restoreClientPathEnv"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/methodology-index-read-introspection.mcp.test.ts#snapshotClientPathEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#snapshotClientPathEnv"
+    },
+    {
       "from_symbol_id": "mcp-server/src/methodology-kaizen-experiment-bridge/bridge.test.ts#buildExperimentDraftFromFeedbackEntries",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/methodology-kaizen-experiment-bridge/bridge.ts#buildExperimentDraftFromFeedbackEntries"
@@ -49003,6 +49088,11 @@
       "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#bindWritableProjectCorpus"
     },
     {
+      "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.test.ts#clearStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#clearStoreRootEnv"
+    },
+    {
       "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.test.ts#describe",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/test-helpers/node:test.ts#describe"
@@ -49023,9 +49113,19 @@
       "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#restoreClientPathEnv"
     },
     {
+      "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.test.ts#restoreStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#restoreStoreRootEnv"
+    },
+    {
       "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.test.ts#snapshotClientPathEnv",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#snapshotClientPathEnv"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.test.ts#snapshotStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#snapshotStoreRootEnv"
     },
     {
       "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#bindWritableProjectCorpus",
@@ -49041,6 +49141,11 @@
       "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#bindWritableProjectCorpus",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#writeMinimalProjectCorpus"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#clearStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/tied-path-env.ts#clearStoreRootEnv"
     },
     {
       "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#ENV_CLIENT_BUNDLE_PATH",
@@ -49061,6 +49166,11 @@
       "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#LEGACY_ENV_CLIENT_PROJECT_PATH",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/tied-path-env.ts#LEGACY_ENV_CLIENT_PROJECT_PATH"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#STORE_ROOT_ENV_KEYS",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/tied-path-env.ts#STORE_ROOT_ENV_KEYS"
     },
     {
       "from_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#useLegacyProjectPathOnly",
@@ -53078,6 +53188,11 @@
       "to_symbol_id": "mcp-server/src/yaml-loader.ts#clearBasePathCache"
     },
     {
+      "from_symbol_id": "mcp-server/src/vocabulary-explorer/vocabulary-explorer.composition.test.ts#clearStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#clearStoreRootEnv"
+    },
+    {
       "from_symbol_id": "mcp-server/src/vocabulary-explorer/vocabulary-explorer.composition.test.ts#collectScopedSourceFiles",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/analysis/scoped-analysis.ts#collectScopedSourceFiles"
@@ -53103,6 +53218,11 @@
       "to_symbol_id": "mcp-server/src/vocabulary-explorer/node:test.ts#it"
     },
     {
+      "from_symbol_id": "mcp-server/src/vocabulary-explorer/vocabulary-explorer.composition.test.ts#restoreStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#restoreStoreRootEnv"
+    },
+    {
       "from_symbol_id": "mcp-server/src/vocabulary-explorer/vocabulary-explorer.composition.test.ts#runScopedAnalysis",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/analysis/scoped-analysis.ts#runScopedAnalysis"
@@ -53116,6 +53236,11 @@
       "from_symbol_id": "mcp-server/src/vocabulary-explorer/vocabulary-explorer.composition.test.ts#sha256",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/vocabulary-explorer/node:crypto.ts#createHash"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/vocabulary-explorer/vocabulary-explorer.composition.test.ts#snapshotStoreRootEnv",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#snapshotStoreRootEnv"
     },
     {
       "from_symbol_id": "mcp-server/src/vocabulary-explorer/vocabulary-explorer.smoke.test.ts#afterEach",
@@ -63053,6 +63178,7 @@
     "mcp-server/src/methodology-conformance-effectiveness-pairing/pairing-gate.test.ts",
     "mcp-server/src/methodology-conformance-effectiveness-pairing/pairing-gate.ts",
     "mcp-server/src/methodology-conformance-effectiveness-pairing/resolve.ts",
+    "mcp-server/src/methodology-index-read-introspection.mcp.test.ts",
     "mcp-server/src/methodology-kaizen-experiment-bridge/bridge.test.ts",
     "mcp-server/src/methodology-kaizen-experiment-bridge/bridge.ts",
     "mcp-server/src/methodology-kaizen-experiment-bridge/constants.ts",
@@ -78068,6 +78194,13 @@
     },
     {
       "exported": false,
+      "file": "mcp-server/src/methodology-index-read-introspection.mcp.test.ts",
+      "kind": "function",
+      "name": "toolHandler",
+      "symbol_id": "mcp-server/src/methodology-index-read-introspection.mcp.test.ts#toolHandler"
+    },
+    {
+      "exported": false,
       "file": "mcp-server/src/methodology-kaizen-experiment-bridge/bridge.test.ts",
       "kind": "function",
       "name": "eligibleEntry",
@@ -81010,8 +81143,22 @@
       "exported": true,
       "file": "mcp-server/src/test-helpers/client-path-env.ts",
       "kind": "function",
+      "name": "restoreStoreRootEnv",
+      "symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#restoreStoreRootEnv"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/test-helpers/client-path-env.ts",
+      "kind": "function",
       "name": "snapshotClientPathEnv",
       "symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#snapshotClientPathEnv"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/test-helpers/client-path-env.ts",
+      "kind": "function",
+      "name": "snapshotStoreRootEnv",
+      "symbol_id": "mcp-server/src/test-helpers/client-path-env.ts#snapshotStoreRootEnv"
     },
     {
       "exported": true,
@@ -81229,6 +81376,13 @@
       "kind": "function",
       "name": "resolveTiedMethodologyVersion",
       "symbol_id": "mcp-server/src/tied-methodology-version.ts#resolveTiedMethodologyVersion"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/tied-path-env.ts",
+      "kind": "function",
+      "name": "clearStoreRootEnv",
+      "symbol_id": "mcp-server/src/tied-path-env.ts#clearStoreRootEnv"
     },
     {
       "exported": true,

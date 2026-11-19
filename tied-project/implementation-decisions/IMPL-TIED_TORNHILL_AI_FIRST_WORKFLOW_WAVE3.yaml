@@ -1,0 +1,29 @@
+IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3:
+  approach: "RED/GREEN tornhill compose contract test + Farley regression."
+  code_locations:
+    files:
+      - description: "Inspectable boundary operator checklist"
+        path: "tied-project/working/REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3/inspectable-boundary-operator-checklist.md"
+      - description: "Shared compose guide (Tornhill sections)"
+        path: "tied-bundle/docs/farley-executable-spec-compose.md"
+    functions: []
+  decision: "Implement PLAN slices A–F via TDD; persist CITDP; promote pseudo-code sidecar."
+  essence_pseudocode_path: "tied-project/implementation-decisions/IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3-pseudocode.md"
+  implementation_approach:
+    details:
+      - "tied-project/citdp/CITDP-REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3.yaml"
+      - "tools/bootstrap/lib/tornhill-ai-first-workflow-compose-slice.test.mjs"
+    summary: "Doc-compose per PLAN §3."
+  metadata:
+    last_updated:
+      author: "build-plan"
+      date: "2026-11-18"
+      reason: "Wave 3 compose slice"
+  traceability:
+    architecture:
+      - "ARCH-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+    requirements:
+      - "REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+    tests:
+      - "tools/bootstrap/lib/farley-executable-spec-compose-doc.test.mjs"
+      - "tools/bootstrap/lib/tornhill-ai-first-workflow-compose-slice.test.mjs"

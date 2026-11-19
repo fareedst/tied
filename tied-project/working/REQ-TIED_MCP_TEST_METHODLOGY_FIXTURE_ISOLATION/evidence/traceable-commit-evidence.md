@@ -1,5 +1,7 @@
 # Traceable commit evidence — REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION
 
+**commit:** `b3aec821b529aae45ce3e30ceb978b6491cec961`
+
 ## Verification
 
 - `npm run test` in `mcp-server` — fail 0

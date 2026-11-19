@@ -1,10 +1,7 @@
 change_class: "methodology_doc_navigation"
 depth_tier: "minimal"
 gate_policy: "advisory"
-notes: |
-  Non-TIED reader's guide for store dogfood RDB corpus (DOC-TIED-RDB-ANALYSIS).
-  Indexes existing Wave 2 analysis; no RDB re-run; no REQ mint.
-  Vocab cross-link in D5 build only.
+notes: "Non-TIED reader's guide for store dogfood RDB corpus (DOC-TIED-RDB-ANALYSIS).\nIndexes existing Wave 2 analysis; no RDB re-run; no REQ mint.\nVocab cross-link in D5 build only.\n"
 profile_depth: "not_measured"
 request_token: "non-tied-plans/tied-store-rdb-navigator"
 source_url: "sponsor @non-tied-plan + @non-tied-refine tied_rdb_navigator_7bc5695b.plan.md"

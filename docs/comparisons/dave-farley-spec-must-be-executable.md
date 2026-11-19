@@ -8,6 +8,7 @@
 | **Purpose** | External reference index for Wave 2 comparison — **link + summary only**; does not mint REQ/ARCH/IMPL tokens and does **not** reproduce the article body. |
 | **Captured** | 2026-11-17 (summary for analysis); full-text capture **withheld** per stub policy |
 | **Analysis (sibling)** | [dave-farley-spec-must-be-executable-vs-tied-agent-management.md](dave-farley-spec-must-be-executable-vs-tied-agent-management.md) |
+| **Related capture (sibling)** | [adamtornhill-ai-first-workflows-strategic-weapon.md](adamtornhill-ai-first-workflows-strategic-weapon.md) (cites Farley on SDD medium) |
 | **Plan (working)** | [PLAN-refine-pass1.md](../../tied-project/working/DOC-FARLEY-EXECUTABLE-SPEC-COMPARISON/PLAN-refine-pass1.md) |
 
 ---

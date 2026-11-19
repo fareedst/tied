@@ -1,6 +1,7 @@
 # Close-out handoff — REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION
 
-**Date:** 2026-11-18
+**Date:** 2026-11-18  
+**commit:** `b3aec821b529aae45ce3e30ceb978b6491cec961`
 
 ## Completion signals
 

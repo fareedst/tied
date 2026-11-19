@@ -1,0 +1,94 @@
+CITDP-REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3:
+  change_definition:
+    current_behavior: "Tornhill AI-first workflow × TIED Waves 1–2 committed; Wave 3 Phase 1 Defer; Farley compose guide lacks Tornhill inspectable boundary, E2E-as-design tension, client commit guard, and factory pair-read literacy."
+    desired_behavior: "Shared farley-executable-spec-compose.md extended with Tornhill-owned sections; inspectable-boundary operator checklist; client-development-index Quick reads; comparison Phase 1 Implemented with REQ back-link; tornhill compose contract test + Farley regression green—without MCM row, coverage bars, or enforceable commit gate in methodology core."
+    non_goals:
+      - "100% coverage or multi-review as tied_verify defaults"
+      - "CodeScene or Tornhill-reported metrics as TIED effectiveness proof"
+      - "E2E-first replacing PROC-TIED_DEV_CYCLE in methodology YAML"
+      - "Methodology composition matrix §2 row 22"
+      - "Pasting Substack article body in-repo"
+      - "Separate tornhill-only compose guide duplicating Farley"
+    success_criteria:
+      - "Build-plan satisfies SC-TAIW-* per PLAN.md"
+      - "farley-executable-spec-compose-doc.test.mjs green after dual header"
+      - "PLAN slices A–F"
+      - "tornhill-ai-first-workflow-compose-slice.test.mjs green"
+    unchanged_behavior:
+      - "Farley MCM row 21 and Farley checklist unchanged"
+      - "Gate authority, MCP YAML path, comparison no-token-mint in body"
+  completion_criteria:
+    activation:
+      phase: "pre_implementation"
+      request_token: "REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+      scope:
+        - "docs/comparisons/adamtornhill-ai-first-workflows-strategic-weapon-vs-tied-agent-management.md"
+        - "docs/comparisons/adamtornhill-ai-first-workflows-strategic-weapon.md"
+        - "tied-bundle/docs/client-development-index.md"
+        - "tied-bundle/docs/farley-executable-spec-compose.md"
+        - "tied-project/working/REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3/inspectable-boundary-operator-checklist.md"
+  evidence:
+    command_seq:
+      - "pseudocode_validate IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3 gate_mode"
+      - "node --test tools/bootstrap/lib/tornhill-ai-first-workflow-compose-slice.test.mjs"
+      - "node --test tools/bootstrap/lib/farley-executable-spec-compose-doc.test.mjs"
+      - "tied_validate_consistency"
+    proof_boundaries:
+      - "human_decision"
+      - "traceability_structure"
+  impact_analysis:
+    methodology_surface_change_class: "none"
+    modules_or_boundaries: "tied-bundle/docs; docs/comparisons; bootstrap contract tests"
+    tied_tokens_affected:
+      - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+      - "REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+      - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+    tied_tokens_new:
+      - "ARCH-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+      - "IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+      - "REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+  leap_feedback:
+    divergences_from_analysis: "none"
+    record_status: "draft"
+  record_identity:
+    change_request_id: "REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+    checklist_process: "[PROC-AGENT_REQ_CHECKLIST]"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-18"
+    title: "Tornhill AI-first workflow Wave 3 — inspectable boundary compose on Farley guide"
+    workspace_root: "/Users/fareed/Documents/dev/chatgpt/stdd"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "E2E-first ordering overrides PROC-TIED_DEV_CYCLE without scoped REQ"
+        - "Tornhill 100% coverage cited as tied_verify substitute"
+      depth_change_waiver: null
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Dual REQ header breaks Farley contract test markers"
+        - "Guide mandates commit gate in tied_checklist_gate_validate"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "docs/comparisons/adamtornhill-ai-first-workflows-strategic-weapon-vs-tied-agent-management.md"
+        - "tied-project/working/REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3/PLAN.md"
+      falsification_questions:
+        - "Are Tornhill personal metrics labeled not_measured?"
+        - "Does E2E-as-design section state unit-first for methodology work?"
+      gate_policy: "advisory"
+      integrated_waiver: null
+      prior_depth_tier: null
+      rationale: "Doc-compose Wave 3 slice; no MCM or methodology gate behavior."
+      research_profile: "read-only"
+      strict_eligibility_prerequisites: []
+      sub_adversarial_inquiry_pass: "not_applicable"
+    quality_evidence_matrix:
+      - applicability: "applicable"
+        evidence_method: "tornhill compose slice test; farley regression test; tied_validate_consistency"
+        id: "QEM-TAIW-DOC"
+        proof_boundary: "traceability_structure"
+  test_strategy:
+    path: "tied-project/working/REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3/test-strategy.md"

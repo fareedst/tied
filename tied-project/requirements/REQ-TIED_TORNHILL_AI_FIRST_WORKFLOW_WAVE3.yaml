@@ -1,0 +1,40 @@
+REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3:
+  rationale:
+    benefits:
+      - "Client commit guard without new methodology gate"
+      - "Factory pair-read for protected verification"
+      - "Inspectable E2E boundary literacy on shared Farley compose"
+    problems_solved:
+      - "E2E-as-design vs PROC-TIED_DEV_CYCLE undocumented"
+      - "Wave 3 Phase 1 Defer on Tornhill compose slice"
+    why: "Tornhill AI-first workflow × TIED Wave 3 doc-compose on farley-executable-spec-compose.md per PLAN."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+      - "REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+      - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+    related_to: []
+  satisfaction_criteria:
+    - criterion: "Client development index Quick reads"
+      id: "SC-TAIW-INDEX"
+      metric: "Contract test link"
+    - criterion: "Farley compose test still green"
+      id: "SC-TAIW-FARLEY-REGRESSION"
+      metric: "farley-executable-spec-compose-doc.test.mjs"
+    - criterion: "Inspectable-boundary operator checklist"
+      id: "SC-TAIW-CHECKLIST"
+      metric: "File + link audit in compose test"
+    - criterion: "tied_validate_consistency"
+      id: "SC-TAIW-TRACE"
+      metric: "MCP validate"
+    - criterion: "Tornhill H2 sections + factory + dual REQ header"
+      id: "SC-TAIW-GUIDE"
+      metric: "tornhill-ai-first-workflow-compose-slice.test.mjs"
+    - criterion: "Tornhill Wave 2 Phase 1 + REQ back-link"
+      id: "SC-TAIW-COMPARE"
+      metric: "Link grep in compose test"
+  traceability:
+    architecture:
+      - "ARCH-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+    implementation:
+      - "IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"

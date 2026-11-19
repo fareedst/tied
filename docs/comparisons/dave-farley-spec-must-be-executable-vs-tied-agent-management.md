@@ -291,6 +291,7 @@ Client **acceptance suites** and Farley **course skill** sit **harness-adjacent*
 ## Related documents
 
 - [Article stub (sibling)](dave-farley-spec-must-be-executable.md)
+- [Tornhill AI-first workflow × TIED (sibling)](adamtornhill-ai-first-workflows-strategic-weapon-vs-tied-agent-management.md) — E2E-as-design + inspectable boundary on [shared compose guide](../../tied-bundle/docs/farley-executable-spec-compose.md)
 - [AI-SDLC ATDD Software Factory × TIED (sibling)](ai-sdlc-atdd-software-factory-vs-tied.md)
 - [Persante SDD × TIED (sibling)](persante-sdd-skills-vs-tied-agent-management.md)
 - [Software engineering degree × TIED (sibling)](software-engineering-degree-vs-tied.md)

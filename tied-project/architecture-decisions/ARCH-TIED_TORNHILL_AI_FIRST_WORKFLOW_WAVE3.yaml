@@ -1,0 +1,25 @@
+ARCH-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3:
+  decision: "Extend tied-bundle/docs/farley-executable-spec-compose.md with Tornhill-owned sections; inspectable-boundary checklist under working folder; tornhill compose contract test; no MCM §2 row 22; no enforceable commit-before-agent gate in methodology core."
+  implementation_approach:
+    details:
+      - "No separate tornhill-only compose guide"
+      - "Shared Farley guide dual REQ header; H1 title unchanged"
+      - "Tornhill coverage bars labeled not_measured"
+    summary: "Docs and bootstrap contract tests only."
+  rationale:
+    benefits:
+      - "Compose-don't-replace with Farley Wave 3"
+      - "Tornhill-reported vs TIED-existing labeling"
+    problems_solved:
+      - "Conflating Tornhill personal metrics with tied_verify"
+      - "E2E-first mistaken for PROC-TIED_DEV_CYCLE replacement"
+    why: "Per Tornhill × TIED analysis and refine-plan costly-choice acceptance on shared guide."
+  related_decisions:
+    see_also:
+      - "ARCH-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+      - "ARCH-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+  traceability:
+    implementation:
+      - "IMPL-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+    requirements:
+      - "REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
