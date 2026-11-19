@@ -1785,6 +1785,9 @@ ARCH-TIED_AS_OPERATED_BASELINE:
   detail_file: "architecture-decisions/ARCH-TIED_AS_OPERATED_BASELINE.yaml"
   name: "As-operated baseline evidence layout and checklist facet"
   status: "Implemented"
+ARCH-TIED_BEND_PROOF_LAWS_WAVE3:
+  detail_file: "architecture-decisions/ARCH-TIED_BEND_PROOF_LAWS_WAVE3.yaml"
+  status: "Implemented"
 ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM:
   cross_references:
     - "ARCH-TIED_STRUCTURE"
@@ -2585,6 +2588,9 @@ ARCH-TIED_PATH_SCOPED_REVIEW_GUIDANCE:
       - "REQ-TIED_PATH_SCOPED_REVIEW_GUIDANCE"
   detail_file: "architecture-decisions/ARCH-TIED_PATH_SCOPED_REVIEW_GUIDANCE.yaml"
   name: "Path-scoped review guidance documentation topology"
+  status: "Implemented"
+ARCH-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3:
+  detail_file: "architecture-decisions/ARCH-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3.yaml"
   status: "Implemented"
 ARCH-TIED_PRE_HANDOFF_VERIFICATION_CHARTER:
   cross_references:

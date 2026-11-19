@@ -1,0 +1,3 @@
+Land Bend and Plannotator Wave 3 doc-compose literacy.
+
+Adds REQ-TIED_BEND_PROOF_LAWS_WAVE3 (tests-checker Bend slice, checklist, contract test) and REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3 (sponsor review plane compose guide, taxonomy, comparisons, contract test). close_out allowed at minimal depth; 12/12 contract tests green; tied_validate_consistency still repo-wide false (pre-existing).

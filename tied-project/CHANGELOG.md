@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Bend proof-laws Wave 3 ([REQ-TIED_BEND_PROOF_LAWS_WAVE3], [ARCH-TIED_BEND_PROOF_LAWS_WAVE3], [IMPL-TIED_BEND_PROOF_LAWS_WAVE3])** — Shared tests-checker guide Bend slice; citdp-policy literacy; contract test. Plan: [PLAN.md](working/REQ-TIED_BEND_PROOF_LAWS_WAVE3/PLAN.md).
+
+- **Plannotator review Inbox Wave 3 ([REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3], [ARCH-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3], [IMPL-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3])** — Sponsor review plane compose guide + taxonomy; DOC comparison outreach bundle. Plan: [PLAN.md](working/REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3/PLAN.md).
+
 - **MCP test methodology fixture isolation ([REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION], [ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION], [IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION])** — `clearStoreRootEnv` for ephemeral `methodology/` fixtures under `TIED_MCP_TEST_REPO_ROOT` harness; parity, sentinel, vocabulary, kb-import lint/catalog fixes. Plan: [PLAN.md](tied-project/working/REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION/PLAN.md).
 
 - **WF trials public guide ([REQ-WF_TRIAL_EVALUATION_GUIDE], [ARCH-WF_TRIAL_EVALUATION_GUIDE], [IMPL-WF_TRIAL_EVALUATION_GUIDE])** — [workflow-trials-guide.md](../docs/agent-harness-evaluation/workflow-trials-guide.md) explains run · analyze · grade · cohort summaries (Reddit skeleton appendix); `AHE_WORKFLOW_TRIALS_GUIDE_REL` + `wf-trial-evaluation-guide-contract.test.mjs`. Plan: [PLAN.md](tied-project/working/REQ-WF_TRIAL_EVALUATION_GUIDE/PLAN.md).

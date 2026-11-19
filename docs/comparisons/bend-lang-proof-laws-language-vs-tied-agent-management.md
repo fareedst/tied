@@ -7,7 +7,7 @@
 | **Source URL** | [bend-lang.com](https://bend-lang.com/) (**Bend-reported** for product claims) |
 | **Article capture (sibling)** | [bend-lang-proof-laws-language.md](bend-lang-proof-laws-language.md) — metadata + TL;DR only; **full site off-repo** |
 | **Status / date** | Outreach / analysis snapshot, **2026-11-18** — **reference only; this document does not mint REQ/ARCH/IMPL tokens** |
-| **Executable follow-up** | Wave 3 candidates in § Phased recommendations (**Defer** until sponsor **`add-feature`**) |
+| **Executable follow-up** | Wave 3 Phase 1 **Implemented** — [REQ-TIED_BEND_PROOF_LAWS_WAVE3](../../tied-project/requirements/REQ-TIED_BEND_PROOF_LAWS_WAVE3.yaml); compose [tests vs checker-backed claims](../../tied-bundle/docs/tests-vs-checker-backed-claims.md#law-files-and-productized-proof-gates-bend-literacy) |
 | **Distinct from** | [Anthropic FV × TIED](anthropic-llm-formal-verification-vs-tied-agent-management.md); [Farley executable spec × TIED](dave-farley-spec-must-be-executable-vs-tied-agent-management.md); [Tornhill AI-first × TIED](adamtornhill-ai-first-workflows-strategic-weapon-vs-tied-agent-management.md); [Hide This × TIED](hide-this-content-addressed-trust-graph-vs-tied-agent-management.md); [AI-SDLC factory × TIED](ai-sdlc-atdd-software-factory-vs-tied.md); [Open Ontologies × TIED](open-ontologies-repository-vs-tied-agent-management.md) |
 | **TIED anchors (reference only)** | [AGENTS.md](../../AGENTS.md), [agent-req-implementation-checklist.md](../../tied-bundle/docs/agent-req-implementation-checklist.md), [pseudocode-writing-and-validation.md](../../tied-bundle/docs/pseudocode-writing-and-validation.md), [implementation-decisions.md](../../tied-bundle/docs/implementation-decisions.md) (PRE/POST/EFFECTS), [quality-assurance.md](../../tied-project/vocab/quality-assurance.md), [sponsor-agent-relationship.md](../../tied-project/vocab/sponsor-agent-relationship.md), [external-service-three-wave-comparison-template.md](../../tied-bundle/docs/external-service-three-wave-comparison-template.md) |
 
@@ -244,7 +244,7 @@ flowchart TB
 | Phase | Action | Status |
 | --- | --- | --- |
 | **0** | Wave 1 stub + this analysis + git allowlist + DOC working folder | **Done** (2026-11-18) |
-| **1** | Compose doc: “checker vs test” proof-boundary paragraph in [quality-assurance](../../tied-project/vocab/quality-assurance.md) cross-link | **Defer** (sponsor doc PR) |
+| **1** | Compose doc: Bend law/proof literacy on [tests vs checker-backed claims](../../tied-bundle/docs/tests-vs-checker-backed-claims.md) | **Implemented** ([REQ-TIED_BEND_PROOF_LAWS_WAVE3](../../tied-project/requirements/REQ-TIED_BEND_PROOF_LAWS_WAVE3.yaml)) |
 | **2** | [methodology-composition-matrix.md](methodology-composition-matrix.md) row: law/proof languages vs TIED trace plane | **Defer** |
 | **3** | Client REQ for Bend toolchain + law→token sync hook | **OutOfScope** unless **`add-feature`** in client |
 | **4** | Optional `non-tied-plan` pilot: micro-service in Bend with exported laws mapped to REQ | **Defer** |

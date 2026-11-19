@@ -111,6 +111,29 @@ Compose guide: [meta-astryx-ds-agent-plane-compose.md](../../tied-bundle/docs/me
 
 ---
 
+## Sponsor review plane (Plannotator compose)
+
+**Plannotator-reported** products expose a **harness-adjacent sponsor review plane**: browser annotation on plans and diffs, hook-driven approve/deny, and optional **Inbox** + vendor MCP. This plane improves **readability and sponsor agency**; it is **not** Layer 3 **platform-adjacent governance**.
+
+| Plane | Sponsor label (informal) | TIED placement |
+| --- | --- | --- |
+| **Vendor agent harness** | Coding agent session | Layer 1 — tools + loop |
+| **Sponsor review plane** | Plan review UI, Inbox | **Between** Layer 1 and Layer 3 — **compose only** |
+| **TIED governance** | Gates, YAML MCP, verify | Layer 3 — authoritative for delivery proof |
+
+Preferred terms:
+
+| Preferred | Avoid | Notes |
+| --- | --- | --- |
+| **sponsor review plane** | “the harness” when mean Plannotator server | Distinct from **vendor agent harness** |
+| **browser approve** | **`tied_verify`** pass | Attributed sponsor act |
+| **Inbox MCP** | TIED YAML MCP | Different namespaces — see [external-investigation-mcp.md](external-investigation-mcp.md) |
+| **`tied_sponsor_questions`** | Inbox alone for scope lock | Use TIED tool when REQ scope binds |
+
+Compose guide: [plannotator-sponsor-review-plane-compose.md](../../tied-bundle/docs/plannotator-sponsor-review-plane-compose.md) ([REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3](../requirements/REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3.yaml)) · comparison: [Plannotator × TIED](../../docs/comparisons/plannotator-review-inbox-vs-tied-agent-management.md).
+
+---
+
 ## Distinct from prompt-type **harness profile**
 
 [`prompt-composer.md`](prompt-composer.md) uses **harness profile** for **bounded turn orchestration** of a leaf prompt type (IDE, Task subagent, or agentstream `--harness`). Same English phrase, two scopes:
@@ -135,6 +158,8 @@ Define prompt-type nuance once in [`prompt-composer.md`](prompt-composer.md); WF
 | configuration fingerprint | Trial matrix dimensions; `harness-model-eval.md` |
 | model configuration | Sponsor umbrella terms |
 | platform-adjacent governance | TIED category |
+| sponsor review plane | Sponsor review plane (Plannotator compose) |
+| Plannotator Inbox | Sponsor review plane (Plannotator compose) |
 | tied agentstream | Where `@tied/agentstream` lives |
 | vendor agent harness | Three-layer placement |
 | vendor platform | Sponsor umbrella terms |

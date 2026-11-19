@@ -1,0 +1,30 @@
+IMPL-TIED_BEND_PROOF_LAWS_WAVE3:
+  IMPL-TIED_BEND_PROOF_LAWS_WAVE3:
+    approach: "RED/GREEN bend compose contract test + tests-checker parent regression."
+    code_locations:
+      files:
+        - description: "Law-file proof-class operator checklist"
+          path: "tied-project/working/REQ-TIED_BEND_PROOF_LAWS_WAVE3/law-file-proof-class-operator-checklist.md"
+        - description: "Shared tests-checker compose guide (Bend sections)"
+          path: "tied-bundle/docs/tests-vs-checker-backed-claims.md"
+      functions: []
+    decision: "Implement PLAN slices A–G via TDD; persist CITDP; promote pseudo-code sidecar."
+    essence_pseudocode_path: "tied-project/implementation-decisions/IMPL-TIED_BEND_PROOF_LAWS_WAVE3-pseudocode.md"
+    implementation_approach:
+      details:
+        - "tied-project/citdp/CITDP-REQ-TIED_BEND_PROOF_LAWS_WAVE3.yaml"
+        - "tools/bootstrap/lib/bend-proof-laws-compose-slice.test.mjs"
+      summary: "Doc-compose per PLAN §3."
+    metadata:
+      last_updated:
+        author: "build-plan"
+        date: "2026-11-18"
+        reason: "Wave 3 compose slice"
+    traceability:
+      architecture:
+        - "ARCH-TIED_BEND_PROOF_LAWS_WAVE3"
+      requirements:
+        - "REQ-TIED_BEND_PROOF_LAWS_WAVE3"
+      tests:
+        - "tools/bootstrap/lib/bend-proof-laws-compose-slice.test.mjs"
+        - "tools/bootstrap/lib/tests-checker-claim-compose-doc.test.mjs"

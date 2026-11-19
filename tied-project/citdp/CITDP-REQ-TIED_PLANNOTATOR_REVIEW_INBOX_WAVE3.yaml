@@ -1,0 +1,85 @@
+CITDP-REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3:
+  change_definition:
+    current_behavior: "Plannotator × TIED Waves 1–2 done; Wave 3 Phase 1 Defer; no compose guide for sponsor review plane vs checklist gates; taxonomy lacks Plannotator literacy."
+    desired_behavior: "plannotator-sponsor-review-plane-compose.md + taxonomy slice + operator checklist + index row + comparison Phase 1 Implemented + contract test—without Plannotator install, gate waiver, or MCM row."
+    non_goals:
+      - "Plannotator bundled in tied-install"
+      - "Browser approve as tied_verify or checklist substitute"
+      - "Methodology matrix Plannotator row v1"
+      - "README or agent-guides body in repo"
+      - "Client hook REQ in stdd"
+      - "citdp-policy new required keys"
+    success_criteria:
+      - "SC-PRI-* per PLAN.md"
+      - "plannotator-sponsor-review-plane-compose-doc.test.mjs green"
+      - "PLAN slices A–G"
+    unchanged_behavior:
+      - "Traefik seam vocabulary"
+      - "Gate authority and MCP base path discipline"
+  completion_criteria:
+    activation:
+      phase: "implemented"
+      request_token: "REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
+      scope:
+        - "tied-bundle/docs/plannotator-sponsor-review-plane-compose.md"
+        - "tied-project/vocab/harness-platform-taxonomy.md"
+        - "tied-bundle/docs/client-development-index.md"
+        - "docs/comparisons/plannotator-review-inbox-vs-tied-agent-management.md"
+        - "docs/comparisons/plannotator-review-inbox.md"
+        - "tied-project/working/REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3/sponsor-review-plane-operator-checklist.md"
+        - "tools/bootstrap/lib/plannotator-sponsor-review-plane-compose-doc.test.mjs"
+  evidence:
+    command_seq:
+      - "pseudocode_validate IMPL-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3 gate_mode"
+      - "node --test tools/bootstrap/lib/plannotator-sponsor-review-plane-compose-doc.test.mjs"
+      - "tied_validate_consistency"
+    proof_boundaries:
+      - "human_decision"
+      - "traceability_structure"
+  impact_analysis:
+    methodology_surface_change_class: "none"
+    modules_or_boundaries: "tied-bundle/docs; tied-project/vocab; docs/comparisons; bootstrap tests"
+    tied_tokens_affected:
+      - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+      - "REQ-TIED_HARNESS_PLATFORM_SEAM"
+      - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+    tied_tokens_new:
+      - "ARCH-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
+      - "IMPL-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
+      - "REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
+  leap_feedback:
+    divergences_from_analysis: "none"
+    record_status: "applied"
+  record_identity:
+    change_request_id: "REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
+    checklist_process: "[PROC-AGENT_REQ_CHECKLIST]"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-18"
+    title: "Plannotator review Inbox Wave 3 — sponsor review plane compose"
+    workspace_root: "/Users/fareed/Documents/dev/chatgpt/stdd"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "Guide states browser approve replaces tied_checklist_gate_validate"
+        - "Inbox MCP described as writing tied-project YAML"
+      depth_change_waiver: null
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Plannotator bundled in tied-install without separate REQ"
+        - "Product UX metrics labeled tied_verify effectiveness"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "docs/comparisons/plannotator-review-inbox-vs-tied-agent-management.md"
+        - "tied-project/working/REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3/PLAN.md"
+      falsification_questions:
+        - "Are Plannotator UX metrics labeled Plannotator-reported or not_measured?"
+        - "Does guide preserve tied_config_get_base_path discipline?"
+      inquiry_profile: "baseline-functional"
+      research_profile: "none"
+      requires_integrated_inquiry: false
+      strict_eligibility: false
+    open_risks: []

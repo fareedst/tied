@@ -1,0 +1,23 @@
+ARCH-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3:
+  ARCH-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3:
+    decision: "Publish plannotator-sponsor-review-plane-compose.md; extend harness-platform-taxonomy; operator checklist; contract test—no Plannotator in tied-install; no gate waiver."
+    implementation_approach:
+      details:
+        - "Dual MCP literacy"
+        - "Sponsor review plane between Layer 1 and Layer 3"
+      summary: "Docs + vocab + bootstrap contract test only."
+    rationale:
+      benefits:
+        - "Compose with Traefik seam and sponsor-agent vocab"
+      problems_solved:
+        - "Inbox MCP confused with TIED MCP"
+        - "LGTM as implement-complete"
+      why: "Per Plannotator × TIED analysis."
+    related_decisions:
+      see_also:
+        - "ARCH-TIED_HARNESS_PLATFORM_SEAM"
+    traceability:
+      implementation:
+        - "IMPL-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
+      requirements:
+        - "REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"

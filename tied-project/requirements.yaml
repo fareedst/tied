@@ -2286,6 +2286,12 @@ REQ-TIED_ASYNC_METHODOLOGY:
     tests:
       - "mcp-server/src/checklist-async-dispositions.test.ts"
       - "mcp-server/src/tools/tied-async-contract-fixtures.test.ts"
+REQ-TIED_BEND_PROOF_LAWS_WAVE3:
+  category: "Methodology"
+  detail_file: "requirements/REQ-TIED_BEND_PROOF_LAWS_WAVE3.yaml"
+  name: "Bend proof-laws Wave 3 (tests-checker compose slice)"
+  priority: "P2"
+  status: "Implemented"
 REQ-TIED_BOOTSTRAP_DETAIL_INTEGRITY:
   category: "Functional"
   detail_file: "requirements/REQ-TIED_BOOTSTRAP_DETAIL_INTEGRITY.yaml"
@@ -3742,6 +3748,12 @@ REQ-TIED_PATH_SCOPED_REVIEW_GUIDANCE:
       - "ARCH-TIED_PATH_SCOPED_REVIEW_GUIDANCE"
     implementation:
       - "IMPL-TIED_PATH_SCOPED_REVIEW_GUIDANCE"
+REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3:
+  category: "Methodology"
+  detail_file: "requirements/REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3.yaml"
+  name: "Plannotator review Inbox Wave 3 (sponsor review plane compose)"
+  priority: "P2"
+  status: "Implemented"
 REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER:
   category: "Methodology"
   description: "Short methodology guide for executable checks and evidence before PR/commit/handoff; documentation first with no new MCP authority."

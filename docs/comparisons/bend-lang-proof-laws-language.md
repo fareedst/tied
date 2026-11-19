@@ -41,3 +41,4 @@ Summarizes themes for the sibling analysis (**Bend-reported**; read site and `be
 - Bend is a **programming language + proof gate**, not TIED YAML/MCP. Wave 2 maps **law/proof discipline** and **AGENTS.md hooks** to TIED **token traceability**, **pseudo-code contracts**, and **checklist gates** — **not** adoption of Bend as TIED core.
 - Landing-page benchmark charts and “mathematically impossible to merge a bug” narratives are **Bend-reported**; **`not_measured`** in stdd unless enrolled in an evaluation cohort.
 - **Wave 2:** [bend-lang-proof-laws-language-vs-tied-agent-management.md](bend-lang-proof-laws-language-vs-tied-agent-management.md) — Bend × TIED agent management (**reference only**).
+- **Wave 3 compose:** [tests-vs-checker-backed-claims.md](../../tied-bundle/docs/tests-vs-checker-backed-claims.md) — § Law files and productized proof gates (Bend literacy).

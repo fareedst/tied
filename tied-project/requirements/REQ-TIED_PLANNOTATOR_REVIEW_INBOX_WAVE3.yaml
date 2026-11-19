@@ -1,0 +1,43 @@
+REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3:
+  REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3:
+    rationale:
+      benefits:
+        - "Dual MCP seam guidance"
+        - "Harness taxonomy cross-link"
+        - "Sponsor review plane vs checklist gate literacy"
+      problems_solved:
+        - "Browser approve mistaken for tied_verify"
+        - "Wave 3 Phase 1 Defer on Plannotator comparison"
+      why: "Plannotator × TIED Wave 3 doc-compose per PLAN."
+    related_requirements:
+      depends_on:
+        - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+        - "REQ-TIED_HARNESS_PLATFORM_SEAM"
+        - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+      related_to:
+        - "REQ-TIED_META_ASTRYX_DESIGN_SYSTEM_WAVE3"
+        - "REQ-TIED_TORNHILL_AI_FIRST_WORKFLOW_WAVE3"
+    satisfaction_criteria:
+      - criterion: "Client development index Quick reads"
+        id: "SC-PRI-INDEX"
+        metric: "Same contract test"
+      - criterion: "Comparison Phase 1 Implemented + REQ back-link"
+        id: "SC-PRI-COMPARE"
+        metric: "Same contract test"
+      - criterion: "Compose guide contract sections"
+        id: "SC-PRI-GUIDE"
+        metric: "plannotator-sponsor-review-plane-compose-doc.test.mjs"
+      - criterion: "Harness platform taxonomy sponsor review plane slice"
+        id: "SC-PRI-TAXONOMY"
+        metric: "Same contract test"
+      - criterion: "Sponsor review plane operator checklist"
+        id: "SC-PRI-CHECKLIST"
+        metric: "Same contract test"
+      - criterion: "tied_validate_consistency after implement"
+        id: "SC-PRI-TRACE"
+        metric: "tied_validate_consistency"
+    traceability:
+      architecture:
+        - "ARCH-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
+      implementation:
+        - "IMPL-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
