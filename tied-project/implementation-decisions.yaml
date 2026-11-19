@@ -3368,6 +3368,13 @@ IMPL-TIED_PROMPT_SKILL_DISK_HANDOFF:
       date: "2026-11-07"
   name: "Disk plan handoff implementation"
   status: "Active"
+IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3:
+  cross_references:
+    - "ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+    - "REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+  detail_file: "implementation-decisions/IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3.yaml"
+  name: "Provable attributed boundary doc maintenance"
+  status: "Planned"
 IMPL-TIED_RESEARCH_RECORDS:
   code_locations:
     files:

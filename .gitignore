@@ -72,6 +72,10 @@ docs/comparisons/*
 !docs/comparisons/adamtornhill-ai-first-workflows-strategic-weapon-vs-tied-agent-management.md
 !docs/comparisons/meta-astryx-design-system.md
 !docs/comparisons/meta-astryx-design-system-vs-tied-agent-management.md
+!docs/comparisons/hide-this-content-addressed-trust-graph.md
+!docs/comparisons/hide-this-content-addressed-trust-graph-vs-tied-agent-management.md
+!docs/comparisons/bend-lang-proof-laws-language.md
+!docs/comparisons/bend-lang-proof-laws-language-vs-tied-agent-management.md
 docs/social/
 docs/visuals/visual-specs.md
 get-prompts.md

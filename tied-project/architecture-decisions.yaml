@@ -2731,6 +2731,13 @@ ARCH-TIED_PROMPT_SKILL_DISK_HANDOFF:
       date: "2026-11-07"
   name: "Disk plan handoff boundary"
   status: "Implemented"
+ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3:
+  cross_references:
+    - "IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+    - "REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+  detail_file: "architecture-decisions/ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3.yaml"
+  name: "Provable attributed boundary Wave 3 compose"
+  status: "Planned"
 ARCH-TIED_RESEARCH_RECORD_BOUNDARY:
   cross_references:
     - "ARCH-QUALITY_ASSURANCE_PROFILES"

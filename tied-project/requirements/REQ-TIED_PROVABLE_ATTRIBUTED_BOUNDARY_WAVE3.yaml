@@ -1,0 +1,45 @@
+REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3:
+  rationale:
+    benefits:
+      - "Explicit provable vs attributed partition for delivery handoffs"
+      - "Pair-read with Open Governance and HackerNoon compose guides"
+    problems_solved:
+      - "Green agent session mistaken for attestation"
+      - "Wave 3 Phase 1 Defer on Hide This comparison"
+      - "YAML consistency mistaken for behavior proof"
+    why: "Hide This × TIED Wave 2 deferred Phase 1; operators need a compose guide mapping Hide-This-reported partition to TIED delivery surfaces."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+      - "REQ-TIED_HARNESS_PLATFORM_SEAM"
+      - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+    related_to:
+      - "REQ-TIED_HACKERNOON_OBSERVABILITY_CONTRACT_WAVE3"
+      - "REQ-TIED_OPEN_GOVERNANCE_SENSING_WAVE3"
+  satisfaction_criteria:
+    - criterion: "citdp-policy partition literacy pointer"
+      id: "SC-PAB-CITDP"
+      metric: "Contract test marker"
+    - criterion: "client-development-index Quick reads links compose guide and comparisons"
+      id: "SC-PAB-INDEX"
+      metric: "Link audit in contract test"
+    - criterion: "Hide This comparison Phase 1 Implemented with REQ back-link"
+      id: "SC-PAB-COMPOSE"
+      metric: "Link audit"
+    - criterion: "OGS compose Pair-read cross-link"
+      id: "SC-PAB-OGS-XLINK"
+      metric: "Marker in contract test"
+    - criterion: "provable-attributed-operator-checklist committed under working folder"
+      id: "SC-PAB-CHECKLIST"
+      metric: "File + link audit"
+    - criterion: "provable-attributed-proof-boundary-compose.md passes contract test"
+      id: "SC-PAB-GUIDE"
+      metric: "provable-attributed-proof-boundary-compose-doc.test.mjs"
+    - criterion: "tied_validate_consistency after implement"
+      id: "SC-PAB-TRACE"
+      metric: "tied_validate_consistency"
+  traceability:
+    architecture:
+      - "ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+    implementation:
+      - "IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"

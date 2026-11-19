@@ -1,0 +1,29 @@
+IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3:
+  approach: "RED/GREEN bootstrap contract test; bundle guide; client-development-index row; checklist; citdp pointer; comparison reciprocals; OGS pair-read bullet."
+  code_locations:
+    files:
+      - description: "Compose guide"
+        path: "tied-bundle/docs/provable-attributed-proof-boundary-compose.md"
+      - description: "Operator checklist"
+        path: "tied-project/working/REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3/provable-attributed-operator-checklist.md"
+    functions: []
+  cross_references:
+    architecture:
+      - "ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+    requirements:
+      - "REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+  decision: "Doc-compose slices A–F per pseudo-code sidecar; matrix Slice G deferred."
+  implementation_approach:
+    details:
+      - "tied-bundle/docs/provable-attributed-proof-boundary-compose.md"
+      - "tools/bootstrap/lib/provable-attributed-proof-boundary-compose-doc.test.mjs"
+    summary: "Doc-compose per PLAN §3."
+  name: "Provable attributed boundary doc maintenance"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+    requirements:
+      - "REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+    tests:
+      - "tools/bootstrap/lib/provable-attributed-proof-boundary-compose-doc.test.mjs"

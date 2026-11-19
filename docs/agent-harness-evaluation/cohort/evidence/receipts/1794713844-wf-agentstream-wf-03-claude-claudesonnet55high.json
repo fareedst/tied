@@ -55,12 +55,12 @@
   "diagnostics": [],
   "proof_inference_diagnostics": [
     {
-      "path": "src/consumer/consumer.test.ts",
+      "path": "src/producer/producer.test.ts",
       "binding_inferred": true,
       "uses_subprocess": false
     },
     {
-      "path": "src/producer/producer.test.ts",
+      "path": "src/consumer/consumer.test.ts",
       "binding_inferred": true,
       "uses_subprocess": false
     }

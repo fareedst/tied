@@ -1,6 +1,6 @@
 # Project size comparison (facilitator)
 
-**Generated:** 2026-11-18T19:52:52.581Z
+**Generated:** 2026-11-19T00:59:27.565Z
 **Discover parent:** `/Users/fareed/Documents/dev/test`
 **Pattern (substring):** `wf-agentstream`
 
@@ -106,6 +106,7 @@ Rows after epoch floor (when `summary_epoch_min` > 0), dedupe by display **label
 | wf-07-cursor-grok47low | 0 | 1 | 1 | 1 | 1099 | 20 | 0 | 6 | 0 | 0 | 183 | 3 | 1 | 14 | 3.87 · A/A/A-/A/A-/A/A- |
 | wf-07-cursor-grok47medmedium | 0 | 1 | 1 | 1 | 1969 | 31 | 1 | 8 | 0 | 0 | 328 | 5 | 1 | 31 | — |
 | wf-08-claude-claudehaiku55high | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 4 | 11 | 3.67 · A/A-/B+/A/B+/A-/A- |
+| wf-08-claude-claudehaiku55low | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 2 | 4 | 3.71 · A/A-/B+/A/B+/A/A- |
 | wf-08-claude-claudehaiku55medium | 0 | 1 | 1 | 1 | 2040 | 31 | 0 | 6 | 0 | 0 | 340 | 5 | 1 | 9 | 3.76 · A/A/B+/A/B+/A-/A |
 | wf-08-claude-claudeopus55low | 0 | 1 | 1 | 1 | 244 | 7 | 0 | 5 | 0 | 0 | 41 | 1 | 1 | 4 | 3.33 · A/B+/A-/A/C+/B/B |
 | wf-08-claude-claudesonnet55high | 0 | 1 | 1 | 1 | 4294 | 70 | 3 | 21 | 0 | 0 | 716 | 12 | 4 | 10 | 3.96 · A/A/A/A/A/A-/A |

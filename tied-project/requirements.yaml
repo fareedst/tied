@@ -3974,6 +3974,13 @@ REQ-TIED_PROMPT_SKILL_DISK_HANDOFF:
       - "mcp-server/src/e2e/prompt-type-skills.test.ts"
       - "mcp-server/src/e2e/prompt-type-subagent.test.ts"
       - "tools/bootstrap/lib/session-handoff-structure-doc.test.mjs"
+REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3:
+  cross_references:
+    - "ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+    - "IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+  detail_file: "requirements/REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3.yaml"
+  name: "Hide This provable vs attributed boundary Wave 3"
+  status: "Implemented"
 REQ-TIED_QMM_METHODOLOGY_CLIENT_RESOURCES:
   category: "Functional"
   detail_file: "requirements/REQ-TIED_QMM_METHODOLOGY_CLIENT_RESOURCES.yaml"

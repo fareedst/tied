@@ -78,6 +78,7 @@ Read in this order when scoping a Wave 3 literacy pass:
 3. [HPS authority-boundary operator checklist](../../tied-project/working/REQ-TIED_HARNESS_PLATFORM_SEAM/authority-boundary-operator-checklist.md) — harness vs platform-adjacent authority before YAML and batch turns.
 4. [Harness trace observation loop](harness-trace-observation-loop.md) — observations compose with gates; they do not replace them.
 5. [Pre-handoff verification charter](pre-handoff-verification-charter.md) — executable checks before handoff.
+6. [Hide This × TIED](../../docs/comparisons/hide-this-content-addressed-trust-graph-vs-tied-agent-management.md) + [provable-attributed proof-boundary compose](provable-attributed-proof-boundary-compose.md) — artifact-graph **provable vs attributed** partition (**Hide-This-reported**).
 
 ---
 

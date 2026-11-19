@@ -1470,6 +1470,16 @@ ARCH-TIED_PROJECT_LINT_BOUNDARY:
   name: "Project lint boundary"
   status: "Active"
   type: "ARCH"
+ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3:
+  cross_references:
+    - "IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+    - "REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+  detail_file: "architecture-decisions/ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3.yaml"
+  metadata:
+    last_updated: "2026-11-18"
+    registered: "2026-11-18"
+  name: "Provable attributed boundary Wave 3 compose architecture"
+  type: "ARCH"
 ARCH-TIED_RESEARCH_RECORD_BOUNDARY:
   cross_references:
     - "IMPL-TIED_RESEARCH_RECORDS"
@@ -3594,6 +3604,16 @@ IMPL-TIED_PROJECT_LINT:
   description: "Lint module implementation"
   name: "Project lint implementation"
   status: "Active"
+  type: "IMPL"
+IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3:
+  cross_references:
+    - "ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+    - "REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+  detail_file: "implementation-decisions/IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3.yaml"
+  metadata:
+    last_updated: "2026-11-18"
+    registered: "2026-11-18"
+  name: "Provable attributed boundary Wave 3 doc maintenance"
   type: "IMPL"
 IMPL-TIED_RESEARCH_RECORDS:
   cross_references:
@@ -5903,6 +5923,17 @@ REQ-TIED_PROJECT_LINT:
   description: "MCP read-only project lint aggregation"
   name: "Project lint MCP"
   status: "Active"
+  type: "REQ"
+REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3:
+  cross_references:
+    - "ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+    - "IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+  description: "Doc-compose guide for provable vs attributed delivery literacy (Hide This Wave 3)"
+  detail_file: "requirements/REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3.yaml"
+  metadata:
+    last_updated: "2026-11-18"
+    registered: "2026-11-18"
+  name: "Provable attributed boundary Wave 3 compose"
   type: "REQ"
 REQ-TIED_RESEARCH_RECORDS:
   cross_references:

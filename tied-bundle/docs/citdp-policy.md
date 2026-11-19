@@ -163,6 +163,8 @@ Behavior-changing CITDP records should separate **intent** (declared PLAN slices
 
 Behavior-changing CITDP records should name **odourless zones** in `change_definition`: harms that may be real but have **no default sensor** in current TIED reporting (vendor model drift, production traffic, board comfort, cropped enterprise ontologies). List those beside **in-scope** TIED proof (tests, gate receipts, YAML consistency, evidence envelopes). Use [governance-sensing-proof-boundary-compose.md](governance-sensing-proof-boundary-compose.md) and the [odourless zones operator checklist](../../tied-project/working/REQ-TIED_OPEN_GOVERNANCE_SENSING_WAVE3/odourless-zones-operator-checklist.md); label OpenGovernance-reported or organizational metrics **`not_measured`** unless a separate evaluation cohort is enrolled. **No new required YAML keys in v1.**
 
+Behavior-changing CITDP records should also **partition provable vs attributed** claims in `change_definition`: which statements are **recomputable by anyone** (lint/consistency output, executed tests, gate JSON) vs **judgment or policy** (sponsor sign-off, REQ semantics, observations). Do not treat attributed comfort as provable safety. Use [provable-attributed-proof-boundary-compose.md](provable-attributed-proof-boundary-compose.md) and the [provable-attributed operator checklist](../../tied-project/working/REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3/provable-attributed-operator-checklist.md); label Hide-This-reported supply-chain ideas **`not_measured`** unless client scope enrolls proof. **No new required YAML keys in v1.**
+
 ## References
 
 - `tied-bundle/docs/processes.md` § `[PROC-CITDP]` (especially step 8 — persistence).

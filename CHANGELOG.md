@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Hide This provable vs attributed Wave 3 ([REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3])** — `provable-attributed-proof-boundary-compose.md`, operator checklist, Hide This × TIED comparison Wave 1–2 stubs + Wave 3 reciprocals, OGS pair-read cross-link, `provable-attributed-proof-boundary-compose-doc.test.mjs` (7/7); plan under `tied-project/working/REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3/`. Close-out: `close_out` gate advisory block at minimal depth; sponsor-requested traceable commit.
+
+- **WF trial readout — PROMPT-WF-08 Haiku 5.5 low @ 1795049554** — SC-DCR-06 **partial_tier_b**; orchestrator **`exit_code: 0`**; **3/3** tests; close_out **allowed** (no persisted receipt); commit **`9710583`**; session **4.3.0**. [Readout](docs/agent-harness-evaluation/readouts/trial-readout-PROMPT-WF-08-claudehaiku55low-1795049554-wf-agentstream-wf-08-claude-claudehaiku55low.md).
+
 - **MCP index read introspection ([REQ-TIED_MCP_INDEX_READ_INTROSPECTION], [ARCH-TIED_MCP_INDEX_READ_INTROSPECTION], [IMPL-TIED_MCP_INDEX_READ_INTROSPECTION])** — `resolveMethodologyRootWithMetadata`, `TIED_STORE_ROOT` fallback before linked null, `tied_config_get_base_path` fields (`index_read_mode`, `methodology_root_source`, `operator_note`), store-mode `server_info` methodology corpus health; RDB **GAP-005** / **DAT-011**. Plan: [PLAN.md](tied-project/working/REQ-TIED_MCP_INDEX_READ_INTROSPECTION/PLAN.md).
 
 ## [4.3.0] - 2026-11-18

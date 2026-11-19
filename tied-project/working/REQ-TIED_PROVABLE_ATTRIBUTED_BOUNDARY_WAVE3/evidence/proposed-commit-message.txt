@@ -1,0 +1,3 @@
+Land Hide This proof-boundary Wave 3 compose, comparisons, and co-staged harness readout WIP.
+
+Adds REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3 doc-compose (guide, checklist, contract test), Hide This Wave 1–2 comparison stubs, and bundle cross-links. Includes WF-08 trial readout and Bend comparison outreach artifacts requested in the same close-out pass.

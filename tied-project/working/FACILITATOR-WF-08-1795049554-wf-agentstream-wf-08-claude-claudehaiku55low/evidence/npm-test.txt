@@ -1,0 +1,15 @@
+
+> test
+> node --import tsx --test 'src/**/*.test.ts'
+
+✔ legal sequence idle -> start -> running -> stop -> stopped (0.283083ms)
+✔ stop from idle throws IllegalTransitionError and leaves state unchanged (0.151542ms)
+✔ start from stopped throws IllegalTransitionError and leaves state unchanged (0.052375ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.686709

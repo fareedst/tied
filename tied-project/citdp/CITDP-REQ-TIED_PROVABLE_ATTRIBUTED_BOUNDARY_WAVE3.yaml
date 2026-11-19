@@ -1,0 +1,60 @@
+CITDP-REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3:
+  change_definition:
+    current_behavior: "Hide This × TIED comparison (Wave 2) exists with Wave 3 Phase 1 Defer; operators lack a bundle guide mapping Hide-This-reported provable vs attributed partition to TIED delivery surfaces (consistency, tests, gates, sponsor judgment)."
+    desired_behavior: "Committed provable-attributed compose doc, client-development-index pointer, operator checklist, CITDP partition literacy pointer, OGS pair-read cross-link, Hide This comparison reciprocals, and REQ-tracked satisfaction criteria—without SBOM product, trust-graph protocol adoption, or new gate MCP."
+    non_goals:
+      - "Universal content-addressed trust graph as TIED core"
+      - "Sigstore/Nix/SBOM fleet in stdd"
+      - "Walker scores or reviewer counts as gate substitutes"
+      - "Store Hide This Google Doc body in repo"
+      - "methodology-composition-matrix §2 row without parent LEAP"
+    success_criteria:
+      - "Build-plan satisfies SC-PAB-* per PLAN.md"
+      - "PLAN phased slices A–F; matrix Slice G deferred"
+      - "pre_implementation gate allowed after pseudocode_validate + author-requirement"
+    unchanged_behavior:
+      - "Gate authority, MCP YAML write path, OGS compose SC-OGS-* markers (additive pair-read only)"
+  completion_criteria:
+    activation:
+      phase: "pre_implementation"
+      request_token: "REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+      scope:
+        - "tied-bundle/docs/provable-attributed-proof-boundary-compose.md"
+        - "tied-bundle/docs/client-development-index.md"
+        - "tied-project/working/REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3/provable-attributed-operator-checklist.md"
+  evidence:
+    command_seq:
+      - "node --test tools/bootstrap/lib/provable-attributed-proof-boundary-compose-doc.test.mjs"
+      - "pseudocode_validate IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3 gate_mode"
+      - "tied_validate_consistency"
+    proof_boundaries:
+      - "human_decision"
+      - "traceability_structure"
+  impact_analysis:
+    modules_or_boundaries: "tied-bundle/docs; client-development-index; working-folder checklist; citdp-policy pointer; OGS pair-read; hide-this comparison backlinks"
+    tied_tokens_affected:
+      - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+      - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+      - "REQ-TIED_HARNESS_PLATFORM_SEAM"
+      - "REQ-TIED_OPEN_GOVERNANCE_SENSING_WAVE3"
+    tied_tokens_new:
+      - "ARCH-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+      - "IMPL-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+      - "REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+  leap_feedback:
+    divergences_from_analysis: "none"
+    record_status: "applied"
+  record_identity:
+    change_request_id: "REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+    recorded_at: "2026-11-18"
+    title: "Hide This provable vs attributed boundary Wave 3 — doc compose"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      depth_tier: "minimal"
+      gate_policy: "advisory"
+      rationale: "Doc-compose Wave 3; no executable product behavior in scope."
+    quality_evidence_matrix:
+      - evidence: "provable-attributed-proof-boundary-compose-doc.test.mjs; tied_validate_consistency"
+        id: "QEM-PAB-DOC"
+        proof_boundary: "traceability_structure"
