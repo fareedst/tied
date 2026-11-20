@@ -24,7 +24,7 @@
 
 | SHA | Summary |
 | --- | --- |
-| *(post-commit)* | See [proposed-commit-message.txt](./proposed-commit-message.txt) |
+| `70554a68` | See [proposed-commit-message.txt](./proposed-commit-message.txt) |
 
 **push:** not requested  
 **Feedback:** N/A

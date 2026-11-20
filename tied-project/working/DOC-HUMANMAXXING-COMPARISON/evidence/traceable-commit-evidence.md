@@ -27,4 +27,4 @@ See [git-hygiene-receipt-2026-11-19.md](./git-hygiene-receipt-2026-11-19.md).
 
 ## Commit SHA
 
-*(filled post-commit)*
+`70554a68`
