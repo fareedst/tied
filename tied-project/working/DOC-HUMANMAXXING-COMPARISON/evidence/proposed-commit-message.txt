@@ -1,0 +1,8 @@
+docs(comparisons): HumanMaxxing Waves 1–2 × TIED agent management
+
+Add stub capture and 14-section analysis for pgartlan/humanmaxxing
+(skill pack, review sentinels, ship gates, hooks). Git allowlist, DOC
+working evidence, and CHANGELOG—no REQ mint; Wave 3 Defer.
+
+Completion: machine close_out not_run (DOC outreach); process pass;
+excluded unrelated REQ tracker WIP.

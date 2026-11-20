@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **HumanMaxxing × TIED (DOC outreach)** — Wave 1 stub + Wave 2 agent-management analysis for [pgartlan/humanmaxxing](https://github.com/pgartlan/humanmaxxing) (skill ship loop, review sentinels, hooks); git allowlist; working folder `DOC-HUMANMAXXING-COMPARISON`. No REQ mint; Wave 3 **Defer**. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-HUMANMAXXING-COMPARISON/PLAN-refine-pass1.md).
+
 - **Bend proof-laws Wave 3 compose ([REQ-TIED_BEND_PROOF_LAWS_WAVE3])** — Bend law-file literacy on [tests-vs-checker-backed-claims.md](tied-bundle/docs/tests-vs-checker-backed-claims.md); operator checklist; comparison Wave 3 Phase 1 Implemented; `bend-proof-laws-compose-slice.test.mjs` (6/6). Plan: [PLAN.md](tied-project/working/REQ-TIED_BEND_PROOF_LAWS_WAVE3/PLAN.md).
 
 - **Plannotator review Inbox Wave 3 compose ([REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3])** — [plannotator-sponsor-review-plane-compose.md](tied-bundle/docs/plannotator-sponsor-review-plane-compose.md); harness-platform-taxonomy sponsor review plane slice; comparison stubs + analysis Wave 3 reciprocals; `plannotator-sponsor-review-plane-compose-doc.test.mjs` (6/6). Plan: [PLAN.md](tied-project/working/REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3/PLAN.md).
