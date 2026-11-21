@@ -2,7 +2,7 @@
 
 **date:** 2026-11-21  
 **close_out:** allowed  
-**commit SHA:** (pending)
+**commit SHA:** `6028a139`
 
 ## Completion signals
 

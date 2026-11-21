@@ -7,6 +7,7 @@
 | **contract tests** | 8/8 `defragment-provenance-labels-compose-doc.test.mjs` |
 | **tied_validate_consistency** | repo-wide `ok: false` (pre-existing; new DPL tokens clean) |
 | **feedback capture** | N/A |
+| **commit SHA** | `6028a139` |
 
 ## Hygiene
 

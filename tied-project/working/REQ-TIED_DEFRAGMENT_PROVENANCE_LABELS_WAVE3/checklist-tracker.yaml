@@ -86,5 +86,8 @@ steps:
     id: "verification-gate"
   - disposition: "completed"
     id: "persist-citdp-record"
-  - disposition: "in_progress"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "git_sha"
+        path: "6028a139"
     id: "traceable-commit"
