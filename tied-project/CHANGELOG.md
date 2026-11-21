@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **DeFragment provenance labels Wave 3 ([REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3], [ARCH-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3], [IMPL-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3])** — `defragment-provenance-labels-compose.md`, operator checklist, DeFragment × TIED comparison Wave 3 reciprocals, OGS pair-read, `defragment-provenance-labels-compose-doc.test.mjs` (8/8). Plan: [PLAN.md](working/REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3/PLAN.md).
+
 - **Bend proof-laws Wave 3 ([REQ-TIED_BEND_PROOF_LAWS_WAVE3], [ARCH-TIED_BEND_PROOF_LAWS_WAVE3], [IMPL-TIED_BEND_PROOF_LAWS_WAVE3])** — Shared tests-checker guide Bend slice; citdp-policy literacy; contract test. Plan: [PLAN.md](working/REQ-TIED_BEND_PROOF_LAWS_WAVE3/PLAN.md).
 
 - **AWS MCHC harness arena Wave 3 ([REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3], [ARCH-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3], [IMPL-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3])** — External harness arena compose guide + taxonomy/HMEP slices; MCHC comparison Wave 3 Phase 1; contract test 7/7. Plan: [PLAN.md](working/REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3/PLAN.md).

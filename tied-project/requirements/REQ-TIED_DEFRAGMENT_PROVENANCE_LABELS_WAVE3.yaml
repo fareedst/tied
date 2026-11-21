@@ -1,0 +1,49 @@
+REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3:
+  rationale:
+    benefits:
+      - "Explicit RIG Tier A/B analog for harness and MCP claims"
+      - "Pair-read with OGS and provable/attributed compose guides"
+    problems_solved:
+      - "DeFragment Wave 3 recommendation #3 Defer"
+      - "MCP paraphrase conflated with TIED-existing proof"
+      - "RIG Tier B mistaken for Tier A in handoffs"
+    why: "DeFragment × TIED Wave 2 deferred provenance compose; operators need bundle guide for harness output, MCP-read, and comparison label discipline."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+      - "REQ-TIED_HARNESS_PLATFORM_SEAM"
+      - "REQ-TIED_HARNESS_TRACE_OBSERVATION_LOOP"
+    related_to:
+      - "REQ-TIED_OPEN_GOVERNANCE_SENSING_WAVE3"
+      - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+      - "REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3"
+  satisfaction_criteria:
+    - criterion: "citdp-policy provenance literacy pointer"
+      id: "SC-DPL-CITDP"
+      metric: "Contract test marker"
+    - criterion: "client-development-index Quick reads links compose guide and DeFragment comparison"
+      id: "SC-DPL-INDEX"
+      metric: "Link audit in contract test"
+    - criterion: "DeFragment comparison reciprocal + REQ back-link"
+      id: "SC-DPL-COMPOSE"
+      metric: "Link audit"
+    - criterion: "defragment-provenance-labels-compose.md passes contract test"
+      id: "SC-DPL-GUIDE"
+      metric: "defragment-provenance-labels-compose-doc.test.mjs"
+    - criterion: "OGS compose Pair-read cross-link"
+      id: "SC-DPL-OGS-XLINK"
+      metric: "Marker in contract test"
+    - criterion: "provenance-labels-operator-checklist committed under working folder"
+      id: "SC-DPL-CHECKLIST"
+      metric: "File + link audit"
+    - criterion: "quality-assurance minimal provenance terms"
+      id: "SC-DPL-VOCAB"
+      metric: "Manual or test substring"
+    - criterion: "tied_validate_consistency after implement"
+      id: "SC-DPL-TRACE"
+      metric: "tied_validate_consistency"
+  traceability:
+    architecture:
+      - "ARCH-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3"
+    implementation:
+      - "IMPL-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3"

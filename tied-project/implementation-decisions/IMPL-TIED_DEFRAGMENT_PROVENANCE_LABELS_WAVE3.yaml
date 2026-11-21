@@ -1,0 +1,30 @@
+IMPL-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3:
+  approach: "RED/GREEN bootstrap contract test; bundle guide; client-development-index row; checklist; citdp pointer; comparison reciprocals; OGS pair-read bullet; minimal vocab."
+  code_locations:
+    files:
+      - description: "Compose guide"
+        path: "tied-bundle/docs/defragment-provenance-labels-compose.md"
+      - description: "Operator checklist"
+        path: "tied-project/working/REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3/provenance-labels-operator-checklist.md"
+    functions: []
+  cross_references:
+    architecture:
+      - "ARCH-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3"
+    requirements:
+      - "REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3"
+  decision: "Doc-compose slices A–G per pseudo-code sidecar; matrix Slice H deferred."
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3-pseudocode.md"
+  implementation_approach:
+    details:
+      - "tied-bundle/docs/defragment-provenance-labels-compose.md"
+      - "tools/bootstrap/lib/defragment-provenance-labels-compose-doc.test.mjs"
+    summary: "Doc-compose per PLAN §3."
+  name: "DeFragment provenance labels doc maintenance"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3"
+    requirements:
+      - "REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3"
+    tests:
+      - "tools/bootstrap/lib/defragment-provenance-labels-compose-doc.test.mjs"

@@ -2414,6 +2414,10 @@ IMPL-TIED_DAE_VERIFICATION_CHARTER:
   detail_file: "implementation-decisions/IMPL-TIED_DAE_VERIFICATION_CHARTER.yaml"
   name: "DAE verification charter implementation"
   status: "Active"
+IMPL-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3:
+  detail_file: "implementation-decisions/IMPL-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3.yaml"
+  name: "DeFragment provenance labels doc maintenance"
+  status: "Draft"
 IMPL-TIED_DURABLE_CHECKLIST_CONTROLLER:
   detail_file: "implementation-decisions/IMPL-TIED_DURABLE_CHECKLIST_CONTROLLER.yaml"
   metadata:

@@ -1,0 +1,8 @@
+docs(dpl): DeFragment harness provenance labels Wave 3 compose
+
+REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3: bundle compose guide,
+operator checklist, client-development-index + citdp-policy pointers,
+OGS pair-read, comparison reciprocals, quality-assurance vocab terms,
+bootstrap contract test (8/8). close_out allowed (minimal, advisory).
+
+Feedback capture: N/A

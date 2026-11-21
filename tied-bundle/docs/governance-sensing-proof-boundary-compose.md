@@ -79,6 +79,7 @@ Read in this order when scoping a Wave 3 literacy pass:
 4. [Harness trace observation loop](harness-trace-observation-loop.md) — observations compose with gates; they do not replace them.
 5. [Pre-handoff verification charter](pre-handoff-verification-charter.md) — executable checks before handoff.
 6. [Hide This × TIED](../../docs/comparisons/hide-this-content-addressed-trust-graph-vs-tied-agent-management.md) + [provable-attributed proof-boundary compose](provable-attributed-proof-boundary-compose.md) — artifact-graph **provable vs attributed** partition (**Hide-This-reported**).
+7. [DeFragment provenance labels compose](defragment-provenance-labels-compose.md) — **MCP-read** vs **Tier B** harness output vs **TIED-existing** gates (**DeFragment-reported** representational independence literacy).
 
 ---
 
