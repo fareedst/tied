@@ -7,6 +7,7 @@
 | **contract tests** | 7/7 `aws-mchc-harness-arena-compose-doc.test.mjs` |
 | **tied_validate_consistency** | repo-wide `ok: false` (pre-existing; new MCHC tokens clean) |
 | **feedback capture** | N/A |
+| **commit SHA** | `d8c63296` |
 
 ## Hygiene
 

@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **WebMCP × TIED (DOC outreach)** — comparison stubs + analysis; `DOC-WEBMCP-COMPARISON`. Plan: [PLAN-refine-pass1.md](working/DOC-WEBMCP-COMPARISON/PLAN-refine-pass1.md).
+
+- **JUXT Allium × TIED (DOC outreach)** — comparison stubs + analysis; `DOC-JUXT-ALLIUM-COMPARISON`. Plan: [PLAN-refine-pass1.md](working/DOC-JUXT-ALLIUM-COMPARISON/PLAN-refine-pass1.md).
+
 - **DeFragment provenance labels Wave 3 ([REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3], [ARCH-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3], [IMPL-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3])** — `defragment-provenance-labels-compose.md`, operator checklist, DeFragment × TIED comparison Wave 3 reciprocals, OGS pair-read, `defragment-provenance-labels-compose-doc.test.mjs` (8/8). Plan: [PLAN.md](working/REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3/PLAN.md).
 
 - **Bend proof-laws Wave 3 ([REQ-TIED_BEND_PROOF_LAWS_WAVE3], [ARCH-TIED_BEND_PROOF_LAWS_WAVE3], [IMPL-TIED_BEND_PROOF_LAWS_WAVE3])** — Shared tests-checker guide Bend slice; citdp-policy literacy; contract test. Plan: [PLAN.md](working/REQ-TIED_BEND_PROOF_LAWS_WAVE3/PLAN.md).

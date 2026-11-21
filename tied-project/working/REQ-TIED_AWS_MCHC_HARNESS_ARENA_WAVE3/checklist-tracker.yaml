@@ -78,6 +78,9 @@ steps:
     id: "verification-gate"
   - disposition: "completed"
     id: "persist-citdp-record"
-  - disposition: "in_progress"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3/evidence/traceable-commit-evidence.md"
     id: "traceable-commit"
-    notes: "close-out 2026-11-18"
+    notes: "d8c63296"

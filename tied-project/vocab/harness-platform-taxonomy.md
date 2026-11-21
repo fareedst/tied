@@ -126,6 +126,7 @@ Preferred terms:
 | Preferred | Avoid | Notes |
 | --- | --- | --- |
 | **sponsor review plane** | “the harness” when mean Plannotator server | Distinct from **vendor agent harness** |
+| **Plannotator Inbox** | generic “inbox” | Product review queue + vendor MCP; see **Inbox MCP** |
 | **browser approve** | **`tied_verify`** pass | Attributed sponsor act |
 | **Inbox MCP** | TIED YAML MCP | Different namespaces — see [external-investigation-mcp.md](external-investigation-mcp.md) |
 | **`tied_sponsor_questions`** | Inbox alone for scope lock | Use TIED tool when REQ scope binds |
@@ -149,6 +150,7 @@ Preferred terms:
 | Preferred | Avoid | Notes |
 | --- | --- | --- |
 | **external harness arena** | “the harness” when mean MCHC server | Distinct from **vendor agent harness** |
+| **MCHC arena** | “comparison UI” alone | Informal synonym for **external harness arena** (AWS MCHC compose) |
 | **Strands eval pass** | **`tied_verify`** pass | Attributed bench signal only |
 | **arena export** | REQ/ARCH/IMPL substitute | Client evidence; not token graph |
 | **`AUTO_APPROVE`** | TIED sponsor default | **Costly choice** in client MCHC config |

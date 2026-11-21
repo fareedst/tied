@@ -3,30 +3,30 @@ CITDP-REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
     current_behavior: "MCHC × TIED Waves 1–2 done; Wave 3 Phase 1 Defer; no compose guide for external harness arena vs tied_verify; HMEP lacks MCHC literacy."
     desired_behavior: "aws-mchc-harness-arena-compose.md + taxonomy + HMEP slice + operator checklist + index row + comparison Phase 1 Implemented + contract test—without MCHC install, gate waiver, or MCM row."
     non_goals:
+      - "Client HMEP ingest REQ in stdd"
       - "MCHC bundled in tied-install"
-      - "Strands pass as tied_verify or checklist substitute"
       - "Methodology matrix MCHC row v1"
       - "README or arena source in repo"
-      - "Client HMEP ingest REQ in stdd"
+      - "Strands pass as tied_verify or checklist substitute"
     success_criteria:
-      - "SC-MCHC-* per PLAN.md"
       - "aws-mchc-harness-arena-compose-doc.test.mjs green"
       - "PLAN slices A–H"
+      - "SC-MCHC-* per PLAN.md"
     unchanged_behavior:
-      - "Traefik seam vocabulary"
       - "Gate authority and MCP base path discipline"
       - "HMEP M1 proof boundary vs wf-trial grading"
+      - "Traefik seam vocabulary"
   completion_criteria:
     activation:
       phase: "implemented"
       request_token: "REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"
       scope:
-        - "tied-bundle/docs/aws-mchc-harness-arena-compose.md"
-        - "tied-project/vocab/harness-platform-taxonomy.md"
-        - "tied-project/vocab/harness-model-eval.md"
-        - "tied-bundle/docs/client-development-index.md"
         - "docs/comparisons/aws-multi-coding-harness-compare-vs-tied-agent-management.md"
         - "docs/comparisons/aws-multi-coding-harness-compare.md"
+        - "tied-bundle/docs/aws-mchc-harness-arena-compose.md"
+        - "tied-bundle/docs/client-development-index.md"
+        - "tied-project/vocab/harness-model-eval.md"
+        - "tied-project/vocab/harness-platform-taxonomy.md"
         - "tied-project/working/REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3/harness-arena-operator-checklist.md"
   evidence:
     command_seq:
@@ -41,8 +41,8 @@ CITDP-REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
     modules_or_boundaries: "tied-bundle/docs; tied-project/vocab; docs/comparisons; bootstrap tests"
     tied_tokens_affected:
       - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
-      - "REQ-TIED_HARNESS_PLATFORM_SEAM"
       - "REQ-TIED_HARNESS_MODEL_EVAL_PLATFORM"
+      - "REQ-TIED_HARNESS_PLATFORM_SEAM"
       - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
     tied_tokens_new:
       - "ARCH-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"
@@ -65,13 +65,13 @@ CITDP-REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
       assurance_profile: "baseline-functional"
       close_out_inquiry_waiver: null
       counterexamples:
-        - "Guide states Strands score replaces tied_checklist_gate_validate"
         - "Arena export described as writing tied-project YAML"
+        - "Guide states Strands score replaces tied_checklist_gate_validate"
       depth_change_waiver: null
       depth_tier: "minimal"
       disconfirming_observations:
-        - "MCHC bundled in tied-install without separate REQ"
         - "Arena win rates labeled tied_verify effectiveness"
+        - "MCHC bundled in tied-install without separate REQ"
       eligibility_triggers_matched: []
       evidence_references:
         - "docs/comparisons/aws-multi-coding-harness-compare-vs-tied-agent-management.md"
@@ -80,7 +80,7 @@ CITDP-REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
         - "Are AWS-reported arena metrics labeled not_measured?"
         - "Does guide preserve tied_verify and checklist gate authority?"
       inquiry_profile: "baseline-functional"
-      research_profile: "none"
       requires_integrated_inquiry: false
+      research_profile: "none"
       strict_eligibility: false
     open_risks: []

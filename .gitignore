@@ -82,6 +82,10 @@ docs/comparisons/*
 !docs/comparisons/aws-multi-coding-harness-compare-vs-tied-agent-management.md
 !docs/comparisons/humanmaxxing-agent-framework.md
 !docs/comparisons/humanmaxxing-vs-tied-agent-management.md
+!docs/comparisons/webmcp-website-mcp.md
+!docs/comparisons/webmcp-website-mcp-vs-tied-agent-management.md
+!docs/comparisons/juxt-allium-specification-language.md
+!docs/comparisons/juxt-allium-specification-language-vs-tied-agent-management.md
 !docs/comparisons/defragment-genai-safety-whole-endeavor.md
 !docs/comparisons/defragment-genai-safety-whole-endeavor-vs-tied-agent-management.md
 docs/social/
@@ -133,6 +137,7 @@ working/**/doc-*-checklist.yaml
 # Build-plan change-ID scratch (tracker, CITDP, gate receipts, remediation — regenerate per build-plan)
 working/DOC-*/
 # refine-plan session scratch (linked plan lives in ~/.cursor/plans/; not canonical TIED intent)
+.cursor/plans/
 working/REFINE-*/
 # @clear-workspace operator receipts (ephemeral; regenerate per hygiene pass)
 working/CLEAR-WORKSPACE-*/

@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **WebMCP × TIED (DOC outreach)** — Wave 1 stub + Wave 2 agent-management analysis for [WebMCP](https://webmcp.dev/); working folder `DOC-WEBMCP-COMPARISON`. No REQ mint. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-WEBMCP-COMPARISON/PLAN-refine-pass1.md).
+
+- **JUXT Allium × TIED (DOC outreach)** — Wave 1 stub + Wave 2 analysis for [allium-lang.org](https://allium-lang.org/); working folder `DOC-JUXT-ALLIUM-COMPARISON`. No REQ mint. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-JUXT-ALLIUM-COMPARISON/PLAN-refine-pass1.md).
+
 - **DeFragment provenance labels Wave 3 ([REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3])** — `defragment-provenance-labels-compose.md`, operator checklist, DeFragment × TIED comparison Wave 3 reciprocals, OGS pair-read, citdp-policy pointer, `defragment-provenance-labels-compose-doc.test.mjs` (8/8); plan under `tied-project/working/REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3/`. close_out **allowed** (minimal, advisory).
 
 - **HumanMaxxing × TIED (DOC outreach)** — Wave 1 stub + Wave 2 agent-management analysis for [pgartlan/humanmaxxing](https://github.com/pgartlan/humanmaxxing) (skill ship loop, review sentinels, hooks); git allowlist; working folder `DOC-HUMANMAXXING-COMPARISON`. No REQ mint; Wave 3 **Defer**. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-HUMANMAXXING-COMPARISON/PLAN-refine-pass1.md).

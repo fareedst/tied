@@ -3,18 +3,18 @@ CITDP-REQ-TIED_BEND_PROOF_LAWS_WAVE3:
     current_behavior: "Bend × TIED Waves 1–2 committed or pending commit; Wave 3 Phase 1 Defer; tests-vs-checker-backed-claims.md lacks Bend law-file literacy, fast checker loop, and AGENTS.md compose guidance."
     desired_behavior: "Shared tests-vs-checker-backed-claims.md extended with Bend-owned sections; law-file proof-class operator checklist; client-development-index Quick reads; comparison Phase 1 Implemented with REQ back-link; bend compose contract test + parent tests-checker regression green—without MCM row, Bend install, or gate waiver."
     non_goals:
-      - "Mandatory Bend in tied-install or methodology gates"
       - "bend PROOF.bend as tied_verify or tied_checklist_gate_validate substitute"
       - "Bend-reported M4/GPU benchmarks as TIED effectiveness proof"
+      - "Mandatory Bend in tied-install or methodology gates"
       - "Methodology composition matrix Bend row v1"
       - "Pasting bend-lang.com or GUIDE.md body in-repo"
       - "Separate bend-only compose guide duplicating tests-checker"
       - "Vocab LAW_FILE RECORD in v1"
     success_criteria:
-      - "Build-plan satisfies SC-BPL-* per PLAN.md"
-      - "tests-checker-claim-compose-doc.test.mjs green after dual header"
-      - "PLAN slices A–G"
       - "bend-proof-laws-compose-slice.test.mjs green"
+      - "Build-plan satisfies SC-BPL-* per PLAN.md"
+      - "PLAN slices A–G"
+      - "tests-checker-claim-compose-doc.test.mjs green after dual header"
     unchanged_behavior:
       - "Anthropic envelope compose and parent SC-* ownership"
       - "Gate authority, MCP YAML path, comparison no-token-mint in body"
@@ -25,9 +25,9 @@ CITDP-REQ-TIED_BEND_PROOF_LAWS_WAVE3:
       scope:
         - "docs/comparisons/bend-lang-proof-laws-language-vs-tied-agent-management.md"
         - "docs/comparisons/bend-lang-proof-laws-language.md"
+        - "tied-bundle/docs/citdp-policy.md"
         - "tied-bundle/docs/client-development-index.md"
         - "tied-bundle/docs/tests-vs-checker-backed-claims.md"
-        - "tied-bundle/docs/citdp-policy.md"
         - "tied-project/working/REQ-TIED_BEND_PROOF_LAWS_WAVE3/law-file-proof-class-operator-checklist.md"
   evidence:
     command_seq:
@@ -43,8 +43,8 @@ CITDP-REQ-TIED_BEND_PROOF_LAWS_WAVE3:
     modules_or_boundaries: "tied-bundle/docs; docs/comparisons; bootstrap contract tests"
     tied_tokens_affected:
       - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
-      - "REQ-TIED_TESTS_CHECKER_CLAIM_COMPOSE"
       - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+      - "REQ-TIED_TESTS_CHECKER_CLAIM_COMPOSE"
     tied_tokens_new:
       - "ARCH-TIED_BEND_PROOF_LAWS_WAVE3"
       - "IMPL-TIED_BEND_PROOF_LAWS_WAVE3"
@@ -66,8 +66,8 @@ CITDP-REQ-TIED_BEND_PROOF_LAWS_WAVE3:
       assurance_profile: "baseline-functional"
       close_out_inquiry_waiver: null
       counterexamples:
-        - "Guide states bend PROOF.bend waives checklist gates"
         - "Bend checker pass cited as tied_verify outcome"
+        - "Guide states bend PROOF.bend waives checklist gates"
       depth_change_waiver: null
       depth_tier: "minimal"
       disconfirming_observations:
@@ -81,8 +81,8 @@ CITDP-REQ-TIED_BEND_PROOF_LAWS_WAVE3:
         - "Are Bend metrics labeled Bend-reported and not_measured?"
         - "Does guide state gates remain authoritative for methodology work?"
       inquiry_profile: "baseline-functional"
-      research_profile: "none"
       requires_integrated_inquiry: false
+      research_profile: "none"
       strict_eligibility: false
     open_risks:
       - "Uncommitted Wave 1–2 comparison files should land with build-plan commit scope"

@@ -3,29 +3,29 @@ CITDP-REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3:
     current_behavior: "Plannotator × TIED Waves 1–2 done; Wave 3 Phase 1 Defer; no compose guide for sponsor review plane vs checklist gates; taxonomy lacks Plannotator literacy."
     desired_behavior: "plannotator-sponsor-review-plane-compose.md + taxonomy slice + operator checklist + index row + comparison Phase 1 Implemented + contract test—without Plannotator install, gate waiver, or MCM row."
     non_goals:
-      - "Plannotator bundled in tied-install"
       - "Browser approve as tied_verify or checklist substitute"
-      - "Methodology matrix Plannotator row v1"
-      - "README or agent-guides body in repo"
-      - "Client hook REQ in stdd"
       - "citdp-policy new required keys"
+      - "Client hook REQ in stdd"
+      - "Methodology matrix Plannotator row v1"
+      - "Plannotator bundled in tied-install"
+      - "README or agent-guides body in repo"
     success_criteria:
-      - "SC-PRI-* per PLAN.md"
-      - "plannotator-sponsor-review-plane-compose-doc.test.mjs green"
       - "PLAN slices A–G"
+      - "plannotator-sponsor-review-plane-compose-doc.test.mjs green"
+      - "SC-PRI-* per PLAN.md"
     unchanged_behavior:
-      - "Traefik seam vocabulary"
       - "Gate authority and MCP base path discipline"
+      - "Traefik seam vocabulary"
   completion_criteria:
     activation:
       phase: "implemented"
       request_token: "REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
       scope:
-        - "tied-bundle/docs/plannotator-sponsor-review-plane-compose.md"
-        - "tied-project/vocab/harness-platform-taxonomy.md"
-        - "tied-bundle/docs/client-development-index.md"
         - "docs/comparisons/plannotator-review-inbox-vs-tied-agent-management.md"
         - "docs/comparisons/plannotator-review-inbox.md"
+        - "tied-bundle/docs/client-development-index.md"
+        - "tied-bundle/docs/plannotator-sponsor-review-plane-compose.md"
+        - "tied-project/vocab/harness-platform-taxonomy.md"
         - "tied-project/working/REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3/sponsor-review-plane-operator-checklist.md"
         - "tools/bootstrap/lib/plannotator-sponsor-review-plane-compose-doc.test.mjs"
   evidence:
@@ -79,7 +79,7 @@ CITDP-REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3:
         - "Are Plannotator UX metrics labeled Plannotator-reported or not_measured?"
         - "Does guide preserve tied_config_get_base_path discipline?"
       inquiry_profile: "baseline-functional"
-      research_profile: "none"
       requires_integrated_inquiry: false
+      research_profile: "none"
       strict_eligibility: false
     open_risks: []
