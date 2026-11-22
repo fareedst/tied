@@ -38,6 +38,8 @@
 
 | Field | Value |
 | --- | --- |
-| **SHA** | `228bfeda` |
+| **Primary SHA** | `228bfeda` |
 | **Message** | `docs(non-tied-plans): REQ vocab ownership leaf semantic brief` |
 | **Files** | 6 under `tied-project/non-tied-plans/req-vocabulary-ownership-leaf-semantic-brief/` |
+
+Resolve full hash: `git rev-parse 228bfeda`

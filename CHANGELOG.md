@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Craft Anything × TIED (DOC outreach)** — Wave 1 stub + Wave 2 agent-management analysis for [storytold/craft-anything](https://github.com/storytold/craft-anything) (study → build → check); git allowlist; working folder [DOC-CRAFT-ANYTHING-COMPARISON](tied-project/working/DOC-CRAFT-ANYTHING-COMPARISON/). No REQ mint; effectiveness **not_measured**. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-CRAFT-ANYTHING-COMPARISON/PLAN-refine-pass1.md).
+
+- **RepoPact Core × TIED (DOC outreach)** — Wave 1 stub + Wave 2 analysis for [ForgeWireLabs/repopact-core](https://github.com/ForgeWireLabs/repopact-core) (repository-native governance SPEC); git allowlist; working folder [DOC-REPOPACT-CORE-COMPARISON](tied-project/working/DOC-REPOPACT-COMPARISON/). No REQ mint. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-REPOPACT-CORE-COMPARISON/PLAN-refine-pass1.md).
+
+- **DeFragment RGEM deployment (DOC outreach)** — refine-plan working folder [DOC-DEFRAGMENT-RGEM-GENAI-DEPLOYMENT-COMPARISON](tied-project/working/DOC-DEFRAGMENT-RGEM-GENAI-DEPLOYMENT-COMPARISON/); pairs deployment × safety comparison stubs. No REQ mint.
+
+### Changed
+
+- **DeFragment GenAI safety comparison** — sibling cross-link to [deployment comparison](docs/comparisons/defragment-simplifying-genai-technology-deployment-vs-tied-agent-management.md).
+
 - **DeFragment deployment variance envelope Wave 3 ([REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3])** — optional `deployment_context_variances[]` on request-evidence-envelope v1; opt-in MCP `request_evidence_envelope_deployment_variance_patch`; advisory validate gaps; [defragment-deployment-variance-envelope-compose.md](tied-bundle/docs/defragment-deployment-variance-envelope-compose.md); operator checklist; deployment comparison reciprocals; contract tests (patch, validate, compose doc). close_out **allowed** (minimal, advisory).
 
 - **Markdown process semantics slice 1 ([REQ-TIED_MARKDOWN_PROCESS_SEMANTICS])** — `@tied/markdown-process-semantics` validator/registry; opt-in `--instruction-contract-v1` on agentstream `formatMainStep`; TIED REQ/ARCH/IMPL mint; [agent-instruction-markdown](tied-project/vocab/agent-instruction-markdown.md) glossary; design roadmap [markdown-build-system-integration-roadmap.md](docs/design/markdown-build-system-integration-roadmap.md). Close-out gate **allowed** (minimal, advisory).

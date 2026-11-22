@@ -125,5 +125,5 @@ steps:
   - disposition: "completed"
     evidence_refs:
       - kind: "git_sha"
-        path: "940a2ed1"
+        path: "1d5b24e2"
     id: "traceable-commit"

@@ -54,8 +54,8 @@ CITDP-REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3:
       assurance_profile: "baseline-functional"
       close_out_inquiry_waiver: null
       counterexamples:
-        - "Provenance labels described as replacing tied_checklist_gate_validate"
         - "MCP-read label implies MCP auto-writes project YAML"
+        - "Provenance labels described as replacing tied_checklist_gate_validate"
       depth_change_waiver: null
       depth_tier: "minimal"
       disconfirming_observations:

@@ -70,12 +70,12 @@
       {
         "id": "evidence:production-locus",
         "kind": "evidence",
-        "revision": "a4df20ee2aed6408"
+        "revision": "f1e20b9f2559fe46"
       },
       {
         "id": "evidence:test-locus",
         "kind": "evidence",
-        "revision": "a4df20ee2aed6408"
+        "revision": "f1e20b9f2559fe46"
       },
       {
         "id": "IMPL-FIXTURE-ADVERSARIAL#BUILD_PROJECT_INQUIRY_INPUT#bc1fd0a97eb78576",

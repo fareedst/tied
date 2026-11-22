@@ -1,0 +1,28 @@
+change_class: "comparisons_doc_only"
+gate_policy: "outreach_doc_only"
+no_req_mint: true
+profile_depth: "minimal"
+request_token: "DOC-DEFRAGMENT-RGEM-GENAI-DEPLOYMENT-COMPARISON"
+steps:
+  change-definition:
+    notes: "Wave 1 stub + Wave 2 + git allowlist; no project YAML."
+    status: "done"
+  impact-discovery:
+    notes: "PLAN-refine-pass1.md Implement table."
+    status: "done"
+  implement-doc-deliverables:
+    status: "done"
+  pre_implementation:
+    notes: "Outreach DOC; tied_checklist_gate_validate not claimed for implement-complete."
+    status: "blocked"
+  risk-assessment:
+    notes: "RGEM++/DeFW/FDE pilot adoption is sponsor costly-choice; TIED gate authority unchanged; pilot metrics not_measured."
+    status: "done"
+  session-bootstrap:
+    status: "done"
+  test-strategy:
+    notes: "14-section parity, labels, links, no LinkedIn body paste."
+    status: "done"
+  translate-sponsor-intent:
+    notes: "DeFragment special issue on FDE + GenAI deployment × TIED agent management; off-repo read."
+    status: "done"

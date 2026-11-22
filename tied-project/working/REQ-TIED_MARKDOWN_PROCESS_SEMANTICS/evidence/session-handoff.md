@@ -4,7 +4,8 @@
 **date:** 2026-11-22  
 **request_token:** REQ-TIED_MARKDOWN_PROCESS_SEMANTICS  
 **prompt_type:** handoff  
-**plan_phase:** implementation (slice 1 + vocab VALIDATE)
+**plan_phase:** closed (slice 1 committed)  
+**commit:** `b8d69763`
 
 ---
 
@@ -61,6 +62,7 @@
 | 2026-11-22 | refine-plan | Pass 2: emit mapping + fail-closed validate |
 | 2026-11-22 | handoff | Resume prompt for build-plan 1a–1c |
 | 2026-11-22 | add-feature | Vocab index fix recorded; SC-VOCAB-01 |
+| 2026-11-22 | close-out | Traceable commit `b8d69763`; CITDP persisted |
 
 ---
 

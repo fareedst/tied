@@ -1,7 +1,7 @@
 # Close-out handoff — REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3
 
 **date:** 2026-11-22  
-**commit:** `940a2ed1c5fe4a6e8ab36a34fab1aa9b7f37b33f`
+**commit:** `1d5b24e2` (full: `1d5b24e2` — amended close-out tracker)
 
 ## Completion signals
 
@@ -9,7 +9,7 @@
 | --- | --- |
 | **Machine** | Patch + envelope validate + compose contract tests green; `close_out` **allowed** (minimal, advisory, 0 blocking envelope gaps) |
 | **Process** | Tracker synced; `sub-close-out-evidence-sync` evidence on disk; NA receipt backfilled |
-| **Ledger** | Traceable commit `940a2ed1` |
+| **Ledger** | Traceable commit `1d5b24e2` |
 
 ## Gates
 

@@ -3,7 +3,7 @@
 **handoff_kind:** close_out_complete  
 **request_token:** REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3  
 **date:** 2026-11-22  
-**commit:** `940a2ed1c5fe4a6e8ab36a34fab1aa9b7f37b33f`
+**commit:** `1d5b24e2`
 
 ---
 
@@ -13,7 +13,7 @@
 - [x] **tracker-sync** — `checklist-tracker.yaml` dispositions aligned
 - [x] **sub-close-out-evidence-sync** — backfill NA receipt + gate runner
 - [x] **close-out gates** — `merged_decision.allowed: true`
-- [x] **traceable-commit** — `940a2ed1`
+- [x] **traceable-commit** — `1d5b24e2`
 - [x] **CHANGELOG** — Unreleased entry
 
 See [close-out-handoff.md](close-out-handoff.md) for gate and limitation detail.

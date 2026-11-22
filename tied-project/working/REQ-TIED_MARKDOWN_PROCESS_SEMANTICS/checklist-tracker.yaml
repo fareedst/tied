@@ -54,18 +54,18 @@ steps:
     slug: "author-architecture"
   - disposition: "completed"
     evidence_refs:
+      - "tied-project/implementation-decisions/IMPL-TIED_MARKDOWN_CHECKLIST_EMIT.yaml"
       - "tied-project/implementation-decisions/IMPL-TIED_MARKDOWN_EMITTER_REGISTRY.yaml"
       - "tied-project/implementation-decisions/IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE.yaml"
-      - "tied-project/implementation-decisions/IMPL-TIED_MARKDOWN_CHECKLIST_EMIT.yaml"
     slug: "persist-implementation-records"
   - disposition: "completed"
     evidence_refs:
-      - "mcp-server/packages/markdown-process-semantics/src/validate.test.ts"
       - "mcp-server/packages/agentstream/src/checklist-load-turns.instruction-contract.test.ts"
+      - "mcp-server/packages/markdown-process-semantics/src/validate.test.ts"
     slug: "unit-test-red"
   - disposition: "completed"
     evidence_refs:
-      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/traceable-commit-evidence.md"
-      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/proposed-commit-message.txt"
       - "tied-project/citdp/CITDP-REQ-TIED_MARKDOWN_PROCESS_SEMANTICS.yaml"
+      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/proposed-commit-message.txt"
+      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/traceable-commit-evidence.md"
     slug: "traceable-commit"

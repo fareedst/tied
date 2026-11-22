@@ -13,6 +13,7 @@
 - `docs/comparisons/*` (untracked comparison stubs)
 - Other REQ working folders
 
-## Staging map
+## Commit
 
-See `proposed-commit-message.txt` and `git diff --cached` at commit time.
+- **SHA:** `b8d697633a39dc24b17b2cf6befca8d37a094718`
+- **Subject:** `feat(mips): instruction-contract v1 opt-in checklist emit`

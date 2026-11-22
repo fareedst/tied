@@ -8,6 +8,7 @@
 | **Purpose** | External reference index for Wave 2 comparison — **link + summary only**; does not mint REQ/ARCH/IMPL tokens and does **not** reproduce the article body. |
 | **Captured** | 2026-11-21 |
 | **Analysis (sibling)** | [defragment-genai-safety-whole-endeavor-vs-tied-agent-management.md](defragment-genai-safety-whole-endeavor-vs-tied-agent-management.md) |
+| **Related capture (sibling)** | [defragment-simplifying-genai-technology-deployment.md](defragment-simplifying-genai-technology-deployment.md) |
 | **Plan (working)** | [PLAN-refine-pass1.md](../../tied-project/working/DOC-DEFRAGMENT-GENAI-SAFETY-COMPARISON/PLAN-refine-pass1.md) |
 
 ---
