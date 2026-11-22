@@ -1,0 +1,9 @@
+change_class: "doc_only"
+depth_tier: "minimal"
+gate_policy: "advisory"
+notes: "Operator semantic brief for SingleLeaf_TraceTree_VerificationLanes; DOC-DIAGRAM-DESIGN-COMPARISON exemplar; no vendor SKILL paste. tied_checklist_gate_validate not invoked for doc-complete claims.\n"
+profile_depth: "not_measured"
+request_token: "DOC-DIAGRAM-DESIGN-COMPARISON"
+source_url: "https://github.com/cathrynlavery/diagram-design"
+tied_tokens_new: []
+wave: "operator-brief"

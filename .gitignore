@@ -88,6 +88,12 @@ docs/comparisons/*
 !docs/comparisons/juxt-allium-specification-language-vs-tied-agent-management.md
 !docs/comparisons/defragment-genai-safety-whole-endeavor.md
 !docs/comparisons/defragment-genai-safety-whole-endeavor-vs-tied-agent-management.md
+!docs/comparisons/repopact-core-repository-governance.md
+!docs/comparisons/repopact-core-repository-governance-vs-tied-agent-management.md
+!docs/comparisons/craft-anything-study-rebuild.md
+!docs/comparisons/craft-anything-study-rebuild-vs-tied-agent-management.md
+!docs/comparisons/cathrynlavery-diagram-design.md
+!docs/comparisons/cathrynlavery-diagram-design-vs-tied-agent-management.md
 docs/social/
 docs/visuals/visual-specs.md
 get-prompts.md

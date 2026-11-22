@@ -1,0 +1,28 @@
+change_class: "comparisons_doc_only"
+gate_policy: "outreach_doc_only"
+no_req_mint: true
+profile_depth: "minimal"
+request_token: "DOC-DIAGRAM-DESIGN-COMPARISON"
+steps:
+  change-definition:
+    notes: "Wave 1 stub + Wave 2 + git allowlist; no project YAML."
+    status: "done"
+  impact-discovery:
+    notes: "PLAN-refine-pass1.md Implement table."
+    status: "done"
+  implement-doc-deliverables:
+    status: "done"
+  pre_implementation:
+    notes: "Outreach DOC; tied_checklist_gate_validate not claimed for implement-complete."
+    status: "blocked"
+  risk-assessment:
+    notes: "High star count is social proof only; no diagram-design skill run in stdd (not_measured)."
+    status: "done"
+  session-bootstrap:
+    status: "done"
+  test-strategy:
+    notes: "14-section parity, labels, links, no README body paste."
+    status: "done"
+  translate-sponsor-intent:
+    notes: "cathrynlavery/diagram-design editorial skill × TIED agent management; off-repo read."
+    status: "done"
