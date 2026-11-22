@@ -25,6 +25,10 @@ import { CORPUS_INVENTORY_TO_GAP_CODE, mapCorpusInventoryString } from "./gap-co
 import { serializeEnvelope } from "./normalize.js";
 import type { RequestEvidenceEnvelope } from "./types.js";
 import { ENVELOPE_SCHEMA_VERSION } from "./types.js";
+import {
+  DEPLOYMENT_VARIANCE_GAP_DRIFT_WITHOUT_LOCATOR,
+  DEPLOYMENT_VARIANCE_GAP_MISSING_OBSERVED_LOCATOR,
+} from "./deployment-variance.js";
 import { validateRequestEvidenceEnvelope } from "./validate.js";
 
 const REPO_ROOT = resolveRepoRoot();
@@ -558,6 +562,107 @@ describe("request evidence envelope [REQ-REQUEST_EVIDENCE_ENVELOPE]", () => {
     const psa = result.envelope.artifacts.find((item) => item.kind === "pseudocode_analysis_report");
     assert.ok(psa, "expected pseudocode_analysis_report artifact");
     assert.ok(psa.proof_boundaries.includes("pseudocode_gate_only"));
+  });
+
+  it("[REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3] validates without deployment_context_variances", async () => {
+    const envelope: RequestEvidenceEnvelope = {
+      schema_version: ENVELOPE_SCHEMA_VERSION,
+      envelope_meta: { generated_at: "2026-01-01T00:00:00Z", generator: "test", revision: 1 },
+      identity: {
+        request_token: "REQ-DDV-VALIDATE-TEST",
+        project_id: "abc",
+        depth_tier: "minimal",
+        gate_policy: "advisory",
+        methodology_snapshot_id: "4.3.0",
+      },
+      runs: [],
+      artifacts: [],
+      cross_links: {
+        tracker_path: null,
+        tracker_hash: null,
+        citdp_path: null,
+        evidence_chain_profile_path: null,
+      },
+      gaps: [],
+    };
+    const result = await validateRequestEvidenceEnvelope({ envelope });
+    assert.equal(result.ok, true);
+  });
+
+  it("[REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3] warns on DeFragment-reported label without locator", async () => {
+    const envelope: RequestEvidenceEnvelope = {
+      schema_version: ENVELOPE_SCHEMA_VERSION,
+      envelope_meta: { generated_at: "2026-01-01T00:00:00Z", generator: "test", revision: 1 },
+      identity: {
+        request_token: "REQ-DDV-VALIDATE-TEST",
+        project_id: "abc",
+        depth_tier: "minimal",
+        gate_policy: "advisory",
+        methodology_snapshot_id: "4.3.0",
+      },
+      runs: [],
+      artifacts: [],
+      cross_links: {
+        tracker_path: null,
+        tracker_hash: null,
+        citdp_path: null,
+        evidence_chain_profile_path: null,
+      },
+      gaps: [],
+      deployment_context_variances: [
+        {
+          record_id: "var-1",
+          context_class: "reported_vs_observed",
+          variance_status: "aligned",
+          reported_claim_label: "DeFragment-reported",
+          observed_locator: {},
+          proof_boundary: "metadata-only",
+        },
+      ],
+    };
+    const result = await validateRequestEvidenceEnvelope({ envelope });
+    assert.equal(result.ok, true);
+    assert.ok(
+      result.envelope?.gaps.some((g) => g.code === DEPLOYMENT_VARIANCE_GAP_MISSING_OBSERVED_LOCATOR),
+    );
+  });
+
+  it("[REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3] warns on drift without locator", async () => {
+    const envelope: RequestEvidenceEnvelope = {
+      schema_version: ENVELOPE_SCHEMA_VERSION,
+      envelope_meta: { generated_at: "2026-01-01T00:00:00Z", generator: "test", revision: 1 },
+      identity: {
+        request_token: "REQ-DDV-VALIDATE-TEST",
+        project_id: "abc",
+        depth_tier: "minimal",
+        gate_policy: "advisory",
+        methodology_snapshot_id: "4.3.0",
+      },
+      runs: [],
+      artifacts: [],
+      cross_links: {
+        tracker_path: null,
+        tracker_hash: null,
+        citdp_path: null,
+        evidence_chain_profile_path: null,
+      },
+      gaps: [],
+      deployment_context_variances: [
+        {
+          record_id: "var-drift",
+          context_class: "fde_sustainment",
+          variance_status: "drift",
+          reported_claim_label: "TIED-existing",
+          observed_locator: {},
+          proof_boundary: "metadata-only",
+        },
+      ],
+    };
+    const result = await validateRequestEvidenceEnvelope({ envelope });
+    assert.equal(result.ok, true);
+    assert.ok(
+      result.envelope?.gaps.some((g) => g.code === DEPLOYMENT_VARIANCE_GAP_DRIFT_WITHOUT_LOCATOR),
+    );
   });
 
   it("optional integration: readonly scan of external 1787603099 fixture", async () => {

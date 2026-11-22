@@ -1,0 +1,129 @@
+citdp:
+  path: "tied-project/citdp/CITDP-REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml"
+  reason: "DeFragment deployment variance envelope Wave 3; persisted at build."
+  status: "persisted"
+depth_tier: "minimal"
+execution_evidence:
+  close_out_evidence:
+    date: "2026-11-22"
+    gates:
+      close_out: "allowed"
+  completed:
+    - session-bootstrap
+    - translate-sponsor-intent
+    - change-definition
+    - impact-discovery
+    - risk-assessment
+    - test-strategy
+    - author-requirement
+    - author-architecture
+    - persist-implementation-records
+    - gate-pseudocode-validation
+    - resolve-pseudocode
+    - unit-test-red
+    - unit-test-green
+    - composition-integration
+    - verification-gate
+    - persist-citdp-record
+    - traceable-commit
+  request: "REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+gate_policy: "advisory"
+methodology_surface_change_class: "none"
+plan_phase: "closed"
+profile_depth: "minimal"
+purpose: "Per-request Tracker for REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3."
+refine_pass: 1
+refine_pass_date: "2026-11-22"
+request: "REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+request_token: "REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+source_template: "tied-bundle/docs/agent-req-implementation-checklist.yaml"
+status: "close_out_complete"
+steps:
+  - disposition: "completed"
+    id: "session-bootstrap"
+    notes: "PRELOAD quality-assurance, sponsor-agent, defragment provenance compose."
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3/PLAN.md"
+    id: "translate-sponsor-intent"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3/CITDP-REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml"
+    id: "change-definition"
+  - disposition: "completed"
+    id: "impact-discovery"
+    notes: "Slices A–H; matrix OutOfScope; fail_on_variance_gaps Defer."
+  - disposition: "completed"
+    id: "risk-assessment"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3/test-strategy.md"
+    id: "test-strategy"
+  - disposition: "not_applicable"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3/evidence/not-applicable-receipt.v1.json"
+    id: "sub-adversarial-inquiry-pass"
+    policy: "minimal-depth-no-inquiry"
+    rationale: "CITDP counterexamples only."
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/requirements/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml"
+    id: "author-requirement"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/architecture-decisions/ARCH-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml"
+    id: "author-architecture"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/implementation-decisions/IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml"
+    id: "persist-implementation-records"
+  - disposition: "completed"
+    id: "gate-pseudocode-validation"
+    notes: "pseudocode_validate gate_mode ok (2026-11-22)"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/implementation-decisions/IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3-pseudocode.md"
+    id: "resolve-pseudocode"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts"
+    id: "unit-test-red"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "command"
+        path: "cd mcp-server && npx tsx --test src/request-evidence-envelope/deployment-variance-patch.test.ts"
+    id: "unit-test-green"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "mcp-server/src/request-evidence-envelope/validate.ts"
+    id: "composition-integration"
+  - disposition: "not_applicable"
+    id: "end-to-end-ui"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3/evidence/verification-evidence-manifest.v1.json"
+    id: "verification-gate"
+  - disposition: "completed"
+    id: "persist-citdp-record"
+    notes: "leap_feedback.record_status complete"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3/evidence/sub-close-out-evidence-sync-evidence.md"
+    id: "sub-close-out-evidence-sync"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "git_sha"
+        path: "940a2ed1"
+    id: "traceable-commit"

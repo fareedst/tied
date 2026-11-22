@@ -1,0 +1,42 @@
+feat(envelope): DeFragment deployment variance Wave 3
+
+Optional deployment_context_variances[] on request-evidence-envelope v1 with
+advisory validate gaps and opt-in MCP request_evidence_envelope_deployment_variance_patch.
+Adds compose guide, operator checklist, deployment comparison reciprocals, and contract tests.
+
+REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3
+ARCH-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3
+IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3
+
+Completion signals: machine tests green; close_out allowed (minimal/advisory);
+traceable-commit in this pass. Repo-wide tied_validate_consistency pre-existing
+ok:false documented — not scoped to this REQ.
+
+Upstream feedback capture: N/A — no store fb-* receipt this pass.
+
+Staging map:
+CHANGELOG.md
+docs/comparisons/defragment-simplifying-genai-technology-deployment.md
+docs/comparisons/defragment-simplifying-genai-technology-deployment-vs-tied-agent-management.md
+mcp-server/src/request-evidence-envelope/deployment-variance.ts
+mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts
+mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts
+mcp-server/src/request-evidence-envelope/types.ts
+mcp-server/src/request-evidence-envelope/validate.ts
+mcp-server/src/request-evidence-envelope/request-evidence-envelope.test.ts
+mcp-server/src/tools/index.ts
+mcp-server/src/tool-profiles.ts
+mcp-server/src/tool-profiles.test.ts
+tied-bundle/docs/client-development-index.md
+tied-bundle/docs/defragment-deployment-variance-envelope-compose.md
+tied-bundle/docs/defragment-provenance-labels-compose.md
+tied-project/requirements.yaml
+tied-project/architecture-decisions.yaml
+tied-project/implementation-decisions.yaml
+tied-project/requirements/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml
+tied-project/architecture-decisions/ARCH-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml
+tied-project/implementation-decisions/IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml
+tied-project/implementation-decisions/IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3-pseudocode.md
+tied-project/citdp/CITDP-REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml
+tied-project/working/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3/
+tools/bootstrap/lib/defragment-deployment-variance-envelope-compose-doc.test.mjs

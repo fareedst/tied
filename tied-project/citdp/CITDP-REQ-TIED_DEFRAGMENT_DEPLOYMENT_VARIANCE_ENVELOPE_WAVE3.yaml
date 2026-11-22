@@ -1,0 +1,95 @@
+CITDP-REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3:
+  change_definition:
+    current_behavior: "request-evidence-envelope.v1 supports artifacts[], gaps[], optional independent_proofs[]; no structured slot for deployment-context reported-vs-observed variance or FDE-style sustainment handoff locators."
+    desired_behavior: "Optional deployment_context_variances[] on envelope v1; request_evidence_envelope_deployment_variance_patch MCP tool; advisory validate gaps; compose guide + operator checklist + comparison reciprocals; contract test—without DeFW authority or new gate algorithms."
+    non_goals:
+      - "fail_on_variance_gaps default true"
+      - "HolisticMeta DeFW or RGEM as tied-install default"
+      - "Inner artifact deployment-handoff-receipt.v1 schema in v1"
+      - "LinkedIn pulse body in repository"
+      - "methodology-composition-matrix §2 row without parent LEAP"
+    success_criteria:
+      - "Backward-compatible v1 envelopes without deployment_context_variances validate"
+      - "Build-plan satisfies SC-DDV-* per PLAN.md slices A–H"
+      - "pre_implementation gate allowed after pseudocode_validate + RED patch tests"
+    unchanged_behavior:
+      - "artifacts[] inner schema versions"
+      - "independent_proofs[] semantics"
+      - "tied_checklist_gate_validate authority"
+  completion_criteria:
+    activation:
+      phase: "verification"
+      request_token: "REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+      scope:
+        - "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts"
+        - "mcp-server/src/request-evidence-envelope/deployment-variance.ts"
+        - "tied-bundle/docs/defragment-deployment-variance-envelope-compose.md"
+        - "tied-project/working/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3/deployment-variance-operator-checklist.md"
+    envelope_path: "tied-project/working/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3/evidence/request-evidence-envelope.v1.json"
+    tied_validate_consistency: "required"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npx tsx --test src/request-evidence-envelope/deployment-variance-patch.test.ts"
+      - "cd mcp-server && npx tsx --test src/request-evidence-envelope/request-evidence-envelope.test.ts"
+      - "node --test tools/bootstrap/lib/defragment-deployment-variance-envelope-compose-doc.test.mjs"
+      - "tied_validate_consistency"
+    proof_boundaries:
+      - "DeFragment effectiveness not_measured"
+      - "variance records metadata-only"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-REQUEST_EVIDENCE_ENVELOPE"
+      - "IMPL-TIED_INDEPENDENT_PROOF_ENVELOPE"
+    modules_or_boundaries: "mcp-server request-evidence-envelope; tied-bundle docs compose; deployment comparison backlinks"
+    tied_tokens_affected:
+      - "REQ-REQUEST_EVIDENCE_ENVELOPE"
+      - "REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3"
+      - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+      - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+      - "REQ-TIED_SESSION_HANDOFF_SKILL"
+    tied_tokens_new:
+      - "ARCH-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+      - "IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+      - "REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+  leap_feedback:
+    divergences_from_analysis: "none"
+    record_status: "complete"
+  record_identity:
+    change_request_id: "REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+    checklist_process: "[PROC-AGENT_REQ_CHECKLIST]"
+    recorded_at: "2026-11-22"
+    source: "docs/comparisons/defragment-simplifying-genai-technology-deployment-vs-tied-agent-management.md Wave 3"
+    title: "DeFragment deployment variance envelope Wave 3"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "Patch tool auto-writes project YAML"
+        - "Variance record with aligned status implies tied_verify pass"
+      depth_change_waiver: null
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "DeFragment FDE pilot metrics cited as TIED effectiveness"
+        - "deployment_context_variances[] replaces checklist gate receipt"
+      eligibility_triggers_matched:
+        - "mcp_tool_surface"
+      evidence_references:
+        - "docs/comparisons/defragment-simplifying-genai-technology-deployment-vs-tied-agent-management.md"
+        - "tied-project/working/DOC-DEFRAGMENT-RGEM-GENAI-DEPLOYMENT-COMPARISON/evidence/url-fetch-receipt.md"
+        - "tied-project/working/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3/PLAN.md"
+      falsification_questions:
+        - "Are outreach labels paired with observed_locator or warn gaps?"
+        - "Does validate remain advisory unless future fail_on_variance_gaps?"
+      gate_policy: "advisory"
+      inquiry_profile: "baseline-functional"
+      rationale: "Minimal envelope extension; MCP additive tool; compose literacy."
+      requires_integrated_inquiry: false
+      research_profile: "none"
+    quality_evidence_matrix:
+      - evidence: "defragment-deployment-variance-envelope-compose-doc.test.mjs"
+        id: "QEM-DDV-DOC"
+        proof_boundary: "human_decision"
+      - evidence: "deployment-variance-patch.test.ts; request-evidence-envelope.test.ts; compose contract test"
+        id: "QEM-DDV-MCP"
+        proof_boundary: "traceability_structure"

@@ -77,6 +77,28 @@ export type EnvelopeCrossLinks = {
   evidence_chain_profile_path: string | null;
 };
 
+export type DeploymentContextClass =
+  | "fde_sustainment"
+  | "reported_vs_observed"
+  | "deployment_economics"
+  | "handoff_context";
+
+export type VarianceStatus = "aligned" | "drift" | "unresolved";
+
+export type DeploymentContextVarianceRecord = {
+  record_id: string;
+  context_class: DeploymentContextClass;
+  variance_status: VarianceStatus;
+  reported_claim_label: string;
+  observed_locator: {
+    path?: string;
+    uri?: string;
+    content_hash?: string;
+  };
+  proof_boundary: string;
+  notes?: string;
+};
+
 export type IndependentProofRecord = {
   proof_id: string;
   role: "asserted" | "derived";
@@ -107,6 +129,7 @@ export type RequestEvidenceEnvelope = {
   cross_links: EnvelopeCrossLinks;
   gaps: EnvelopeGap[];
   independent_proofs?: IndependentProofRecord[];
+  deployment_context_variances?: DeploymentContextVarianceRecord[];
 };
 
 export type PatchIndependentProofInput = {
@@ -118,6 +141,18 @@ export type PatchIndependentProofInput = {
 };
 
 export type PatchIndependentProofResult =
+  | { ok: true; envelope: RequestEvidenceEnvelope; revision: number; envelope_path: string }
+  | { ok: false; gaps: EnvelopeGap[]; error?: string };
+
+export type PatchDeploymentVarianceInput = {
+  request_token: string;
+  project_root: string;
+  record: DeploymentContextVarianceRecord;
+  expected_revision?: number;
+  generated_at?: string;
+};
+
+export type PatchDeploymentVarianceResult =
   | { ok: true; envelope: RequestEvidenceEnvelope; revision: number; envelope_path: string }
   | { ok: false; gaps: EnvelopeGap[]; error?: string };
 

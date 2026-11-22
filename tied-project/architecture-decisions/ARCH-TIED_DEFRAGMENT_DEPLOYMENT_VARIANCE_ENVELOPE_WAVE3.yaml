@@ -1,0 +1,21 @@
+ARCH-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3:
+  decision: "Optional deployment_context_variances[] on request-evidence-envelope.v1; advisory gap collector; MCP request_evidence_envelope_deployment_variance_patch; bundle compose + operator checklist; no fail_on_variance_gaps default in v1."
+  implementation_approach:
+    details:
+      - "Distinct from independent_proofs[]"
+      - "Matrix §2 row OutOfScope v1"
+    summary: "Extend envelope module; metadata-only records; compose literacy."
+  rationale:
+    benefits:
+      - "Locators pair with provenance labels"
+    problems_solved:
+      - "Unstructured FDE handoff variance in envelope"
+    why: "Compose-don't-replace per DeFragment deployment × TIED analysis."
+  related_decisions:
+    see_also:
+      - "ARCH-TIED_INDEPENDENT_PROOF_ENVELOPE"
+  traceability:
+    implementation:
+      - "IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+    requirements:
+      - "REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"

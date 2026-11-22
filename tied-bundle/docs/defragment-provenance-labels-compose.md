@@ -78,6 +78,7 @@ Read in this order when scoping a harness or comparison session:
 5. [HPS authority-boundary operator checklist](../../tied-project/working/REQ-TIED_HARNESS_PLATFORM_SEAM/authority-boundary-operator-checklist.md) — harness vs platform.
 6. [Pre-handoff verification charter](pre-handoff-verification-charter.md) — executable checks before handoff.
 7. [External service three-wave comparison template](external-service-three-wave-comparison-template.md) — Wave 1–2 label discipline.
+8. [Deployment variance envelope compose](defragment-deployment-variance-envelope-compose.md) — FDE sustainment × `deployment_context_variances[]` literacy ([REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3](../../tied-project/requirements/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml)).
 
 **Operator checklist:** [provenance labels operator checklist](../../tied-project/working/REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3/provenance-labels-operator-checklist.md).
 

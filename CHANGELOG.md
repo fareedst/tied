@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **DeFragment deployment variance envelope Wave 3 ([REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3])** — optional `deployment_context_variances[]` on request-evidence-envelope v1; opt-in MCP `request_evidence_envelope_deployment_variance_patch`; advisory validate gaps; [defragment-deployment-variance-envelope-compose.md](tied-bundle/docs/defragment-deployment-variance-envelope-compose.md); operator checklist; deployment comparison reciprocals; contract tests (patch, validate, compose doc). close_out **allowed** (minimal, advisory).
+
 - **Markdown process semantics slice 1 ([REQ-TIED_MARKDOWN_PROCESS_SEMANTICS])** — `@tied/markdown-process-semantics` validator/registry; opt-in `--instruction-contract-v1` on agentstream `formatMainStep`; TIED REQ/ARCH/IMPL mint; [agent-instruction-markdown](tied-project/vocab/agent-instruction-markdown.md) glossary; design roadmap [markdown-build-system-integration-roadmap.md](docs/design/markdown-build-system-integration-roadmap.md). Close-out gate **allowed** (minimal, advisory).
 
 - **WebMCP × TIED (DOC outreach)** — Wave 1 stub + Wave 2 agent-management analysis for [WebMCP](https://webmcp.dev/); working folder `DOC-WEBMCP-COMPARISON`. No REQ mint. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-WEBMCP-COMPARISON/PLAN-refine-pass1.md).

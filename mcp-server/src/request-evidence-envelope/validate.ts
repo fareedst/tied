@@ -7,6 +7,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 
 import { INTEGRATED_ENVELOPE_BLOCKING_PROCESS_GAPS, PROCESS_ADHERENCE_GAP_CODE_SET } from "./gap-codes.js";
+import { collectDeploymentVarianceAdvisoryGaps } from "./deployment-variance.js";
 import { collectIndependentProofAdvisoryGaps } from "./proof-kinds.js";
 import { PROCESS_WARN_GAP_CODES } from "./process-adherence-gaps.js";
 import { normalizeEnvelope } from "./normalize.js";
@@ -112,11 +113,15 @@ export async function validateRequestEvidenceEnvelope(
 
   // [IMPL-TIED_CHECKER_BACKED_ENVELOPE_PROOF] [ARCH-TIED_CHECKER_BACKED_ENVELOPE_PROOF] [REQ-TIED_TESTS_CHECKER_CLAIM_COMPOSE]
   const independentProofGaps = collectIndependentProofAdvisoryGaps(envelope.independent_proofs);
-  const envelopeWithProofGaps =
-    independentProofGaps.length > 0
-      ? { ...envelope, gaps: [...envelope.gaps, ...independentProofGaps] }
+  const deploymentVarianceGaps = collectDeploymentVarianceAdvisoryGaps(
+    envelope.deployment_context_variances,
+  );
+  const advisoryGaps = [...independentProofGaps, ...deploymentVarianceGaps];
+  const envelopeWithAdvisoryGaps =
+    advisoryGaps.length > 0
+      ? { ...envelope, gaps: [...envelope.gaps, ...advisoryGaps] }
       : envelope;
-  const normalized = normalizeEnvelope(envelopeWithProofGaps);
+  const normalized = normalizeEnvelope(envelopeWithAdvisoryGaps);
   const errorGaps = normalized.gaps.filter((gap) => gap.severity === "error");
   const warnGaps = normalized.gaps.filter((gap) => gap.severity === "warn");
   const processWarnGaps = warnGaps.filter(

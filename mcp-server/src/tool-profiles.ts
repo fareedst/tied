@@ -17,6 +17,7 @@ export const OPTIN_TOOL_NAMES: ReadonlySet<string> = new Set([
   "get_requirements_for_decision",
   "quality_security_profile_validate",
   "request_evidence_envelope_batch_collect",
+  "request_evidence_envelope_deployment_variance_patch",
   "request_evidence_envelope_independent_proof_patch",
   "requirement_list_state_guide",
   "stressor_residue_record_validate",

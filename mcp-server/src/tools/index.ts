@@ -216,6 +216,7 @@ import { toolSafetyMcpTools } from "./tool-safety-mcp.js";
 import { projectOperationsMcpTools } from "./project-operations-mcp.js";
 import { metaHubRepresentationMcpTools } from "./meta-hub-representation-mcp.js";
 import { buildRequestEvidenceEnvelope } from "../request-evidence-envelope/build.js";
+import { patchDeploymentVariance } from "../request-evidence-envelope/deployment-variance-patch.js";
 import { patchIndependentProof } from "../request-evidence-envelope/independent-proofs.js";
 import { patchRequestEvidenceEnvelope } from "../request-evidence-envelope/patch.js";
 import { validateRequestEvidenceEnvelope } from "../request-evidence-envelope/validate.js";
@@ -4622,6 +4623,60 @@ export const allTools = [
             ...args.proof,
             scope_limits: args.proof.scope_limits ?? [],
           },
+          expected_revision: args.expected_revision,
+          generated_at: args.generated_at,
+        });
+        return textContent(prettyCanonicalJson(result));
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        return textContent(prettyCanonicalJson({ ok: false, gaps: [], error: msg }));
+      }
+    },
+  },
+  {
+    name: "request_evidence_envelope_deployment_variance_patch",
+    config: {
+      description:
+        "Append or update one deployment_context_variances[] record on request-evidence-envelope.v1 (metadata-only locators).",
+      inputSchema: z.object({
+        request_token: z.string().min(1),
+        project_root: z.string().optional(),
+        expected_revision: z.number().int().nonnegative().optional(),
+        generated_at: z.string().optional(),
+        record: z.object({
+          record_id: z.string().min(1),
+          context_class: z.enum([
+            "fde_sustainment",
+            "reported_vs_observed",
+            "deployment_economics",
+            "handoff_context",
+          ]),
+          variance_status: z.enum(["aligned", "drift", "unresolved"]),
+          reported_claim_label: z.string().min(1),
+          observed_locator: z.object({
+            path: z.string().optional(),
+            uri: z.string().optional(),
+            content_hash: z.string().optional(),
+          }),
+          proof_boundary: z.string(),
+          notes: z.string().optional(),
+        }),
+      }),
+    },
+    handler: async (args: {
+      request_token: string;
+      project_root?: string;
+      expected_revision?: number;
+      generated_at?: string;
+      record: Parameters<typeof patchDeploymentVariance>[0]["record"];
+    }) => {
+      try {
+        const confirmed = getBasePath();
+        const projectRoot = args.project_root ?? path.resolve(confirmed, "..");
+        const result = await patchDeploymentVariance({
+          request_token: args.request_token,
+          project_root: projectRoot,
+          record: args.record,
           expected_revision: args.expected_revision,
           generated_at: args.generated_at,
         });

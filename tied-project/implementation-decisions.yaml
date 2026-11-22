@@ -2414,6 +2414,18 @@ IMPL-TIED_DAE_VERIFICATION_CHARTER:
   detail_file: "implementation-decisions/IMPL-TIED_DAE_VERIFICATION_CHARTER.yaml"
   name: "DAE verification charter implementation"
   status: "Active"
+IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3:
+  detail_file: "implementation-decisions/IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml"
+  name: "DeFragment deployment variance envelope implementation"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+    requirements:
+      - "REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+    tests:
+      - "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts"
+      - "tools/bootstrap/lib/defragment-deployment-variance-envelope-compose-doc.test.mjs"
 IMPL-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3:
   detail_file: "implementation-decisions/IMPL-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3.yaml"
   name: "DeFragment provenance labels doc maintenance"

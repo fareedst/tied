@@ -1,0 +1,41 @@
+REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3:
+  rationale:
+    benefits:
+      - "Advisory validate gaps pair with provenance labels"
+      - "MCP patch upsert for close-out and handoff"
+      - "Structured variance metadata without DeFW authority"
+    problems_solved:
+      - "Deployment comparison defer for envelope fields"
+      - "FDE sustainment literacy without inner handoff-receipt schema"
+      - "Reported vs observed variance ad hoc in handoffs"
+    why: "DeFragment deployment comparison Wave 3 behavior: optional deployment_context_variances[] for reported-vs-observed and FDE sustainment handoff locators on request-evidence-envelope.v1."
+  related_requirements:
+    depends_on:
+      - "REQ-REQUEST_EVIDENCE_ENVELOPE"
+      - "REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3"
+      - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+      - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+      - "REQ-TIED_SESSION_HANDOFF_SKILL"
+    related_to:
+      - "ARCH-TIED_INDEPENDENT_PROOF_ENVELOPE"
+  satisfaction_criteria:
+    - criterion: "Advisory warn for outreach label without locator"
+      id: "SC-DDV-VALIDATE"
+      metric: "request-evidence-envelope.test.ts"
+    - criterion: "Compose doc contract test"
+      id: "SC-DDV-GUIDE"
+      metric: "defragment-deployment-variance-envelope-compose-doc.test.mjs"
+    - criterion: "Consistency after YAML"
+      id: "SC-DDV-TRACE"
+      metric: "tied_validate_consistency"
+    - criterion: "Deployment comparison + provenance pair-read"
+      id: "SC-DDV-RECIPROCAL"
+      metric: "Link audit in contract test"
+    - criterion: "Patch MCP upserts by record_id"
+      id: "SC-DDV-PATCH"
+      metric: "deployment-variance-patch.test.ts"
+  traceability:
+    architecture:
+      - "ARCH-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+    implementation:
+      - "IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"

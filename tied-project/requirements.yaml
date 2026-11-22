@@ -2751,6 +2751,24 @@ REQ-TIED_DAE_VERIFICATION_CHARTER:
   name: "DAE verification charter (opt-in)"
   priority: "P2"
   status: "Implemented"
+REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3:
+  detail_file: "requirements/REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3.yaml"
+  name: "DeFragment deployment variance envelope Wave 3"
+  priority: "P2"
+  related_requirements:
+    depends_on:
+      - "REQ-REQUEST_EVIDENCE_ENVELOPE"
+      - "REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3"
+      - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+      - "REQ-TIED_SESSION_HANDOFF_SKILL"
+    related_to:
+      - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+    implementation:
+      - "IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
 REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3:
   detail_file: "requirements/REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3.yaml"
   name: "DeFragment provenance labels Wave 3"

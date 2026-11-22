@@ -1,0 +1,31 @@
+IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3:
+  approach: "RED patch tests; mirror independent_proofs patch contract."
+  code_locations:
+    files:
+      - description: "Advisory gap collector"
+        path: "mcp-server/src/request-evidence-envelope/deployment-variance.ts"
+      - description: "Compose guide"
+        path: "tied-bundle/docs/defragment-deployment-variance-envelope-compose.md"
+      - description: "Patch upsert"
+        path: "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts"
+    functions: []
+  cross_references:
+    architecture:
+      - "ARCH-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+    requirements:
+      - "REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+  decision: "Slices A–H per PLAN: types, advisory collector, patch MCP, validate integration, compose doc, checklist, reciprocals, contract test."
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3-pseudocode.md"
+  implementation_approach:
+    details:
+      - "request_evidence_envelope_deployment_variance_patch"
+    summary: "MCP envelope extension + bundle compose."
+  name: "Deployment variance envelope extension"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+    requirements:
+      - "REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
+    tests:
+      - "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts"
