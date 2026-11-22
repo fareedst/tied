@@ -46,6 +46,7 @@ function baseCfg(trackerPath: string): DryRunConfig {
     verifySession: false,
     nonCompactHtml: false,
     nonCompactHtmlStableIndent: 0,
+    instructionContractV1: false,
     checklistTrackerYaml: trackerPath,
     adherenceLedger: "",
     runID: "",

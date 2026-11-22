@@ -3081,6 +3081,28 @@ IMPL-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
       - "ARCH-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
     requirements:
       - "REQ-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
+IMPL-TIED_MARKDOWN_CHECKLIST_EMIT:
+  cross_references:
+    - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    - "REQ-GOAGENT-YAML-STEP-RENDER"
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  detail_file: "implementation-decisions/IMPL-TIED_MARKDOWN_CHECKLIST_EMIT.yaml"
+  name: "Checklist instruction-contract emission behind CLI flag"
+  status: "Implemented"
+IMPL-TIED_MARKDOWN_EMITTER_REGISTRY:
+  cross_references:
+    - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  detail_file: "implementation-decisions/IMPL-TIED_MARKDOWN_EMITTER_REGISTRY.yaml"
+  name: "Markdown emitter registry with pinned contract versions"
+  status: "Implemented"
+IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE:
+  cross_references:
+    - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  detail_file: "implementation-decisions/IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE.yaml"
+  name: "Deterministic instruction-contract Markdown validator"
+  status: "Implemented"
 IMPL-TIED_MCP_INDEX_READ_INTROSPECTION:
   description: "methodology-root-resolution.ts; yaml-loader delegate; tied_config_get_base_path enrichment; server_info health store branch."
   detail_file: "implementation-decisions/IMPL-TIED_MCP_INDEX_READ_INTROSPECTION.yaml"

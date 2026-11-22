@@ -1,0 +1,71 @@
+copy_hygiene: "add-feature vocab fix 2026-11-22 — PROC-VOCABULARY_INDEX validate_vocab gate"
+description: "Tracker — REQ-TIED_MARKDOWN_PROCESS_SEMANTICS program slice 1"
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: ""
+  completed: []
+  envelope_path: "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/request-evidence-envelope.v1.json"
+  operator_evidence:
+    command_seq: []
+    status: "not_run"
+  request: "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+metadata:
+  gate_policy: "advisory"
+  profile_depth: "minimal"
+profile:
+  depth_tier: "minimal"
+request_token: "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+steps:
+  - disposition: "not_applicable"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/sub-adversarial-inquiry-pass-na.md"
+    policy: "minimal-depth-no-inquiry"
+    rationale: "Doc/tooling validator slice; no integrated adversarial inquiry."
+    slug: "sub-adversarial-inquiry-pass"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/checklist-emit-mapping.md"
+      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/emitter-inventory.md"
+      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/PLAN.md"
+    slug: "change-definition"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/PLAN.md"
+    slug: "impact-discovery"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/test-strategy.md"
+    slug: "test-strategy"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/PLAN.md"
+    rationale: "D-CONTRACT-FMT locked YAML instruction-contract; costly table format deferred."
+    slug: "risk-assessment"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/requirements/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS.yaml"
+    slug: "author-requirement"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/architecture-decisions/ARCH-TIED_MARKDOWN_PROCESS_LAYERS.yaml"
+    slug: "author-architecture"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/implementation-decisions/IMPL-TIED_MARKDOWN_EMITTER_REGISTRY.yaml"
+      - "tied-project/implementation-decisions/IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE.yaml"
+      - "tied-project/implementation-decisions/IMPL-TIED_MARKDOWN_CHECKLIST_EMIT.yaml"
+    slug: "persist-implementation-records"
+  - disposition: "completed"
+    evidence_refs:
+      - "mcp-server/packages/markdown-process-semantics/src/validate.test.ts"
+      - "mcp-server/packages/agentstream/src/checklist-load-turns.instruction-contract.test.ts"
+    slug: "unit-test-red"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/traceable-commit-evidence.md"
+      - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/proposed-commit-message.txt"
+      - "tied-project/citdp/CITDP-REQ-TIED_MARKDOWN_PROCESS_SEMANTICS.yaml"
+    slug: "traceable-commit"

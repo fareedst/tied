@@ -1,0 +1,26 @@
+name: instruction-contract-sample
+version: "0.1.0"
+process_token: TEST-MIPS-CHECKLIST
+steps:
+  - slug: verify-base-path
+    title: Verify TIED base path
+    goals: Confirm MCP tied-yaml base path for this workspace.
+    preconditions:
+      - Cursor MCP tied-yaml server configured
+    tasks:
+      - Confirm tied_config_get_base_path matches this repo tied-project/.
+      - echo $TIED_BASE_PATH
+    outcomes: Printed path ends with tied-project/.
+  - slug: narrative-only
+    title: Narrative tasks only
+    goals: Show non-shell tasks stay bullets when flag is on.
+    tasks:
+      - Read agent-instruction-markdown authoring guide when minted.
+    outcomes: Operator understands slice 1 scope.
+sub_procedures:
+  - slug: sub-legacy-shell
+    title: Sub legacy shell task
+    goals: Sub-procedures remain legacy in slice 1.
+    tasks:
+      - echo sub-stub
+    outcomes: Sub output unchanged with instructionContractV1.

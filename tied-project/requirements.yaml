@@ -3458,6 +3458,41 @@ REQ-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
       id: "SC-LAYOUT-DOC-README-TEST"
       metric: "node test store-readme-structure.test.ts"
   status: "Implemented"
+REQ-TIED_MARKDOWN_PROCESS_SEMANTICS:
+  category: "Tooling"
+  description: "TIED emitter Markdown that instructs humans to run shell commands MUST be machine-checkable via instruction-contract.v1 blocks, emitter registry, and opt-in checklist emission without changing default agentstream output."
+  detail_file: "requirements/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS.yaml"
+  name: "Markdown process semantics for agent instruction emission"
+  priority: "P1"
+  related_requirements:
+    depends_on:
+      - "REQ-GOAGENT-NON-COMPACT-HTML-FORMAT"
+      - "REQ-GOAGENT-YAML-STEP-RENDER"
+    related_to:
+      - "REQ-CITDP_ORDERED_LIST_KEYS"
+    supersedes: []
+  satisfaction_criteria:
+    - criterion: "SC-EMIT-00 legacy byte-stable with flag off"
+      metric: "instruction-contract-sample-legacy.golden.txt"
+    - criterion: "SC-EMIT-01 opt-in checklist emit passes post-emit validator"
+      metric: "checklist-load-turns.instruction-contract.test.ts"
+    - criterion: "SC-EMIT-02 formatSubProcedure unchanged slice 1"
+      metric: "T-MIPS-CHK-04"
+    - criterion: "SC-REG-01 registry lists checklist-load-turns with contract_version instruction-contract.v1"
+      metric: "emitter-registry.contract.test.ts"
+    - criterion: "SC-VAL-01 validator fixtures reproducible"
+      metric: "packages/markdown-process-semantics/src/validate.test.ts"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    implementation:
+      - "IMPL-TIED_MARKDOWN_CHECKLIST_EMIT"
+      - "IMPL-TIED_MARKDOWN_EMITTER_REGISTRY"
+      - "IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE"
+    tests:
+      - "mcp-server/packages/agentstream/src/checklist-load-turns.instruction-contract.test.ts"
+      - "mcp-server/packages/markdown-process-semantics/src/validate.test.ts"
 REQ-TIED_MCP_INDEX_READ_INTROSPECTION:
   category: "Functional"
   description: "Expose merge vs project_only read model on tied_config_get_base_path; TIED_STORE_ROOT methodology fallback; store-mode server_info corpus health; close RDB GAP-005."

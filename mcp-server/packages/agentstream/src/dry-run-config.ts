@@ -48,6 +48,7 @@ export type DryRunConfig = {
   verifySession: boolean;
   nonCompactHtml: boolean;
   nonCompactHtmlStableIndent: number;
+  instructionContractV1: boolean;
   checklistTrackerYaml: string;
   adherenceLedger: string;
   runID: string;
@@ -135,6 +136,7 @@ export function parseDryRunConfig(cwd: string, args: string[]): DryRunConfig {
     verifySession: false,
     nonCompactHtml: false,
     nonCompactHtmlStableIndent: 0,
+    instructionContractV1: false,
     checklistTrackerYaml: "",
     adherenceLedger: "",
     runID: "",
@@ -324,6 +326,9 @@ export function parseDryRunConfig(cwd: string, args: string[]): DryRunConfig {
         break;
       case "--non-compact-html":
         c.nonCompactHtml = true;
+        break;
+      case "--instruction-contract-v1":
+        c.instructionContractV1 = true;
         break;
       case "--non-compact-html-indent": {
         const val = needVal(k, v, ok, flagPart, i);

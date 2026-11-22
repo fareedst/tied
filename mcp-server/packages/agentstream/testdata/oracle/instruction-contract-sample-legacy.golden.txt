@@ -1,0 +1,20 @@
+Execute this LEAD+TIED agent requirement implementation checklist step in the current workspace.
+Process token: TEST-MIPS-CHECKLIST
+Checklist: instruction-contract-sample (v0.1.0)
+
+## Step verify-base-path: Verify TIED base path
+
+### Goals
+Confirm MCP tied-yaml base path for this workspace.
+
+### Preconditions
+- Cursor MCP tied-yaml server configured
+
+### Tasks
+- Confirm tied_config_get_base_path matches this repo tied-project/.
+- echo $TIED_BASE_PATH
+
+### Expected outcomes
+Printed path ends with tied-project/.
+
+Complete this step now. Follow GOTO/CALL/RETURN semantics from the checklist when they apply.

@@ -1,0 +1,56 @@
+{
+  "name": "@tied/markdown-process-semantics",
+  "version": "1.0.0",
+  "description": "Instruction-contract validator and checklist emitter helpers [REQ-TIED_MARKDOWN_PROCESS_SEMANTICS]",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./validate.js": {
+      "types": "./dist/validate.d.ts",
+      "import": "./dist/validate.js"
+    },
+    "./validate": {
+      "types": "./dist/validate.d.ts",
+      "import": "./dist/validate.js"
+    },
+    "./emitter-registry.js": {
+      "types": "./dist/emitter-registry.d.ts",
+      "import": "./dist/emitter-registry.js"
+    },
+    "./emitter-registry": {
+      "types": "./dist/emitter-registry.d.ts",
+      "import": "./dist/emitter-registry.js"
+    },
+    "./instruction-contract-emit.js": {
+      "types": "./dist/instruction-contract-emit.d.ts",
+      "import": "./dist/instruction-contract-emit.js"
+    },
+    "./instruction-contract-emit": {
+      "types": "./dist/instruction-contract-emit.d.ts",
+      "import": "./dist/instruction-contract-emit.js"
+    },
+    "./shell-task-heuristic.js": {
+      "types": "./dist/shell-task-heuristic.d.ts",
+      "import": "./dist/shell-task-heuristic.js"
+    },
+    "./shell-task-heuristic": {
+      "types": "./dist/shell-task-heuristic.d.ts",
+      "import": "./dist/shell-task-heuristic.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && npx tsx --test src/**/*.test.ts"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  }
+}

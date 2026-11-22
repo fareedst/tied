@@ -1339,6 +1339,12 @@ ARCH-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
   name: "Legacy layout doc decommission architecture"
   status: "Active"
   type: "ARCH"
+ARCH-TIED_MARKDOWN_PROCESS_LAYERS:
+  cross_references:
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  description: "Markdown process layers and validator seam"
+  detail_file: "architecture-decisions/ARCH-TIED_MARKDOWN_PROCESS_LAYERS.yaml"
+  type: "ARCH"
 ARCH-TIED_MCP_INDEX_READ_INTROSPECTION:
   cross_references:
     - "IMPL-TIED_MCP_INDEX_READ_INTROSPECTION"
@@ -3472,6 +3478,28 @@ IMPL-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
     registered: "2026-10-19"
   name: "Legacy layout doc decommission implementation"
   status: "Active"
+  type: "IMPL"
+IMPL-TIED_MARKDOWN_CHECKLIST_EMIT:
+  cross_references:
+    - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    - "REQ-GOAGENT-YAML-STEP-RENDER"
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  description: "Checklist instruction-contract emission"
+  detail_file: "implementation-decisions/IMPL-TIED_MARKDOWN_CHECKLIST_EMIT.yaml"
+  type: "IMPL"
+IMPL-TIED_MARKDOWN_EMITTER_REGISTRY:
+  cross_references:
+    - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  description: "Markdown emitter registry"
+  detail_file: "implementation-decisions/IMPL-TIED_MARKDOWN_EMITTER_REGISTRY.yaml"
+  type: "IMPL"
+IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE:
+  cross_references:
+    - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  description: "Instruction-contract Markdown validator"
+  detail_file: "implementation-decisions/IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE.yaml"
   type: "IMPL"
 IMPL-TIED_MCP_INDEX_READ_INTROSPECTION:
   cross_references:
@@ -5786,6 +5814,15 @@ REQ-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
     registered: "2026-10-19"
   name: "Legacy layout documentation decommission"
   status: "Active"
+  type: "REQ"
+REQ-TIED_MARKDOWN_PROCESS_SEMANTICS:
+  cross_references:
+    - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    - "IMPL-TIED_MARKDOWN_CHECKLIST_EMIT"
+    - "IMPL-TIED_MARKDOWN_EMITTER_REGISTRY"
+    - "IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE"
+  description: "Markdown process semantics for agent instruction emission"
+  detail_file: "requirements/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS.yaml"
   type: "REQ"
 REQ-TIED_MCP_INDEX_READ_INTROSPECTION:
   cross_references:

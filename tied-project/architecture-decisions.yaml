@@ -2490,6 +2490,15 @@ ARCH-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
       - "IMPL-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
     requirements:
       - "REQ-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
+ARCH-TIED_MARKDOWN_PROCESS_LAYERS:
+  cross_references:
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  detail_file: "architecture-decisions/ARCH-TIED_MARKDOWN_PROCESS_LAYERS.yaml"
+  name: "Markdown process layers and validator seam"
+  related_requirements:
+    - "REQ-GOAGENT-YAML-STEP-RENDER"
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  status: "Accepted"
 ARCH-TIED_MCP_INDEX_READ_INTROSPECTION:
   description: "Dedicated resolver metadata module; config tools expose read model; health distinguishes store vs client corpus layout."
   detail_file: "architecture-decisions/ARCH-TIED_MCP_INDEX_READ_INTROSPECTION.yaml"

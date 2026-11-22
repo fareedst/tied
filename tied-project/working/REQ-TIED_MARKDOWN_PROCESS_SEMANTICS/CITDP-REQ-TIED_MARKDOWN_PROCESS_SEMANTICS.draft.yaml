@@ -1,0 +1,54 @@
+CITDP-REQ-TIED_MARKDOWN_PROCESS_SEMANTICS:
+  change_definition:
+    current_behavior: "TIED emitters (especially agentstream checklist turns) render imperative task bullets and ad hoc bash fences; no shared validator or content-role discipline."
+    desired_behavior: "instruction-contract.v1 YAML blocks for human-shell tasks; post-emit fail-closed validation; emitter registry; opt-in via --instruction-contract-v1; formatMainStep-only slice 1; program REQ for roadmap Milestones A-D."
+    success_criteria:
+      - "SC-CONSIST-01"
+      - "SC-DOC-01"
+      - "SC-EMIT-00"
+      - "SC-EMIT-01"
+      - "SC-EMIT-02"
+      - "SC-REG-01"
+      - "SC-VAL-01"
+  evidence:
+    command_seq:
+      - "node --test mcp-server/src/markdown-process-semantics/validate.test.ts"
+      - "node --test mcp-server/packages/agentstream/src/checklist-load-turns.instruction-contract.test.ts"
+      - "node --test mcp-server/packages/agentstream/src/dry-run-config.test.ts"
+    proof_boundaries:
+      - "no markdown runner or corpus-wide enforcement slice 1"
+      - "validator and opt-in checklist emit only"
+  record_identity:
+    change_request_id: "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-22"
+    title: "Markdown process semantics for agent instruction emission"
+  related_requirements:
+    - "REQ-CITDP_ORDERED_LIST_KEYS"
+    - "REQ-GOAGENT-NON-COMPACT-HTML-FORMAT"
+    - "REQ-GOAGENT-YAML-STEP-RENDER"
+  risk_analysis:
+    adversarial_inquiry:
+      counterexamples:
+        - "instruction-contract blocks balloon checklist turn token budget"
+        - "Opt-in flag forgotten in CI so contracts never ship"
+        - "Validator passes decorated prose agents still execute as commands"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "role: draft blocks must not include command key"
+        - "T-MIPS-CHK-00 legacy golden unchanged with flag off"
+        - "T-MIPS-VAL-02 rejects naked bash fences in emitter mode"
+      evidence_references:
+        - "docs/design/markdown-build-system-integration-roadmap.md"
+        - "mcp-server/packages/agentstream/src/checklist-load-turns.ts"
+        - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/checklist-emit-mapping.md"
+        - "tied-project/working/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS/evidence/emitter-inventory.md"
+      falsification_questions:
+        - "Can two tasks share an id across steps without validator fatal?"
+        - "Does any default agentstream path emit instruction-contract without explicit flag?"
+      gate_policy: "advisory"
+  test_strategy:
+    modules_or_boundaries: "markdown-process-semantics validate; agentstream checklist emit; dry-run CLI config"
+    summary: "RED validator fixtures → GREEN validate module → RED checklist emit → GREEN opt-in branch → mint TIED stack"

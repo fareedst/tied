@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@tied/checklist-resume": "*",
+    "@tied/markdown-process-semantics": "*",
     "js-yaml": "^4.1.0"
   },
   "devDependencies": {

@@ -1,0 +1,16 @@
+IMPL-TIED_MARKDOWN_EMITTER_REGISTRY:
+  code_locations:
+    files:
+      - description: "EMITTER_REGISTRY and getEmitterById"
+        path: "mcp-server/packages/markdown-process-semantics/src/emitter-registry.ts"
+    functions: []
+  cross_references:
+    - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_MARKDOWN_EMITTER_REGISTRY-pseudocode.md"
+  implementation_approach:
+    details:
+      - "Contract test T-MIPS-REG-01 gates checklist-load-turns entry."
+    summary: "Static EMITTER_REGISTRY array in @tied/markdown-process-semantics listing slice-0 inventory emitters."
+  name: "Markdown emitter registry with pinned contract versions"
+  status: "Implemented"

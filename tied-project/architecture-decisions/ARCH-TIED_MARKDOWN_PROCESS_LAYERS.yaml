@@ -1,0 +1,16 @@
+ARCH-TIED_MARKDOWN_PROCESS_LAYERS:
+  essence_pseudocode_path: "implementation-decisions/ARCH-TIED_MARKDOWN_PROCESS_LAYERS-pseudocode.md"
+  name: "Markdown process layers and validator seam"
+  rationale:
+    decision: "Package @tied/markdown-process-semantics hosts validator and registry; agentstream checklist-load-turns is primary slice-1 emitter."
+    why: "Separate emitter catalog, schema versioning, validation, and consumer boundary for agent instruction Markdown across roadmap milestones A-D."
+  related_requirements:
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  status: "Accepted"
+  traceability:
+    implementation:
+      - "IMPL-TIED_MARKDOWN_CHECKLIST_EMIT"
+      - "IMPL-TIED_MARKDOWN_EMITTER_REGISTRY"
+      - "IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE"
+    requirements:
+      - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"

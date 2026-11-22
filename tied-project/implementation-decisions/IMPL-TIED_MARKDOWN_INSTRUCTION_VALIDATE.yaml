@@ -1,0 +1,16 @@
+IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE:
+  code_locations:
+    files:
+      - description: "validateInstructionMarkdown"
+        path: "mcp-server/packages/markdown-process-semantics/src/validate.ts"
+    functions: []
+  cross_references:
+    - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE-pseudocode.md"
+  implementation_approach:
+    details:
+      - "Negative fixtures under packages/markdown-process-semantics/src/fixtures/"
+    summary: "validateInstructionMarkdown parse-only; emitter vs corpus mode for naked bash severity."
+  name: "Deterministic instruction-contract Markdown validator"
+  status: "Implemented"

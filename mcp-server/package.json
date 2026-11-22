@@ -15,7 +15,7 @@
     "tied": "packages/cli/dist/index.js"
   },
   "scripts": {
-    "build": "npm run build --workspace=@tied/checklist-resume && npm run build --workspaces --if-present && tsc",
+    "build": "npm run build --workspace=@tied/markdown-process-semantics && npm run build --workspace=@tied/checklist-resume && npm run build --workspaces --if-present && tsc",
     "start": "node dist/index.js",
     "test": "npm run build && node scripts/run-mcp-tests.mjs",
     "traceability-gap": "node dist/cli/traceability-gap.js",

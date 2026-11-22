@@ -6,6 +6,10 @@ import fs from "node:fs";
 
 import yaml from "js-yaml";
 
+import { emitContractBlockForTask } from "@tied/markdown-process-semantics/instruction-contract-emit.js";
+import { isShellLikeTask } from "@tied/markdown-process-semantics/shell-task-heuristic.js";
+import { validateInstructionMarkdown } from "@tied/markdown-process-semantics/validate.js";
+
 import {
   expandThenStub,
   hasResidualChecklistPlaceholder,
@@ -69,7 +73,23 @@ export type ChecklistLoadOptions = {
   stepToId?: string;
   vars?: Record<string, string>;
   checklistVarStrict?: boolean;
+  /** [IMPL-TIED_MARKDOWN_CHECKLIST_EMIT] opt-in instruction-contract.v1 emission */
+  instructionContractV1?: boolean;
 };
+
+/** [IMPL-TIED_MARKDOWN_CHECKLIST_EMIT] Fail closed when emitter validation sees fatal diagnostics. */
+export function assertInstructionMarkdownEmitterValid(
+  text: string,
+  path: string,
+  stepStub: string,
+): void {
+  const result = validateInstructionMarkdown(text, { mode: "emitter" });
+  if (!result.ok) {
+    throw new Error(
+      `checklist ${path}: instruction-contract validation failed for step ${JSON.stringify(stepStub)}: ${JSON.stringify(result.diagnostics)}`,
+    );
+  }
+}
 
 function parseYamlBool(v: YamlBool | string | undefined): boolean {
   if (v === undefined) {
@@ -344,6 +364,7 @@ function formatMainStep(
   vars: Record<string, string>,
   stubMap: Record<string, string>,
   stubKeys: string[],
+  instructionContractV1: boolean,
 ): string {
   let lines: string[] = [
     "Execute this LEAD+TIED agent requirement implementation checklist step in the current workspace.",
@@ -351,6 +372,9 @@ function formatMainStep(
   ];
   if ((doc.name ?? "") !== "" || (doc.version ?? "") !== "") {
     lines.push(`Checklist: ${doc.name ?? ""} (v${doc.version ?? ""})`);
+  }
+  if (instructionContractV1) {
+    lines.push("Content role: authority");
   }
   let title = (step.title ?? "").trim();
   if (title !== "") {
@@ -371,8 +395,18 @@ function formatMainStep(
     }
   }
   lines.push("", "### Tasks");
-  for (const t of step.tasks ?? []) {
-    lines.push(`- ${expandThenStub(t, vars, stubMap, stubKeys)}`);
+  const stepSlug = stepPrimaryLabel(step);
+  const rawTasks = step.tasks ?? [];
+  const expandedTasks = rawTasks.map((t) => expandThenStub(t, vars, stubMap, stubKeys));
+  for (let ti = 0; ti < expandedTasks.length; ti++) {
+    const t = expandedTasks[ti]!;
+    if (instructionContractV1 && isShellLikeTask(t)) {
+      lines.push(
+        emitContractBlockForTask(stepSlug, expandedTasks, t, step.outcomes),
+      );
+    } else {
+      lines.push(`- ${t}`);
+    }
   }
   lines.push("", "### Expected outcomes");
   if (step.outcomes) {
@@ -523,9 +557,22 @@ export function loadChecklistTurns(
     chainFromPrevious: boolean;
   }> = [];
 
+  const instructionContractV1 = opts.instructionContractV1 ?? false;
+
   for (const step of mainSteps) {
-    const text = formatMainStep(doc, step, token, vars, stubMap, stubKeys);
+    const text = formatMainStep(
+      doc,
+      step,
+      token,
+      vars,
+      stubMap,
+      stubKeys,
+      instructionContractV1,
+    );
     validateStrictResidual(path, strict, text, stepPrimaryLabel(step));
+    if (instructionContractV1) {
+      assertInstructionMarkdownEmitterValid(text, path, stepPrimaryLabel(step));
+    }
     rendered.push({
       text,
       stub: stepPrimaryLabel(step),

@@ -46,6 +46,7 @@ function minimalCfg(overrides: Partial<DryRunConfig>): DryRunConfig {
     verifySession: false,
     nonCompactHtml: false,
     nonCompactHtmlStableIndent: 0,
+    instructionContractV1: false,
     checklistTrackerYaml: "/tracker.yaml",
     adherenceLedger: "",
     runID: "",

@@ -15,6 +15,7 @@ export function checklistLoadOptionsFromConfig(
     stepToId: c.leadChecklistStepToId,
     vars: c.checklistVars,
     checklistVarStrict: c.checklistVarStrict,
+    instructionContractV1: c.instructionContractV1,
   };
 }
 

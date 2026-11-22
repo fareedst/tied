@@ -42,6 +42,7 @@
 | 2b | [`feedback-to-tied.md`](feedback-to-tied.md) | Upstream feedback artifact (`feedback.yaml`) and MCP export |
 | 3 | [`leap-proposal-queue.md`](leap-proposal-queue.md) | Non-canonical LEAP proposals, audit, diff/session import |
 | 4 | [`agentstream.md`](agentstream.md) | **`@tied/agentstream`** (TypeScript default, Phase **4d**): pipeline, checklist, executor, MCP preflight; legacy Go tree removed |
+| 4c | [`agent-instruction-markdown.md`](agent-instruction-markdown.md) | instruction-contract.v1, emitter/corpus validator modes, opt-in checklist emit, shell-like tasks, `[REQ-TIED_MARKDOWN_PROCESS_SEMANTICS]` |
 | 4b | [`agent-stream-ruby.md`](agent-stream-ruby.md) | Historical Ruby ATDD (removed Phase **4b**); `IMPL-ATDD-*` and naming-bridge terms only |
 | 5 | [`pseudocode-and-citdp.md`](pseudocode-and-citdp.md) | Domain vocab vs IMPL grammar; three-way alignment; CITDP record naming |
 | 5b | [`quality-assurance.md`](quality-assurance.md) | Quality attributes, assurance profiles, evidence matrices, evidence provenance, proof boundaries, residual-risk decisions, the evidence chain profile, and the evidence chain statistics report |

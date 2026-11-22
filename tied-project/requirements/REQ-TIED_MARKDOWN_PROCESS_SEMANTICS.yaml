@@ -1,0 +1,31 @@
+REQ-TIED_MARKDOWN_PROCESS_SEMANTICS:
+  name: "Markdown process semantics for agent instruction emission"
+  rationale:
+    benefits:
+      - "Opt-in emission preserves legacy output"
+      - "Registry indexes emitters for program slices 1-6"
+    problems_solved:
+      - "Agents treat prose as executable without role boundaries"
+      - "No shared validator for human-shell instructions in emitted Markdown"
+    why: "Agentstream checklist turns mix imperative bullets and ad hoc bash; sponsors need stable task IDs and fail-closed validation before dry-run/live load."
+  related_requirements:
+    depends_on:
+      - "REQ-GOAGENT-YAML-STEP-RENDER"
+    related_to:
+      - "REQ-GOAGENT-NON-COMPACT-HTML-FORMAT"
+  satisfaction_criteria:
+    - "SC-CONSIST-01"
+    - "SC-DOC-01"
+    - "SC-EMIT-00"
+    - "SC-EMIT-01"
+    - "SC-EMIT-02"
+    - "SC-REG-01"
+    - "SC-VAL-01"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    implementation:
+      - "IMPL-TIED_MARKDOWN_CHECKLIST_EMIT"
+      - "IMPL-TIED_MARKDOWN_EMITTER_REGISTRY"
+      - "IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE"

@@ -29,6 +29,7 @@ export type PipelineInput = {
   leadChecklistStepToId: string;
   checklistVars: Record<string, string>;
   checklistVarStrict: boolean;
+  instructionContractV1?: boolean;
   verifySession: boolean;
   leadChecklistBeforeFeatureSpec: boolean;
 };
@@ -90,6 +91,7 @@ export function buildPipeline(in_: PipelineInput): Turn[] {
       stepToId: in_.leadChecklistStepToId,
       vars: in_.checklistVars,
       checklistVarStrict: in_.checklistVarStrict,
+      instructionContractV1: in_.instructionContractV1,
     });
   }
 
@@ -132,6 +134,7 @@ export function buildPipelineFromDryRunConfig(
     leadChecklistStepToId: cfg.leadChecklistStepToId,
     checklistVars: cfg.checklistVars,
     checklistVarStrict: cfg.checklistVarStrict,
+    instructionContractV1: cfg.instructionContractV1,
     verifySession: cfg.verifySession,
     leadChecklistBeforeFeatureSpec: cfg.leadChecklistBeforeFeatureSpec,
   });

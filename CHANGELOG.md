@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Markdown process semantics slice 1 ([REQ-TIED_MARKDOWN_PROCESS_SEMANTICS])** — `@tied/markdown-process-semantics` validator/registry; opt-in `--instruction-contract-v1` on agentstream `formatMainStep`; TIED REQ/ARCH/IMPL mint; [agent-instruction-markdown](tied-project/vocab/agent-instruction-markdown.md) glossary; design roadmap [markdown-build-system-integration-roadmap.md](docs/design/markdown-build-system-integration-roadmap.md). Close-out gate **allowed** (minimal, advisory).
+
 - **WebMCP × TIED (DOC outreach)** — Wave 1 stub + Wave 2 agent-management analysis for [WebMCP](https://webmcp.dev/); working folder `DOC-WEBMCP-COMPARISON`. No REQ mint. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-WEBMCP-COMPARISON/PLAN-refine-pass1.md).
 
 - **JUXT Allium × TIED (DOC outreach)** — Wave 1 stub + Wave 2 analysis for [allium-lang.org](https://allium-lang.org/); working folder `DOC-JUXT-ALLIUM-COMPARISON`. No REQ mint. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-JUXT-ALLIUM-COMPARISON/PLAN-refine-pass1.md).

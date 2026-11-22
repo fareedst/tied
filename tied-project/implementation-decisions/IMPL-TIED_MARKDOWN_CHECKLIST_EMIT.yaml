@@ -1,0 +1,20 @@
+IMPL-TIED_MARKDOWN_CHECKLIST_EMIT:
+  code_locations:
+    files:
+      - description: "--instruction-contract-v1 flag"
+        path: "mcp-server/packages/agentstream/src/dry-run-config.ts"
+      - description: "formatMainStep, loadChecklistTurns, assertInstructionMarkdownEmitterValid"
+        path: "mcp-server/packages/agentstream/src/checklist-load-turns.ts"
+    functions: []
+  cross_references:
+    - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"
+    - "REQ-GOAGENT-YAML-STEP-RENDER"
+    - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_MARKDOWN_CHECKLIST_EMIT-pseudocode.md"
+  implementation_approach:
+    details:
+      - "D-SUBPROC-SCOPE: formatSubProcedure unchanged slice 1"
+      - "Fixture: packages/agentstream/fixtures/instruction-contract-sample-checklist.yaml"
+    summary: "formatMainStep opt-in branch; --instruction-contract-v1 on dry-run config; post-emit fail closed."
+  name: "Checklist instruction-contract emission behind CLI flag"
+  status: "Implemented"

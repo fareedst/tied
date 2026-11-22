@@ -1,0 +1,8 @@
+feat(mips): instruction-contract v1 opt-in checklist emit
+
+Deliver REQ-TIED_MARKDOWN_PROCESS_SEMANTICS slice 1: validator package,
+emitter registry, --instruction-contract-v1 on agentstream, TIED stack
+mint, and agent-instruction-markdown glossary (validate_vocab).
+
+Tokens: REQ/ARCH/IMPL-TIED_MARKDOWN_PROCESS_*; SC-VOCAB-01 gate pass.
+Excluded unrelated workspace drift (DOC comparisons, other REQs).
