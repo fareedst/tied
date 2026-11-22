@@ -38,4 +38,4 @@ None required. Optional: parent brief §7 REQ example link when sponsor scopes o
 | --- | --- | --- |
 | 2026-11-21 | non-tied-refine | Materialized slug; tree/lane tables; Mermaid locks |
 | 2026-11-21 | non-tied-build | Authored REQ leaf brief; test-strategy grep checks pass |
-| 2026-11-21 | non-tied-close | `a41e7a60` — scoped commit; traceable-commit-evidence.md |
+| 2026-11-21 | non-tied-close | `228bfeda` — scoped commit; traceable-commit-evidence.md |
