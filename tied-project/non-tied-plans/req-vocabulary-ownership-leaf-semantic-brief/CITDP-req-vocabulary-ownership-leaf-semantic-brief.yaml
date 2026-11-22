@@ -1,0 +1,9 @@
+change_class: "doc_only"
+depth_tier: "minimal"
+gate_policy: "advisory"
+notes: "Second SingleLeaf_TraceTree_VerificationLanes brief for Implemented REQ-TIED_VOCABULARY_OWNERSHIP; in-repo Mermaid only; no external diagram skill. tied_checklist_gate_validate not invoked for doc-complete.\n"
+profile_depth: "not_measured"
+request_token: "REQ-TIED_VOCABULARY_OWNERSHIP"
+source_url: "file:///Users/fareed/.cursor/plans/vocab_ownership_diagram_brief_d75a6cfe.plan.md"
+tied_tokens_new: []
+wave: "operator-brief-req-leaf"
