@@ -590,6 +590,13 @@ ARCH-MCP_HTTPS_REMOTE_TRANSPORT:
   source_index: "architecture-decisions.yaml"
   status: "Accepted"
   type: "ARCH"
+ARCH-MCP_PROTOCOL_2026_07_28:
+  category: "Architecture"
+  cross_references:
+    - "IMPL-MCP_PROTOCOL_2026_07_28"
+    - "REQ-MCP_PROTOCOL_2026_07_28"
+  description: "Protocol negotiation seam between wire revision and HTTP transport factory"
+  detail_file: "architecture-decisions/ARCH-MCP_PROTOCOL_2026_07_28.yaml"
 ARCH-MCP_SERVER_INFO:
   cross_references:
     - "IMPL-MCP_SERVER_INFO"
@@ -1100,6 +1107,14 @@ ARCH-TIED_EXTERNAL_SERVICE_COMPARISON:
   name: "External service comparison architecture"
   source_index: "architecture-decisions.yaml"
   status: "Active"
+  type: "ARCH"
+ARCH-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3:
+  cross_references:
+    - "IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+    - "REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+  detail_file: "architecture-decisions/ARCH-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3.yaml"
+  name: "Farley executable spec Wave 3 topology"
+  status: "Implemented"
   type: "ARCH"
 ARCH-TIED_FEEDBACK_PROMOTION_BOUNDARY:
   cross_references:
@@ -2471,6 +2486,13 @@ IMPL-MCP_LEAP_PROPOSAL_QUEUE:
   source_index: "implementation-decisions.yaml"
   status: "Active"
   type: "IMPL"
+IMPL-MCP_PROTOCOL_2026_07_28:
+  category: "Implementation"
+  cross_references:
+    - "ARCH-MCP_PROTOCOL_2026_07_28"
+    - "REQ-MCP_PROTOCOL_2026_07_28"
+  description: "NEGOTIATE_PROTOCOL_VERSION, SELECT_HTTP_TRANSPORT_MODE, preview-gated supported versions"
+  detail_file: "implementation-decisions/IMPL-MCP_PROTOCOL_2026_07_28.yaml"
 IMPL-MCP_SERVER_INFO:
   cross_references:
     - "ARCH-MCP_SERVER_INFO"
@@ -3227,6 +3249,14 @@ IMPL-TIED_EXTERNAL_SERVICE_COMPARISON:
   name: "External service comparison implementation"
   source_index: "implementation-decisions.yaml"
   status: "Active"
+  type: "IMPL"
+IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3:
+  cross_references:
+    - "ARCH-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+    - "REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+  detail_file: "implementation-decisions/IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3.yaml"
+  name: "Farley executable spec Wave 3 compose"
+  status: "Implemented"
   type: "IMPL"
 IMPL-TIED_FEEDBACK_PROMOTION:
   cross_references:
@@ -5036,6 +5066,13 @@ REQ-MCP_HTTPS_REMOTE_ACCESS:
   source_index: "requirements.yaml"
   status: "Active"
   type: "REQ"
+REQ-MCP_PROTOCOL_2026_07_28:
+  category: "Functional"
+  cross_references:
+    - "ARCH-MCP_PROTOCOL_2026_07_28"
+    - "IMPL-MCP_PROTOCOL_2026_07_28"
+  description: "Backward-compatible MCP wire revision 2026-07-28 for stdio and Streamable HTTP"
+  detail_file: "requirements/REQ-MCP_PROTOCOL_2026_07_28.yaml"
 REQ-MCP_SERVER_INFO:
   category: "Functional"
   cross_references:
@@ -5581,6 +5618,15 @@ REQ-TIED_EXTERNAL_SERVICE_COMPARISON:
     registered: "2026-10-23"
   name: "External service comparison skill"
   source_index: "requirements.yaml"
+  status: "Implemented"
+  type: "REQ"
+REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3:
+  cross_references:
+    - "ARCH-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+    - "IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+  description: "Compose literacy for executable behavioral contracts vs TIED gates"
+  detail_file: "requirements/REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3.yaml"
+  name: "Farley executable spec Wave 3"
   status: "Implemented"
   type: "REQ"
 REQ-TIED_FEEDBACK_REPORT_SKILL:
@@ -6336,6 +6382,12 @@ REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION:
   description: "Hydrate minimal WF product citdp.v1 for path-based tied_gate_check"
   detail_file: "requirements/REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION.yaml"
   type: "REQ"
+REQ-WF_TRIAL_PROOF_MANIFEST_LITE:
+  description: "L3 proof-facet-manifest.v1 and MCP validation"
+  detail_file: "requirements/REQ-WF_TRIAL_PROOF_MANIFEST_LITE.yaml"
+  name: "WF trial proof manifest lite"
+  status: "Implemented"
+  type: "REQ"
 REQ-WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE:
   cross_references:
     - "ARCH-WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE"
@@ -6353,6 +6405,12 @@ REQ-WF_TRIAL_RANGE_CANONICAL_INPUT:
 REQ-WF_TRIAL_RANGE_HMEP_AUTO_INGEST:
   detail_file: "requirements/REQ-WF_TRIAL_RANGE_HMEP_AUTO_INGEST.yaml"
   kind: "requirement"
+REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE:
+  description: "Default-on orchestrator gate for proof-facet-manifest.v1"
+  detail_file: "requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+  name: "WF trial range proof manifest mandate"
+  status: "Implemented"
+  type: "REQ"
 REQ-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST:
   detail_file: "requirements/REQ-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST.yaml"
   kind: "requirement"

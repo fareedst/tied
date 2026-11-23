@@ -23,7 +23,8 @@ POST: HTTP server listening on host:port/mcp
 ASSERT bind policy for non-loopback
 CREATE express app via createMcpExpressApp
 IF bearerToken THEN middleware 401 on /mcp
-CONNECT StreamableHTTPServerTransport stateful session
+IF negotiated HTTP revision is 2026-07-28 THEN CONNECT stateless transport (sessionIdGenerator undefined)
+ELSE CONNECT StreamableHTTPServerTransport stateful session
 ROUTE GET POST DELETE /mcp -> transport.handleRequest
 LISTEN httpServer
 ```

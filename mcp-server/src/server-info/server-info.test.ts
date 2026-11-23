@@ -1,5 +1,6 @@
 /**
  * [REQ-MCP_SERVER_INFO] [IMPL-MCP_SERVER_INFO]
+ * [REQ-MCP_PROTOCOL_2026_07_28] [IMPL-MCP_PROTOCOL_2026_07_28]
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -18,7 +19,11 @@ import {
   resetServerInfoRuntimeContextForTests,
   setServerInfoRuntimeContext,
 } from "./runtime-context.js";
-import { RESPONSE_SCHEMA_VERSION } from "./constants.js";
+import {
+  MCP_PROTOCOL_2026_07_28,
+  RESPONSE_SCHEMA_VERSION,
+  resolveEffectiveSupportedMcpProtocolVersions,
+} from "./constants.js";
 
 const mcpServerRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const repoRoot = path.resolve(mcpServerRoot, "..");
@@ -93,6 +98,28 @@ describe("server_info builder [REQ-MCP_SERVER_INFO]", () => {
     } finally {
       mat.cleanup();
     }
+  });
+
+  it("SC-MCP-SERVER-INFO lists 2026-07-28 when preview enabled", async () => {
+    process.env.TIED_MCP_PROTOCOL_2026_PREVIEW = "1";
+    setServerInfoRuntimeContext({
+      implementation: { name: "tied-yaml", version: "1.0.0" },
+      toolProfile: "core",
+      activeToolCount: 3,
+      resourcesRegistered: false,
+      processEnv: process.env,
+    });
+    const snapshot = await buildServerInfoSnapshot(getServerInfoRuntimeContext());
+    assert.ok(
+      snapshot.compatibility.supported_mcp_protocol_versions.includes(
+        MCP_PROTOCOL_2026_07_28,
+      ),
+    );
+    const effective = resolveEffectiveSupportedMcpProtocolVersions(process.env);
+    assert.equal(
+      snapshot.compatibility.mcp_protocol_version,
+      effective[effective.length - 1],
+    );
   });
 
   it("schema rejects unknown root property", () => {

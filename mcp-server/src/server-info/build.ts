@@ -12,7 +12,7 @@ import {
   API_SCHEMA_VERSION,
   PROCESS_STARTED_AT,
   RESPONSE_SCHEMA_VERSION,
-  SUPPORTED_MCP_PROTOCOL_VERSIONS,
+  resolveEffectiveSupportedMcpProtocolVersions,
   SUPPORTED_OPERATIONS,
   TOOL_CONTRACT_VERSION,
 } from "./constants.js";
@@ -21,9 +21,12 @@ import { mapConfigurationSummary } from "./configuration.js";
 import { assembleHealthChecks, deriveHealthState } from "./health.js";
 import type { FeatureState, ServerInfoBuildOptions, ServerInfoSnapshot } from "./types.js";
 
-function pickMcpProtocolVersion(negotiated?: string | null): string {
-  const supported = [...SUPPORTED_MCP_PROTOCOL_VERSIONS];
-  if (negotiated && supported.includes(negotiated as (typeof supported)[number])) {
+function pickMcpProtocolVersion(
+  negotiated: string | null | undefined,
+  processEnv: NodeJS.ProcessEnv,
+): string {
+  const supported = resolveEffectiveSupportedMcpProtocolVersions(processEnv);
+  if (negotiated && supported.includes(negotiated)) {
     return negotiated;
   }
   return supported[supported.length - 1]!;
@@ -135,8 +138,13 @@ export async function buildServerInfoSnapshot(
       build_time: buildMeta.build_time,
     },
     compatibility: {
-      mcp_protocol_version: pickMcpProtocolVersion(options.negotiatedProtocolVersion),
-      supported_mcp_protocol_versions: [...SUPPORTED_MCP_PROTOCOL_VERSIONS],
+      mcp_protocol_version: pickMcpProtocolVersion(
+        options.negotiatedProtocolVersion,
+        processEnv,
+      ),
+      supported_mcp_protocol_versions: [
+        ...resolveEffectiveSupportedMcpProtocolVersions(processEnv),
+      ],
       tool_contract_version: TOOL_CONTRACT_VERSION,
       api_schema_version: API_SCHEMA_VERSION,
       intent_schema_version: null,

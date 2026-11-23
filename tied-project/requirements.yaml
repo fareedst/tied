@@ -1599,6 +1599,12 @@ REQ-MCP_HTTPS_REMOTE_ACCESS:
   name: "MCP HTTPS remote access"
   priority: "P2"
   status: "Implemented"
+REQ-MCP_PROTOCOL_2026_07_28:
+  category: "Functional"
+  detail_file: "requirements/REQ-MCP_PROTOCOL_2026_07_28.yaml"
+  name: "MCP protocol revision 2026-07-28 backward compatibility"
+  priority: "P2"
+  status: "Planned"
 REQ-MCP_SERVER_INFO:
   category: "Functional"
   cross_references:
@@ -2898,6 +2904,29 @@ REQ-TIED_FACTORY_ONBOARDING_WORKING_PATH:
   name: "Factory onboarding working path"
   priority: "P2"
   status: "Implemented"
+REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3:
+  category: "Methodology"
+  description: "Farley executable spec compose guide, operator checklist, MCM row 21; acceptance/BDD product plane vs TIED gates."
+  detail_file: "requirements/REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3.yaml"
+  metadata:
+    created:
+      author: "leap-diff"
+      date: "2026-11-23"
+      reason: "Index orphan Farley Wave 3 REQ after build-plan"
+  name: "Farley executable spec Wave 3 (compose literacy)"
+  priority: "P2"
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+      - "REQ-TIED_METHODOLOGY_COMPOSITION_MATRIX"
+      - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+    related_to: []
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+    implementation:
+      - "IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
 REQ-TIED_FEEDBACK_REPORT_SKILL:
   category: "Tooling"
   cross_references:
@@ -5140,14 +5169,32 @@ REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION:
   description: "Hydrate minimal WF product citdp.v1 into checklist-shaped gate input at runGateCheckComposition for path-based tied_gate_check"
   detail_file: "requirements/REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION.yaml"
   status: "proposed"
+REQ-WF_TRIAL_PROOF_MANIFEST_LITE:
+  category: "Tooling"
+  description: "proof-facet-manifest.v1 on subject clients; tied_wf_proof_manifest_validate; snapshot label overrides."
+  detail_file: "requirements/REQ-WF_TRIAL_PROOF_MANIFEST_LITE.yaml"
+  metadata:
+    created:
+      author: "leap-diff"
+      date: "2026-11-23"
+      reason: "Index orphan detail; resolves depends_on refs"
+  name: "WF trial proof manifest lite"
+  priority: "P2"
+  status: "Implemented"
 REQ-WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE:
   description: "L3 proof manifest gate validates every files[] row; FACET_AS_SUBTYPE when coarse proof_facet used as proof_subtype; operator diagnostics."
   detail_file: "requirements/REQ-WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE.yaml"
+  metadata:
+    last_updated:
+      author: "leap-diff"
+      date: "2026-11-23"
+      reason: "Remove non-index orchestrator REQ-TIED_TRIAL_PROOF_INTENT_STACK from depends_on; stack PLAN remains under tied-project/working/REQ-TIED_TRIAL_PROOF_INTENT_STACK/"
   related_requirements:
     depends_on:
-      - "REQ-TIED_TRIAL_PROOF_INTENT_STACK"
       - "REQ-WF_TRIAL_PROOF_MANIFEST_LITE"
       - "REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE"
+    related_to:
+      - "REQ-TIED_PROJECT_SIZE_PROOF_FACET_TEST_CASES"
   status: "Draft"
   traceability:
     architecture:
@@ -5199,6 +5246,18 @@ REQ-WF_TRIAL_RANGE_HMEP_AUTO_INGEST:
     - criterion: "workflow_trial_range exports capture env and calls hmep import after each cell."
       id: "SC-WRH-02"
   status: "Draft"
+REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE:
+  category: "Tooling"
+  description: "workflow-trial-agentstream default-on post-four-phase gate for proof-facet-manifest.v1 (all PROMPT-WF-01..12); WF_TRIAL_SKIP_PROOF_MANIFEST escape only."
+  detail_file: "requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+  metadata:
+    created:
+      author: "leap-diff"
+      date: "2026-11-23"
+      reason: "Index orphan detail; resolves depends_on refs"
+  name: "WF trial range proof manifest mandate"
+  priority: "P2"
+  status: "Implemented"
 REQ-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST:
   category: "Tooling"
   description: "workflow_trial_range default-on exports WF_TRIAL_VERIFICATION_RECEIPT_ASSIST for matrix verification closeout."

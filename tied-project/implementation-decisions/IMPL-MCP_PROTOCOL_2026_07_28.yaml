@@ -1,0 +1,27 @@
+IMPL-MCP_PROTOCOL_2026_07_28:
+  code_locations:
+    files:
+      - description: "Negotiation and HTTP transport mode selection"
+        path: "mcp-server/src/protocol-negotiation.ts"
+      - description: "Streamable HTTP transport factory wiring"
+        path: "mcp-server/src/mcp-http-server.ts"
+      - description: "Supported protocol version list and preview gate"
+        path: "mcp-server/src/server-info/constants.ts"
+  cross_references:
+    - "ARCH-MCP_PROTOCOL_2026_07_28"
+    - "IMPL-MCP_HTTP_SERVER"
+    - "IMPL-MCP_SERVER_INFO"
+    - "REQ-MCP_PROTOCOL_2026_07_28"
+  essence_pseudocode_path: "implementation-decisions/IMPL-MCP_PROTOCOL_2026_07_28-pseudocode.md"
+  implementation_approach:
+    details:
+      - "Stateless HTTP uses sessionIdGenerator undefined per SDK"
+      - "TIED_MCP_HTTP_PROTOCOL_REVISION selects default HTTP wire revision"
+      - "TIED_MCP_PROTOCOL_2026_PREVIEW enables 2026-07-28 in supported set"
+    summary: "Constants, negotiation helpers, HTTP mode selection, server_info integration."
+  metadata:
+    created:
+      author: "build-plan"
+      date: "2026-11-22"
+  name: "MCP 2026-07-28 protocol negotiation implementation"
+  status: "Active"

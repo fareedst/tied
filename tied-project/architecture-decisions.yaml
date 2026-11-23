@@ -1370,6 +1370,10 @@ ARCH-MCP_HTTPS_REMOTE_TRANSPORT:
   detail_file: "architecture-decisions/ARCH-MCP_HTTPS_REMOTE_TRANSPORT.yaml"
   name: "MCP HTTPS remote Streamable HTTP transport"
   status: "Accepted"
+ARCH-MCP_PROTOCOL_2026_07_28:
+  detail_file: "architecture-decisions/ARCH-MCP_PROTOCOL_2026_07_28.yaml"
+  name: "MCP protocol negotiation transport seam"
+  status: "Active"
 ARCH-MCP_SERVER_INFO:
   detail_file: "architecture-decisions/ARCH-MCP_SERVER_INFO.yaml"
   name: "MCP server_info introspection architecture"
@@ -2121,6 +2125,20 @@ ARCH-TIED_FACTORY_ONBOARDING_WORKING_PATH:
   detail_file: "architecture-decisions/ARCH-TIED_FACTORY_ONBOARDING_WORKING_PATH.yaml"
   name: "Factory onboarding committed working path"
   status: "Active"
+ARCH-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3:
+  cross_references:
+    implementation:
+      - "IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+    requirements:
+      - "REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+  detail_file: "architecture-decisions/ARCH-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3.yaml"
+  metadata:
+    created:
+      author: "leap-diff"
+      date: "2026-11-23"
+      reason: "Index orphan Farley Wave 3 ARCH"
+  name: "Farley executable spec Wave 3 documentation topology"
+  status: "Implemented"
 ARCH-TIED_FEEDBACK_PROMOTION_BOUNDARY:
   cross_references:
     - "ARCH-FEEDBACK_STORAGE"

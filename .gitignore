@@ -80,6 +80,8 @@ docs/comparisons/*
 !docs/comparisons/plannotator-review-inbox-vs-tied-agent-management.md
 !docs/comparisons/aws-multi-coding-harness-compare.md
 !docs/comparisons/aws-multi-coding-harness-compare-vs-tied-agent-management.md
+!docs/comparisons/bdfinst-agentic-dev-team.md
+!docs/comparisons/bdfinst-agentic-dev-team-vs-tied-agent-management.md
 !docs/comparisons/humanmaxxing-agent-framework.md
 !docs/comparisons/humanmaxxing-vs-tied-agent-management.md
 !docs/comparisons/webmcp-website-mcp.md
@@ -96,6 +98,10 @@ docs/comparisons/*
 !docs/comparisons/craft-anything-study-rebuild-vs-tied-agent-management.md
 !docs/comparisons/cathrynlavery-diagram-design.md
 !docs/comparisons/cathrynlavery-diagram-design-vs-tied-agent-management.md
+!docs/comparisons/xy-developer-mcp.md
+!docs/comparisons/xy-developer-mcp-vs-tied-agent-management.md
+!docs/comparisons/mcp-spec-2026-07-28.md
+!docs/comparisons/mcp-spec-2026-07-28-vs-tied-agent-management.md
 docs/social/
 docs/visuals/visual-specs.md
 get-prompts.md

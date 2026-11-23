@@ -13,6 +13,7 @@ IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3:
     requirements:
       - "REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
   decision: "Doc-compose slices A–H per pseudo-code sidecar; matrix test reconciliation."
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3-pseudocode.md"
   implementation_approach:
     details:
       - "tied-bundle/docs/farley-executable-spec-compose.md"
@@ -21,9 +22,9 @@ IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3:
     summary: "Doc-compose per PLAN §3."
   metadata:
     last_updated:
-      author: "build-plan"
-      date: "2026-11-17"
-      reason: "Promote working pseudo-code sidecar"
+      author: "leap-diff"
+      date: "2026-11-23"
+      reason: "Link promoted pseudo-code sidecar on index hygiene pass"
   traceability:
     architecture:
       - "ARCH-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"

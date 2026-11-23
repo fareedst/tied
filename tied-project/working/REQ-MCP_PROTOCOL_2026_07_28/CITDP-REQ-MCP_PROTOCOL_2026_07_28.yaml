@@ -1,0 +1,87 @@
+CITDP-REQ-MCP_PROTOCOL_2026_07_28:
+  change_definition:
+    current_behavior: "TIED YAML MCP advertises MCP protocol support through 2025-11-25 only (server_info constants and tests). HTTP Streamable transport uses stateful sessionIdGenerator. Hosts adopting MCP spec 2026-07-28 (stateless requests, server/discover, no initialize) may fail or fall back without explicit server support."
+    desired_behavior: "Additive support for MCP protocol revision 2026-07-28 on stdio and Streamable HTTP while preserving 2025-11-25 initialize and stateful HTTP for legacy clients. server_info and contracts list 2026-07-28 when enabled. No MRTR, subscriptions/listen, or Skills-over-MCP in v1."
+    non_goals:
+      - "Mandatory 2026-07-28-only Cursor defaults in tied-install"
+      - "MCP extensions Tasks, Skills over MCP, MCP Apps"
+      - "MRTR input_required tool flows"
+      - "subscriptions/listen"
+      - "Wave 3 comparison doc-only phases 2-4 in this REQ"
+    sponsor_decisions:
+      dual_http: "Stateful for 2025-11-25 negotiated HTTP; stateless for 2026-07-28"
+      scope: "Phase 1 compat from mcp-spec Wave 3 comparison"
+      sdk_policy: "Prefer official @modelcontextprotocol/sdk release; scaffold-only only if sponsor waives costly choice"
+    success_criteria:
+      - "SC-MCP-DISCOVER"
+      - "SC-MCP-DUAL-HTTP"
+      - "SC-MCP-DUAL-STDIO"
+      - "SC-MCP-SERVER-INFO"
+      - "SC-MCP-UNSUPPORTED"
+    unchanged_behavior:
+      - "Bearer gate and bind policy for HTTP"
+      - "Checklist gate authority"
+      - "Default tied-install stdio mcp.json entries"
+      - "TIED YAML tool surface and write binding semantics"
+  completion_criteria:
+    activation:
+      phase: "pre_implementation"
+      request_token: "REQ-MCP_PROTOCOL_2026_07_28"
+      run_id: null
+      scope:
+        - "mcp-protocol-2026-07-28-compat-v1"
+    envelope_path: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/request-evidence-envelope.v1.json"
+    lint_yaml: "required on changed tied-project YAML"
+    pre_implementation_gate: "tied_checklist_gate_validate advisory before RED"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm run build && npm test"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-MCP_HTTP_SERVER"
+      - "IMPL-MCP_PROTOCOL_2026_07_28"
+      - "IMPL-MCP_SERVER_INFO"
+    modules_or_boundaries: "mcp-server/src/server-info/*; protocol-negotiation (new); mcp-http-server.ts; tied-mcp-server-factory.ts; contracts/server_info; tool-profile-stdio.test.ts; mcp-http-server.test.ts"
+    tied_tokens_affected:
+      - "REQ-MCP_HTTPS_REMOTE_ACCESS"
+      - "REQ-MCP_SERVER_INFO"
+    tied_tokens_new:
+      - "ARCH-MCP_PROTOCOL_2026_07_28"
+      - "IMPL-MCP_PROTOCOL_2026_07_28"
+      - "REQ-MCP_PROTOCOL_2026_07_28"
+  record_identity:
+    change_request_id: "REQ-MCP_PROTOCOL_2026_07_28"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-22"
+    title: "Backward-compatible MCP protocol revision 2026-07-28 for TIED YAML server"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Agents confuse MCP protocol revision with methodology semver"
+        - "Legacy Cursor stdio client breaks when initialize path removed too early"
+        - "server_info claims 2026-07-28 support while SDK cannot negotiate stateless HTTP"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "SC-MCP-DUAL-* tests fail when either era regresses"
+        - "sdk-readiness-receipt documents npm version pin"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "docs/comparisons/mcp-spec-2026-07-28-vs-tied-agent-management.md"
+        - "mcp-server/src/mcp-http-server.ts"
+        - "mcp-server/src/server-info/constants.ts"
+        - "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/sdk-readiness-receipt.md"
+      falsification_questions:
+        - "Can unsupported protocol version mutate tied-project YAML?"
+        - "Does HTTP still use sessionIdGenerator for all clients after change?"
+    sdk_availability:
+      mitigation: "Slice A gate; defer GREEN until SDK ships or sponsor accepts preview flag"
+      observed_2026_07_28_symbols: false
+      observed_npm_latest: "1.32.2"
+  source_documents:
+    - "docs/comparisons/mcp-spec-2026-07-28-vs-tied-agent-management.md"
+    - "tied-project/working/DOC-MCP-SPEC-2026-07-28-COMPARISON/PLAN-refine-pass1.md"

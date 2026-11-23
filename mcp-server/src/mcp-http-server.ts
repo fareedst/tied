@@ -1,5 +1,6 @@
 /**
  * [REQ-MCP_HTTPS_REMOTE_ACCESS] [IMPL-MCP_HTTP_SERVER] Streamable HTTP listener with bearer gate.
+ * [REQ-MCP_PROTOCOL_2026_07_28] [IMPL-MCP_PROTOCOL_2026_07_28] SELECT_HTTP_TRANSPORT_MODE wiring.
  */
 
 import { randomUUID } from "node:crypto";
@@ -9,6 +10,10 @@ import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { createBearerGateMiddleware } from "./mcp-http-auth.js";
+import {
+  resolveDefaultHttpProtocolRevision,
+  selectHttpTransportMode,
+} from "./protocol-negotiation.js";
 
 export type McpHttpServerOptions = {
   host: string;
@@ -23,6 +28,15 @@ export type McpHttpServerHandle = {
   port: number;
   close: () => Promise<void>;
 };
+
+/** [IMPL-MCP_PROTOCOL_2026_07_28] SELECT_HTTP_TRANSPORT_MODE — SDK transport ctor options. */
+export function resolveStreamableHttpTransportOptions(
+  mode: ReturnType<typeof selectHttpTransportMode>,
+): ConstructorParameters<typeof StreamableHTTPServerTransport>[0] {
+  return mode === "stateful"
+    ? { sessionIdGenerator: () => randomUUID() }
+    : { sessionIdGenerator: undefined };
+}
 
 function parseAllowedHosts(env: NodeJS.ProcessEnv): string[] | undefined {
   const raw = env.TIED_MCP_HTTP_ALLOWED_HOSTS?.trim();
@@ -65,10 +79,21 @@ export async function startMcpHttpServer(
     app.use(mountPath, createBearerGateMiddleware(options.bearerToken));
   }
 
-  const transport = new StreamableHTTPServerTransport({
-    sessionIdGenerator: () => randomUUID(),
-  });
+  const negotiatedRevision = resolveDefaultHttpProtocolRevision(process.env);
+  let httpMode = selectHttpTransportMode(negotiatedRevision);
+  if (httpMode === "stateless") {
+    console.error(
+      "DIAGNOSTIC: TIED_MCP_HTTP_STATELESS_DEFERRED — stateless Streamable HTTP needs ephemeral McpServer per request; listening with stateful transport until factory lands",
+    );
+    httpMode = "stateful";
+  }
+  console.error(
+    `DEBUG: TIED_MCP_HTTP_TRANSPORT mode=${httpMode} protocol=${negotiatedRevision}`,
+  );
 
+  const transport = new StreamableHTTPServerTransport(
+    resolveStreamableHttpTransportOptions(httpMode),
+  );
   await mcpServer.connect(transport);
 
   const handler = async (

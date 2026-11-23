@@ -1,0 +1,46 @@
+REQ-MCP_PROTOCOL_2026_07_28:
+  category: "Functional"
+  description: "Advertise and interoperate with MCP wire revision 2026-07-28 while preserving 2025-11-25 initialize and stateful Streamable HTTP for legacy hosts."
+  metadata:
+    created:
+      author: "build-plan"
+      date: "2026-11-22"
+  name: "MCP protocol revision 2026-07-28 backward compatibility"
+  priority: "P2"
+  rationale:
+    benefits:
+      - "Bearer and write-binding authority unchanged"
+      - "Dual-era stdio and HTTP tests"
+      - "server_info lists negotiated revision"
+    problems_solved:
+      - "HTTP always uses stateful sessionIdGenerator"
+      - "No explicit negotiation seam for wire revision"
+      - "server_info lists only through 2025-11-25"
+    why: "MCP spec 2026-07-28 introduces stateless Streamable HTTP and discover; hosts need dual-era interop without breaking default tied-install stdio."
+  related_requirements:
+    depends_on:
+      - "REQ-MCP_HTTPS_REMOTE_ACCESS"
+      - "REQ-MCP_SERVER_INFO"
+      - "REQ-TIED_SETUP"
+    related_to:
+      - "REQ-MCP_USAGE_METRICS"
+    supersedes: []
+  satisfaction_criteria:
+    - criterion: "SC-MCP-DISCOVER supported versions include 2026-07-28 when preview enabled"
+      metric: "protocol-negotiation.test.ts"
+    - criterion: "SC-MCP-DUAL-HTTP stateful vs stateless transport"
+      metric: "mcp-http-server.test.ts"
+    - criterion: "SC-MCP-DUAL-STDIO legacy initialize reaches tools/list"
+      metric: "tool-profile-stdio.test.ts"
+    - criterion: "SC-MCP-SERVER-INFO supported list includes 2026-07-28 when enabled"
+      metric: "server-info.test.ts"
+    - criterion: "SC-MCP-UNSUPPORTED unknown revision rejected"
+      metric: "protocol-negotiation.test.ts"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-MCP_PROTOCOL_2026_07_28"
+    code_annotations: []
+    implementation:
+      - "IMPL-MCP_PROTOCOL_2026_07_28"
+    tests: []

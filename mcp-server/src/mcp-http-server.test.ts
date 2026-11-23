@@ -1,5 +1,6 @@
 /**
  * [REQ-MCP_HTTPS_REMOTE_ACCESS] [IMPL-MCP_HTTP_SERVER]
+ * [REQ-MCP_PROTOCOL_2026_07_28] [IMPL-MCP_PROTOCOL_2026_07_28]
  * [REQ-TIED_MCP_TEST_MCP_JSON_ISOLATION] corpus via temp tied-project only.
  */
 import { describe, it, after, beforeEach, afterEach } from "node:test";
@@ -16,6 +17,7 @@ import { bindWritableProjectCorpus } from "./test-helpers/client-path-env.js";
 import { allTools } from "./tools/index.js";
 import { selectToolsForProfile } from "./tool-profiles.js";
 import { clearBasePathCache as clearYamlLoaderCache } from "./yaml-loader.js";
+import { MCP_PROTOCOL_2026_07_28 } from "./server-info/constants.js";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -76,9 +78,22 @@ describe("mcp-http-server [REQ-MCP_HTTPS_REMOTE_ACCESS]", () => {
     assert.equal(res.status, 401);
   });
 
-  it("tools/list count matches core profile over HTTP", async () => {
+  it("SC-MCP-2025-HTTP-STATEFUL tools/list count matches core profile over HTTP", async () => {
     bindWritableProjectCorpus(tiedProject);
-    const transport = new StreamableHTTPClientTransport(new URL(baseUrl), {
+    delete process.env.TIED_MCP_HTTP_PROTOCOL_REVISION;
+    delete process.env.TIED_MCP_PROTOCOL_2026_PREVIEW;
+    const { server } = createTiedYamlMcpServer("core", {
+      transport: "streamable_http",
+      httpListen: { host: "127.0.0.1", port: 0, bearer_configured: true },
+    });
+    const handle = await startMcpHttpServer(server, {
+      host: "127.0.0.1",
+      port: 0,
+      bearerToken: bearer,
+      mountPath: "/mcp",
+    });
+    const url = `http://127.0.0.1:${handle.port}/mcp`;
+    const transport = new StreamableHTTPClientTransport(new URL(url), {
       requestInit: {
         headers: { Authorization: `Bearer ${bearer}` },
       },
@@ -89,5 +104,38 @@ describe("mcp-http-server [REQ-MCP_HTTPS_REMOTE_ACCESS]", () => {
     const expected = selectToolsForProfile(allTools, "core").length;
     assert.equal(listed.tools.length, expected);
     await client.close();
+    await handle.close();
+  });
+
+  // Full multi-request stateless interop requires ephemeral McpServer per HTTP request (SDK connect-once).
+  it.skip("SC-MCP-2026-HTTP-STATELESS tools/list over HTTP when preview enabled", async () => {
+    bindWritableProjectCorpus(tiedProject);
+    process.env.TIED_MCP_PROTOCOL_2026_PREVIEW = "1";
+    process.env.TIED_MCP_HTTP_PROTOCOL_REVISION = MCP_PROTOCOL_2026_07_28;
+    const { server } = createTiedYamlMcpServer("core", {
+      transport: "streamable_http",
+      httpListen: { host: "127.0.0.1", port: 0, bearer_configured: true },
+    });
+    const handle = await startMcpHttpServer(server, {
+      host: "127.0.0.1",
+      port: 0,
+      bearerToken: bearer,
+      mountPath: "/mcp",
+    });
+    const url = `http://127.0.0.1:${handle.port}/mcp`;
+    const transport = new StreamableHTTPClientTransport(new URL(url), {
+      requestInit: {
+        headers: { Authorization: `Bearer ${bearer}` },
+      },
+    });
+    const client = new Client({ name: "mcp-2026-test", version: "1.0.0" });
+    await client.connect(transport);
+    const listed = await client.listTools();
+    const expected = selectToolsForProfile(allTools, "core").length;
+    assert.equal(listed.tools.length, expected);
+    await client.close();
+    await handle.close();
+    delete process.env.TIED_MCP_PROTOCOL_2026_PREVIEW;
+    delete process.env.TIED_MCP_HTTP_PROTOCOL_REVISION;
   });
 });

@@ -1555,6 +1555,10 @@ IMPL-MCP_LEAP_PROPOSAL_QUEUE:
     tests:
       - "leap-proposal-mcp.test.ts — LPQ-MCP composition: all tied_leap_proposal_* handler bindings (composition-integration)"
       - "leap-proposal-queue.test.ts — LPQ-CORE unit: lifecycle, session parse, LOAD_QUEUE BOM, corrupt JSON/schema mismatch, extractDiff non-repo error path (S09 / sub-leap-micro-cycle)"
+IMPL-MCP_PROTOCOL_2026_07_28:
+  detail_file: "implementation-decisions/IMPL-MCP_PROTOCOL_2026_07_28.yaml"
+  name: "MCP 2026-07-28 protocol negotiation implementation"
+  status: "Active"
 IMPL-MCP_SERVER_INFO:
   detail_file: "implementation-decisions/IMPL-MCP_SERVER_INFO.yaml"
   name: "MCP server_info tool implementation"
@@ -2541,6 +2545,21 @@ IMPL-TIED_EXTERNAL_SERVICE_COMPARISON:
   detail_file: "implementation-decisions/IMPL-TIED_EXTERNAL_SERVICE_COMPARISON.yaml"
   name: "External service comparison implementation"
   status: "Planned"
+IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3:
+  cross_references:
+    architecture:
+      - "ARCH-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+    requirements:
+      - "REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+  detail_file: "implementation-decisions/IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3.yaml"
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3-pseudocode.md"
+  metadata:
+    created:
+      author: "leap-diff"
+      date: "2026-11-23"
+      reason: "Index orphan Farley Wave 3 IMPL"
+  name: "Farley executable spec Wave 3 doc-compose"
+  status: "Implemented"
 IMPL-TIED_FEEDBACK_PROMOTION:
   code_locations:
     files:

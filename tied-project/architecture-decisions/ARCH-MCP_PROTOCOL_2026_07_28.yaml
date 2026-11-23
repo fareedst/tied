@@ -1,0 +1,23 @@
+ARCH-MCP_PROTOCOL_2026_07_28:
+  cross_references:
+    - "ARCH-MCP_HTTPS_REMOTE_TRANSPORT"
+    - "IMPL-MCP_PROTOCOL_2026_07_28"
+    - "REQ-MCP_PROTOCOL_2026_07_28"
+  implementation_approach:
+    details:
+      - "Legacy stdio initialize path preserved"
+      - "Preview flag gates advertising 2026-07-28"
+      - "protocol-negotiation.ts owns NEGOTIATE and SELECT_HTTP_TRANSPORT_MODE"
+    summary: "Negotiation picks revision then HTTP mode; server_info reflects effective supported set."
+  metadata:
+    created:
+      author: "build-plan"
+      date: "2026-11-22"
+  name: "MCP protocol negotiation transport seam"
+  rationale:
+    decision: "Introduce protocol-negotiation module between host wire revision and transport factory; tool handlers unchanged."
+    drivers:
+      - "2025-11-25 stateful HTTP"
+      - "2026-07-28 stateless HTTP"
+      - "Distinct from methodology semver"
+  status: "Active"
