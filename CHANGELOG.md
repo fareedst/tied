@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **MCP protocol 2026-07-28 Phase 1 partial close-out ([REQ-MCP_PROTOCOL_2026_07_28])** — persisted CITDP, close-out evidence envelope, advisory `close_out` **allowed** (minimal); comparison Wave 3 Phase 1 row → **Partial close-out**; REQ remains **Planned** until stateless HTTP, stdio discover, and full test battery. Implementation landed in `85034678`; sponsor deferred Wave 3 phases 2–4. Plan: [PLAN.md](tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/PLAN.md).
+
 - **Craft Anything × TIED (DOC outreach)** — Wave 1 stub + Wave 2 agent-management analysis for [storytold/craft-anything](https://github.com/storytold/craft-anything) (study → build → check); git allowlist; working folder [DOC-CRAFT-ANYTHING-COMPARISON](tied-project/working/DOC-CRAFT-ANYTHING-COMPARISON/). No REQ mint; effectiveness **not_measured**. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-CRAFT-ANYTHING-COMPARISON/PLAN-refine-pass1.md).
 
 - **RepoPact Core × TIED (DOC outreach)** — Wave 1 stub + Wave 2 analysis for [ForgeWireLabs/repopact-core](https://github.com/ForgeWireLabs/repopact-core) (repository-native governance SPEC); git allowlist; working folder [DOC-REPOPACT-CORE-COMPARISON](tied-project/working/DOC-REPOPACT-COMPARISON/). No REQ mint. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-REPOPACT-CORE-COMPARISON/PLAN-refine-pass1.md).

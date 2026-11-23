@@ -1,92 +1,118 @@
 citdp:
-  deferred: true
-  path: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/CITDP-REQ-MCP_PROTOCOL_2026_07_28.yaml"
-  persisted: false
-depth_tier: "minimal"
+  deferred: false
+  path: tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/CITDP-REQ-MCP_PROTOCOL_2026_07_28.yaml
+  persisted: true
+depth_tier: minimal
 execution_evidence:
   completed:
-    - "change-definition"
-    - "impact-discovery"
-    - "risk-assessment"
-    - "session-bootstrap"
-    - "sub-adversarial-inquiry-pass"
-    - "test-strategy"
-    - "translate-sponsor-intent"
-  request: "REQ-MCP_PROTOCOL_2026_07_28"
-gate_policy: "advisory"
-plan_phase: "implementation"
-profile_depth: "minimal"
-purpose: "Per-request Tracker for MCP 2026-07-28 compat (plan refined 2026-11-22)."
+    - change-definition
+    - impact-discovery
+    - risk-assessment
+    - session-bootstrap
+    - sub-adversarial-inquiry-pass
+    - test-strategy
+    - translate-sponsor-intent
+    - unit-test-green
+    - verification-gate
+  request: REQ-MCP_PROTOCOL_2026_07_28
+gate_policy: advisory
+plan_phase: close_out_partial
+profile_depth: minimal
+purpose: Per-request Tracker for MCP 2026-07-28 compat Phase 1 partial close-out.
 record_identity:
-  change_request_id: "REQ-MCP_PROTOCOL_2026_07_28"
-  depth_tier: "minimal"
-  gate_policy: "advisory"
-  recorded_at: "2026-11-22"
-  title: "MCP protocol 2026-07-28 backward-compatible server"
+  change_request_id: REQ-MCP_PROTOCOL_2026_07_28
+  depth_tier: minimal
+  gate_policy: advisory
+  recorded_at: '2026-11-22'
+  title: MCP protocol 2026-07-28 backward-compatible server
 references:
-  citdp: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/CITDP-REQ-MCP_PROTOCOL_2026_07_28.yaml"
-  plan: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/PLAN.md"
-  test_strategy: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/test-strategy.md"
-request: "REQ-MCP_PROTOCOL_2026_07_28"
-request_token: "REQ-MCP_PROTOCOL_2026_07_28"
+  citdp: tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/CITDP-REQ-MCP_PROTOCOL_2026_07_28.yaml
+  plan: tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/PLAN.md
+  test_strategy: tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/test-strategy.md
+request: REQ-MCP_PROTOCOL_2026_07_28
+request_token: REQ-MCP_PROTOCOL_2026_07_28
 steps:
-  - disposition: "completed"
+  - disposition: completed
+    evidence_refs: &ref_0
+      - tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/translate-sponsor-intent-evidence.md
+    slug: translate-sponsor-intent
+    tracking:
+      status: completed
+      evidence_refs: *ref_0
+  - disposition: completed
+    evidence_refs: &ref_1
+      - tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/change-definition-evidence.md
+    slug: change-definition
+    tracking:
+      status: completed
+      evidence_refs: *ref_1
+  - disposition: completed
+    evidence_refs: &ref_2
+      - tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/impact-discovery-evidence.md
+    slug: impact-discovery
+    tracking:
+      status: completed
+      evidence_refs: *ref_2
+  - disposition: completed
+    evidence_refs: &ref_3
+      - tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/risk-assessment-evidence.md
+    slug: risk-assessment
+    tracking:
+      status: completed
+      evidence_refs: *ref_3
+  - disposition: completed
+    evidence_refs: &ref_4
+      - tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/test-strategy-evidence.md
+    slug: test-strategy
+    tracking:
+      status: completed
+      evidence_refs: *ref_4
+  - disposition: completed
+    evidence_refs: &ref_5
+      - tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/session-bootstrap-evidence.md
+    slug: session-bootstrap
+    tracking:
+      status: completed
+      evidence_refs: *ref_5
+  - disposition: completed
+    evidence_refs: &ref_6
+      - tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/sub-adversarial-inquiry-pass-evidence.md
+    policy: minimal-depth-no-inquiry
+    rationale: CITDP risk_analysis and sdk_availability only.
+    slug: sub-adversarial-inquiry-pass
+    tracking:
+      status: completed
+      evidence_refs: *ref_6
+  - disposition: completed
     evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/PLAN.md"
-    id: "translate-sponsor-intent"
-  - disposition: "completed"
+      - tied-project/requirements/REQ-MCP_PROTOCOL_2026_07_28.yaml
+    slug: author-requirement
+  - disposition: completed
     evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/CITDP-REQ-MCP_PROTOCOL_2026_07_28.yaml"
-    id: "change-definition"
-  - disposition: "completed"
+      - tied-project/architecture-decisions/ARCH-MCP_PROTOCOL_2026_07_28.yaml
+    slug: author-architecture
+  - disposition: completed
     evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/PLAN.md"
-    id: "impact-discovery"
-  - disposition: "completed"
+      - tied-project/implementation-decisions/IMPL-MCP_PROTOCOL_2026_07_28.yaml
+    slug: persist-implementation-records
+  - disposition: completed
     evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/CITDP-REQ-MCP_PROTOCOL_2026_07_28.yaml"
-    id: "risk-assessment"
-  - disposition: "completed"
-    evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/test-strategy.md"
-    id: "test-strategy"
-  - disposition: "completed"
-    evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/PLAN.md"
-    id: "session-bootstrap"
-  - disposition: "not_applicable"
-    evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/not-applicable-receipt.v1.json"
-    id: "sub-adversarial-inquiry-pass"
-    policy: "minimal-depth-no-inquiry"
-    rationale: "CITDP risk_analysis and sdk_availability only."
-  - disposition: "completed"
-    evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/requirements/REQ-MCP_PROTOCOL_2026_07_28.yaml"
-    id: "author-requirement"
-  - disposition: "completed"
-    evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/architecture-decisions/ARCH-MCP_PROTOCOL_2026_07_28.yaml"
-    id: "author-architecture"
-  - disposition: "completed"
-    evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/implementation-decisions/IMPL-MCP_PROTOCOL_2026_07_28.yaml"
-    id: "persist-implementation-records"
-  - disposition: "completed"
-    evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/implementation-decisions/IMPL-MCP_PROTOCOL_2026_07_28-pseudocode.md"
-    id: "resolve-pseudocode"
-  - disposition: "advisory_failed"
-    id: "gate-pseudocode-validation"
-    rationale: "DISCOVER_SERVER procedure contract linkage — behavioral coverage via protocol-negotiation.test.ts"
+      - tied-project/implementation-decisions/IMPL-MCP_PROTOCOL_2026_07_28-pseudocode.md
+    slug: resolve-pseudocode
+  - disposition: advisory_failed
+    rationale: DISCOVER_SERVER procedure contract linkage — behavioral coverage via protocol-negotiation.test.ts
+    slug: gate-pseudocode-validation
+  - disposition: completed
+    evidence_refs: &ref_7
+      - tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/unit-test-green-evidence.md
+    slug: unit-test-green
+    tracking:
+      status: completed
+      evidence_refs: *ref_7
+  - disposition: completed
+    evidence_refs: &ref_8
+      - tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/verification-evidence-manifest.v1.json
+    slug: verification-gate
+    tracking:
+      status: completed
+      evidence_refs: *ref_8

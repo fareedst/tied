@@ -25,9 +25,9 @@ CITDP-REQ-MCP_PROTOCOL_2026_07_28:
       - "TIED YAML tool surface and write binding semantics"
   completion_criteria:
     activation:
-      phase: "pre_implementation"
+      phase: "close_out_partial"
       request_token: "REQ-MCP_PROTOCOL_2026_07_28"
-      run_id: null
+      run_id: "close-out-mcp-protocol-2026-07-28-phase1-2026-11-23"
       scope:
         - "mcp-protocol-2026-07-28-compat-v1"
     envelope_path: "tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/evidence/request-evidence-envelope.v1.json"

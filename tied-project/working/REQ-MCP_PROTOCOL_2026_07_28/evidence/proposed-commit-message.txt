@@ -1,0 +1,4 @@
+docs(mcp): close out REQ-MCP_PROTOCOL_2026_07_28 Phase 1 partial.
+
+Persist CITDP, advisory close_out evidence, and comparison Wave 3 Phase 1 row;
+defer stateless HTTP, stdio discover, and Wave 3 phases 2–4 per sponsor.

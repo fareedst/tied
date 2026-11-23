@@ -259,7 +259,7 @@ MCP defines **how** hosts call servers; TIED defines **what** implementation pro
 | Phase | Action | Status |
 | --- | --- | --- |
 | **0** | Wave 1 stub + this analysis + `.gitignore` allowlist | **Done** (2026-11-22) |
-| **1** | `mcp-server` spike: **2026-07-28** negotiation + `server/discover` + drop initialize in tests | **In progress** — [REQ-MCP_PROTOCOL_2026_07_28](../../tied-project/requirements/REQ-MCP_PROTOCOL_2026_07_28.yaml) / [working PLAN](../../tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/PLAN.md); preview via `TIED_MCP_PROTOCOL_2026_PREVIEW`; full stateless HTTP interop deferred |
+| **1** | `mcp-server` spike: **2026-07-28** negotiation + `server/discover` + drop initialize in tests | **Partial close-out** (2026-11-23) — [REQ-MCP_PROTOCOL_2026_07_28](../../tied-project/requirements/REQ-MCP_PROTOCOL_2026_07_28.yaml); Phase 1 preview (`TIED_MCP_PROTOCOL_2026_PREVIEW`); stateless HTTP / stdio discover / Wave 3 phases 2–4 **deferred** |
 | **2** | Operator footnote: protocol revision vs AGENTS bootstrap | **Defer** — doc-only |
 | **3** | Vocab: **Skills over MCP** vs bundled skills | **Defer** |
 | **4** | Methodology matrix row “MCP spec revision” | **Defer** |
