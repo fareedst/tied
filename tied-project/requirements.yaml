@@ -5470,3 +5470,14 @@ REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION:
     implementation: []
     requirements:
       - "REQ-TIED_SETUP"
+REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION:
+  detail_file: "requirements/REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION.yaml"
+  rationale:
+    benefits:
+      - "Every agent-generated report and technical document starts from one set of principles"
+      - "Principles guide ships to client repos through bootstrap"
+    problems_solved:
+      - "Agents describe planned work as done"
+      - "Documentation principles guide is committed but never loaded by agents"
+      - "Guide is not copied to client repos because it sits under docs/design/"
+  status: "Planned"

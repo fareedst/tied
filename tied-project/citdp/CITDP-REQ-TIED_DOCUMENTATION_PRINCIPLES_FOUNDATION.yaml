@@ -1,0 +1,61 @@
+CITDP-REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION:
+  adversarial_inquiry:
+    assurance_profile: "baseline-functional"
+    close_out_inquiry_waiver: null
+    counterexamples:
+      - "Guide is listed in DOCS_TO_COPY but the file is missing from tied-bundle/docs"
+      - "Skill references the guide path but the guide is not shipped to clients"
+    depth_change_waiver: null
+    depth_tier: "minimal"
+    disconfirming_observations:
+      - "AGENTS.md row added without the guide existing at the linked path"
+      - "Guide still says Proposed draft after promotion"
+    eligibility_triggers_matched: []
+    evidence_references:
+      - "tied-project/working/REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION/PLAN.md"
+      - "tools/bootstrap/lib/documentation-principles-doc.test.mjs"
+    falsification_questions:
+      - "Would a fresh client bootstrap receive the guide and every pointer that names it?"
+  change_definition:
+    current_behavior: "The documentation principles guide sits in docs/design/ and is not shipped by bootstrap. No agent entry point, prompt-shared file, or doc-generating skill references it."
+    desired_behavior: "The guide ships as tied-bundle/docs/documentation-principles.md, is listed in DOCS_TO_COPY, is referenced from AGENTS.md, ai-principles.md, a prompt-shared pointer, and doc-generating skills, and a LEAP.md trial re-creation shows the output style."
+    non_goals:
+      - "Changing CLAUDE.md"
+      - "Changing MCP-generated report content such as tied_edpc_client_assessment_compose"
+      - "Regenerating any document beyond the LEAP.md trial"
+    success_criteria:
+      - "documentation-principles-doc.test.mjs green"
+      - "LEAP.md trial written to evidence/trial and presented to the sponsor"
+      - "Parity and docs-link tests affected by DOCS_TO_COPY green, or failures shown to pre-exist at HEAD"
+  completion_criteria:
+    activation:
+      phase: "verification"
+      request_token: "REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION"
+      scope:
+        - "AGENTS.md"
+        - "tied-bundle/docs/agent-instruction-markdown-authoring.md"
+        - "tied-bundle/docs/ai-principles.md"
+        - "tied-bundle/docs/documentation-principles.md"
+        - "tools/bootstrap/lib/documentation-principles-doc.test.mjs"
+        - "tools/bootstrap/manifest.json"
+        - "tools/bundled-prompt-type-skills/prompt-shared/documentation-principles.md"
+  evidence:
+    command_seq:
+      - "node --test tools/bootstrap/lib/documentation-principles-doc.test.mjs"
+      - "node --test tools/bootstrap/lib/edpc-methodology-bundle.test.mjs"
+      - "node --test tools/bootstrap/lib/sponsor-two-lane-delivery-doc.test.mjs"
+      - "node --test tools/bootstrap/install-layers.integration.test.mjs"
+      - "node --test tools/bootstrap/lib/check-docs-vocab-links.test.mjs"
+      - "tied_validate_consistency"
+    proof_boundaries:
+      - "human_decision"
+      - "traceability_structure"
+  impact_analysis:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    methodology_surface_change_class: "none"
+  test_strategy:
+    composition_tests: "none — no composition-integration scope"
+    e2e_justification: "none — doc and bootstrap-manifest change"
+    unit_tests: "documentation-principles-doc.test.mjs contract test"
+    verification_gated: false

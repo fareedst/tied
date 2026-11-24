@@ -1,0 +1,3 @@
+REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION:
+  description: "Make the documentation principles guide foundational to TIED document generation: ship it in tied-bundle/docs via bootstrap, wire it into AGENTS.md, ai-principles.md, and a shared prompt-shared pointer, reference it from doc-generating skills, and prove the style with a LEAP.md trial re-creation."
+  status: "Planned"
