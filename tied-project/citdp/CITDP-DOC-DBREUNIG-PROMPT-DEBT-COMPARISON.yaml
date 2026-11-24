@@ -1,0 +1,45 @@
+CITDP-DOC-DBREUNIG-PROMPT-DEBT-COMPARISON:
+  change_definition:
+    current_behavior: "No comparison of the dbreunig prompt-debt article against TIED agent management exists in docs/comparisons."
+    desired_behavior: "docs/comparisons holds a prompt-debt comparison and a TIED agent-management comparison, sourced from the recorded URL fetch. No Wave 3 records are added to the committed close-out; Breunig Wave 3 records remain uncommitted."
+    non_goals:
+      - "Changing TIED methodology behaviour"
+      - "Committing the Breunig Wave 3 REQ, ARCH, IMPL or CITDP records in this change"
+    success_criteria:
+      - "Both comparison documents exist and cite evidence/url-fetch-receipt.md"
+      - "The committed change carries no Breunig Wave 3 index rows"
+  impact_analysis:
+    blast_radius: "docs/comparisons/dbreunig-prompt-debt.md; docs/comparisons/dbreunig-prompt-debt-vs-tied-agent-management.md; tied-project/working/DOC-DBREUNIG-PROMPT-DEBT-COMPARISON/"
+    modules_or_boundaries: "Documentation only"
+    tied_tokens_affected: []
+  profile:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+  record_identity:
+    change_request_id: "DOC-DBREUNIG-PROMPT-DEBT-COMPARISON"
+    recorded_at: "2026-11-24"
+    status: "planned"
+    title: "dbreunig prompt-debt comparison"
+  risk_analysis:
+    adversarial_inquiry:
+      counterexamples:
+        - "The article text was summarised beyond what the fetch shows"
+        - "The comparison presents article claims as TIED facts"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Claims that do not match evidence/url-fetch-receipt.md"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "docs/comparisons/dbreunig-prompt-debt.md"
+        - "tied-project/working/DOC-DBREUNIG-PROMPT-DEBT-COMPARISON/evidence/url-fetch-receipt.md"
+      falsification_questions:
+        - "Does any claim lack a cited source in the fetch receipt?"
+        - "Does the committed change include any Breunig Wave 3 token?"
+    residual_risks:
+      - "Article claims are unverified beyond the fetched page"
+      - "The docs still mention Wave 3 in prose; this is accepted for now"
+  test_strategy:
+    command_seq: []
+    tests:
+      - "Manual review against url-fetch-receipt.md"
+    verification_command_seq: []
