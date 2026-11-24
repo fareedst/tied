@@ -5377,3 +5377,11 @@ REQ-WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC:
       id: "SC-VRCS-07"
     - criterion: "WF_TRIAL_VERIFICATION_RECEIPT_ASSIST=1 persists verification receipt when npm test green and tied-cli available."
       id: "SC-VRCS-03"
+REQ-TIED_KB_IMPORT_PROJECT_LOCAL:
+  detail_file: "requirements/REQ-TIED_KB_IMPORT_PROJECT_LOCAL.yaml"
+  rationale:
+    benefits:
+      - "kb-import stays with this project and never reaches TIED clients"
+    problems_solved:
+      - "kb-import skills and adjunct ship to clients through three distribution paths"
+  status: "Planned"
