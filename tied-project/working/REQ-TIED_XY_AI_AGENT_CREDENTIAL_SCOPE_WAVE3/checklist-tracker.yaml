@@ -50,10 +50,10 @@ steps:
     id: "three-way-alignment-unit"
     rationale: "No product code."
   - disposition: "completed"
-    id: "unit-test-red"
     evidence_refs:
       - kind: "file_path"
         path: "tools/bootstrap/lib/agent-credential-scope-compose-doc.test.mjs"
+    id: "unit-test-red"
     rationale: "Contract test written with the doc; doc-only, so RED/GREEN collapsed."
   - disposition: "completed"
     id: "unit-test-green"
