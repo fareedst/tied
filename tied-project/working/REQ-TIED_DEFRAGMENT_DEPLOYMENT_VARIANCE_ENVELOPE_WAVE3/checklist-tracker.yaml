@@ -9,23 +9,23 @@ execution_evidence:
     gates:
       close_out: "allowed"
   completed:
-    - session-bootstrap
-    - translate-sponsor-intent
-    - change-definition
-    - impact-discovery
-    - risk-assessment
-    - test-strategy
-    - author-requirement
-    - author-architecture
-    - persist-implementation-records
-    - gate-pseudocode-validation
-    - resolve-pseudocode
-    - unit-test-red
-    - unit-test-green
-    - composition-integration
-    - verification-gate
-    - persist-citdp-record
-    - traceable-commit
+    - "author-architecture"
+    - "author-requirement"
+    - "change-definition"
+    - "composition-integration"
+    - "gate-pseudocode-validation"
+    - "impact-discovery"
+    - "persist-citdp-record"
+    - "persist-implementation-records"
+    - "resolve-pseudocode"
+    - "risk-assessment"
+    - "session-bootstrap"
+    - "test-strategy"
+    - "traceable-commit"
+    - "translate-sponsor-intent"
+    - "unit-test-green"
+    - "unit-test-red"
+    - "verification-gate"
   request: "REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3"
 gate_policy: "advisory"
 methodology_surface_change_class: "none"
