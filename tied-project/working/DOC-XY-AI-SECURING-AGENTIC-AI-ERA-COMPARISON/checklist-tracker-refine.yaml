@@ -1,0 +1,25 @@
+doc_id: DOC-XY-AI-SECURING-AGENTIC-AI-ERA-COMPARISON
+source_url: https://www.xy.ai/tech-behind-xyai/securing-the-agentic-ai-era
+slug: xy-ai-securing-agentic-ai-era
+captured: "2026-11-23"
+scope: wave1_wave2_only
+req_token: none
+items:
+  - id: resolve-source
+    status: done
+  - id: fetch-receipt-themes-only
+    status: done
+    artifact: evidence/url-fetch-receipt.md
+  - id: wave1-stub-capture
+    status: done
+    artifact: docs/comparisons/xy-ai-securing-agentic-ai-era.md
+  - id: wave2-analysis
+    status: done
+    artifact: docs/comparisons/xy-ai-securing-agentic-ai-era-vs-tied-agent-management.md
+  - id: gitignore-allowlist
+    status: done
+  - id: sponsor-review
+    status: pending
+  - id: wave3-handoff
+    status: deferred
+    note: no Wave 3 scoped; doc-only compose requires sponsor request

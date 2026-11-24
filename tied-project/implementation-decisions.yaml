@@ -3769,6 +3769,13 @@ IMPL-TIED_YAML_STYLE_RESOLVER:
   description: "Resolve repository-over-global YAML scalar style and route canonical serialization, MCP writers, tied-cli.sh, and yaml_tool through the resolved policy."
   detail_file: "implementation-decisions/IMPL-TIED_YAML_STYLE_RESOLVER.yaml"
   metadata:
+IMPL-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3:
+  cross_references:
+    - "ARCH-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
+    - "REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
+  detail_file: "implementation-decisions/IMPL-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3.yaml"
+  name: "XY.AI Wave 3 — agent credential scope implementation"
+  status: "Implemented"
     created:
       author: "AI Agent"
       date: "2026-08-06"

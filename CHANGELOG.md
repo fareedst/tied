@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **XY.AI agent credential scope × TIED (Wave 3, doc-only)** — [REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3](tied-project/requirements/REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3.yaml): compose guide [agent-credential-scope-compose.md](tied-bundle/docs/agent-credential-scope-compose.md) (names-in-scope, no values; prefer short-lived scoped agent tokens per client policy), `credential_names_in_scope` line in `tied-plan-prepare`, index row, contract test. Advisory gate, no enforced check, no matrix row. XY.AI Wave 1 stub and Wave 2 analysis added. Effectiveness **not_measured**. Working folder: [REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3](tied-project/working/REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3/PLAN.md).
+
 - **MCP protocol 2026-07-28 Phase 1 partial close-out ([REQ-MCP_PROTOCOL_2026_07_28])** — persisted CITDP, close-out evidence envelope, advisory `close_out` **allowed** (minimal); comparison Wave 3 Phase 1 row → **Partial close-out**; REQ remains **Planned** until stateless HTTP, stdio discover, and full test battery. Implementation landed in `85034678`; sponsor deferred Wave 3 phases 2–4. Plan: [PLAN.md](tied-project/working/REQ-MCP_PROTOCOL_2026_07_28/PLAN.md).
 
 - **Craft Anything × TIED (DOC outreach)** — Wave 1 stub + Wave 2 agent-management analysis for [storytold/craft-anything](https://github.com/storytold/craft-anything) (study → build → check); git allowlist; working folder [DOC-CRAFT-ANYTHING-COMPARISON](tied-project/working/DOC-CRAFT-ANYTHING-COMPARISON/). No REQ mint; effectiveness **not_measured**. Plan: [PLAN-refine-pass1.md](tied-project/working/DOC-CRAFT-ANYTHING-COMPARISON/PLAN-refine-pass1.md).

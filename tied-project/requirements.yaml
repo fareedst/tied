@@ -4715,6 +4715,16 @@ REQ-TIED_YAML_CANONICALIZATION:
   validation_criteria:
     - coverage: "Ordering, list exceptions, scalar types, opaque text, invalid input, atomic failure"
       method: "Canonicalizer unit tests"
+REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3:
+  category: "Methodology"
+  cross_references:
+    - "ARCH-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
+    - "IMPL-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
+  description: "Wave 3 doc-only compose: plans name credential names in scope (no values); prefer short-lived scoped tokens for agent MCP/CLI use per client policy. No enforced gate."
+  detail_file: "requirements/REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3.yaml"
+  name: "XY.AI Wave 3 — agent credential scope compose"
+  priority: "P3"
+  status: "Implemented"
     - coverage: "yaml_tool, sorter, semantic compare, flags, invalid-input preservation"
       method: "CLI compatibility tests"
     - coverage: "All YAML writer families, rename, batch, CITDP, feedback, verification, metadata"
