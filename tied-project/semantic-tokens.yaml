@@ -836,6 +836,15 @@ ARCH-TIED_BOUNDED_COMPOSITION:
   name: "Bounded composition architecture"
   source_index: "architecture-decisions.yaml"
   status: "Active"
+ARCH-TIED_BREUNIG_PROMPT_DEBT_WAVE3:
+  cross_references:
+    - "IMPL-TIED_BREUNIG_PROMPT_DEBT_WAVE3"
+    - "REQ-TIED_BREUNIG_PROMPT_DEBT_WAVE3"
+  description: "Dual contract doc-compose architecture"
+  detail_file: "architecture-decisions/ARCH-TIED_BREUNIG_PROMPT_DEBT_WAVE3.yaml"
+  metadata:
+    last_updated: "2026-11-22"
+    registered: "2026-11-22"
 ARCH-TIED_BROWNFIELD_EVIDENCE_MODEL:
   cross_references:
     - "IMPL-TIED_BROWNFIELD_VALIDATION"
@@ -2890,6 +2899,15 @@ IMPL-TIED_BOUNDED_TRAJECTORY_EVIDENCE:
   name: "Bounded trajectory evidence"
   source_index: "implementation-decisions.yaml"
   status: "Planned"
+IMPL-TIED_BREUNIG_PROMPT_DEBT_WAVE3:
+  cross_references:
+    - "ARCH-TIED_BREUNIG_PROMPT_DEBT_WAVE3"
+    - "REQ-TIED_BREUNIG_PROMPT_DEBT_WAVE3"
+  description: "Bootstrap contract tests for Breunig compose slices"
+  detail_file: "implementation-decisions/IMPL-TIED_BREUNIG_PROMPT_DEBT_WAVE3.yaml"
+  metadata:
+    last_updated: "2026-11-22"
+    registered: "2026-11-22"
 IMPL-TIED_BROWNFIELD_VALIDATION:
   cross_references:
     - "ARCH-TIED_BROWNFIELD_EVIDENCE_MODEL"
@@ -5331,6 +5349,15 @@ REQ-TIED_BOUNDED_COMPOSITION:
   name: "TIED bounded composition"
   source_index: "requirements.yaml"
   status: "Planned"
+REQ-TIED_BREUNIG_PROMPT_DEBT_WAVE3:
+  cross_references:
+    - "ARCH-TIED_BREUNIG_PROMPT_DEBT_WAVE3"
+    - "IMPL-TIED_BREUNIG_PROMPT_DEBT_WAVE3"
+  description: "Breunig prompt debt compose, client eval playbook, MCM row 22"
+  detail_file: "requirements/REQ-TIED_BREUNIG_PROMPT_DEBT_WAVE3.yaml"
+  metadata:
+    last_updated: "2026-11-22"
+    registered: "2026-11-22"
 REQ-TIED_BROWNFIELD_INTENT_ELEVATION:
   category: "Functional"
   cross_references:

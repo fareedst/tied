@@ -1809,6 +1809,31 @@ ARCH-TIED_BOUNDED_COMPOSITION:
   detail_file: "architecture-decisions/ARCH-TIED_BOUNDED_COMPOSITION.yaml"
   name: "Bounded composition architecture"
   status: "Active"
+ARCH-TIED_BREUNIG_PROMPT_DEBT_WAVE3:
+  decision: "Canonical compose guide in tied-bundle/docs/breunig-prompt-debt-compose.md; client eval playbook; prompt-debt checklist under working folder; citdp-policy dual-contract pointer; matrix §2 row 22; bootstrap contract tests; no DSPy/GEPA MCP or vendor prompt paste."
+  detail_file: "architecture-decisions/ARCH-TIED_BREUNIG_PROMPT_DEBT_WAVE3.yaml"
+  implementation_approach:
+    details:
+      - "MCM LEAP 21→22 in same change set"
+      - "No Breunig article body in repo"
+      - "No eval pass as tied_verify substitute"
+    summary: "Docs and bootstrap contract tests only."
+  rationale:
+    benefits:
+      - "Breunig-reported vs TIED-existing labeling"
+    problems_solved:
+      - "Conflating eval green with tied_verify"
+      - "Missing dual contract literacy catalog"
+    why: "Compose-don't-replace per Breunig × TIED analysis; distinct from Farley row 21 acceptance plane and harness rows 14–15."
+  related_decisions:
+    see_also:
+      - "ARCH-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+      - "ARCH-TIED_HARNESS_PLATFORM_SEAM"
+  traceability:
+    implementation:
+      - "IMPL-TIED_BREUNIG_PROMPT_DEBT_WAVE3"
+    requirements:
+      - "REQ-TIED_BREUNIG_PROMPT_DEBT_WAVE3"
 ARCH-TIED_BROWNFIELD_EVIDENCE_MODEL:
   description: "Observed vs approved dispositions, proof boundaries, and matrix as evidence artifact (not REQ authority)."
   detail_file: "architecture-decisions/ARCH-TIED_BROWNFIELD_EVIDENCE_MODEL.yaml"
