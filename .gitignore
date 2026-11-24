@@ -82,6 +82,8 @@ docs/comparisons/*
 !docs/comparisons/aws-multi-coding-harness-compare-vs-tied-agent-management.md
 !docs/comparisons/bdfinst-agentic-dev-team.md
 !docs/comparisons/bdfinst-agentic-dev-team-vs-tied-agent-management.md
+!docs/comparisons/lazycodex-agent-harness.md
+!docs/comparisons/lazycodex-agent-harness-vs-tied-agent-management.md
 !docs/comparisons/markrussinovich-agent-session-insights.md
 !docs/comparisons/markrussinovich-agent-session-insights-vs-tied-agent-management.md
 !docs/comparisons/humanmaxxing-agent-framework.md
@@ -104,6 +106,8 @@ docs/comparisons/*
 !docs/comparisons/xy-developer-mcp-vs-tied-agent-management.md
 !docs/comparisons/mcp-spec-2026-07-28.md
 !docs/comparisons/mcp-spec-2026-07-28-vs-tied-agent-management.md
+!docs/comparisons/dbreunig-prompt-debt.md
+!docs/comparisons/dbreunig-prompt-debt-vs-tied-agent-management.md
 docs/social/
 docs/visuals/visual-specs.md
 get-prompts.md

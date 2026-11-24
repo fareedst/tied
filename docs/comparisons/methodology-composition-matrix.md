@@ -93,7 +93,7 @@ Delivery and engineering rows that are not expanded in the [Primary QMM systems 
 
 ## §2 — Layer C adjacent frameworks {#section-2-layer-c-adjacent-frameworks}
 
-**Row contract:** exactly **21** data rows. One row per framework; **`Loop(s)`** may be `1`, `2`, or `1–2`. Mechanism columns: filled (agent draft; see §3).
+**Row contract:** exactly **22** data rows. One row per framework; **`Loop(s)`** may be `1`, `2`, or `1–2`. Mechanism columns: filled (agent draft; see §3).
 
 | # | Framework | Loop(s) | Disposition | TIED center of gravity | Evidence refs | vocabulary | intent_stack | change_analysis | implementation_proof | anti_drift | improvement_loop | sponsor_notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

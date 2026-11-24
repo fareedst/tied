@@ -72,3 +72,82 @@ Process note: RED and GREEN ran before this gate. The skill requires the gate to
 - [x] Wrapper test re-run: exit 0. README contract test re-run: exit 0.
 - Process note: implementation ran before pre_implementation, so the build is out of order and is reported as such.
 - [ ] close_out gate and traceable commit: not run (not requested in this pass).
+
+---
+
+## Session handoff — 2026-11-24 (end of session)
+
+Written by `/handoff to file`. Prior sections are kept; this is an appended log.
+
+### Completions this session (commits)
+
+| Commit | Scope |
+| --- | --- |
+| 670ee44d | README documentation principles pass (batch 1) |
+| 761df111 | No-MCP wrapper fix, README anchor, copy_files renames, five doc rewrites |
+| dadf680a | Lazycodex and dbreunig comparisons (+ minimal CITDPs) |
+| c6af300e | Breunig prompt-debt Wave 3 doc-compose (shared index hunks split by token) |
+| a3a65ed6 | KB import tracker and CITDP |
+| dcedb67b | XY.AI credential scope tracker and CITDP |
+| 6bbd4add | MCP protocol tracker |
+| 7e01e0a8 | Defragment envelope tracker (gate: minimal_depth_missing_waiver, non-blocking) |
+| c18388dc | No-MCP tracker and IMPL pseudocode sidecar |
+| f0a5d9cf | Documentation principles foundation (REQ row split from shared index) |
+| 3d4717a5 | Comparison tracker rationale update |
+
+Implementation for REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION is done. Wrapper test RED on HEAD (3/3 failing), GREEN after the fix (3/3 passing).
+
+### Completion signals (REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION)
+
+- Machine close-out: allowed (close_out gate, minimal depth, advisory).
+- Process contract: **partial**. Implementation ran before the pre_implementation gate. The inquiry step is not_applicable under the minimal-depth exemption.
+- Adherence ledger: not_run.
+
+### Pending (blockers and open decisions)
+
+| id | kind | status | blocks_current | evidence_link |
+| --- | --- | --- | --- | --- |
+| P1 | commit scope | 24 working-tree files unassigned to an owner | no | `git status` at close of session |
+| P2 | comparison | Markrussinovich and XY-AI securing trackers have no CITDP; gate cannot run | no | tied-project/working/DOC-MARKRUSSINOVICH-*, DOC-XY-AI-SECURING-* |
+| P3 | verification | Windows `bootstrap_without_mcp.cmd` not run (macOS host) | no | this file, Windows host needed |
+| P4 | decision | `REQ-TIED_LAYERED_CLIENT_INSTALL` says "copy_files unchanged"; left alone | no | tied-project/requirements/REQ-TIED_LAYERED_CLIENT_INSTALL.yaml |
+| P5 | pre-existing | client-refresh-parity Parity B and gate-count tests fail at HEAD | no | tools/bootstrap/lib/client-refresh-parity.test.mjs |
+| P6 | advisory | Breunig Wave 3 comparison prose still mentions Wave 3 (accepted residual risk) | no | docs/comparisons/*dbreunig* |
+| P7 | process | Regression search omitted mcp-server/src; the README test was missed in batch 1 | no | commit 670ee44d |
+
+### Do next (in order)
+
+1. Assign an owner to the 24 unassigned working-tree files (shared tied-bundle docs, AGENTS.md, .gitignore, manifest.json, skill files, the Farley test, the shared indexes, the deleted design file). Then close each owner's workstream the same way.
+2. Write CITDPs for the Markrussinovich and XY-AI securing comparisons, then run their close_out gates.
+3. Run `tools/bootstrap/tied-install.cmd` and `bootstrap_without_mcp.cmd` on a Windows host. Record the result here.
+4. Decide P4 (LAYERED wording) with the sponsor.
+5. Triage P5 separately from this feature.
+
+### Resume prompt
+
+```markdown
+Continue TIED work from a prior session (handoff).
+
+**Request / program:** REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION (plus the comparison and principles workstreams)
+**Linked plan:** @tied-project/working/REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION/PLAN.md
+**Tracker:** @tied-project/working/REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION/checklist-tracker.yaml
+
+## Environment
+- execution_site: client repo (stdd)
+- git: main, last commit 3d4717a5; 24 unassigned working-tree changes (see P1)
+
+## Pending prior requests
+| id | kind | status | blocks_current | evidence_link |
+| --- | --- | --- | --- | --- |
+| P1 | commit scope | pending | no | git status |
+| P3 | verification | pending | no | Windows host |
+
+## Do next
+1. Assign owners for the 24 unassigned files (P1).
+2. CITDPs for Markrussinovich and XY-AI securing comparisons (P2).
+3. Windows run of the .cmd wrapper (P3).
+
+## Constraints
+- Do not commit unassigned files.
+- Do not edit methodology-owned records via the MCP (refused); project records only.
+```

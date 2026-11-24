@@ -168,6 +168,7 @@ CITDP uses `depth_tier: minimal` or higher:
 | File | Purpose |
 | --- | --- |
 | `tied-bundle/docs/ai-principles.md` | Master principles and process guide (read fully every session) |
+| `tied-bundle/docs/documentation-principles.md` | Required before generating any report or technical document (structure, labels, self-check) |
 | `semantic-tokens.yaml` | YAML index/database of all semantic tokens (canonical registry) |
 | `tied-bundle/docs/semantic-tokens.md` | Semantic tokens guide with format, naming conventions, and usage examples |
 | `tied-bundle/docs/requirements.md` | Requirements guide with documentation |

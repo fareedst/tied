@@ -57,6 +57,10 @@ This skill standardizes read-only **external service comparison** for TIED opera
 - Automatic LEAP or `[REQ-*]` / `[ARCH-*]` / `[IMPL-*]` mint from comparison text
 - **`pbpaste`** / **`pbcopy`**; automatic git stage, commit, or push
 
+## Documentation
+
+Comparison documents follow [documentation-principles.md](../prompt-shared/documentation-principles.md) (self-check before handoff).
+
 ## Outputs
 
 - Wave 1 stub index and Wave 2 analysis under `docs/comparisons/`

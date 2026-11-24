@@ -1,21 +1,15 @@
 # Commit message guidelines (TIED projects)
 
-This file is canonical in the TIED repository as **`tied-bundle/docs/commit-guidelines.md`**. **`tied-install.sh`** installs it into your project’s **`tied-bundle/docs/commit-guidelines.md`** when that file is missing. Use it as the commit message quick reference for this project.
+**Canonical source:** `tied-bundle/docs/commit-guidelines.md` in the TIED repository. `tied-install.sh` installs it into a project's `tied-bundle/docs/` when the file is missing.
 
-Full process definitions: **[processes.md](processes.md)** — see [PROC-COMMIT_MESSAGES](processes.md) and [PROC-RELEASE](processes.md).
+**Full process:** [PROC-COMMIT_MESSAGES](processes.md) and [PROC-RELEASE](processes.md) in [processes.md](processes.md).
 
-## Format
+## Rules
 
-```
-<type>(<scope>): <subject>
-<BLANK LINE>
-<body>
-<BLANK LINE>
-<footer>
-```
-
-- **Subject**: 50 characters or fewer; imperative, present tense; no leading capital; no period at end.
-- **Body / footer lines**: 100 characters or fewer.
+- **Format:** `<type>(<scope>): <subject>`, a blank line, the body, a blank line, then the footer.
+- **Subject:** 50 characters or fewer. Imperative, present tense. Lowercase first word. No trailing period.
+- **Body and footer lines:** 100 characters or fewer.
+- **Scope:** the area affected (for example `tied`, `docs`, `tests`, `ui`, `features`). Recommended, not required. Use `tied` for TIED work. Projects may define their own scopes; see § PROC-COMMIT_MESSAGES in processes.md.
 
 ## Types
 
@@ -23,35 +17,25 @@ Full process definitions: **[processes.md](processes.md)** — see [PROC-COMMIT_
 |------|--------|
 | build | Build system or external dependencies |
 | ci | CI configuration and scripts |
-| chore | Repo maintenance, no code/docs change |
+| chore | Repo maintenance, no code or docs change |
 | docs | Documentation only |
 | feat | A new feature |
 | fix | A bug fix |
 | perf | Performance improvement |
 | refactor | Code change that neither fixes a bug nor adds a feature |
-| style | Formatting, whitespace; no meaning change |
+| style | Formatting or whitespace; no meaning change |
 | test | Adding or correcting tests |
 
-## Scopes
+## Footer and special forms
 
-Use the area affected (e.g. `tied`, `docs`, `tests`, `ui`, `features`). Optional but recommended. For TIED work use scope `tied`. Projects may define their own scopes; see [processes.md](processes.md) § PROC-COMMIT_MESSAGES for the full list.
-
-## Revert
-
-Header: `revert: ` + original commit header. Body: `This reverts commit <hash>.`
-
-## Footer
-
-- **Breaking changes**: `BREAKING CHANGE:` then describe the break.
-- **Issues**: `Closes #123` or `Fixes #123`.
-
-## TIED traceability
-
-In the body or footer, optionally reference requirement or decision tokens (e.g. `REQ-*`, `ARCH-*`, `IMPL-*`) for traceability.
+- **Revert:** header `revert: ` plus the original header. Body: `This reverts commit <hash>.`
+- **Breaking change:** `BREAKING CHANGE:` followed by the description of the break.
+- **Issue link:** `Closes #123` or `Fixes #123`.
+- **TIED traceability:** optionally cite `REQ-*`, `ARCH-*`, or `IMPL-*` tokens in the body or footer.
 
 ## Release versioning ([PROC-RELEASE](processes.md))
 
-- **Major**: Breaking changes  
-- **Minor**: New features  
-- **Patch**: Bug fixes  
-- **Build**: Development builds  
+- **Major:** breaking changes.
+- **Minor:** new features.
+- **Patch:** bug fixes.
+- **Build:** development builds.

@@ -1,6 +1,8 @@
 # Agent instruction Markdown authoring
 
 **Program:** [REQ-TIED_MARKDOWN_PROCESS_SEMANTICS](../../tied-project/requirements/REQ-TIED_MARKDOWN_PROCESS_SEMANTICS.yaml)  
+**Documentation principles:** [documentation-principles.md](documentation-principles.md) (apply when writing any generated document).
+
 **Design archive:** [markdown-build-system-integration-roadmap.md](../../docs/design/markdown-build-system-integration-roadmap.md)  
 **Vocabulary:** [agent-instruction-markdown.md](../../tied-project/vocab/agent-instruction-markdown.md)
 

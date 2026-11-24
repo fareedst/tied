@@ -3258,6 +3258,15 @@ IMPL-TIED_NEW_CLIENT_ONBOARDING:
   detail_file: "implementation-decisions/IMPL-TIED_NEW_CLIENT_ONBOARDING.yaml"
   name: "New TIED client onboarding audit"
   status: "Active"
+IMPL-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION:
+  detail_file: "implementation-decisions/IMPL-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION.yaml"
+  name: "No-MCP bootstrap wrapper delegation"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM"
+    requirements:
+      - "REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION"
 IMPL-TIED_NODE_TOOLCHAIN_DEFAULT:
   cross_references:
     architecture:
@@ -3769,6 +3778,13 @@ IMPL-TIED_XLATE_SKILL:
   detail_file: "implementation-decisions/IMPL-TIED_XLATE_SKILL.yaml"
   name: "Xlate skill implementation"
   status: "Active"
+IMPL-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3:
+  cross_references:
+    - "ARCH-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
+    - "REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
+  detail_file: "implementation-decisions/IMPL-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3.yaml"
+  name: "XY.AI Wave 3 — agent credential scope implementation"
+  status: "Implemented"
 IMPL-TIED_YAML_CANONICALIZER:
   cross_references:
     - "ARCH-TIED_YAML_CANONICAL_PROFILE"
@@ -3810,13 +3826,6 @@ IMPL-TIED_YAML_STYLE_RESOLVER:
   description: "Resolve repository-over-global YAML scalar style and route canonical serialization, MCP writers, tied-cli.sh, and yaml_tool through the resolved policy."
   detail_file: "implementation-decisions/IMPL-TIED_YAML_STYLE_RESOLVER.yaml"
   metadata:
-IMPL-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3:
-  cross_references:
-    - "ARCH-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
-    - "REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
-  detail_file: "implementation-decisions/IMPL-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3.yaml"
-  name: "XY.AI Wave 3 — agent credential scope implementation"
-  status: "Implemented"
     created:
       author: "AI Agent"
       date: "2026-08-06"
@@ -4159,12 +4168,3 @@ IMPL-WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC:
   related_requirements:
     - "REQ-WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC"
   status: "proposed"
-IMPL-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION:
-  detail_file: "implementation-decisions/IMPL-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION.yaml"
-  name: "No-MCP bootstrap wrapper delegation"
-  status: "Active"
-  traceability:
-    architecture:
-      - "ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM"
-    requirements:
-      - "REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION"

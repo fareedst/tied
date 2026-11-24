@@ -83,6 +83,17 @@ Read at refine. Findings:
 - Not done: the tracker copy, the advisory `pre_implementation` gate, and `PLAN.md` / `test-strategy.md` / draft CITDP under `tied-project/working/`, because plan mode allows only this plan file. They are the first build steps.
 - **`plan_phase: pre-implementation`.** Do next: `@build-plan`.
 
+## Refine log (refine-plan pass 2, 2026-11-24)
+
+- Read-only refine against `evidence/session-handoff.md` (end-of-session handoff) and the record state it reports. This pass does not repeat pass 1's items.
+- **Plan is post-build, not pre-implementation.** Pass 1's "Do next: `@build-plan`" is stale. The handoff reports the REQ, IMPL, CITDP and tracker created, the `pre_implementation` gate allowed (inquiry step `not_applicable` under minimal depth), and the wrapper and README tests GREEN. Per the plan-build sequence rule, `plan_phase` moves to post-build and `Do next` is an optional `@close-out` only.
+- **Sequence gap to record:** RED and GREEN ran before the `pre_implementation` gate was allowed. The handoff already reports this as out of order. It is not a plan failure.
+- **Gate status conflict:** the handoff's close-out section says the machine `close_out` gate is "allowed", but the build-plan section says the `close_out` gate was "not run". Re-run `tied_checklist_gate_validate` (`phase: close_out`) before relying on either.
+- **Scope C deviation confirmed (sponsor, 2026-11-24):** remove the `### Store workspace build` H3 and its test entries; keep the `manual-mcp-acceptance` anchor contract and restore the anchor under step 2.
+- **Follow-ups still open, not in this feature:** `copy_files` wording in `REQ-TIED_SETUP`, `ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM` and `IMPL-TIED_FILES` (pass 1 decision, left as recorded follow-ups). P4, P5 and the Windows `.cmd` run stay open per the handoff.
+- **Blocks this feature's commit:** P1 (24 unassigned working-tree files). This feature's own scope is the wrappers, the README contract test, the README edit, the tied-bundle docs batch, the tied-project renamed records and this folder. Exclude the unrelated streams.
+- **Not done in this pass:** no edits to records or product files, no commit, no gate re-run. Plan mode allows only this file.
+
 ## Handoff
 
-Next: `@build-plan` (executes RED tests, record updates, README anchor, then `@close-out`). Do not commit the working-tree changes (wrappers, five docs, `docs-principles-batch-2` folder) until the feature's close-out chooses the commit scope.
+Next: optional `@close-out`, after the close-out gate is re-run and the scope C deviation is confirmed. Do not commit the working-tree changes (wrappers, five docs, `docs-principles-batch-2` folder) until the feature's close-out chooses the commit scope, and do not commit files that have no owner (P1).

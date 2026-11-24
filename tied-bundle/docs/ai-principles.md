@@ -1,6 +1,6 @@
 # AI Agent Principles & Operations
 
-**Purpose**: This document defines the operational mandates, checklists, and conventions that AI agents must follow when working on this project. It should be referenced at the start of every AI agent interaction. For methodology background (what TIED is, why tokens matter, bugs vs requirements), see `tied-bundle/docs/LEAP.md` and `tied-bundle/docs/semantic-tokens.md` (under `tied-bundle/docs/` after bootstrap).
+**Purpose**: This document defines the operational mandates, checklists, and conventions that AI agents must follow when working on this project. It should be referenced at the start of every AI agent interaction. For methodology background (what TIED is, why tokens matter, bugs vs requirements), see `tied-bundle/docs/LEAP.md` and `tied-bundle/docs/semantic-tokens.md` (under `tied-bundle/docs/` after bootstrap). Any generated report or technical document follows `tied-bundle/docs/documentation-principles.md`.
 
 ## Session load (no per-turn stamp)
 

@@ -264,6 +264,10 @@ flowchart TD
 
 ---
 
+## Documentation
+
+Each wave document follows [documentation-principles.md](documentation-principles.md) (run its self-check before handoff).
+
 ## Related documents
 
 - [Working artifact placement](working-artifact-placement.md) — committed vs regenerable evidence

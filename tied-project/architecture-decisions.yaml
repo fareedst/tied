@@ -3126,6 +3126,13 @@ ARCH-TIED_XLATE_SKILL_BOUNDARY:
   detail_file: "architecture-decisions/ARCH-TIED_XLATE_SKILL_BOUNDARY.yaml"
   name: "Xlate skill boundary"
   status: "Planned"
+ARCH-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3:
+  cross_references:
+    - "IMPL-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
+    - "REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
+  detail_file: "architecture-decisions/ARCH-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3.yaml"
+  name: "XY.AI Wave 3 — agent credential scope compose architecture"
+  status: "Accepted"
 ARCH-TIED_YAML_CANONICAL_PROFILE:
   cross_references:
     - "ARCH-MODULE_VALIDATION"
@@ -3151,13 +3158,6 @@ ARCH-TIED_YAML_CANONICAL_PROFILE:
       author: "AI Agent"
       date: "2026-08-06"
     last_updated:
-ARCH-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3:
-  cross_references:
-    - "IMPL-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
-    - "REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
-  detail_file: "architecture-decisions/ARCH-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3.yaml"
-  name: "XY.AI Wave 3 — agent credential scope compose architecture"
-  status: "Accepted"
       author: "AI Agent"
       date: "2026-08-24"
       reason: "LEAP: add record-list registry and whole-block sorting contract for recognized mapping-record lists"

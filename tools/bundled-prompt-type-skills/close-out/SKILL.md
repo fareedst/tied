@@ -64,6 +64,10 @@ is a hard stop. Return the three completion signals per
 LEAP close-out complete only after the `close_out` gate allows progression.
 **Traceable commit** runs only when step 7 preconditions pass; otherwise incomplete handoff with no commit.
 
+## Documentation
+
+Any close-out document follows [documentation-principles.md](../prompt-shared/documentation-principles.md) (self-check before handoff).
+
 ## Outputs
 
 Updated IMPL/ARCH/REQ as needed; gitignore hygiene handoff bullet per

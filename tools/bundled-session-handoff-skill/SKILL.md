@@ -107,6 +107,10 @@ Invoke `@handoff` only if you need another handoff later.
 | **`/workflow-visualization`** | Optional sponsor-facing `docs/<project>-workflows.md` after EDPC comprehension |
 | **DAE `handoffs/{phase}.yaml`** | Criterion evidence only — **not** a substitute for **`session-handoff.md`** |
 
+## Documentation
+
+Write the handoff under the documentation principles in `tied-bundle/docs/documentation-principles.md`. Its self-check applies before the handoff is final.
+
 ## Related
 
 - **Structure:** `tools/bundled-prompt-type-skills/prompt-shared/session-handoff-structure.md`

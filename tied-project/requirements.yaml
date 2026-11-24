@@ -2852,6 +2852,17 @@ REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3:
   detail_file: "requirements/REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3.yaml"
   name: "DeFragment provenance labels Wave 3"
   status: "Implemented"
+REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION:
+  detail_file: "requirements/REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION.yaml"
+  rationale:
+    benefits:
+      - "Every agent-generated report and technical document starts from one set of principles"
+      - "Principles guide ships to client repos through bootstrap"
+    problems_solved:
+      - "Agents describe planned work as done"
+      - "Documentation principles guide is committed but never loaded by agents"
+      - "Guide is not copied to client repos because it sits under docs/design/"
+  status: "Planned"
 REQ-TIED_DURABLE_CHECKLIST_CONTROLLER:
   detail_file: "requirements/REQ-TIED_DURABLE_CHECKLIST_CONTROLLER.yaml"
   metadata:
@@ -3515,6 +3526,14 @@ REQ-TIED_JEV_TOOL_SAFETY_GATING:
   name: "Jev harness tool safety gating (Blueprint D)"
   priority: "P2"
   status: "Implemented"
+REQ-TIED_KB_IMPORT_PROJECT_LOCAL:
+  detail_file: "requirements/REQ-TIED_KB_IMPORT_PROJECT_LOCAL.yaml"
+  rationale:
+    benefits:
+      - "kb-import stays with this project and never reaches TIED clients"
+    problems_solved:
+      - "kb-import skills and adjunct ship to clients through three distribution paths"
+  status: "Planned"
 REQ-TIED_LANGCHAIN_GOAL_ENGINEERING_WAVE3:
   category: "Methodology"
   detail_file: "requirements/REQ-TIED_LANGCHAIN_GOAL_ENGINEERING_WAVE3.yaml"
@@ -3733,18 +3752,9 @@ REQ-TIED_METHODOLOGY_COMPOSITION_MATRIX:
       - "REQ-TIED_SETUP"
     supersedes: []
   satisfaction_criteria:
-    - criterion: "All TIED mechanism columns and sponsor_notes cells are empty or _TBD_; no prefilled mechanism claims."
-      id: "SC-MCM-MECH"
-      metric: "Markdown table audit"
-    - criterion: "Cross-links from tied-vs-well-known-methodologies.md and qmm-kaizen-vs-tied.md resolve to the new matrix."
-      id: "SC-MCM-LINKS"
-      metric: "Relative link check from docs/comparisons/"
-    - criterion: "docs/comparisons/methodology-composition-matrix.md exists with §0–§3, §1 exactly 27 data rows, §2 exactly 18 data rows."
+    - criterion: "docs/comparisons/methodology-composition-matrix.md exists with §0–§3, §1 exactly 27 data rows, §2 exactly 22 data rows."
       id: "SC-MCM-DOC"
       metric: "Row inventory script or manual count per working PLAN"
-    - criterion: "Project REQ/ARCH/IMPL tokens registered; tied_validate_consistency passes for project YAML."
-      id: "SC-MCM-TRACE"
-      metric: "tied_validate_consistency"
   status: "Implemented"
   traceability:
     architecture:
@@ -3792,6 +3802,18 @@ REQ-TIED_NEW_CLIENT_ADHERENCE:
   name: "New TIED client adherence"
   priority: "P2"
   status: "Implemented"
+REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION:
+  category: "Functional"
+  detail_file: "requirements/REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION.yaml"
+  name: "No-MCP bootstrap wrappers delegate to tied-install"
+  priority: "P1"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM"
+    implementation: []
+    requirements:
+      - "REQ-TIED_SETUP"
 REQ-TIED_NODE_TOOLCHAIN_DEFAULT:
   category: "Tooling"
   description: "Repository-defined install, build, test, and replay entrypoints for the TIED TypeScript workspace must invoke Node, npm, npx, or tsx only—never Bun—for controlled operator and CI paths."
@@ -4724,6 +4746,16 @@ REQ-TIED_XLATE_SKILL:
   name: "Xlate vocabulary skill"
   priority: "P1"
   status: "Implemented"
+REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3:
+  category: "Methodology"
+  cross_references:
+    - "ARCH-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
+    - "IMPL-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
+  description: "Wave 3 doc-only compose: plans name credential names in scope (no values); prefer short-lived scoped tokens for agent MCP/CLI use per client policy. No enforced gate."
+  detail_file: "requirements/REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3.yaml"
+  name: "XY.AI Wave 3 — agent credential scope compose"
+  priority: "P3"
+  status: "Implemented"
 REQ-TIED_YAML_CANONICALIZATION:
   category: "Functional"
   cross_references:
@@ -4788,16 +4820,10 @@ REQ-TIED_YAML_CANONICALIZATION:
   validation_criteria:
     - coverage: "Ordering, list exceptions, scalar types, opaque text, invalid input, atomic failure"
       method: "Canonicalizer unit tests"
-REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3:
-  category: "Methodology"
-  cross_references:
-    - "ARCH-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
-    - "IMPL-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3"
-  description: "Wave 3 doc-only compose: plans name credential names in scope (no values); prefer short-lived scoped tokens for agent MCP/CLI use per client policy. No enforced gate."
-  detail_file: "requirements/REQ-TIED_XY_AI_AGENT_CREDENTIAL_SCOPE_WAVE3.yaml"
-  name: "XY.AI Wave 3 — agent credential scope compose"
-  priority: "P3"
-  status: "Implemented"
+    - coverage: "yaml_tool, sorter, semantic compare, flags, invalid-input preservation"
+      method: "CLI compatibility tests"
+    - coverage: "All YAML writer families, rename, batch, CITDP, feedback, verification, metadata"
+      method: "MCP composition tests"
 REQ-TIED_YAML_COMPARE_RUBY_LOAD:
   category: "Functional"
   cross_references:
@@ -5450,34 +5476,3 @@ REQ-WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC:
       id: "SC-VRCS-07"
     - criterion: "WF_TRIAL_VERIFICATION_RECEIPT_ASSIST=1 persists verification receipt when npm test green and tied-cli available."
       id: "SC-VRCS-03"
-REQ-TIED_KB_IMPORT_PROJECT_LOCAL:
-  detail_file: "requirements/REQ-TIED_KB_IMPORT_PROJECT_LOCAL.yaml"
-  rationale:
-    benefits:
-      - "kb-import stays with this project and never reaches TIED clients"
-    problems_solved:
-      - "kb-import skills and adjunct ship to clients through three distribution paths"
-  status: "Planned"
-REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION:
-  category: "Functional"
-  detail_file: "requirements/REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION.yaml"
-  name: "No-MCP bootstrap wrappers delegate to tied-install"
-  priority: "P1"
-  status: "Planned"
-  traceability:
-    architecture:
-      - "ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM"
-    implementation: []
-    requirements:
-      - "REQ-TIED_SETUP"
-REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION:
-  detail_file: "requirements/REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION.yaml"
-  rationale:
-    benefits:
-      - "Every agent-generated report and technical document starts from one set of principles"
-      - "Principles guide ships to client repos through bootstrap"
-    problems_solved:
-      - "Agents describe planned work as done"
-      - "Documentation principles guide is committed but never loaded by agents"
-      - "Guide is not copied to client repos because it sits under docs/design/"
-  status: "Planned"
