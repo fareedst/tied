@@ -4,14 +4,7 @@
 
 [TIED](https://github.com/fareedst/tied) means **Token-Integrated Engineering & Development**. This repository is the **TIED store**—clone it, build the workspace, install methodology into your client, then ship compact features with Prompt Composer. **Visual how-to and methodology by example:** [TIED Experience Hub](docs/tied-experience/index.md). Core seven index: [client development index](tied-bundle/docs/client-development-index.md).
 
-**Release highlights (4.3.0):** Methodology minor since 4.2.2 — **VRAI vs as-operated RDB (phases 0–7)**, harness evaluation corpus + model-eval platform, WF disposable closeout stack, and external methodology comparison waves. Full notes: [CHANGELOG — 4.3.0](CHANGELOG.md#430---2026-11-18).
-
-- **As-operated baseline** — Checklist facet `as_operated_baseline`; Snapshot-A/B at composition-integration and verification-gate when `mode: active`; VRAI design ≠ RDB evidence ([REQ-TIED_AS_OPERATED_BASELINE], [PROC-TIED_AS_OPERATED_BASELINE]).
-- **Harness evaluation** — Facilitator corpus under `docs/agent-harness-evaluation/`; `@tied/harness-eval` M1/M2 cohort and trial costing ([REQ-AGENT_HARNESS_EVALUATION_DOCS], [REQ-TIED_HARNESS_MODEL_EVAL_PLATFORM]).
-- **WF disposable closeout** — CITDP gate hydration, minimal progression waivers, verification receipt assist, slim inter-turn tracker ([REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION], [REQ-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS], [REQ-WF_TRIAL_SLIM_TRACKER_INTER_TURN]).
-- **Agentstream operator stderr** — Elapsed-offset `DIAGNOSTIC:` / `DEBUG:` lines shared across shell and TypeScript orchestrators ([REQ-AGENTSTREAM_OPERATOR_STDERR_ELAPSED]).
-- **Harness platform taxonomy** — Sponsor ↔ TIED vocabulary for benchmarking and `/xlate` ([REQ-TIED_HARNESS_PLATFORM_TAXONOMY]).
-- **Comparison compose waves** — External-service stub policy plus Wave 3 tracks (Meta Astryx, HackerNoon, Furmanov, LangChain, Open Governance, and related) ([REQ-TIED_EXTERNAL_SERVICE_COMPARISON]).
+**Release summary (4.3.0, historical):** see [CHANGELOG 4.3.0](CHANGELOG.md#430---2026-11-18) for the changes in that release and their tokens.
 
 ## How to use this README
 
@@ -45,7 +38,7 @@ From the TIED repository root on macOS (Unix / Git Bash). Windows and full prere
 | 1 | Clone [TIED store](https://github.com/fareedst/tied) | `git clone https://github.com/fareedst/tied` |
 | 2 | Build MCP / CLI / bootstrap | `./build-workspace.sh` |
 | 3 | Install into client directory | `./tied-install.sh /path/to/client` |
-| 4 | Confirm writable root | [Manually accept MCP](#manual-mcp-acceptance), then **`tied_config_get_base_path`** → `tied-project/` |
+| 4 | Confirm writable root | [Manually accept MCP](#2-optionally-enable-the-mcp-server), then **`tied_config_get_base_path`** → `tied-project/` |
 
 **Copy-paste spine** (replace `/path/to/client`; run from store root after clone):
 
@@ -63,9 +56,7 @@ cd tied
 | Methodology refresh on an existing client | `./tied-install.sh --refresh /path/to/client` |
 | Primary implementation repo (not a separate client path) | See [Greenfield](#greenfield) → primary row, or [Primary implementation repository](#primary-implementation-repository) |
 
-Details: [Store workspace build](#store-workspace-build). Windows store build and install shims: [Install and use](#install-and-use).
-
-
+Details: [TIED source repository setup](#tied-source-repository-setup). Windows store build and install shims: [Install and use](#install-and-use).
 
 ### Compact feature rhythm
 
@@ -82,6 +73,8 @@ After client bootstrap (`tied-install` installs Prompt Composer skills under `.c
 
 Canonical skill sources: [add-feature](tools/bundled-prompt-type-skills/add-feature/SKILL.md), [refine-plan](tools/bundled-prompt-type-skills/refine-plan/SKILL.md), [build-plan](tools/bundled-prompt-type-skills/build-plan/SKILL.md), [close-out](tools/bundled-prompt-type-skills/close-out/SKILL.md). **[AGENTS.md](AGENTS.md)** remains authoritative. Optional trial remainders: [greenfield add-feature](docs/demos/catalog-greenfield-plan-new-feature-prompts.md) · [four-phase workflow LLM trials](docs/demos/catalog-traditional-workflow-trial-prompts.md). For FEAT lifecycle vs REQ-scoped work, see the [multi-harness entry matrix](tied-bundle/docs/client-development-index.md#multi-harness-entry-matrix-cursor-vs-claude-code).
 
+Figure: the four compact-feature steps, in the order you run them.
+
 ```mermaid
 flowchart LR
   addFeature[add_feature]
@@ -90,18 +83,6 @@ flowchart LR
   closeOut[close_out]
   addFeature --> refinePlan --> buildPlan --> closeOut
 ```
-
-### Store workspace build
-
-From the store root:
-
-```bash
-./build-workspace.sh
-```
-
-On macOS the default shell is **zsh** — run `./build-workspace.sh` anyway (bash via shebang), or `./build-workspace.zsh`. **Windows:** `.\build-workspace.ps1` or `build-workspace.cmd`.
-
-This produces `mcp-server/dist/index.js`, the umbrella `tied` CLI, `tied agentstream`, and bootstrap verification gates. The script prints colored steps and hints for common failures. See [TIED source repository setup](#tied-source-repository-setup) for prerequisites and manual equivalents.
 
 ### Greenfield
 
@@ -132,8 +113,6 @@ Then follow `[PROC-AGENT_REQ_CHECKLIST]` via the [agent requirement implementati
 **Context:** You have the store checkout and want **methodology by example**—not install commands. The hub routes sponsors, operators, engineers, and facilitators to the same store-backed story.
 
 The [TIED Experience Hub](docs/tied-experience/index.md) teaches methodology with this store as the worked example—aligned facets, audience lanes, and proof boundaries instead of one long README essay.
-
-
 
 | If you are… | Lens |
 | --- | --- |
@@ -168,7 +147,7 @@ These steps prepare **this TIED checkout** (MCP server, npm workspace CLIs, boot
 | --- | --- | --- |
 | Node.js | 18+ | `tied-install`, MCP server, bootstrap verification gates |
 
-**Unix / Git Bash / macOS zsh** (from the TIED repository root):
+**Unix / Git Bash / macOS zsh** (from the TIED repository root). On macOS the default shell is **zsh**; `./build-workspace.sh` still runs under bash via its shebang, or use `./build-workspace.zsh`. The script produces the outputs listed in the table below and prints hints for common failures.
 
 ```bash
 ./build-workspace.sh
@@ -217,7 +196,7 @@ This section is for bootstrapping an **external client directory** from the TIED
 
 Complete [TIED source repository setup](#tied-source-repository-setup) first. **Prerequisite — built store workspace:** from the TIED store root, run `./build-workspace.sh` before any client install. `tied-install` fails without `mcp-server/dist/index.js` and bootstrap verification dependencies.
 
-#### 1. Copy the methodology
+### 1. Copy the methodology
 
 From a TIED repository clone, run client install ( `./tied-install.sh` with no arguments prints styled help; use `.` or a path to install):
 
@@ -243,9 +222,7 @@ tied-install.cmd C:\path\to\your\project
 
 Methodology-owned YAML under `tied-bundle/` is read-only in the client and can be refreshed by running `tied-install.sh` again. Project-owned REQ/ARCH/IMPL indexes and detail files live at the root of the client’s `tied-project/` directory and are not overwritten.
 
-#### 2. Optionally enable the MCP server
-
-
+### 2. Optionally enable the MCP server
 
 The MCP server stays in this TIED repository; it is not copied into the client. After [source setup](#tied-source-repository-setup), `mcp-server/dist/index.js` serves any client. `tied-install.sh` creates `.cursor/mcp.json` with the `tied-yaml` entry when that file is missing, and preserves an existing file byte-for-byte. Install also writes repo-root `.mcp.json` for the Claude harness ([REQ-TIED_CLAUDE_HARNESS](tied-project/requirements/REQ-TIED_CLAUDE_HARNESS.yaml)). For path and MCP wiring details, see [adding TIED MCP and invoking passes](tied-bundle/docs/adding-tied-mcp-and-invoking-passes.md) and [first-party environment catalog](docs/tied-first-party-env-catalog.md) (field names for advanced hand edits).
 
@@ -257,6 +234,8 @@ The MCP server stays in this TIED repository; it is not copied into the client. 
 4. Repeat for `tied-yaml-optin` when you need infrequent tools (see [mcp-server README](mcp-server/README.md) — tool profiles)
 
 **Claude CLI (manual enable)** — after `tied-install`, confirm `.mcp.json` at the project root lists `tied-yaml` and `tied-yaml-optin`. From the project root, run `claude` and approve **trust this folder** on first launch. When prompted with **2 new MCP servers found**, keep both servers checked and choose **Enable selected**:
+
+Figure: the approval menu shown on first launch. The steps above restate it in text.
 
 ```
 ────────────────────────────────────────────────────────────────────────────────
@@ -284,7 +263,7 @@ agent mcp enable tied-yaml
 
 Approve the project MCP configuration when prompted, then type `quit`. See [adding TIED MCP §3.3](tied-bundle/docs/adding-tied-mcp-and-invoking-passes.md#33-enable-the-server-in-cursor-cursor-agent-cli).
 
-#### 3. Work without MCP
+### 3. Work without MCP
 
 If Node or the built server is unavailable, use the documented bootstrap and manual project-YAML workflow:
 
@@ -297,6 +276,8 @@ Read [using TIED without MCP](tied-bundle/docs/using-tied-without-mcp.md) before
 ## Primary implementation repository
 
 Use this path when **one git repository** holds both your application and TIED project data (`tied-project/`). That repo is the **primary implementation repository**. The **TIED store** is a separate checkout of this methodology repository (or a pinned clone such as under `tied_versions/`) with a built MCP server (`mcp-server/dist/index.js`) and bundled skills under `tools/bundled-`*.
+
+Figure: the store checkout and the primary repo both feed `tied-install`, which writes the MCP config and skill stubs. The prose steps below restate the same flow.
 
 ```mermaid
 flowchart LR
@@ -313,11 +294,11 @@ flowchart LR
   mcp -->|project_data_path| tiedProject["tied-project/"]
 ```
 
-#### Prerequisites
+### Prerequisites
 
 Complete [TIED source repository setup](#tied-source-repository-setup) on the **store** checkout (Node 18+, `mcp-server/dist/index.js`). Run `tied-install` from the store checkout. The primary repo needs Node only for optional `install-layers.mjs --doctor` and client-side CLI skills.
 
-#### Install from the store
+### Install from the store
 
 From the **TIED store root** (after `./build-workspace.sh`), install into the primary repository path. Use the same command shape as an external client.
 
@@ -341,19 +322,19 @@ The installer refuses **self-install** and **nested** store/project layouts (`SE
 
 Refresh methodology on an existing primary from the store root: `./tied-install.sh --refresh /path/to/primary`.
 
-#### MCP configuration after install
+### MCP configuration after install
 
 Install refreshes the `tied-yaml` MCP entry when present: `node` with `args` pointing at the built server under the store checkout, and disk paths to the store, `tied-project/`, and the client methodology bundle. Use absolute paths in `.cursor/mcp.json`. One Cursor window per implementation repo; confirm with MCP `tied_config_get_base_path`. See [adding TIED MCP and invoking passes](tied-bundle/docs/adding-tied-mcp-and-invoking-passes.md) and [mcp-server/README.md](mcp-server/README.md).
 
-#### Skills (stubs)
+### Skills (stubs)
 
 Install writes **stubs** under `.cursor/skills/` (tied-yaml, prompt-type leaf skills, xlate) and `.claude/skills/`; canonical skill bodies remain in the store (`tools/bundled-tied-yaml-skill/`, `tools/bundled-prompt-type-skills/`, etc.). If a stub points at a missing store path, re-run `./tied-install.sh /path/to/primary` from the store root, or see offline profiles in [tools/bootstrap/README.md](tools/bootstrap/README.md). Optional IDE flow: `agent mcp enable tied-yaml` from the primary repo root.
 
-#### Verify checklist
+### Verify checklist
 
 1. Build the **store** (`mcp-server/dist/index.js`).
 2. From the store root: `./tied-install.sh /path/to/primary`.
-3. Open the primary repo in Cursor; [manually accept MCP](#manual-mcp-acceptance) if prompted.
+3. Open the primary repo in Cursor; [manually accept MCP](#2-optionally-enable-the-mcp-server) if prompted.
 4. Call `tied_config_get_base_path` and confirm the project traceability directory.
 5. Run `node tools/bootstrap/install-layers.mjs --doctor .` from the primary root (Node-only; no bash required on Windows).
 6. Optional: `.cursor/skills/tied-yaml/scripts/tied-cli.sh tied_validate_consistency`.
@@ -414,7 +395,7 @@ Run one selected spec with the agentstream batch driver (`scripts/run-feature-ba
 - `build-workspace.sh` / `build-workspace.ps1` / `build-workspace.cmd` — store workspace build (`mcp-server` + `tools/bootstrap`); `./build-workspace.sh --help`.
 - `tied-install.sh` / `tied-install.cmd` / `tied-install.ps1` — layered **client install** (`./tied-install.sh` with no args prints help; use `.` or a path to install).
 - `bootstrap_without_mcp.sh` — bootstrap and print next steps for non-MCP use.
-- `scripts/run-feature-batch.sh` — delegates to the agentstream batch driver (stable CLI surface; Ruby runner removed Phase **4b**).
+- `scripts/run-feature-batch.sh` — delegates to the agentstream batch driver (stable CLI surface).
 - `scripts/run-feature-batch-agentstream.sh` — `tied agentstream` feature-spec and checklist driver.
 - `@tied/agentstream` — TypeScript pipeline in `mcp-server/packages/agentstream/` ([tools/agentstream/README.md](tools/agentstream/README.md) documents the retired `tools/agentstream/` path).
 - `feature-orchestrator` / `tied` feature commands — feature lifecycle CLI from the same workspace (see [feature-orchestration vocabulary](tied-project/vocab/feature-orchestration.md)).
@@ -457,7 +438,7 @@ tied/
 └── CHANGELOG.md               # Methodology version history
 ```
 
-Client projects keep project-specific data in `tied-project/`; inherited methodology materializes under gitignored `tied-bundle/`. See [tied-install.sh](tied-install.sh) and `how install-matrix` for paths and flags.
+Client projects keep project-specific data in `tied-project/`; inherited methodology materializes under gitignored `tied-bundle/`. See [`tied-install.sh`](tied-install.sh) and `how install-matrix` for paths and flags.
 
 ## Language-specific adaptation
 
