@@ -38,7 +38,7 @@ IMPL-TIED_FILES:
       - description: "Semantic YAML value compare for post-sort validation and directory diffs"
         path: "scripts/yaml_semantic_compare.rb"
       - description: "Shared Node BOOTSTRAP_TIED CLI"
-        path: "tools/bootstrap/copy-files.mjs"
+        path: "tools/bootstrap/tied-install-dispatch.mjs"
       - description: "Smoke tests for analyze_tied_mcp_metrics.rb"
         path: "scripts/analyze_tied_mcp_metrics_test.rb"
       - description: "Smoke tests for compare_yaml_dirs.rb"

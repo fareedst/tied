@@ -28,7 +28,6 @@ const REQUIRED_SUBSTRINGS = [
   "REQ-TIED_PROCESS_CERTIFICATION_READINESS",
   "tied certification",
   "### Primary operator delivery path",
-  "### Store workspace build",
   "tied-install.sh --help",
   "--refresh",
   "/add-feature",
@@ -56,7 +55,6 @@ const FORBIDDEN_LEGACY_LAYOUT_DOC_PATTERNS = [
 const NORMATIVE_QUICK_START_H3 = [
   "### Primary operator delivery path",
   "### Compact feature rhythm",
-  "### Store workspace build",
   "### Greenfield",
 ] as const;
 

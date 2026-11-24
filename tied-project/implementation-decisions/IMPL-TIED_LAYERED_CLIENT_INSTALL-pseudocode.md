@@ -123,7 +123,7 @@ PROCEDURE RUN_TIED_INSTALL_ENTRYPOINT(argv)
 END PROCEDURE
 
 // [IMPL-TIED_LAYERED_CLIENT_INSTALL] [ARCH-TIED_LAYERED_CLIENT_INSTALL] [REQ-TIED_LAYERED_CLIENT_INSTALL]
-// How: install-layers --legacy-bootstrap selects platform copy_files entry (win32 → tied-install.cmd).
+// How: install-layers --legacy-bootstrap selects platform tied-install entry (win32 → tied-install.cmd).
 PROCEDURE RESOLVE_LEGACY_BOOTSTRAP_SCRIPT(repoRoot, platform)
   PRE: repoRoot is store checkout
   POST: absolute path to tied-install.cmd on win32 else tied-install.sh

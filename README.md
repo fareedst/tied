@@ -38,7 +38,7 @@ From the TIED repository root on macOS (Unix / Git Bash). Windows and full prere
 | 1 | Clone [TIED store](https://github.com/fareedst/tied) | `git clone https://github.com/fareedst/tied` |
 | 2 | Build MCP / CLI / bootstrap | `./build-workspace.sh` |
 | 3 | Install into client directory | `./tied-install.sh /path/to/client` |
-| 4 | Confirm writable root | [Manually accept MCP](#2-optionally-enable-the-mcp-server), then **`tied_config_get_base_path`** → `tied-project/` |
+| 4 | Confirm writable root | [Manually accept MCP](#manual-mcp-acceptance), then **`tied_config_get_base_path`** → `tied-project/` |
 
 **Copy-paste spine** (replace `/path/to/client`; run from store root after clone):
 
@@ -224,6 +224,8 @@ Methodology-owned YAML under `tied-bundle/` is read-only in the client and can b
 
 ### 2. Optionally enable the MCP server
 
+<a id="manual-mcp-acceptance"></a>
+
 The MCP server stays in this TIED repository; it is not copied into the client. After [source setup](#tied-source-repository-setup), `mcp-server/dist/index.js` serves any client. `tied-install.sh` creates `.cursor/mcp.json` with the `tied-yaml` entry when that file is missing, and preserves an existing file byte-for-byte. Install also writes repo-root `.mcp.json` for the Claude harness ([REQ-TIED_CLAUDE_HARNESS](tied-project/requirements/REQ-TIED_CLAUDE_HARNESS.yaml)). For path and MCP wiring details, see [adding TIED MCP and invoking passes](tied-bundle/docs/adding-tied-mcp-and-invoking-passes.md) and [first-party environment catalog](docs/tied-first-party-env-catalog.md) (field names for advanced hand edits).
 
 **Cursor (manual accept)** — open the **client** or **primary** repo (folder containing `tied-project/` and `.cursor/mcp.json`):
@@ -334,7 +336,7 @@ Install writes **stubs** under `.cursor/skills/` (tied-yaml, prompt-type leaf sk
 
 1. Build the **store** (`mcp-server/dist/index.js`).
 2. From the store root: `./tied-install.sh /path/to/primary`.
-3. Open the primary repo in Cursor; [manually accept MCP](#2-optionally-enable-the-mcp-server) if prompted.
+3. Open the primary repo in Cursor; [manually accept MCP](#manual-mcp-acceptance) if prompted.
 4. Call `tied_config_get_base_path` and confirm the project traceability directory.
 5. Run `node tools/bootstrap/install-layers.mjs --doctor .` from the primary root (Node-only; no bash required on Windows).
 6. Optional: `.cursor/skills/tied-yaml/scripts/tied-cli.sh tied_validate_consistency`.

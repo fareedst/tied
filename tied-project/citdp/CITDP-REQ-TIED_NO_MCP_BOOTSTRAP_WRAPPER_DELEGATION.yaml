@@ -1,0 +1,54 @@
+CITDP-REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION:
+  change_definition:
+    current_behavior: "bootstrap_without_mcp.sh and .cmd call copy_files.sh / copy_files.cmd, which do not exist; the no-MCP path fails."
+    desired_behavior: "Both wrappers delegate to tied-install with '.' when no argument is given; neither references copy_files."
+    non_goals:
+      - "Changing tied-install behaviour"
+      - "Renaming copy_files references in methodology-owned records beyond the approved set"
+    success_criteria:
+      - "Install of a path argument creates tied-project/ and tied-bundle/"
+      - "Wrapper test passes (3/3); RED on HEAD (3/3 fail)"
+  impact_analysis:
+    blast_radius: "bootstrap_without_mcp.sh; bootstrap_without_mcp.cmd; README Work without MCP; using-tied-without-mcp.md"
+    modules_or_boundaries: "ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM thin-shim boundary"
+    tied_tokens_affected:
+      - "ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM"
+      - "IMPL-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION"
+      - "REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION"
+      - "REQ-TIED_SETUP"
+  profile:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+  record_identity:
+    change_request_id: "REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION"
+    recorded_at: "2026-11-24"
+    status: "planned"
+    title: "No-MCP bootstrap wrappers delegate to tied-install"
+  risk_analysis:
+    adversarial_inquiry:
+      counterexamples:
+        - "Target directory that is the store root (self-install refused)"
+        - "Windows .cmd path with spaces"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Behaviour test installs into a temp directory and asserts tied-project/ and tied-bundle/"
+        - "bootstrap_without_mcp wrapper test fails on HEAD scripts (RED recorded)"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "mcp-server/src/store-readme-structure.test.ts"
+        - "README.md"
+        - "tools/bootstrap/lib/bootstrap-without-mcp-wrapper.test.mjs"
+      falsification_questions:
+        - "Does bootstrap_without_mcp.cmd still reference copy_files on any line?"
+        - "Does the wrapper install when the path contains spaces?"
+    residual_risks:
+      - "Windows .cmd not executed on this macOS host"
+  test_strategy:
+    command_seq:
+      - "node --test tools/bootstrap/lib/bootstrap-without-mcp-wrapper.test.mjs"
+      - "node --experimental-strip-types --test mcp-server/src/store-readme-structure.test.ts"
+    tests:
+      - "mcp-server/src/store-readme-structure.test.ts"
+      - "tools/bootstrap/lib/bootstrap-without-mcp-wrapper.test.mjs"
+    verification_command_seq:
+      - "node --test tools/bootstrap/lib/bootstrap-without-mcp-wrapper.test.mjs"

@@ -5,7 +5,7 @@ Grammar-Version: v2
 
 ## ASSERT_WINDOWS_BOOTSTRAP_CLAUDE
 # [IMPL-TIED_CLAUDE_BOOTSTRAP_OPS] [ARCH-TIED_CLAUDE_BOOTSTRAP_OPS] [REQ-TIED_CLAUDE_BOOTSTRAP_OPS] [REQ-TIED_SETUP] [ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM]
-# How: Extend Windows bootstrap smoke (and CI job if present) so Claude dual-bootstrap artifacts are asserted after copy_files — B1 sequencing gate for B2/B3.
+# How: Extend Windows bootstrap smoke (and CI job if present) so Claude dual-bootstrap artifacts are asserted after tied-install — B1 sequencing gate for B2/B3.
 # PRE: Parent Phase 1 Unix/unit proof for .claude/skills/ copy and repo-root .mcp.json safe-merge exists; smoke script currently omits Claude asserts.
 # POST: Smoke fails closed when managed .claude/skills/ inventory or repo-root .mcp.json with tied-yaml is missing; proof note under working/REQ-TIED_CLAUDE_BOOTSTRAP_OPS/evidence/.
 # EFFECTS: Filesystem IO — read smoke client tree; Documentation State — proof note
@@ -15,7 +15,7 @@ procedure ASSERT_WINDOWS_BOOTSTRAP_CLAUDE(smoke_client_root, proof_note_path):
   Contract:
     INPUT: smoke_client_root, proof_note_path
     OUTPUT: { ok: true, asserts[] } | { error: CLAUDE_SKILLS_MISSING | MCP_JSON_MISSING | TIED_YAML_SERVER_MISSING }
-    PRE: copy_files / bootstrap already ran into smoke_client_root
+    PRE: tied-install / bootstrap already ran into smoke_client_root
     POST: success => .claude/skills/ managed inventory present; repo-root .mcp.json exists and mcpServers.tied-yaml configured
     FAILURE_MODES: CLAUDE_SKILLS_MISSING, MCP_JSON_MISSING, TIED_YAML_SERVER_MISSING
     DATA: windows_smoke_assert_result
@@ -144,11 +144,11 @@ procedure RUN_CLAUDE_FIRST_CLIENT_PIPELINE(clientDir, sourceRoot, options):
   Contract:
     INPUT: clientDir, sourceRoot, options.harnessProfile = claude
     OUTPUT: { ok: true, clientDir } | { ok: false, step }
-    PRE: clientDir writable; sourceRoot has copy_files entry; mcp-server dist when validation or agentstream check enabled
+    PRE: clientDir writable; sourceRoot has tied-install entry; mcp-server dist when validation or agentstream check enabled
     POST: clientDir contains tied/, working/tied-new-client-audit.v1.json; working/tied-claude-client-validation.v1.json when validation not skipped
     DATA: harnessProfile = claude; skipMcpEnable forced true
     DATA_TRANSITION: empty dir → bootstrapped Claude-first client with machine receipts
-    EFFECTS: copy_files → lint → G4 audit → RUN_CLAUDE_CLIENT_VALIDATION → git baseline
+    EFFECTS: tied-install → lint → G4 audit → RUN_CLAUDE_CLIENT_VALIDATION → git baseline
     FAILURE_MODES: any step non-zero → pipeline abort with step label; validation failure writes report with ok false
     TERMINATION: return ok or first failing step
   FORCE skipMcpEnable := true

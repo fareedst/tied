@@ -63,7 +63,7 @@ LOAD_METHODOLOGY_TEMPLATE_ONLY_ALLOWLIST:
 
 WIRE_BOOTSTRAP_TAIL(bootstrapOptions):
   # [IMPL-TIED_CLIENT_REFRESH_PARITY] [ARCH-TIED_CLIENT_REFRESH_PARITY] [REQ-TIED_CLIENT_REFRESH_PARITY] [IMPL-TIED_FILES] [REQ-TIED_SETUP]
-  # How: In bootstrap.mjs after verifyMethodologyPseudocodeTokenRefs and before applyMethodologyClientBoundary; flags from copy-files.mjs.
+  # How: In bootstrap.mjs after verifyMethodologyPseudocodeTokenRefs and before applyMethodologyClientBoundary; flags from tied-install-dispatch.mjs.
 
   IF bootstrapOptions.skipParityGate THEN RETURN without report
   ELSE CALL RUN_CLIENT_REFRESH_PARITY_GATE with failOnMethodologyDrift NOT parityGateReportOnly, failOnDocDrift strictRefresh AND NOT parityGateReportOnly

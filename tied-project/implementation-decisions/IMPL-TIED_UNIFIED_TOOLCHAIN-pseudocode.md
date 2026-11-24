@@ -12,7 +12,7 @@ Grammar-Version: v2
 ## UMBRELLA_CLI_DISPATCH
 # [IMPL-TIED_UNIFIED_TOOLCHAIN] [ARCH-TIED_UNIFIED_TOOLCHAIN] [REQ-TIED_UNIFIED_TOOLCHAIN]
 # PRE: argv[0] is `tied` or `node @tied/cli`.
-# POST: Subcommand `mcp` delegates to MCP stdio entry; `bootstrap` to copy-files; `yaml` to canonicalize; `agentstream` defaults to TS entry (Phase 4c); `TIED_AGENTSTREAM_IMPL=go` selects Go shim during deprecation window.
+# POST: Subcommand `mcp` delegates to MCP stdio entry; `bootstrap` to tied-install; `yaml` to canonicalize; `agentstream` defaults to TS entry (Phase 4c); `TIED_AGENTSTREAM_IMPL=go` selects Go shim during deprecation window.
 # EFFECTS: Operators use one documented CLI surface; tied-cli.sh may exec the same entry.
 
 ## MCP_STDIO_ENTRY_UNCHANGED
@@ -55,7 +55,7 @@ procedure DEPRECATE_RUBY_AGENT_STREAM(project_root):
 
 ## BOOTSTRAP_PACKAGE_WRAP
 # [IMPL-TIED_UNIFIED_TOOLCHAIN] [ARCH-TIED_UNIFIED_TOOLCHAIN] [REQ-TIED_UNIFIED_TOOLCHAIN]
-# PRE: tools/bootstrap/copy-files.mjs and new-tied-client.mjs remain authoritative engines.
+# PRE: tools/bootstrap/tied-install-dispatch.mjs and new-tied-client.mjs remain authoritative engines.
 # POST: @tied/bootstrap resolves paths; `tied bootstrap` and tied-install.sh delegate without behavior drift.
 # EFFECTS: E2E bootstrap tests pass via node, bash, and tied entrypoints.
 

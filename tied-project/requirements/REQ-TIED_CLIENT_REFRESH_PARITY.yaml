@@ -1,6 +1,6 @@
 REQ-TIED_CLIENT_REFRESH_PARITY:
   category: "Functional"
-  description: "After copy_files refresh, emit a versioned parity report comparing TIED source templates to client tied/methodology and hash-compare DOCS_TO_COPY paths; fail-closed on methodology drift by default; surface doc drift without silently treating green G4 or tied_validate_consistency as doc freshness proof."
+  description: "After tied-install refresh, emit a versioned parity report comparing TIED source templates to client tied/methodology and hash-compare DOCS_TO_COPY paths; fail-closed on methodology drift by default; surface doc drift without silently treating green G4 or tied_validate_consistency as doc freshness proof."
   name: "Client refresh methodology and doc parity gate"
   priority: "P1"
   rationale:

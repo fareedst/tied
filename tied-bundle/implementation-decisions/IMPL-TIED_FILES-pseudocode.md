@@ -1,5 +1,5 @@
 # [IMPL-TIED_FILES] [ARCH-TIED_STRUCTURE] [REQ-TIED_SETUP]
-# Summary: Bootstrap TIED layout from templates via copy_files.sh — indexes, guides, detail dirs, AGENTS.md family, vocabulary seed/merge, implementation pseudo-code sidecars, and tied-yaml skill.
+# Summary: Bootstrap TIED layout from templates via tied-install — indexes, guides, detail dirs, AGENTS.md family, vocabulary seed/merge, implementation pseudo-code sidecars, and tied-yaml skill.
 
 # [IMPL-TIED_FILES] [ARCH-TIED_STRUCTURE] [REQ-TIED_SETUP]
 # How: Contract — INPUT/OUTPUT/DATA for BOOTSTRAP_TIED below; these fields define the bootstrap boundary.
@@ -14,7 +14,7 @@ procedure BOOTSTRAP_TIED(projectRoot):
   # [IMPL-TIED_FILES] [ARCH-TIED_STRUCTURE] [REQ-TIED_SETUP]
   # How: Bootstrap or refresh the client layout while preserving client-owned project YAML, existing vocabulary, and any existing MCP configuration.
   # [IMPL-TIED_FILES] [ARCH-TIED_STRUCTURE] [REQ-TIED_SETUP]
-  # How: Ensure tied/ exists; copy template indexes, detail YAML, and implementation pseudo-code sidecars; copy guide/schema docs from tied/docs/ in the TIED source per copy_files.sh; create detail subdirs; copy AGENTS.md, .cursorrules to project root.
+  # How: Ensure tied/ exists; copy template indexes, detail YAML, and implementation pseudo-code sidecars; copy guide/schema docs from tied/docs/ in the TIED source per tied-install; create detail subdirs; copy AGENTS.md, .cursorrules to project root.
   Contract:
     INPUT: projectRoot; template source; TIED source root; optional merge-vocab flag
     OUTPUT: bootstrapped or refreshed client layout; process exit status
@@ -27,7 +27,7 @@ procedure BOOTSTRAP_TIED(projectRoot):
     DATA_TRANSITION: client layout absent|stale→bootstrapped|refreshed; inherited methodology old→current; client project YAML and existing MCP configuration unchanged
     TERMINATION: total — finite target list and finite vocabulary/file loops
   ON missing template source or unwritable destination: exit non-zero with actionable message
-  FOR each copy_files.sh target: apply copy or merge policy; never overwrite client project-only YAML with empty templates where script forbids
+  FOR each tied-install target: apply copy or merge policy; never overwrite client project-only YAML with empty templates where script forbids
   CALL INITIALIZE_TIED_MCP_CONFIG(projectRoot)
   CALL INSTALL_TIED_YAML_SKILL(projectRoot)
   CALL SEED_DOMAIN_VOCAB(projectRoot)
@@ -213,7 +213,7 @@ procedure VERIFY_INHERITED_DETAIL_FILES(client_tied_dir):
     OUTPUT: exit status 0 when complete; diagnostic messages on failure
     DATA: methodology index YAML rows; required artifact relative paths
     CONTROL: fail closed; skip sentinel detail_file values; reject .. traversal
-    PRE: copy_files.sh has populated tied/methodology/ indexes and detail trees
+    PRE: tied-install has populated tied/methodology/ indexes and detail trees
     POST: required artifacts exist; every usable indexed path resolves in-bound
     EFFECTS: Process — read-only verification; no client project YAML mutation
     FAILURE_MODES: MISSING_REQUIRED_ARTIFACT; UNRESOLVED_INDEX_PATH; TRAVERSAL_REJECTED
@@ -281,19 +281,19 @@ procedure BOOTSTRAP_TIED_NODE(projectRoot, mergeVocab):
 
 procedure RUN_BOOTSTRAP_ENTRYPOINT(platform, projectRoot, mergeVocab):
   # [IMPL-TIED_FILES] [ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM] [REQ-TIED_SETUP]
-  # How: Platform entry points (copy_files.cmd, copy_files.sh) delegate to BOOTSTRAP_TIED_NODE; bash is not a second implementation.
+  # How: Platform entry points (tied-install.cmd, tied-install.sh) delegate to BOOTSTRAP_TIED_NODE; bash is not a second implementation.
   Contract:
     INPUT: platform in {node, bash, cmd}; projectRoot; optional mergeVocab
     OUTPUT: bootstrap result via shared Node engine
-    DATA: entrypoint script path; Node CLI path tools/bootstrap/copy-files.mjs
+    DATA: entrypoint script path; Node CLI path tools/bootstrap/tied-install-dispatch.mjs
     CONTROL: bash and cmd wrappers exec Node; no duplicate bootstrap logic in shell
     PRE: Node on PATH for all entrypoints
     POST: identical bootstrap outputs regardless of entrypoint when Node engine succeeds
-    EFFECTS: Process — exec node copy-files.mjs with parsed argv
+    EFFECTS: Process — exec node tied-install-dispatch.mjs with parsed argv
     FAILURE_MODES: NODE_MISSING; ENTRYPOINT_SCRIPT_MISSING
     TERMINATION: total
   IF platform is cmd OR bash:
-    EXEC node tools/bootstrap/copy-files.mjs with projectRoot and flags
+    EXEC node tools/bootstrap/tied-install-dispatch.mjs with projectRoot and flags
   ELSE IF platform is node:
     CALL BOOTSTRAP_TIED_NODE(projectRoot, mergeVocab)
   ELSE:
@@ -327,14 +327,14 @@ procedure RUN_NEW_TIED_CLIENT_PIPELINE(clientDir, sourceRoot):
     OUTPUT: bootstrapped disposable or explicit client; process exit status
     DATA: client project tree; git repository; linted tied/**/*.yaml files
     CONTROL: fail-fast on any step; auto-skip agent mcp enable on non-TTY unless forceMcpEnable; git commit message exactly TIED
-    PRE: clientDir writable; sourceRoot contains copy_files entry and built yaml-canonicalizer when lint enabled
+    PRE: clientDir writable; sourceRoot contains tied-install entry and built yaml-canonicalizer when lint enabled
     POST: tied/ bootstrapped; tied YAML canonicalized when lint enabled; git commit TIED when git enabled
-    EFFECTS: File I/O; Process — spawn copy_files entry, lint helper, agent CLI, git
+    EFFECTS: File I/O; Process — spawn tied-install entry, lint helper, agent CLI, git
     FAILURE_MODES: COPY_FILES_FAILED; LINT_FAILED; AGENT_MISSING; GIT_FAILED; CANONICALIZER_MISSING
     DATA_TRANSITION: empty|explicit clientDir→bootstrapped client with optional git repo
     TERMINATION: total — finite pipeline steps
   CALL mkdir -p dirname(clientDir) and create empty clientDir when disposable
-  RUN copy_files entry with cwd=clientDir and no args
+  RUN tied-install entry with cwd=clientDir and no args
   CALL LINT_CLIENT_TIED_YAML(clientDir, sourceRoot) unless skipLint
   IF not skipMcpEnable AND (stdin is TTY OR forceMcpEnable):
     RUN agent mcp enable tied-yaml with cwd=clientDir

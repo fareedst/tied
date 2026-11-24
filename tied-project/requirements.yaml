@@ -5385,3 +5385,15 @@ REQ-TIED_KB_IMPORT_PROJECT_LOCAL:
     problems_solved:
       - "kb-import skills and adjunct ship to clients through three distribution paths"
   status: "Planned"
+REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION:
+  category: "Functional"
+  detail_file: "requirements/REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION.yaml"
+  name: "No-MCP bootstrap wrappers delegate to tied-install"
+  priority: "P1"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM"
+    implementation: []
+    requirements:
+      - "REQ-TIED_SETUP"

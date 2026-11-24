@@ -4118,3 +4118,12 @@ IMPL-WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC:
   related_requirements:
     - "REQ-WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC"
   status: "proposed"
+IMPL-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION:
+  detail_file: "implementation-decisions/IMPL-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION.yaml"
+  name: "No-MCP bootstrap wrapper delegation"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM"
+    requirements:
+      - "REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION"

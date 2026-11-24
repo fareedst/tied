@@ -1,56 +1,48 @@
 # Using TIED without MCP
 
-TIED is designed for **MCP-based generation and management**: the primary way to work with requirements, architecture, and implementation decisions is via the TIED MCP server (tools and resources). If you do not use MCP, this document describes the standalone workflow.
+**Responsibility:** Set up a project and manage REQ, ARCH, and IMPL records by hand when the TIED MCP server is not available. **Reader:** operators and agents without MCP.
+
+**Default:** TIED is built for MCP-based management. Use this page only when MCP is unavailable. See [ai-principles.md](./ai-principles.md) and [AGENTS.md](../../AGENTS.md) for the full methodology.
+
+---
 
 ## Bootstrap
 
-Run from your project root:
+Run from the TIED store root. Both entry points call `tied-install`, which installs the same layout.
 
-**Unix / Git Bash:**
+| Platform | Command | Installs into |
+|----------|---------|---------------|
+| macOS, Linux, Git Bash | `./bootstrap_without_mcp.sh /path/to/project` | the given directory (no argument means `.`) |
+| Windows | `bootstrap_without_mcp.cmd C:\path\to\project` | the given directory (no argument means `.`) |
 
-```bash
-./bootstrap_without_mcp.sh /path/to/project
-```
+Equivalent direct call: `./tied-install.sh /path/to/project` (Windows: `tied-install.cmd`). Build the store first with `./build-workspace.sh`. The installer refuses to install a store into itself.
 
-Or use `./tied-install.sh /path/to/project` — you get the same result.
+After install, the project has:
 
-**Windows (Node 18+ required):**
+- **Methodology (read-only):** `tied-bundle/` holds index YAML, inherited detail files, and guide docs. Do not edit these. Re-run `tied-install` to refresh them.
+- **Project data (yours):** `tied-project/requirements.yaml`, `tied-project/architecture-decisions.yaml`, `tied-project/implementation-decisions.yaml`, `tied-project/semantic-tokens.yaml`, and the matching detail directories. The installer never overwrites these.
+- **Guide docs:** `tied-bundle/docs/` (for example `requirements.md`, `architecture-decisions.md`, `implementation-decisions.md`, `processes.md`, `semantic-tokens.md`, `detail-files-schema.md`).
 
-```cmd
-bootstrap_without_mcp.cmd
-```
+## Managing REQ, ARCH, and IMPL by hand
 
-Or from a neighboring TIED checkout (PATHEXT resolves `copy_files` to `tied-install.cmd`):
+Edit project YAML only. Never edit `tied-bundle/`.
 
-```cmd
-..\tied\copy_files
-```
-
-Both entry points delegate to the shared Node engine at `tools/bootstrap/copy-files.mjs`. Build the MCP server first: `cd mcp-server && npm install && npm run build`.
-
-Your project will have a `tied-project/` directory with:
-
-- **Methodology** (read-only): `tied-bundle/` contains index YAMLs and inherited detail files from TIED. Do not edit these; they are overwritten when you re-run `tied-install.sh` to refresh the methodology.
-- **Project** (your data): `tied-project/requirements.yaml`, `tied-project/architecture-decisions.yaml`, `tied-project/implementation-decisions.yaml`, `tied-project/semantic-tokens.yaml`, and `tied-project/requirements/`, `tied-project/architecture-decisions/`, `tied-project/implementation-decisions/` hold only your project's tokens. These are never overwritten by `tied-install.sh`.
-- **Guide and schema documents** (methodology help): `tied-bundle/docs/requirements.md`, `tied-bundle/docs/architecture-decisions.md`, `tied-bundle/docs/implementation-decisions.md`, `tied-bundle/docs/processes.md`, `tied-bundle/docs/semantic-tokens.md`, `tied-bundle/docs/detail-files-schema.md`, and related files under `tied-bundle/docs/`. `tied-install.sh` copies the canonical set from the TIED source tree’s `tied-bundle/docs/` into the client.
-
-## Managing REQ/ARCH/IMPL
-
-Add or edit entries **only in project YAML**, not in methodology YAML. Methodology YAML under `tied-bundle/` is read-only and is refreshed by re-running `tied-install.sh` from the TIED repo; it does not hold client-specific data.
-
-- **Indexes**: Add or edit entries in **project** index files: `tied-project/requirements.yaml`, `tied-project/architecture-decisions.yaml`, `tied-project/implementation-decisions.yaml`. Each top-level key is a token (e.g. `REQ-TIED_SETUP`). Do not edit `tied-bundle/*.yaml`.
-- **Detail files**: Add or edit YAML files in `tied-project/requirements/*.yaml`, `tied-project/architecture-decisions/*.yaml`, `tied-project/implementation-decisions/*.yaml`. One token per file; the top-level key must be the token id. Schema: [detail-files-schema.md](detail-files-schema.md).
-- **Token registry**: Keep **project** `tied-project/semantic-tokens.yaml` updated when you add or rename tokens so the registry matches what you use in code and docs.
+- **Indexes:** `tied-project/requirements.yaml`, `tied-project/architecture-decisions.yaml`, `tied-project/implementation-decisions.yaml`. Each top-level key is a token (for example `REQ-TIED_SETUP`).
+- **Detail files:** one token per file under `tied-project/requirements/`, `tied-project/architecture-decisions/`, or `tied-project/implementation-decisions/`. The top-level key must equal the token. Schema: [detail-files-schema.md](detail-files-schema.md).
+- **Token registry:** keep `tied-project/semantic-tokens.yaml` in step with the tokens you add or rename.
 
 ## Code and tests
 
-Use `[REQ-*]`, `[ARCH-*]`, and `[IMPL-*]` in code comments and test names. Follow the traceability chain: requirements → architecture → implementation. See [ai-principles.md](./ai-principles.md) and [../../AGENTS.md](../../AGENTS.md) for the full methodology (`tied-bundle/docs/` and project root).
+Use `[REQ-*]`, `[ARCH-*]`, and `[IMPL-*]` in code comments and test names. Follow requirements → architecture → implementation.
 
-## Optional validation
+## Validation
 
-If your project has a token validation script (e.g. `./scripts/validate_tokens.sh`), run it to check that the registry and references are in sync.
+Run the consistency check through the installed skill CLI. It needs Node 18+ and a built MCP server:
 
-## Reference
+```bash
+TIED_BASE_PATH=/path/to/project/tied-project \
+TIED_MCP_BIN=/path/to/tied/mcp-server/dist/index.js \
+/path/to/project/.cursor/skills/tied-yaml/scripts/tied-cli.sh tied_validate_consistency
+```
 
-- Guide docs in your project's `tied/` (e.g. `tied-bundle/docs/requirements.md`, `tied-bundle/docs/architecture-decisions.md`) explain structure and conventions.
-- [ai-principles.md](./ai-principles.md) (under `tied-bundle/docs/`) and [AGENTS.md](../../AGENTS.md) at project root describe the methodology in full.
+`TIED_MCP_BIN` alone is not enough. The CLI script and Node are also required. This check is the verified path. Do not rely on a project-specific token script.

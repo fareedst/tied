@@ -1,46 +1,52 @@
 # Sponsor–agent relationship (methodology guide)
 
-**Traceability:** [REQ-TIED_SPONSOR_AGENT_RELATIONSHIP](../requirements/REQ-TIED_SPONSOR_AGENT_RELATIONSHIP.yaml) · Glossary: [`../vocab/sponsor-agent-relationship.md`](../vocab/sponsor-agent-relationship.md)
+**Responsibility:** Decide when an agent proceeds alone, when it records evidence, and when it asks the sponsor. **Reader:** agents and sponsors choosing between those paths.
+
+**Traceability:** [REQ-TIED_SPONSOR_AGENT_RELATIONSHIP](../requirements/REQ-TIED_SPONSOR_AGENT_RELATIONSHIP.yaml) · Glossary: [sponsor-agent-relationship glossary](../vocab/sponsor-agent-relationship.md)
 
 ---
 
 ## Consequence ladder
 
+The rung describes what the agent does. The table is the authority; the diagram restates it.
+
 | Rung | When | Action |
 |------|------|--------|
-| 1 | Reversible **reversible choice** with documented default | Proceed without sponsor Q&A |
-| 2 | Default plus evidence/receipt required | Proceed and record evidence path |
-| 3 | Reviewer confirmation | `review_status: pending_human`, strict eligibility |
-| 4 | **costly choice** | Sponsor approval (integrated waiver, strict approval, OD acceptance, decision-copilot tier 4) |
+| 1 | A **reversible choice** with a documented default | Proceed without sponsor questions |
+| 2 | A default, but evidence or a receipt is required | Proceed and record the evidence path |
+| 3 | Reviewer confirmation is needed | Set `review_status: pending_human` and use the strict eligibility path |
+| 4 | A **costly choice** | Obtain sponsor approval (integrated waiver, strict approval, OD acceptance, or decision-copilot tier 4) |
+
+Figure: the four rungs as a decision path. It matches the table above.
 
 ```mermaid
 flowchart TD
-  D[Open decision] --> R1{Rung 1: documented default?}
-  R1 -->|yes reversible| P1[Proceed]
-  R1 -->|needs evidence| R2[Rung 2: default + receipt]
-  R2 --> P2[Proceed with evidence]
-  R1 -->|review gate| R3[Rung 3: reviewer confirmation]
-  R3 --> P3[pending_human / strict path]
-  R1 -->|costly| R4[Rung 4: sponsor approval]
-  R4 --> P4[Sponsor question at end of turn]
+  D[Open decision] --> Q{Documented default<br/>and reversible?}
+  Q -->|yes, no evidence needed| R1[Rung 1: proceed]
+  Q -->|yes, evidence needed| R2[Rung 2: proceed and record evidence]
+  Q -->|reviewer gate applies| R3[Rung 3: pending_human, strict path]
+  Q -->|costly| R4[Rung 4: sponsor approval]
 ```
 
-Link **depth_tier**, **gate_policy**, BBCE **review_status**, and decision-copilot tier 4 to rung 3–4 per [`../vocab/decision-copilot.md`](../vocab/decision-copilot.md).
+Map `depth_tier`, `gate_policy`, BBCE `review_status`, and decision-copilot tier 4 to rungs 3 and 4 per the [decision-copilot glossary](../vocab/decision-copilot.md).
 
 ---
 
 ## Failure-mode review prompts
 
-**RP-1 over-asking:** Does any reversible checklist step insert a sponsor question where a documented default exists? If yes, fail review.
+Apply these to a completed step. A "yes" means the review fails.
 
-**RP-2 instrumentalizing the sponsor:** Does the agent proceed on placeholder waivers, treat sponsor disagreement as IMPL contradiction, or optimize sponsor choices? If yes, fail review.
+| Prompt | Question | Fails when |
+|--------|----------|------------|
+| RP-1 over-asking | Does a reversible checklist step ask the sponsor where a documented default exists? | Any reversible step asks instead of using the default |
+| RP-2 instrumentalizing the sponsor | Does the agent proceed on placeholder waivers, treat sponsor disagreement as an IMPL contradiction, or optimize sponsor choices? | Any of the three occur |
 
 ---
 
-## Sponsor-vs-TIED disagreement routing
+## Routing sponsor disagreement
 
 | Situation | Route |
-|-----------|--------|
-| Inside **delegated work envelope** | `sub-leap-micro-cycle` / LEAP |
-| Costly or outside envelope | Sponsor question (end of turn) |
-| IMPL-vs-IMPL spec conflict | `flag-contradictory-specs` (not sponsor disagreement) |
+|-----------|-------|
+| Inside a **delegated work envelope** | `sub-leap-micro-cycle` / LEAP |
+| Costly, or outside the envelope | Sponsor question at the end of the turn |
+| IMPL-vs-IMPL spec conflict | `flag-contradictory-specs` (this is not a sponsor disagreement) |

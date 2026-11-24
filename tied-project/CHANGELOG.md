@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **No-MCP bootstrap wrappers** — `bootstrap_without_mcp.sh` and `bootstrap_without_mcp.cmd` called the removed `copy_files` entry points and failed. They now delegate to `tied-install` (no argument means the current directory). Tracked as [REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION] with [IMPL-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION]. Windows `.cmd` path not yet run on Windows.
+- **README manual MCP acceptance anchor** — `manual-mcp-acceptance` is defined again under the MCP enable step and the two README links point at it; the structure test no longer expects the removed `### Store workspace build` heading.
+- **Retired `copy_files` names** — stale references in methodology and project records renamed to `tied-install` (`copy-files.mjs` to `tied-install-dispatch.mjs`). Sponsor-approved boundary exception recorded in the feature handoff.
+
 ### Added
 
 - **WebMCP × TIED (DOC outreach)** — comparison stubs + analysis; `DOC-WEBMCP-COMPARISON`. Plan: [PLAN-refine-pass1.md](working/DOC-WEBMCP-COMPARISON/PLAN-refine-pass1.md).

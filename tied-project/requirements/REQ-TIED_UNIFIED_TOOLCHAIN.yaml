@@ -30,7 +30,7 @@ REQ-TIED_UNIFIED_TOOLCHAIN:
     - criterion: "build-workspace entry points accept sole -h or --help and print styled operator help without running npm."
       id: "SC-UNIFIED-BUILD-WORKSPACE-HELP"
       metric: "tools/bootstrap/build-workspace-help.test.mjs + build-workspace-sh-help.test.mjs"
-    - criterion: "Minimum suite membership includes mcp-server, agentstream, bootstrap/copy_files, tied-cli facade, yaml lint/canonicalize"
+    - criterion: "Minimum suite membership includes mcp-server, agentstream, bootstrap/tied-install, tied-cli facade, yaml lint/canonicalize"
       id: "SC-UNIFIED-SUITE-MEMBERSHIP"
       metric: "CITDP tool_suite_inventory tier_1 and tier_2"
     - criterion: "Published migration phases with parity gates before Go/Ruby removal"

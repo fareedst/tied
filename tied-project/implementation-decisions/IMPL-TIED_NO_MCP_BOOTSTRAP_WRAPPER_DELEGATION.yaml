@@ -1,0 +1,24 @@
+IMPL-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION:
+  cross_references:
+    - "ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM"
+    - "REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION"
+  decision: "bootstrap_without_mcp.sh and .cmd delegate to tied-install; no argument passes '.'; neither references copy_files."
+  implementation_approach:
+    details:
+      - "bootstrap_without_mcp.cmd runs tied-install.cmd and passes '.' when no argument is given"
+      - "bootstrap_without_mcp.sh runs tied-install.sh with \"${@:-.}\""
+      - "Next-steps text names tied-project/ and tied-bundle/"
+    summary: "Thin shell and cmd wrappers that call tied-install with the target directory."
+  metadata:
+    created:
+      author: "AI Agent"
+      date: "2026-11-24"
+  name: "No-MCP bootstrap wrapper delegation"
+  rationale:
+    benefits:
+      - "Single installer owns behaviour"
+    problems_solved:
+      - "Retired copy_files entry points are missing"
+    why: "One install behaviour for MCP and no-MCP paths; wrappers stay thin shims."
+  status: "Active"
+  validation_evidence: []

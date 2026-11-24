@@ -1,7 +1,7 @@
 REQ-TIED_NEW_CLIENT_ADHERENCE:
   REQ-TIED_NEW_CLIENT_ADHERENCE:
     category: "Functional"
-    description: "Post–Track B program to design and assert bootstrap adherence for new TIED clients: client-root G4 audit CLI, onboarding report schema, copy_files fail-closed gates (linked LEAP), and documented proof boundaries vs fleet-migrated-client and stdd G4 maintenance."
+    description: "Post–Track B program to design and assert bootstrap adherence for new TIED clients: client-root G4 audit CLI, onboarding report schema, tied-install fail-closed gates (linked LEAP), and documented proof boundaries vs fleet-migrated-client and stdd G4 maintenance."
     name: "New TIED client adherence"
     priority: "P2"
     rationale:

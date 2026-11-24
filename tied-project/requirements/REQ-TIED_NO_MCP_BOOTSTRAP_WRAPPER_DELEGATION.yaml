@@ -1,0 +1,46 @@
+REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION:
+  category: "Functional"
+  description: "bootstrap_without_mcp.sh and bootstrap_without_mcp.cmd must delegate to tied-install (never the retired copy_files entry points), with no argument meaning the current directory, and must install tied-project/ and tied-bundle/ into the target."
+  metadata:
+    created:
+      author: "AI Agent"
+      date: "2026-11-24"
+  name: "No-MCP bootstrap wrappers delegate to tied-install"
+  priority: "P1"
+  rationale:
+    benefits:
+      - "One install behaviour across MCP and no-MCP paths"
+      - "Wrappers are thin shims per ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM"
+    problems_solved:
+      - "No-MCP operators could not bootstrap a client"
+      - "Wrapper scripts called copy_files.sh and copy_files.cmd, which are missing"
+    why: "The no-MCP bootstrap path called retired copy_files scripts that no longer exist, so it failed."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_SETUP"
+    related_to: []
+    supersedes: []
+  satisfaction_criteria:
+    - criterion: "bootstrap_without_mcp.cmd calls tied-install.cmd and passes '.' when no argument is given"
+      metric: "tools/bootstrap/lib/bootstrap-without-mcp-wrapper.test.mjs (static); Windows run pending"
+    - criterion: "bootstrap_without_mcp.sh calls tied-install.sh and passes '.' when no argument is given"
+      metric: "tools/bootstrap/lib/bootstrap-without-mcp-wrapper.test.mjs"
+    - criterion: "Neither wrapper references copy_files"
+      metric: "tools/bootstrap/lib/bootstrap-without-mcp-wrapper.test.mjs"
+    - criterion: "Running bootstrap_without_mcp.sh with a path argument creates tied-project/ and tied-bundle/ in that path"
+      metric: "tools/bootstrap/lib/bootstrap-without-mcp-wrapper.test.mjs behaviour case"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM"
+    code_annotations:
+      - "REQ-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION"
+    implementation:
+      - "IMPL-TIED_NO_MCP_BOOTSTRAP_WRAPPER_DELEGATION"
+    tests:
+      - "tools/bootstrap/lib/bootstrap-without-mcp-wrapper.test.mjs"
+  validation_criteria:
+    - coverage: "wrapper delegation and behaviour"
+      method: "Automated test"
+    - coverage: "bootstrap_without_mcp.cmd"
+      method: "Manual verification on Windows"

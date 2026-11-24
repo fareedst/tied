@@ -5,8 +5,9 @@ ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM:
     - "REQ-TIED_SETUP"
   implementation_approach:
     details:
-      - "copy_files.cmd resolves via PATHEXT for neighboring-repo invocation."
-      - "copy_files.sh is a thin bash wrapper exec node tools/bootstrap/copy-files.mjs."
+      - "tied-install.cmd resolves via PATHEXT for neighboring-repo invocation."
+      - "tied-install.sh, tied-install.cmd and tied-install.ps1 are thin shims that run tools/bootstrap/tied-install-dispatch.mjs (unified tied CLI install when built, otherwise tools/bootstrap/install-layers.mjs)."
+      - "bootstrap_without_mcp.sh and bootstrap_without_mcp.cmd are thin wrappers that delegate to tied-install."
       - "scripts/lint_yaml.cmd provides Windows -F tied lint parity via tools/bootstrap/lint-yaml.mjs."
       - "scripts/new-tied-client.cmd and scripts/test-new-tied-client.cmd delegate to tools/bootstrap/new-tied-client.mjs for disposable client smoke."
       - "tools/bootstrap/manifest.json is the single source for file lists and verify artifacts."

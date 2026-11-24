@@ -610,14 +610,14 @@ procedure RUN_NEW_TIED_CLIENT_PIPELINE(clientDir, sourceRoot):
     OUTPUT: bootstrapped disposable or explicit client; process exit status
     DATA: client project tree; git repository; linted tied/**/*.yaml files
     CONTROL: fail-fast on any step; auto-skip agent mcp enable on non-TTY unless forceMcpEnable; git commit message is tiedBaselineCommitMessage(sourceRoot) e.g. TIED 3.0.0 from AGENTS.md methodology version
-    PRE: clientDir writable; sourceRoot contains copy_files entry, AGENTS.md version line, and built yaml-canonicalizer when lint enabled
+    PRE: clientDir writable; sourceRoot contains tied-install entry, AGENTS.md version line, and built yaml-canonicalizer when lint enabled
     POST: tied/ bootstrapped; tied YAML canonicalized when lint enabled; git commit uses versioned baseline message when git enabled
-    EFFECTS: File I/O; Process — spawn copy_files entry, lint helper, agent CLI, git
+    EFFECTS: File I/O; Process — spawn tied-install entry, lint helper, agent CLI, git
     FAILURE_MODES: COPY_FILES_FAILED; LINT_FAILED; AGENT_MISSING; GIT_FAILED; CANONICALIZER_MISSING
     DATA_TRANSITION: empty|explicit clientDir→bootstrapped client with optional git repo
     TERMINATION: total — finite pipeline steps
   CALL mkdir -p dirname(clientDir) and create empty clientDir when disposable
-  RUN copy_files entry with cwd=clientDir and no args
+  RUN tied-install entry with cwd=clientDir and no args
   CALL LINT_CLIENT_TIED_YAML(clientDir, sourceRoot) unless skipLint
   IF not skipMcpEnable AND (stdin is TTY OR forceMcpEnable):
     RUN resolveCursorAgentCli(env) mcp enable tied-yaml with cwd=clientDir
@@ -680,15 +680,15 @@ procedure RUN_BOOTSTRAP_ENTRYPOINT(platform, projectRoot, mergeVocab):
   Contract:
     INPUT: platform in {node, bash, cmd}; projectRoot; optional mergeVocab
     OUTPUT: bootstrap result via shared Node engine
-    DATA: entrypoint script path; Node CLI path tools/bootstrap/copy-files.mjs
+    DATA: entrypoint script path; Node CLI path tools/bootstrap/tied-install-dispatch.mjs
     CONTROL: bash and cmd wrappers exec Node; no duplicate bootstrap logic in shell
     PRE: Node on PATH for all entrypoints
     POST: identical bootstrap outputs regardless of entrypoint when Node engine succeeds
-    EFFECTS: Process — exec node copy-files.mjs with parsed argv
+    EFFECTS: Process — exec node tied-install-dispatch.mjs with parsed argv
     FAILURE_MODES: NODE_MISSING; ENTRYPOINT_SCRIPT_MISSING
     TERMINATION: total
   IF platform is cmd OR bash:
-    EXEC node tools/bootstrap/copy-files.mjs with projectRoot and flags
+    EXEC node tools/bootstrap/tied-install-dispatch.mjs with projectRoot and flags
   ELSE IF platform is node:
     CALL BOOTSTRAP_TIED_NODE(projectRoot, mergeVocab)
   ELSE:
@@ -751,7 +751,7 @@ procedure HOIST_YAML_SEMANTIC_COMPARE_CONSTANTS():
 
 procedure PARSE_BOOTSTRAP_TOOL_FLAGS(argv, env):
   # [REQ-TIED_SETUP] [ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM] [IMPL-TIED_FILES]
-  # How: Normalize CLI and env mirrors into toolUseProfile for copy-files.mjs, new-tied-client.mjs, and tied bootstrap CLI.
+  # How: Normalize CLI and env mirrors into toolUseProfile for tied-install-dispatch.mjs, new-tied-client.mjs, and tied bootstrap CLI.
   Contract:
     INPUT: argv from bootstrap entrypoints; optional process env
     OUTPUT: toolUseProfile { jev, dae, bbce, fullTools, forceToolConfig }; remaining argv
