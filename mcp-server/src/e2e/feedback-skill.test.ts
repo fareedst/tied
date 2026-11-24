@@ -22,7 +22,6 @@ describe("feedback skill install [REQ-TIED_FEEDBACK_REPORT_SKILL]", () => {
       "clear-workspace",
       "feedback",
       "handoff",
-      "kb-import-curation",
       "unblock",
       "workflow-visualization",
       "xlate",

@@ -22,14 +22,14 @@ Explicit invocation: `@kb-import-curation`.
 
 ## Shared reference
 
-Read [reference.md](reference.md) and prompt-type adjunct `prompt-shared/kb-import-curation-adjunct.md` (under `.cursor/skills/` after install).
+Read [reference.md](reference.md) and prompt-type adjunct `tools/project-local/kb-import/prompt-shared/kb-import-curation-adjunct.md` (project-local; not installed into clients).
 
 ## Templates (bundled skill)
 
 | File | Purpose |
 | --- | --- |
-| `tools/bundled-kb-import-curation-skill/templates/README.registry.md.tpl` | Empty registry for new repos |
-| `tools/bundled-kb-import-curation-skill/templates/snapshot-header.md.tpl` | Header block for canonical snapshots |
+| `tools/project-local/kb-import/curation-skill/templates/README.registry.md.tpl` | Empty registry for new repos |
+| `tools/project-local/kb-import/curation-skill/templates/snapshot-header.md.tpl` | Header block for canonical snapshots |
 
 ## Optional script
 

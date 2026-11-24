@@ -1,0 +1,50 @@
+CITDP-REQ-TIED_KB_IMPORT_PROJECT_LOCAL:
+  change_definition:
+    current_behavior: "kb-import-curation ships as a standalone client skill; kb-import-register and kb-import-drift-check ship as prompt-type skills; kb-import-curation-adjunct.md ships in prompt-shared."
+    desired_behavior: "kb-import sources live under tools/project-local/kb-import/. No kb-import file is in any client bundle or manifest install list. The skills still work in this repo."
+    non_goals:
+      - "Removing kb-import from existing client installs (no uninstall or cleanup note)"
+      - "Creating docs/kb-imports/README.md"
+    success_criteria:
+      - "Fresh bootstrap into a temp client contains no kb-import file or directory"
+      - "feedback-skill.test.ts expects the standalone list without kb-import-curation"
+      - "No live reference to the old bundled paths remains outside history"
+  completion_criteria:
+    activation:
+      phase: "verification"
+      request_token: "REQ-TIED_KB_IMPORT_PROJECT_LOCAL"
+      scope:
+        - "tools/bootstrap/manifest.json"
+        - "tools/project-local/kb-import/"
+        - "mcp-server/src/e2e/feedback-skill.test.ts"
+  evidence:
+    command_seq:
+      - "node --test mcp-server/src/e2e/feedback-skill.test.ts"
+      - "fresh bootstrap temp client: find .cursor/skills -name 'kb-import*'"
+      - "grep for old bundled paths"
+    proof_boundaries:
+      - "traceability_structure"
+  impact_analysis:
+    methodology_surface_change_class: "none"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+  test_strategy:
+    composition_tests: "none"
+    e2e_justification: "bootstrap install check in a temp client"
+    unit_tests: "feedback-skill.test.ts expectation and fresh-client fail-closed check"
+    verification_gated: false
+  adversarial_inquiry:
+    assurance_profile: "baseline-functional"
+    close_out_inquiry_waiver: null
+    counterexamples:
+      - "A kb-import file is still copied via prompt-shared wholesale copy"
+      - "Skill link to the moved adjunct is broken"
+    depth_change_waiver: null
+    depth_tier: "minimal"
+    disconfirming_observations:
+      - "Client install lists kb-import after the change"
+    eligibility_triggers_matched: []
+    evidence_references:
+      - "tied-project/working/REQ-TIED_KB_IMPORT_PROJECT_LOCAL/PLAN.md"
+    falsification_questions:
+      - "Does a fresh client bootstrap contain any kb-import path?"

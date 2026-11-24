@@ -10,11 +10,11 @@ disable-model-invocation: true
 
 ## Procedure
 
-1. Read [kb-import-curation-adjunct.md](../prompt-shared/kb-import-curation-adjunct.md) — RESOLVE MCP server id and registry path.
+1. Read [kb-import-curation-adjunct.md](../../prompt-shared/kb-import-curation-adjunct.md) — RESOLVE MCP server id and registry path.
 2. **INPUT:** `articleId` (or parse slug from KB URL).
 3. `knowledge_get` → copy `structuredContent` metadata (`revision`, `etag`, `modificationTime`, `title`).
 4. Set `imported_at` / `last_reviewed_at` to today's UTC date (repo pass).
-5. Choose or create `snapshot_path`; apply `bundled-kb-import-curation-skill/templates/snapshot-header.md.tpl` when creating new snapshot files.
+5. Choose or create `snapshot_path`; apply `project-local/kb-import/curation-skill/templates/snapshot-header.md.tpl` when creating new snapshot files.
 6. Append or replace row in registry markdown table (columns per adjunct).
 7. If `tied-project/` exists, add `consumer_refs` (REQ tokens, evidence paths).
 8. Do not commit KB credentials or full verbatim dumps unless sponsor sets `import_kind: verbatim_excerpt`.

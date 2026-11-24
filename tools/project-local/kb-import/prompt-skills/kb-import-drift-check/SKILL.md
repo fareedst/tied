@@ -20,4 +20,4 @@ disable-model-invocation: true
 
 ## Optional
 
-Run `bundled-kb-import-curation-skill/scripts/kb-mcp-article-metadata.sh` per row when scripting (env auth required).
+Run `project-local/kb-import/curation-skill/scripts/kb-mcp-article-metadata.sh` per row when scripting (env auth required).

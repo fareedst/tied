@@ -1,0 +1,3 @@
+REQ-TIED_KB_IMPORT_PROJECT_LOCAL:
+  description: "kb-import (curation skill, register and drift-check prompt skills, and curation adjunct) is project-local. Sources move to tools/project-local/kb-import/ outside every distributed bundle. Bootstrap does not ship any kb-import file to TIED clients."
+  status: "Planned"
