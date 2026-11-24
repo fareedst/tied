@@ -1332,8 +1332,8 @@ sub_procedures:
     title: "Checklist-local adversarial inquiry pass"
     tracking:
       consideration_before_proceeding: "Report persisted under working/{REQ-TOKEN}/adversarial-inquiry; caller receives summary; blocking only when caller blocking=true, strict-eligible, and error finding unresolved."
-      rationale: "CITDP profile depth_tier is minimal (tied-project/citdp/CITDP-DOC-DBREUNIG-PROMPT-DEBT-COMPARISON.yaml). Task 1 applies only IF profile_depth >= integrated, so the pass is not required at minimal depth. Minimal-depth counterexamples and falsification questions are recorded in the CITDP."
       policy: "Minimal-depth exemption per the step's own task 1 (IF profile_depth >= integrated). Re-open if depth_tier is raised."
+      rationale: "CITDP profile depth_tier is minimal (tied-project/citdp/CITDP-DOC-DBREUNIG-PROMPT-DEBT-COMPARISON.yaml). Task 1 applies only IF profile_depth >= integrated, so the pass is not required at minimal depth. Minimal-depth counterexamples and falsification questions are recorded in the CITDP."
       retry_count: "0"
       state_history: []
       status: "not_applicable"
