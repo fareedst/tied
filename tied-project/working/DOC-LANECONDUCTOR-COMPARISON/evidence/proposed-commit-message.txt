@@ -1,0 +1,22 @@
+docs(comparisons): add LaneConductor comparison
+
+Add Wave 1 captures and a Wave 2 TIED analysis for LaneConductor
+(meller/laneconductor and the laneconductor.com article of 2026-11-22).
+
+- Wave 1: article and repository captures, link and summary only; no
+  article body or README text reproduced.
+- Wave 2: 14-section analysis mapping plan-as-files, board, lane
+  pipeline, token attribution and sub-agent handoff to TIED surfaces.
+- Working folder DOC-LANECONDUCTOR-COMPARISON with plan, tracker and a
+  themes-only fetch receipt.
+- .gitignore: allowlist entries for the three new docs.
+
+Proof boundary: all vendor figures are LaneConductor-reported and not
+verified. TIED effectiveness is not_measured. No REQ/ARCH/IMPL token is
+minted and no project YAML is changed. Wave 3 is not applied.
+
+Close-out: no REQ token exists for this doc-only work, so the
+close_out gate and envelope validation were not run. Commit made on
+explicit instruction. Not pushed.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
