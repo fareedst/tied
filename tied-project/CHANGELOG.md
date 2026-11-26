@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Agent-shared pseudocode vocabulary ([REQ-PSEUDOCODE_AGENT_VOCABULARY])** — `EMIT`, `SET`, `ASSERT`, `WRITE`, and `LOG` documented as IMPL step verbs; the unbulleted column-0 `Contract:` form is canonical and the bulleted form is non-canonical; flat-bulleted and comment-headed sidecar layouts recorded as non-canonical. Glossary and index only: no validator or parser change. Validator enforcement is a follow-on REQ.
+
 - **Breunig prompt debt × TIED (Wave 3 doc-compose)** — canonical compose guide `tied-bundle/docs/breunig-prompt-debt-compose.md`, client eval playbook, operator checklist, and matrix row 22. Dual contract (procedure vs specification) is recorded in `citdp-policy.md`. Tracked as [REQ-TIED_BREUNIG_PROMPT_DEBT_WAVE3] with [ARCH-TIED_BREUNIG_PROMPT_DEBT_WAVE3] and [IMPL-TIED_BREUNIG_PROMPT_DEBT_WAVE3].
 - **Lazycodex and dbreunig prompt-debt comparisons** — comparison documents for the two candidates, with TIED agent-management contrasts, under `docs/comparisons/`. Tracked as `DOC-LAZYCODEX-COMPARISON` and `DOC-DBREUNIG-PROMPT-DEBT-COMPARISON` (minimal-depth CITDPs). No Wave 3 records are committed for these candidates.
 - **WebMCP × TIED (DOC outreach)** — comparison stubs + analysis; `DOC-WEBMCP-COMPARISON`. Plan: [PLAN-refine-pass1.md](working/DOC-WEBMCP-COMPARISON/PLAN-refine-pass1.md).

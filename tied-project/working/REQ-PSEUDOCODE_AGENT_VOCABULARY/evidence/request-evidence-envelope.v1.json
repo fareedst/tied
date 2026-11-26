@@ -1,0 +1,58 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:537f7ac96f4455cced98e8133f42e7888eb4f39b8c2f0786eb566e6d2cb493e0",
+      "kind": "unknown",
+      "path": "working/REQ-PSEUDOCODE_AGENT_VOCABULARY/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:821caf43e22262344c117551ffec439fef4c88c28b18d5e357afe9704ae43ca0",
+      "kind": "not_applicable_receipt",
+      "path": "working/REQ-PSEUDOCODE_AGENT_VOCABULARY/evidence/not-applicable-receipt.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "not-applicable-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:b61276ac8166359ad548c0117e25ec33e8e3c9562e705e56408462da4aad5dea",
+      "kind": "unknown",
+      "path": "working/REQ-PSEUDOCODE_AGENT_VOCABULARY/evidence/sub-adversarial-inquiry-pass-minimal.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": null,
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-11-26T19:27:38.950Z",
+    "generator": "request_evidence_envelope_backfill",
+    "revision": 1
+  },
+  "gaps": [],
+  "identity": {
+    "depth_tier": "minimal",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "43c95df716872c5d",
+    "request_token": "REQ-PSEUDOCODE_AGENT_VOCABULARY"
+  },
+  "runs": [],
+  "schema_version": "request-evidence-envelope.v1"
+}

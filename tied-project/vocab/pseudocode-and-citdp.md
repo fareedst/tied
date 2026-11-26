@@ -24,6 +24,13 @@ Checklist **`sub-vocabulary-sync`** uses **domain** vocab. Do not conflate with 
 | Preferred | Avoid | Notes |
 |-----------|-------|-------|
 | **essence_pseudocode** | pseudocode body, impl code | Canonical behavior spec; sidecar preferred |
+| **EMIT** | output call, print | Step verb for sending a value out; see keyword catalog |
+| **SET** | assignment (informal) | Step verb for assigning a named target; see keyword catalog |
+| **ASSERT** | check, verify (in pseudocode) | Step verb for a required condition; see keyword catalog |
+| **WRITE** | save, persist (in pseudocode) | Step verb for persisting a value; see keyword catalog |
+| **LOG** | print debug, trace | Step verb for a diagnostic line; see keyword catalog |
+| **canonical column-0 layout** | flat sidecar, ad hoc layout | Sidecar with column-0 `procedure` / `function` / `block` headings and an unbulleted `Contract:` block |
+| **non-canonical layout** | — | Flat-bulleted (`## UPPER_SNAKE` with bare `- PRE:` lines) or comment-headed sidecar; see the layout note under the keyword catalog |
 | **pseudo-code sidecar** | md detail | `tied-project/implementation-decisions/IMPL-*-pseudocode.md` |
 | **default sidecar resolution** | auto-load sidecar | Token-only Layer B validate resolves `implementation-decisions/{IMPL-TOKEN}-pseudocode.md` under **TIED base path** · working [PLAN](../working/REQ-PSEUDOCODE_VALIDATE_PATH_INPUT/PLAN.md) |
 | **ambiguous pseudocode input** | conflicting validate args | Inline plus path, or both path keys, on `pseudocode_validate` → input error `AMBIGUOUS_INPUT` · same plan |
@@ -206,10 +213,18 @@ Prefer in `essence_pseudocode` (not domain terms):
 | `CALL UPPER_SNAKE(...)` | Internal pseudo-code call; callee must resolve for Layer C gate pass |
 | `RUN external_target` | External target invocation (not resolved to internal procedures) |
 | `target := value` | Assignment step |
+| `EMIT <value>` | Step verb: send a value to the caller or an output channel. Does not change DATA; list the channel under `OUTPUT` or `EFFECTS`. |
+| `SET <target> := <value>` | Step verb: assign a value to a named target. Same effect as `target := value`; use one form per IMPL. |
+| `ASSERT <condition>` | Step verb: require a condition to hold. A failed ASSERT returns a name listed in `FAILURE_MODES`. |
+| `WRITE <target> <value>` | Step verb: persist a value to a named store, file, or state. Lists `IO` or `State` under `EFFECTS`. |
+| `LOG <message>` | Step verb: record a diagnostic. Does not change OUTPUT or DATA. |
+| `- Contract:` (bulleted) | **Non-canonical.** The canonical form is the unbulleted `Contract:` block under a column-0 heading. The parser reads only the unbulleted form. |
 | `Layer C static analysis checklist` | [pseudocode-static-analysis-checklist.yaml](../../tied-bundle/docs/pseudocode-static-analysis-checklist.yaml) — PSA-GATE-001..004 |
 | `grammar v1 author guide` | [pseudocode-grammar.v1.md](../../tied-bundle/docs/pseudocode-grammar.v1.md) |
 
 **Migration:** Untouched legacy Active blocks may omit precision keywords with Layer B N/A `pre-contract-grammar` until next edit. See [`../docs/implementation-decisions.md`](../../tied-bundle/docs/implementation-decisions.md) and [`../docs/pseudocode-validation-checklist.yaml`](../../tied-bundle/docs/pseudocode-validation-checklist.yaml).
+
+**Sidecar layouts (canonical and non-canonical):** The canonical sidecar layout is column-0 `procedure` / `function` / `block` headings, each followed by an unbulleted `Contract:` block with `PRE`, `POST`, and `EFFECTS`. Two non-canonical layouts are in use: a flat-bulleted layout (`## UPPER_SNAKE` headings with bare `- PRE:` lines and no `Contract:` line), and a comment-headed layout (a `# [IMPL-…] — essence_pseudocode` header with no procedure heading). `pseudocode_validate` currently accepts non-canonical sidecars without checking their structure. Enforcement is a follow-on requirement, so a passing validate run does not prove a sidecar has the canonical layout. Observed counts are in [NOTES_v2](../non-tied-plans/wf-vocab-structure-analysis-v2/NOTES_v2.md).
 
 ---
 
@@ -464,15 +479,22 @@ Prefer in `essence_pseudocode` (not domain terms):
 | Term | Section |
 |------|---------|
 | annotation profile | Preferred terms |
+| ASSERT | Preferred terms; IMPL grammar keywords |
 | binding inventory | Preferred terms |
+| canonical column-0 layout | Preferred terms |
 | constraint-enforced-v2 client sidecar | Preferred terms |
 | constraint migration receipt | Preferred terms |
 | constraint-ready-v2 client sidecar | Preferred terms |
+| EMIT | Preferred terms; IMPL grammar keywords |
 | F11 authoring burden gate | Preferred terms |
 | G2 pilot receipt | Preferred terms |
+| LOG | Preferred terms; IMPL grammar keywords |
 | migration dry-run | Preferred terms |
+| non-canonical layout | Preferred terms |
 | pilot inventory instance | Preferred terms |
 | pilot migration wave | Preferred terms |
+| SET | Preferred terms; IMPL grammar keywords |
+| WRITE | Preferred terms; IMPL grammar keywords |
 | fleet constraint v2 migration | Preferred terms |
 | qualification green | Preferred terms |
 | fleet tied-win-diff bypass | tied-win-diff qualification client — RECORD |

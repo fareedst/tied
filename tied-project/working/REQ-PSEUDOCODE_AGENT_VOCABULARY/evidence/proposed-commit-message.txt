@@ -1,0 +1,14 @@
+feat(vocab): add agent-shared pseudocode step verbs and sidecar layouts
+
+REQ-PSEUDOCODE_AGENT_VOCABULARY. Records EMIT, SET, ASSERT, WRITE, and LOG as
+IMPL step verbs in tied-project/vocab/pseudocode-and-citdp.md. Documents the
+unbulleted column-0 Contract form as canonical, and the bulleted form and the
+flat-bulleted and comment-headed sidecar layouts as non-canonical.
+
+Glossary and index only. No validator or parser change. Validator enforcement
+for non-canonical layouts is a follow-on REQ.
+
+Gates: pre_implementation, verification, and close_out allowed (minimal depth).
+Adversarial inquiry recorded manually in evidence/sub-adversarial-inquiry-pass-minimal.md.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>

@@ -1,0 +1,32 @@
+REQ-PSEUDOCODE_AGENT_VOCABULARY:
+  category: "Functional"
+  description: "Project vocabulary defines the step verbs EMIT, SET, ASSERT, WRITE, and LOG for IMPL essence_pseudocode, and documents the canonical column-0 sidecar layout. Flat-bulleted and comment-headed layouts are recorded as non-canonical."
+  name: "Agent-shared pseudocode vocabulary for IMPL essence_pseudocode"
+  priority: "P2"
+  rationale:
+    benefits:
+      - "Agents share one definition of each adopted step verb"
+      - "One canonical sidecar layout is named in project vocabulary"
+    problems_solved:
+      - "Non-canonical sidecar layouts are undocumented and pass pseudocode_validate vacuously"
+      - "Step verbs used consistently by agents have no shared definition in the IMPL grammar"
+    why: "A WF-trial vocabulary analysis found frequent out-of-vocabulary step verbs and undocumented layouts. Recording them in project vocabulary gives agents one shared reference."
+  related_requirements:
+    depends_on:
+      - "REQ-PSEUDOCODE_STATIC_ANALYSIS"
+    related_to:
+      - "REQ-PSEUDOCODE_PARSER_UNIFICATION"
+    supersedes: []
+  satisfaction_criteria:
+    - criterion: "Adopted verbs EMIT, SET, ASSERT, WRITE, and LOG appear in the keyword catalog, preferred terms, and alphabetical index of tied-project/vocab/pseudocode-and-citdp.md"
+      metric: "ruby scripts/validate_vocab_index.rb exits 0; grep finds each term in all three places"
+    - criterion: "Canonical column-0 layout and non-canonical layouts are documented"
+      metric: "Layout subsection present in tied-project/vocab/pseudocode-and-citdp.md"
+    - criterion: "No validator or parser behavior changes in this REQ"
+      metric: "git diff --stat shows no change under mcp-server/ or tools/"
+  status: "Draft"
+  traceability:
+    architecture: []
+    code_annotations: []
+    implementation: []
+    tests: []
