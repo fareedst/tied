@@ -1,6 +1,6 @@
 ---
 name: non-tied-refine
-description: "Plan-mode improvement of a linked non-TIED plan under non-tied-plans/. Use when the caller names non-tied-refine. Do not use for refine-plan (full TIED) or non-tied-build."
+description: "Plan-mode improvement of a linked non-TIED plan that produces an updated PLAN.md under non-tied-plans/. Use when the caller names non-tied-refine. Do not use for refine-plan (full TIED) or non-tied-build."
 disable-model-invocation: true
 ---
 
@@ -24,7 +24,9 @@ See [prompt-execution-mode.md](../prompt-shared/prompt-execution-mode.md).
 ## Procedure
 
 1. **Refine (simple)** — [non-tied-refine.md](../prompt-shared/non-tied-refine.md)
+   Verify: each open question from the plan is answered or kept open with a reason.
 2. **Plan** — [non-tied-plan-prepare.md](../prompt-shared/non-tied-plan-prepare.md)
+   Verify: the updated `PLAN.md` is saved and its test strategy still matches the scope.
 
 If no linked plan, stop.
 
@@ -35,3 +37,11 @@ Updated `PLAN.md`; update `evidence/session-handoff.md` § **Plan execution step
 ## Forbidden
 
 - Product mutations; TIED V+R+A+I writes; `pbpaste`/`pbcopy`; automatic git
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| No linked plan | Stop and ask the caller for the plan path. |
+| Refine would change the test strategy | Record the change in the plan and mark the affected steps `pending`. |
+| Refine asks for a TIED V+R+A+I write | Stop and route to `@refine-plan`. |

@@ -3559,6 +3559,10 @@ IMPL-TIED_SESSION_HANDOFF_SKILL:
   detail_file: "implementation-decisions/IMPL-TIED_SESSION_HANDOFF_SKILL.yaml"
   name: "Handoff skill bootstrap"
   status: "Active"
+IMPL-TIED_SKILL_QUALITY_CONTRACT:
+  detail_file: "implementation-decisions/IMPL-TIED_SKILL_QUALITY_CONTRACT.yaml"
+  name: "lintSkillQuality in prompt-type-skills e2e test"
+  status: "Planned"
 IMPL-TIED_SOURCE_GRAPH_MAP:
   code_locations:
     files:

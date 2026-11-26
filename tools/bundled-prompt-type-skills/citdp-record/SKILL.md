@@ -1,6 +1,6 @@
 ---
 name: citdp-record
-description: "Standalone CITDP analysis and persist via citdp_record_write without project V+R+A+I writes. Use when the caller names citdp-record, wants a change record before or after work, or needs CITDP-only traceability. Do not use for non-tied-plan (no CITDP), citdp-promote (full enforcement), or add-feature (full stack from the start)."
+description: "Standalone CITDP analysis that produces and persists a CITDP record via citdp_record_write, without project V+R+A+I writes. Use when the caller names citdp-record, wants a change record before or after work, or needs CITDP-only traceability. Do not use for non-tied-plan (no CITDP), citdp-promote (full enforcement), or add-feature (full stack from the start)."
 disable-model-invocation: true
 ---
 
@@ -28,7 +28,9 @@ CITDP-only — [citdp-only-boundary.md](../prompt-shared/citdp-only-boundary.md)
 Process the invocation remainder in this order:
 
 1. **Refine** — [tied-refine-citdp-record.md](../prompt-shared/tied-refine-citdp-record.md)
+   Verify: the change description is restated, and the timing (prospective or retrospective) is recorded.
 2. **Plan** — [tied-plan-citdp-record.md](../prompt-shared/tied-plan-citdp-record.md)
+   Verify: `citdp_record_write` returns success and `tied-project/citdp/CITDP-*.yaml` exists on disk.
 
 **No Implement section** in this leaf. Pair with `@non-tied-plan` for token-free code or `@citdp-promote` for enforcement.
 
@@ -46,3 +48,11 @@ Process the invocation remainder in this order:
 ## Forbidden
 
 All items in [citdp-only-boundary.md](../prompt-shared/citdp-only-boundary.md); `pbpaste`/`pbcopy`; automatic git; production code in this leaf unless sponsor explicitly changes prompt type.
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| No change description in the invocation remainder | Stop and ask the caller to describe the change. |
+| `citdp_record_write` rejects the record | Fix the reported field (usually a missing `depth_tier` or an unquoted colon in a description) and call it again. |
+| Caller asks for V+R+A+I writes | Stop. Route to `@citdp-promote` or `@add-feature`, which own those writes. |

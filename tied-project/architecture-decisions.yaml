@@ -2857,6 +2857,10 @@ ARCH-TIED_SESSION_HANDOFF_SKILL_BOUNDARY:
   detail_file: "architecture-decisions/ARCH-TIED_SESSION_HANDOFF_SKILL_BOUNDARY.yaml"
   name: "Handoff skill boundary"
   status: "Active"
+ARCH-TIED_SKILL_QUALITY_CONTRACT:
+  detail_file: "architecture-decisions/ARCH-TIED_SKILL_QUALITY_CONTRACT.yaml"
+  name: "Skill quality lint in the repo contract test"
+  status: "Planned"
 ARCH-TIED_SOURCE_GRAPH_EVIDENCE_MODEL:
   cross_references:
     architecture: []

@@ -4375,6 +4375,12 @@ REQ-TIED_SETUP:
       method: "Manual verification"
     - coverage: "All index files have corresponding detail directories with proper naming"
       method: "Structure validation"
+REQ-TIED_SKILL_QUALITY_CONTRACT:
+  category: "Tooling"
+  detail_file: "requirements/REQ-TIED_SKILL_QUALITY_CONTRACT.yaml"
+  name: "Skill Quality Contract"
+  priority: "P2"
+  status: "Planned"
 REQ-TIED_SOURCE_GRAPH_COMPREHENSION:
   category: "Functional"
   description: "Native TS/JS static source graph: refresh, map, trace, freshness—evidence only."

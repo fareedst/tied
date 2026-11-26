@@ -1,6 +1,6 @@
 ---
 name: harness-trace-review
-description: "Explicit-only harness trace review into Kaizen tied_feedback_capture_observation—no gate authority or YAML writes. Use when the caller names harness-trace-review or @harness-trace-review after a session batch. Do not use for build-plan implement, close-out, or substituting tied_checklist_gate_validate."
+description: "Explicit-only Loop 2 harness trace review that produces one or more operational observations via tied_feedback_capture_observation. No gate authority or YAML writes. Use when the caller names harness-trace-review or @harness-trace-review after a session batch. Do not use for build-plan implement, close-out, or substituting tied_checklist_gate_validate."
 disable-model-invocation: true
 ---
 
@@ -29,12 +29,17 @@ TIED store (clients: same path after `tied-install` refresh under methodology do
 ## Procedure
 
 1. Read the methodology guide sections: Proof boundary, Procedure, Failure-mode taxonomy.
+   Verify: all three sections were read in this session.
 2. Classify findings; do not treat chat assertions as gate receipts.
+   Check: each finding is tied to a transcript excerpt or Tracker disposition.
 3. Call **`tied_feedback_capture_observation`** once per review batch idempotency key
    unless sponsor documents duplicate capture. For Loop 3 HTOL pilot cohorting, optionally set
    **`context.denominator_fingerprint: htol-v1`** (see [harness-trace-learning-experiment-charter.md](../../../tied-bundle/docs/harness-trace-learning-experiment-charter.md)).
+   Verify: the capture returns a receipt with the idempotency key recorded.
 4. Optional: Task fan-out for failure analysis with explicit readonly scope.
+   Check: any Task subagent has a readonly scope and an explicit path list.
 5. Route methodology or REQ changes through owning prompt-type skills—not from this skill.
+   Check: the handoff names the owning skill for each proposed change.
 
 ## Gates
 
@@ -53,3 +58,12 @@ TIED store (clients: same path after `tied-install` refresh under methodology do
 
 - One or more **operational observations** with capture receipts
 - Short handoff listing promotion path (harness fix vs **`add-feature`** vs sponsor review)
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| No review inputs supplied | Stop and ask the caller for a transcript path or pasted excerpt. |
+| Capture tool is unavailable | Write the observation draft to the working folder, mark the capture as pending, and tell the caller to re-run. |
+| Same batch was already captured | Do not capture again. Cite the existing receipt in the handoff. |
+| Finding requires a REQ change | Route to `add-feature` or `refine-plan`. Do not edit YAML here. |

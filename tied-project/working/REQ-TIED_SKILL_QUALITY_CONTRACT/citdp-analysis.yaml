@@ -1,0 +1,53 @@
+CITDP-REQ-TIED_SKILL_QUALITY_CONTRACT:
+  change_definition:
+    current_behavior: "assertSkillContract checks frontmatter, the 500-line bound, disable-model-invocation, and shared links. It does not check error-recovery sections, per-step verification, or description output naming. About 20 of 23 managed skills have no error-recovery section."
+    desired_behavior: "lintSkillQuality runs for every managed skill. Structural rules hard-fail; advisory rules warn. All 23 managed skills pass the hard rules after retrofit. Client install artifacts are unchanged."
+    non_goals:
+      - "Changing install or bootstrap inventory"
+      - "Golden-case grading or trajectory evals (deferred)"
+      - "Shipping the lint to clients"
+    success_criteria:
+      - "All managed skills pass hard rules after retrofit"
+      - "Existing bootstrap and install tests stay green"
+      - "lintSkillQuality hard-fails on fixtures missing an error-recovery table, a verify line, or output naming"
+  impact_analysis:
+    blast_radius: "mcp-server/src/e2e/prompt-type-skills.test.ts; tools/bundled-prompt-type-skills/*/SKILL.md (23 files); tools/bundled-prompt-type-skills/prompt-shared/skill-authoring-quality.md (new); tools/bundled-prompt-type-skills/README.md"
+    modules_or_boundaries: "Repo test suite and canonical skill bundle. Not the install layer."
+    tied_tokens_affected:
+      - "ARCH-TIED_SKILL_QUALITY_CONTRACT"
+      - "IMPL-TIED_SKILL_QUALITY_CONTRACT"
+      - "REQ-TIED_SKILL_QUALITY_CONTRACT"
+  profile:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+  record_identity:
+    change_request_id: "REQ-TIED_SKILL_QUALITY_CONTRACT"
+    recorded_at: "2026-11-26"
+    status: "planned"
+    title: "Skill quality contract for TIED-packaged skills"
+  risk_analysis:
+    adversarial_inquiry:
+      counterexamples:
+        - "A retrofitted recovery table lists failures that do not occur"
+        - "A skill passes the pattern check while its verify line is hollow"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Any managed SKILL.md missing a hard-rule element after retrofit"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/PLAN.md"
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/test-strategy.md"
+      falsification_questions:
+        - "Does any client install artifact change?"
+        - "Does the lint fail on a fixture that omits each hard-rule element?"
+    residual_risks:
+      - "IMPL-PROMPT_TYPE_GLOBAL_SKILLS names a function that does not exist (stale pointer)"
+      - "Retrofitting 23 files in one change is a large diff"
+      - "Verify-line detection is a pattern match and catches absence, not quality"
+  test_strategy:
+    command_seq: []
+    tests:
+      - "Existing prompt-type-skills e2e and tools/bootstrap skill tests stay green"
+      - "T1-T3 hard-rule fixture tests for lintSkillQuality (RED first)"
+      - "T4-T6 warning tests"
+    verification_command_seq: []

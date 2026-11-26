@@ -1,6 +1,6 @@
 ---
 name: harness-trace-langsmith-compose
-description: "Explicit-only optional LangSmith trace export into local HTOL review paths, then compose with @harness-trace-review or @harness-trace-analyzer—client-side only, not TIED core, no gate authority or YAML writes. Use when the caller names harness-trace-langsmith-compose or @harness-trace-langsmith-compose with LangSmith run ids. Do not use for build-plan implement claims or substituting tied_checklist_gate_validate."
+description: "Explicit-only optional LangSmith trace export that produces local HTOL review JSON under a working folder, then composes with @harness-trace-review or @harness-trace-analyzer. Client-side only, not TIED core, no gate authority or YAML writes. Use when the caller names harness-trace-langsmith-compose or @harness-trace-langsmith-compose with LangSmith run ids. Do not use for build-plan implement claims or substituting tied_checklist_gate_validate."
 disable-model-invocation: true
 ---
 
@@ -30,12 +30,17 @@ Proof boundary, **Optional LangSmith client compose**, Outer loop).
 ## Procedure
 
 1. Read the methodology guide proof boundary — LangSmith remains **out of TIED core**; this skill is **optional client compose** only.
+   Verify: the proof boundary section was read, and the handoff states LangSmith is out of TIED core.
 2. **Export (optional script)** — from the installed skill directory, operator may run:
    `node scripts/export-langsmith-traces.mjs --out <absolute-or-repo-relative-dir> --run-id <uuid> [--run-id <uuid> ...]`
    with **`LANGSMITH_API_KEY`** set. Output: `run-<uuid>.json` files plus `manifest.v1.json`.
+   Verify: `manifest.v1.json` exists in the output directory and lists every requested run id.
 3. **Scope review inputs** — point `@harness-trace-review` or `@harness-trace-analyzer` at exported JSON excerpts or summarized failure notes; do not treat LangSmith latency/token metrics as TIED effectiveness (**LangChain-reported** / **`not_measured`** only).
+   Check: the handoff labels any LangSmith metric as LangChain-reported or not_measured.
 4. **Compose handoff** — invoke **`@harness-trace-review`** for lightweight Loop 2 capture, or **`@harness-trace-analyzer`** when parallel Task fan-out is needed.
+   Verify: the handoff names exactly one next skill.
 5. **No gate claims** — export success does not imply implement-complete, checklist pass, or **`tied_verify`** outcomes.
+   Check: the handoff contains no gate claim.
 
 ## Gates
 
@@ -56,3 +61,12 @@ Proof boundary, **Optional LangSmith client compose**, Outer loop).
 
 - Local trace JSON directory suitable for HTOL skills (manifest + per-run files)
 - Short handoff listing which **`@harness-trace-*`** skill to run next and promotion path (Kaizen vs **`add-feature`**)
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| `LANGSMITH_API_KEY` is unset | Stop and ask the operator to export the key in their shell. Do not write the key to a file. |
+| Export returns an error for a run id | Re-run with only the working run ids, and record the failing id in the manifest notes. |
+| Output directory is inside a committed path | Move the output under `tied-project/working/{REQ-TOKEN}/` or to an ignored directory. |
+| Trace JSON contains secrets | Delete the affected file, record the removal in the handoff, and add a redaction note. |

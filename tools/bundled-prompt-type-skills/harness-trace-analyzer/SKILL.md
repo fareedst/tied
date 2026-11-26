@@ -1,6 +1,6 @@
 ---
 name: harness-trace-analyzer
-description: "Explicit-only LangChain-style outer loop compose: parallel Task failure analysis and harness knob synthesis into Kaizen capture—no LangSmith, gate authority, or YAML writes. Use when the caller names harness-trace-analyzer or @harness-trace-analyzer for multi-failure trace batches. Do not use for quick post-batch review (use harness-trace-review), build-plan implement claims, or substituting tied_checklist_gate_validate."
+description: "Explicit-only LangChain-style outer loop compose that produces failure classes, harness knob proposals, and one Kaizen capture per batch. Uses parallel Task failure analysis. No LangSmith, gate authority, or YAML writes. Use when the caller names harness-trace-analyzer or @harness-trace-analyzer for multi-failure trace batches. Do not use for quick post-batch review (use harness-trace-review), build-plan implement claims, or substituting tied_checklist_gate_validate."
 disable-model-invocation: true
 ---
 
@@ -32,12 +32,19 @@ Proof boundary, Procedure, Failure-mode taxonomy, **Outer loop (LangChain compos
 ## Procedure
 
 1. Read the methodology guide **Outer loop** section and failure-mode taxonomy.
+   Verify: the Outer loop section and the taxonomy were read in this session.
 2. **Scope inputs** — minimum review set only; do not treat chat assertions as gate receipts.
+   Check: each input is a caller-supplied path or pasted excerpt, and none is a gate receipt.
 3. **Classify** — map findings to HTOL taxonomy classes (context discovery, self-verify drift, gate confusion, YAML bypass, benchmark overclaim, promotion skip).
+   Verify: every finding has exactly one taxonomy class.
 4. **Task fan-out (normative for this skill)** — spawn one or more foreground **Task** subagents with **readonly** scope and explicit file/transcript paths; synthesize their outputs (do not treat Task output as gate receipts).
+   Check: each Task has a readonly scope and an explicit path list in its prompt.
 5. **Synthesize harness knobs** — propose **prompt / tools / middleware analog** edits (skills, PRELOAD, prompt-type choice, hooks) as **proposals only** — no automatic file edits.
+   Verify: every proposal is labeled as a proposal, and no file was changed.
 6. **Capture once per batch** — call **`tied_feedback_capture_observation`** with a stable idempotency key (at most one capture per batch unless sponsor documents duplicate intent). Optional **`context.denominator_fingerprint: htol-v1`** per [harness-trace-learning-experiment-charter.md](../../../tied-bundle/docs/harness-trace-learning-experiment-charter.md).
+   Verify: the capture returns a receipt with the idempotency key recorded.
 7. **Promotion handoff** — list next step: harness doc/skill fix vs **`add-feature`** / **`refine-plan`** / sponsor review; never mint project YAML from synthesis alone.
+   Check: the handoff names one next step and contains no project YAML edits.
 
 ## Gates
 
@@ -58,3 +65,12 @@ Proof boundary, Procedure, Failure-mode taxonomy, **Outer loop (LangChain compos
 - Structured synthesis (failure classes + harness knob proposals)
 - One **operational observation** capture receipt per batch (unless sponsor documents duplicate)
 - Short handoff listing promotion path
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| No trace paths or excerpts supplied | Stop and ask the caller for paths or pasted excerpts. Do not fetch from a trace store. |
+| A Task subagent returns output outside its readonly scope | Discard that output, re-run the Task with the scope restated, and note the discarded run in the handoff. |
+| `tied_feedback_capture_observation` rejects the idempotency key | Use a new stable key derived from the batch identifier, then capture again. Do not capture twice for the same batch. |
+| Synthesis proposes a YAML change | Remove it from this skill's output and route it to `add-feature` or `refine-plan`. |

@@ -1,6 +1,6 @@
 ---
 name: non-tied-debug
-description: "Ordinary bug debugging inside a TIED client without TIED synchronization writes. May read TIED/YAML for domain context. Use when the caller names non-tied-debug, debugs outside TIED tracking, or reproduces failures without CITDP. Do not use for debug (TIED), add-feature, or non-tied-plan."
+description: "Ordinary bug debugging inside a TIED client that produces a reproducing test and a verified fix without TIED synchronization writes. May read TIED/YAML for domain context. Use when the caller names non-tied-debug, debugs outside TIED tracking, or reproduces failures without CITDP. Do not use for debug (TIED), add-feature, or non-tied-plan."
 disable-model-invocation: true
 ---
 
@@ -29,8 +29,11 @@ TIED-client-local — [non-tied-boundary.md](../prompt-shared/non-tied-boundary.
 Process the invocation remainder in this order:
 
 1. **Refine (simple)** — [non-tied-refine.md](../prompt-shared/non-tied-refine.md)
+   Verify: the bug symptom and expected behavior are stated in one sentence each.
 2. **Plan (simple debug)** — [non-tied-plan.md](../prompt-shared/non-tied-plan.md) debug plan section
+   Verify: a test that reproduces the failure exists, and it fails for the stated reason.
 3. **Implement (simple)** — [non-tied-plan.md](../prompt-shared/non-tied-plan.md) implement section
+   Verify: the reproducing test passes after the fix, and the rest of the suite still passes.
 
 ## Gates
 
@@ -39,3 +42,12 @@ Do not start code until test strategy in place.
 ## Forbidden
 
 All items in [non-tied-boundary.md](../prompt-shared/non-tied-boundary.md); `pbpaste`/`pbcopy`; automatic git.
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| Failure does not reproduce | Stop. Record the steps and environment, and ask the caller for the exact reproduction. |
+| Reproducing test passes before the fix | Tighten the assertion so it fails on the reported symptom, then re-run. |
+| Fix breaks an unrelated test | Revert the change, note the coupling in the plan, and re-plan. |
+| Debugging reveals a TIED-tracked behavior | Stop and route to `@debug` so the change is tracked. |

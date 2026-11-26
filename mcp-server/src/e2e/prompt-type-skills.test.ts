@@ -10,6 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import yaml from "js-yaml";
+import { lintSkillQuality } from "../../../tools/bootstrap/lib/skill-quality-lint.mjs";
 
 const LEAF_SKILLS = [
   "add-feature",
@@ -115,6 +116,19 @@ function assertFrontMatterParses(root: string): void {
   }
 }
 
+function assertSkillQualityContract(root: string): void {
+  // [REQ-TIED_SKILL_QUALITY_CONTRACT] [IMPL-TIED_SKILL_QUALITY_CONTRACT] — How: hard-fail structural quality rules for every managed skill; warnings are logged, not failed.
+  for (const skillDir of ALL_MANAGED_SKILL_DIRS) {
+    const dir = path.join(root, skillDir);
+    const content = fs.readFileSync(path.join(dir, "SKILL.md"), "utf8");
+    const { failures, warnings } = lintSkillQuality(dir, content);
+    for (const warning of warnings) {
+      console.warn(`skill-quality warning: ${skillDir}: ${warning}`);
+    }
+    assert.deepEqual(failures.map((f: string) => `${skillDir}: ${f}`), [], `${skillDir} fails skill-quality contract`);
+  }
+}
+
 function assertSkillContract(root: string): void {
   assertFrontMatterParses(root);
   // [IMPL-PROMPT_TYPE_GLOBAL_SKILLS] [ARCH-PROMPT_TYPE_GLOBAL_SKILLS] [REQ-PROMPT_TYPE_GLOBAL_SKILLS] — How: verify exact names, explicit-only frontmatter, direct shared-link resolution, and bounded file size before distribution.
@@ -165,6 +179,7 @@ describe("prompt-type skill bundle", () => {
   it("validates the tracked canonical bundle [REQ-PROMPT_TYPE_GLOBAL_SKILLS] [IMPL-PROMPT_TYPE_GLOBAL_SKILLS]", () => {
     const bundleRoot = path.join(repoRoot, "tools", "bundled-prompt-type-skills");
     assertSkillContract(bundleRoot);
+    assertSkillQualityContract(bundleRoot);
     assertAgentShellWorkingDirectoryContract(bundleRoot);
   });
 

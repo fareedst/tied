@@ -1,6 +1,6 @@
 ---
 name: other
-description: "Minimal custom workflow—same shape as question with no TIED blocks. Use when the caller names other, needs a custom prefix without CITDP, or selects the Other prompt type. Do not use for question (semantic difference is caller intent only) or any full TIED workflow."
+description: "Minimal custom workflow that produces a direct response to the request, with no TIED blocks. Same shape as question. Use when the caller names other, needs a custom prefix without CITDP, or selects the Other prompt type. Do not use for question (semantic difference is caller intent only) or any full TIED workflow."
 disable-model-invocation: true
 ---
 
@@ -21,9 +21,10 @@ This skill is the workflow source of truth for client prompt-type invocation.
 
 ## Procedure
 
-When generating bash scripts, read [agent-shell-working-directory.md](../prompt-shared/agent-shell-working-directory.md) and start from [agent-shell-script-header.template.sh](../prompt-shared/agent-shell-script-header.template.sh).
-
-Process the invocation remainder.
+1. Process the invocation remainder.
+   Verify: the response addresses each part of the remainder, and any assumption is stated.
+2. When generating bash scripts, read [agent-shell-working-directory.md](../prompt-shared/agent-shell-working-directory.md) and start from [agent-shell-script-header.template.sh](../prompt-shared/agent-shell-script-header.template.sh).
+   Check: the script header matches the template before the script is returned.
 
 ## Gates
 
@@ -32,3 +33,11 @@ None.
 ## Forbidden
 
 CITDP/Tracker/Implement TIED blocks; `pbpaste`/`pbcopy`; automatic git.
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| Remainder is empty | Ask the caller for the request. |
+| Request needs a TIED-tracked change | Stop and route to the matching TIED prompt type. |
+| Generated script fails the header check | Re-create the header from the template and re-check. |

@@ -1,6 +1,6 @@
 ---
 name: build-plan
-description: "Executes a refined TIED linked plan with guiding vocab, CITDP build Plan, and Implement gates—no Refine section. Use when the caller names build-plan, executes an approved linked plan, or implements from a completed plan document. Do not use for refine-plan (improve the linked plan first), add-feature (new feature from scratch), or non-tied-plan."
+description: "Executes a refined TIED linked plan with guiding vocab, CITDP build Plan, and Implement gates—no Refine section. Produces implementation changes, a RED-then-GREEN test trail, and a verification gate receipt for the linked REQ. Use when the caller names build-plan, executes an approved linked plan, or implements from a completed plan document. Do not use for refine-plan (improve the linked plan first), add-feature (new feature from scratch), or non-tied-plan."
 disable-model-invocation: true
 ---
 
@@ -37,10 +37,15 @@ Full TIED execute — [tied-boundary.md](../prompt-shared/tied-boundary.md). **O
 Execute the linked plan in this order:
 
 1. **Guiding vocab** — [guiding-vocab.md](../prompt-shared/guiding-vocab.md)
+   Verify: the matched glossary was preloaded and any new terms were recorded.
 2. **Optional Jev plan-skills adjunct** (after PRELOAD, before Plan) — [jev-plan-skills-adjunct.md](../prompt-shared/jev-plan-skills-adjunct.md)
+   Check: the adjunct is either applied or skipped with a one-line note in the handoff.
 3. **Optional plan process tools adjunct** (DAE + BBCE, after PRELOAD) — [plan-process-tools-adjunct.md](../prompt-shared/plan-process-tools-adjunct.md)
+   Check: the adjunct is either applied or skipped with a one-line note in the handoff.
 4. **Plan** — [tied-plan-citdp-build.md](../prompt-shared/tied-plan-citdp-build.md) (enrollment advisory: [methodology-surface-enrollment-advisory.md](../prompt-shared/methodology-surface-enrollment-advisory.md))
+   Verify: `tied_checklist_gate_validate` with `phase: pre_implementation` returns `allowed: true` before any RED test is written.
 5. **Implement** — [tied-implement.md](../prompt-shared/tied-implement.md)
+   Verify: RED tests fail for the expected reason, GREEN tests pass, and `tied_verify` is run with the validated verification gate result.
 
 **Composition path naming:** When **`composition-integration`** is in tracker scope, read [tied-composition-test-naming-adjunct.md](../prompt-shared/tied-composition-test-naming-adjunct.md) before RED composition tests; list path-declared files in handoff **`composition_path_declared`**.
 
@@ -88,3 +93,13 @@ only the verification gate has run. Chat lists paths only.
 ## Forbidden
 
 `pbpaste`/`pbcopy`, automatic git, unapproved repo inspection, Refine section.
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| `DIAGNOSTIC: PLAN_BUILD_SEQUENCE_VIOLATION` in preflight | Stop. Fix `plan_phase` in the handoff or re-run `@refine-plan`. Do not continue to Implement. |
+| `tied_checklist_gate_validate` (`pre_implementation`) returns `allowed: false` | Fix the listed diagnostics in the tracker or CITDP. Do not write RED tests until the gate allows. |
+| REQ, ARCH, or IMPL token missing from the TIED indexes | Author the record through TIED MCP (`tied_config_get_base_path` first). Do not hand-edit project YAML. |
+| `tied_validate_consistency` reports a missing detail record | Recreate the detail file with `yaml_detail_create` using the inner record object, then re-validate. |
+| Verification gate returns `allowed: false` | Label the work incomplete. Do not claim success or close out. |

@@ -1,6 +1,6 @@
 ---
 name: leap-diff-promote
-description: "Promotes git diff patches onto a TIED-complete stage: process, CHANGELOG, proposed commit—do not commit. Use when the caller names leap-diff-promote, promotes diff onto staged TIED-complete files, or close-outs diff patches. Do not use for close-out or ammend-commit."
+description: "Promotes git diff patches onto a TIED-complete stage and produces a process note, a CHANGELOG entry, and a proposed commit message. Does not commit. Use when the caller names leap-diff-promote, promotes diff onto staged TIED-complete files, or close-outs diff patches. Do not use for close-out or ammend-commit."
 disable-model-invocation: true
 ---
 
@@ -27,9 +27,12 @@ Git-context + TIED — [tied-boundary.md](../prompt-shared/tied-boundary.md).
 
 ## Procedure
 
-1. Apply caller-supplied git preamble (diff-promote variant)
+1. Apply caller-supplied git preamble (diff-promote variant).
+   Verify: the preamble is the caller's pasted context, and no repository inspection was done beyond it.
 2. **Process** — [tied-close-out-process.md](../prompt-shared/tied-close-out-process.md) (standard prologue)
-3. Apply optional invocation remainder
+   Check: the CHANGELOG entry and process note are written to the working folder.
+3. Apply optional invocation remainder.
+   Check: the remainder is recorded as a note and does not widen the promotion scope.
 
 ## Gates
 
@@ -38,3 +41,11 @@ Git-context + TIED — [tied-boundary.md](../prompt-shared/tied-boundary.md).
 ## Forbidden
 
 `git add`, `git commit`, `pbpaste`/`pbcopy`, automatic git inspection.
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| No diff-promote git preamble supplied | Stop and ask the caller to paste the preamble. Do not inspect the repository. |
+| Diff touches files outside the TIED-complete stage | Stop and report the files. Do not promote them. |
+| CHANGELOG entry is missing a REQ token | Add the token from the caller's preamble, or ask the caller for it. |

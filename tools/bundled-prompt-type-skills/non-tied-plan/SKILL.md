@@ -1,6 +1,6 @@
 ---
 name: non-tied-plan
-description: "Plan-mode non-TIED greenfield: refine and plan under tied-project/non-tied-plans/{slug}/. Use when the caller names non-tied-plan. Hand off to non-tied-refine or non-tied-build. Do not use for add-feature or non-tied-debug."
+description: "Plan-mode non-TIED greenfield that produces PLAN.md and an optional CITDP under tied-project/non-tied-plans/{slug}/. Use when the caller names non-tied-plan. Hand off to non-tied-refine or non-tied-build. Do not use for add-feature or non-tied-debug."
 disable-model-invocation: true
 ---
 
@@ -28,9 +28,12 @@ Non-tied plan track — [non-tied-boundary.md](../prompt-shared/non-tied-boundar
 ## Procedure
 
 1. **Refine (simple)** — [non-tied-refine.md](../prompt-shared/non-tied-refine.md)
+   Verify: the request is restated in one sentence and any ambiguity is listed as an open question.
 2. **Plan** — [non-tied-plan-prepare.md](../prompt-shared/non-tied-plan-prepare.md)
+   Verify: `tied-project/non-tied-plans/{slug}/PLAN.md` exists and lists the test strategy.
 
 Choose `{slug}` for `tied-project/non-tied-plans/{slug}/`.
+Check: the slug is kebab-case and does not collide with an existing folder.
 
 ## Outputs
 
@@ -42,3 +45,11 @@ Choose `{slug}` for `tied-project/non-tied-plans/{slug}/`.
 
 - Product code/tests in plan mode; project REQ/ARCH/IMPL YAML
 - `pbpaste`/`pbcopy`; automatic git
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| Request names TIED behavior or a REQ token | Stop and route to `@add-feature` instead. |
+| Slug folder already exists | Pick a new slug, or ask the caller to confirm reuse. Do not overwrite the folder. |
+| Plan step asks for product code | Remove it from the plan. Product code belongs to `@non-tied-build`. |

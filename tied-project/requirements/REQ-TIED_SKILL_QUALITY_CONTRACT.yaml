@@ -1,0 +1,41 @@
+REQ-TIED_SKILL_QUALITY_CONTRACT:
+  category: "Tooling"
+  description: "Every TIED-packaged prompt-type skill (bundled leaves and the router) must carry the skill-quality process: an error-recovery table, a verification check on each numbered procedure step, and a frontmatter description that names the output artifact. The contract is enforced by the repo test suite and is not shipped to clients."
+  metadata:
+    created:
+      author: "AI Agent"
+      date: "2026-11-26"
+    last_updated:
+      author: "AI Agent"
+      date: "2026-11-26"
+      reason: "Initial record from add-feature plan; origin Uber agent-skills Wave 2 analysis"
+  name: "Skill Quality Contract"
+  priority: "P2"
+  rationale:
+    benefits:
+      - "New skills inherit the same quality bar by default."
+      - "Skills fail visibly when recovery paths or verification steps are missing."
+    problems_solved:
+      - "About 20 of 23 bundled skills have no error-recovery section."
+      - "Numbered procedure steps often lack an explicit check before the next step."
+    why: "Skills are behavioral instructions; without a quality contract, drift in recovery and verification goes unnoticed."
+  related_requirements:
+    depends_on:
+      - "REQ-PROMPT_TYPE_GLOBAL_SKILLS"
+    related_to: []
+    supersedes: []
+  satisfaction_criteria:
+    - criterion: "Every managed prompt-type SKILL.md contains an error-recovery section with a failure-to-fix table."
+    - criterion: "Every managed SKILL.md frontmatter description names the output artifact the skill produces."
+    - criterion: "Every numbered procedure step in a managed SKILL.md includes a verification line (Verify:, Check:, or an explicit file or grep check)."
+    - criterion: "The lint is enforced by mcp-server/src/e2e/prompt-type-skills.test.ts; warnings for golden-case presence, body length above 300 lines, and bare Try again recovery entries do not fail the suite."
+    - criterion: "The quality lint and its rules are not copied into client installs; tools/bootstrap install inventory is unchanged."
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-TIED_SKILL_QUALITY_CONTRACT"
+    code_annotations: []
+    implementation:
+      - "IMPL-TIED_SKILL_QUALITY_CONTRACT"
+    tests:
+      - "mcp-server/src/e2e/prompt-type-skills.test.ts"

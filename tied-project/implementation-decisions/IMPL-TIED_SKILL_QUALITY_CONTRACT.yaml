@@ -1,0 +1,16 @@
+IMPL-TIED_SKILL_QUALITY_CONTRACT:
+  architecture:
+    - "ARCH-TIED_SKILL_QUALITY_CONTRACT"
+  code_locations:
+    - "docs/skill-authoring-quality.md"
+    - "mcp-server/src/e2e/prompt-type-skills.test.ts"
+    - "tools/bootstrap/lib/skill-quality-lint.mjs"
+    - "tools/bootstrap/lib/skill-quality-lint.test.mjs"
+    - "tools/bundled-prompt-type-skills/README.md"
+  implementation_approach: "Add lintSkillQuality beside assertSkillContract in the existing e2e test; call it for every ALL_MANAGED_SKILL_DIRS entry."
+  requirements:
+    - "REQ-TIED_SKILL_QUALITY_CONTRACT"
+  status: "Planned"
+  tests:
+    - "mcp-server/src/e2e/prompt-type-skills.test.ts"
+    - "tools/bootstrap/lib/skill-quality-lint.test.mjs"

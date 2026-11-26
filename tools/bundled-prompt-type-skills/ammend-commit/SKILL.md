@@ -1,6 +1,6 @@
 ---
 name: ammend-commit
-description: "Staged patches to amend the last commit: TIED process, CHANGELOG, proposed amend message—do not commit. Use when the caller names ammend-commit (preserve spelling), amends the most recent commit from staged patches, or prepares an amend message. Do not use for close-out or leap-diff-promote."
+description: "Staged patches to amend the last commit: produces a TIED process note, a CHANGELOG entry, and a proposed amend message. Does not commit. Use when the caller names ammend-commit (preserve spelling), amends the most recent commit from staged patches, or prepares an amend message. Do not use for close-out or leap-diff-promote."
 disable-model-invocation: true
 ---
 
@@ -29,10 +29,14 @@ Git-context + TIED — [tied-boundary.md](../prompt-shared/tied-boundary.md).
 
 ## Procedure
 
-1. Apply caller-supplied git preamble (ammend variant)
+1. Apply caller-supplied git preamble (ammend variant).
+   Verify: the preamble is the caller's pasted ammend context, and no repository inspection was done beyond it.
 2. **Process** — [tied-close-out-process.md](../prompt-shared/tied-close-out-process.md)
+   Check: the process steps that apply to an amend are recorded in the handoff.
 3. **Prologue (ammend)** — same file, ammend-commit section
-4. Apply optional invocation remainder
+   Verify: the CHANGELOG entry and the proposed amend message are written to the working folder.
+4. Apply optional invocation remainder.
+   Check: the remainder is recorded as a note and does not change the amend scope.
 
 ## Gates
 
@@ -41,3 +45,11 @@ Git-context + TIED — [tied-boundary.md](../prompt-shared/tied-boundary.md).
 ## Forbidden
 
 `git add`, `git commit`, `git commit --amend`, `pbpaste`/`pbcopy`, automatic git.
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| No caller-supplied git preamble | Stop and ask the caller to paste the ammend preamble. Do not inspect the repository to fill it in. |
+| Staged patches do not match the last commit's scope | Stop and report the mismatch. Do not amend. |
+| Proposed amend message is missing the TIED process note | Add the note from step 2, then re-check. |

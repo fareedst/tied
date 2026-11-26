@@ -1,0 +1,36 @@
+ARCH-TIED_SKILL_QUALITY_CONTRACT:
+  alternatives_considered:
+    - cons:
+        - "Large rewrite of 23 files for no gain in enforcement"
+        - "No generator exists; bundled skills are hand-authored"
+      name: "Generate SKILL.md from a spec template"
+      pros:
+        - "Single source of structure"
+      rejected_reason: "Enforcement is the gap, not generation."
+    - cons:
+        - "Adds install surface that clients do not need"
+      name: "Ship the lint to client installs"
+      pros:
+        - "Clients can self-check"
+      rejected_reason: "Repo-internal improvement; clients do not need it."
+    - cons:
+        - "Gaps stay open; the contract remains advisory"
+      name: "Warnings only, no hard failures"
+      pros:
+        - "No retrofit required"
+      rejected_reason: "Sponsor chose hard-fail for structural rules."
+  decision: "Enforce a skill-quality lint in tools/bootstrap/lib/skill-quality-lint.mjs, called from mcp-server/src/e2e/prompt-type-skills.test.ts for the canonical bundle only. Structural rules hard-fail; advisory rules warn. The rule reference lives in docs/skill-authoring-quality.md (repo-only, not under prompt-shared, so it is not copied to clients). Installed client skill layout is unchanged."
+  implementation_approach:
+    details:
+      - "Hard failures: an Error recovery section with a table; each numbered procedure step includes Verify:, Check:, or an explicit file or grep check; frontmatter description names the output artifact."
+      - "lintSkillQuality(skillDir, content) returns {failures, warnings} for each managed SKILL.md."
+      - "The lint runs for every entry in ALL_MANAGED_SKILL_DIRS, so new leaves are covered automatically."
+      - "tools/bootstrap manifest and install inventory are not changed."
+      - "Warnings: golden-case file present; body under 300 lines; no bare Try again recovery entry."
+    summary: "Repo-test-only lint over the managed prompt-type skill bundle; no client-facing artifacts."
+  name: "Skill Quality Contract"
+  traceability:
+    implementation:
+      - "IMPL-TIED_SKILL_QUALITY_CONTRACT"
+    requirements:
+      - "REQ-TIED_SKILL_QUALITY_CONTRACT"

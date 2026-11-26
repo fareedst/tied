@@ -1,6 +1,6 @@
 ---
 name: add-feature
-description: "Plan-mode greenfield TIED feature: Refine and CITDP prepare only. Use when the caller names add-feature or starts a new requirement. Hand off to refine-plan or build-plan; do not implement in this leaf. Do not use for build-plan, non-tied-plan, or question."
+description: "Plan-mode greenfield TIED feature: Refine and CITDP prepare only. Produces PLAN.md, a tracker, a draft CITDP, and a test-strategy design under tied-project/working/{REQ-TOKEN}/. Use when the caller names add-feature or starts a new requirement. Hand off to refine-plan or build-plan; do not implement in this leaf. Do not use for build-plan, non-tied-plan, or question."
 disable-model-invocation: true
 ---
 
@@ -29,9 +29,13 @@ Full TIED tracking — [tied-boundary.md](../prompt-shared/tied-boundary.md).
 ## Procedure
 
 1. **Refine** — [tied-refine.md](../prompt-shared/tied-refine.md)
+   Verify: ambiguity is cleared or explicitly accepted, and the adversarial depth and gate policy are recorded, before planning starts.
 2. **Optional Jev plan-skills adjunct** — [jev-plan-skills-adjunct.md](../prompt-shared/jev-plan-skills-adjunct.md)
+   Check: the adjunct is either applied or skipped with a one-line note in the PLAN.
 3. **Optional plan process tools adjunct** — [plan-process-tools-adjunct.md](../prompt-shared/plan-process-tools-adjunct.md)
+   Check: the adjunct is either applied or skipped with a one-line note in the PLAN.
 4. **Plan** — [tied-plan-prepare.md](../prompt-shared/tied-plan-prepare.md) ([methodology-surface-enrollment-advisory.md](../prompt-shared/methodology-surface-enrollment-advisory.md))
+   Verify: `PLAN.md`, the tracker, and the draft CITDP exist under `tied-project/working/{REQ-TOKEN}/`.
 
 Select `profile_depth` and gate policy during impact discovery. Copy per-task Tracker under `tied-project/working/{REQ-TOKEN}/`.
 
@@ -51,3 +55,13 @@ Select `profile_depth` and gate policy during impact discovery. Copy per-task Tr
 - `tied-implement.md` procedure; product code/tests/fixtures/data; RED tests
 - `pbpaste`/`pbcopy`, automatic git mutation, unapproved repo inspection
 - Inferring TIED from repo layout
+
+## Error recovery
+
+| Failure | Fix |
+| --- | --- |
+| Requirement text is empty or names no behavior | Stop and ask the caller for the requirement. Do not infer it from repo layout. |
+| `{REQ-TOKEN}` folder already exists with a different request | Pick a new token or ask the caller. Do not overwrite the existing folder. |
+| `tied_checklist_gate_validate` returns `allowed: false` at `pre_implementation` | Expected in plan mode. Record the diagnostics in the tracker and hand off with `plan_phase: pre-implementation`. |
+| Depth tier is not one of `minimal`, `integrated`, `strict_candidate` | Set `depth_tier` in the CITDP `adversarial_inquiry` section to a valid value and re-run the gate. |
+| Tracker has no typed evidence for a completed step | Set the step to `pending` or add a typed `evidence_refs` entry that points to a real file. |

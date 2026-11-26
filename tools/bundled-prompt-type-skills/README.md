@@ -45,4 +45,9 @@ When the Prompt Composer taxonomy or workflow changes:
    `tied-project/vocab/prompt-composer.md`.
 3. Update the linked TIED REQ/ARCH/IMPL records through the TIED YAML tools.
 4. Run the prompt-type static contract and bootstrap tests.
+   Every managed `SKILL.md` must also pass the skill-quality lint
+   (`tools/bootstrap/lib/skill-quality-lint.mjs`, rules in
+   `docs/skill-authoring-quality.md`): an `## Error recovery` table, a
+   `Verify:` or `Check:` line on each numbered procedure step, and a
+   description that names the output. New leaves are covered automatically.
 5. Refresh representative client projects with `tied-install.sh`.
