@@ -1,0 +1,30 @@
+change_class: "comparisons_doc_only"
+gate_policy: "outreach_doc_only"
+no_req_mint: true
+profile_depth: "minimal"
+request_token: "DOC-LAMPORT-TLA-TOOLS-COMPARISON"
+steps:
+  change-definition:
+    notes: "Wave 1 capture + Wave 2 + git allowlist; no project YAML."
+    status: "done"
+  session-bootstrap:
+    notes: "Template read; routing consulted. tied_checklist_gate_validate not claimed."
+    status: "done"
+  impact-discovery:
+    notes: "Distinct-from table recorded in PLAN-refine-pass1.md."
+    status: "done"
+  evidence-fetch:
+    notes: "TLA+ tools page fetched (200). STE about page blocked (403): recorded, not analysed."
+    status: "partial"
+  implement-doc-deliverables:
+    notes: "Wave 1 stub, Wave 2 analysis (14 sections), gitignore allowlist."
+    status: "done"
+  risk-assessment:
+    notes: "Author-reported claims only; TIED effectiveness not_measured."
+    status: "done"
+  test-strategy:
+    notes: "14 sections (grep ^## = 14), stub marker present, relative links resolve (external URL excepted), gitignore negation confirmed, no pasted vendor prose."
+    status: "done"
+  pre_implementation:
+    notes: "Outreach DOC; tied_checklist_gate_validate not claimed for implement-complete."
+    status: "blocked"
