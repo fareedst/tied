@@ -19,6 +19,8 @@ docs/agentstream-unitconv-general-transcript-difficulties.md
 docs/agent-harness-evaluation/operator-cheatsheet.md
 # Private local comparison / planning docs (maintain on disk; not published in git)
 docs/comparisons/*
+!docs/comparisons/jaah-api.md
+!docs/comparisons/jaah-api-vs-tied-agent-management.md
 !docs/comparisons/jev-for-tied-improvement.md
 !docs/comparisons/system-one-jev-taxonomy-and-opportunities.md
 !docs/comparisons/system-one-jev-vs-laya.md
