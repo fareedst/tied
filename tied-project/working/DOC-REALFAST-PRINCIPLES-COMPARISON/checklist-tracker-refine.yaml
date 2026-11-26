@@ -1,0 +1,27 @@
+change_class: "comparisons_doc_only"
+gate_policy: "outreach_doc_only"
+no_req_mint: true
+profile_depth: "minimal"
+request_token: "DOC-REALFAST-PRINCIPLES-COMPARISON"
+steps:
+  change-definition:
+    notes: "Wave 1 + Wave 2 + git allowlist for realfastAI/principles; no project YAML."
+    status: "done"
+  session-bootstrap:
+    notes: "AGENTS.md read; ai-principles.md header and procedure-relevant sections read (not every line in this pass)."
+    status: "done"
+  evidence-collect:
+    notes: "Read-only GitHub API: repo metadata, tree, README, CHANGELOG head. No clone; no target code run."
+    status: "done"
+  implement-doc-deliverables:
+    notes: "Wave 1 stub, Wave 2 analysis (14 sections), working folder."
+    status: "done"
+  gitignore-allowlist:
+    notes: "Two !docs/comparisons/ entries added; git check-ignore confirms both unignored."
+    status: "done"
+  verify-doc:
+    notes: "Relative links resolve (AGENTS.md, ai-principles, sibling captures); 14 section headings; stub marker present. Claim-label pass by reading."
+    status: "done"
+  pre_implementation:
+    notes: "Outreach DOC; tied_checklist_gate_validate not claimed."
+    status: "blocked"
