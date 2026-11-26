@@ -374,3 +374,5 @@ docs/methodologies/kirk-context-makes-agents-useful.md
 # Private discussion outline: vocab language for encoding tied-project/ (non-tied-plan slug; keep on disk, not in git)
 tied-project/non-tied-plans/vocab-language-outline/
 
+!docs/comparisons/doubleai-maxwell.md
+!docs/comparisons/doubleai-maxwell-vs-tied-agent-management.md
