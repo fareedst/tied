@@ -1,0 +1,42 @@
+# Working tracker for DOC-GOOGLE-EGM-ELEPHANT-GOLDFISH-COMPARISON (outreach only; not a TIED REQ tracker)
+doc_slug: GOOGLE-EGM-ELEPHANT-GOLDFISH
+prompt_type: external-service-comparison
+captured: "2026-11-26"
+reference_only: true
+req_token_minted: none
+steps:
+  - id: resolve
+    status: done
+    note: https://egm.dev/ ; existing analysis chosen for update (user decision)
+  - id: bootstrap
+    status: done
+    note: template and routing read
+  - id: working_folder
+    status: done
+    note: PLAN, this tracker, evidence/ created
+  - id: distinct_from
+    status: done
+    note: PLAN has Distinct-from table
+  - id: evidence_receipt
+    status: done
+    note: evidence/url-fetch-receipt.md themes only
+  - id: wave1_stub
+    status: done
+    path: docs/comparisons/google-egm-elephant-goldfish.md
+  - id: wave2_analysis
+    status: done
+    path: docs/comparisons/google-egm-elephant-goldfish-vs-tied-agent-management.md
+  - id: gitignore_allowlist
+    status: done
+    note: "!docs/comparisons/google-egm-elephant-goldfish.md added at .gitignore:63"
+  - id: verify
+    status: done
+  - id: wave3_handoff
+    status: proposed_not_executed
+gaps_not_read:
+  - https://egm.dev/guide
+  - https://egm.dev/skills
+  - https://egm.dev/install
+  - https://egm.dev/getting-started
+  - https://egm.dev/skills/egm-review-loop
+  - https://egm.dev/skills/egm-drift-report

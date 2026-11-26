@@ -4,9 +4,10 @@
 | --- | --- |
 | **Purpose** | Map Google’s open-source **Elephant–Goldfish Model (EGM)** plugin—spec-driven design with context-isolated review—to TIED as it exists in this repository, with emphasis on **harness-adjacent SDD** vs **platform-adjacent** intent proof—not EGM product adoption. |
 | **Audience** | Sponsors, harness authors, methodology owners, plan authors |
-| **Source URL** | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model); upstream [architecture.md](https://github.com/google/elephant-goldfish-model/blob/main/docs/designs/architecture.md) (2026-06-06) |
+| **Source URL** | [egm.dev](https://egm.dev/) (landing, read 2026-11-26); [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model); upstream [architecture.md](https://github.com/google/elephant-goldfish-model/blob/main/docs/designs/architecture.md) (2026-06-06) |
+| **Wave 1 capture** | [google-egm-elephant-goldfish.md](google-egm-elephant-goldfish.md) (link + TL;DR only) |
 | **Evaluation charter** | [tied-methodology-evaluation-framework.md](../tied-methodology-evaluation-framework.md) — Q1–Q6 literacy only until Phase 3 `comparable-arms.v1` |
-| **Status / date** | Outreach / analysis snapshot, **2026-11-07** — **reference only; this document does not mint REQ/ARCH/IMPL tokens** |
+| **Status / date** | Outreach / analysis snapshot, **2026-11-07**; refreshed **2026-11-26** with egm.dev landing-page claims — **reference only; this document does not mint REQ/ARCH/IMPL tokens** |
 | **Executable follow-up** | None required; matrix §2 row 19 and evaluation-charter narrative row remain **Defer** unless sponsor promotes via full TIED lane |
 | **Distinct from** | [Persante SDD × TIED](persante-sdd-skills-vs-tied-agent-management.md) (wiki `spec.md` contract); [Traefik harness/platform × TIED](traefik-harness-platform-vs-tied-agent-management.md) (fleet seam); [Cursor harness × TIED](cursor-harness-engineering-vs-tied-agent-management.md) (live telemetry); [LangChain harness × TIED](langchain-harness-engineering-vs-tied-agent-management.md) (benchmark trace loop); [LangWatch × TIED](langwatch-rebuilding-51-days-vs-tied-agent-management.md) (refactor lint cage — local sibling when present) |
 | **TIED anchors (reference only)** | [AGENTS.md](../../AGENTS.md), [agent-req-implementation-checklist](../../tied-bundle/docs/agent-req-implementation-checklist.md), [fresh-client-prompt-activation-map](../../tied-bundle/docs/fresh-client-prompt-activation-map.md), [sponsor-agent-relationship](../../tied-project/vocab/sponsor-agent-relationship.md), [quality-assurance](../../tied-project/vocab/quality-assurance.md), [fidelity-research](../../tied-project/vocab/fidelity-research.md), [evaluation framework](../tied-methodology-evaluation-framework.md) |
@@ -46,7 +47,15 @@ Future Phase 3 static arms may tag repos `methodology_family: sdd_egm` (e.g. `do
 
 ## Source summary (EGM claims only)
 
-The following summarizes the upstream README and **architecture.md**. Behaviors, persona names, and pipeline steps are **EGM-reported** or **upstream design doc** unless labeled otherwise. They are **not** TIED outcomes.
+The following summarizes the upstream README and **architecture.md**, plus the **egm.dev** landing page (read 2026-11-26; sub-pages not read). Behaviors, persona names, and pipeline steps are **EGM-reported** or **upstream design doc** unless labeled otherwise. They are **not** TIED outcomes.
+
+**Site-level claims (egm.dev, EGM-reported).**
+
+- Positioned as an open-source plugin for AI assistants to draft and review plans, specs, and designs, with no coding required to use it.
+- Reviewers are fresh instances that see only the written plan; the site says the plan must stand on its own. Reviewer groups and standards are configurable (`egm-review-loop`).
+- A drift-check skill (`egm-drift-report`) compares documentation with code.
+- Install targets listed: ChatGPT/Codex desktop, Claude Cowork, Claude Code, Codex CLI, Antigravity. Review support varies by host.
+- Method credited to an external author's article. Footer states it is not an officially supported Google product.
 
 **Problem framing (four failure modes).**
 
@@ -282,7 +291,7 @@ Operator skim: [authority-boundary operator checklist](../../tied-project/workin
 
 ## Proof boundary
 
-- Pipeline steps, personas, and UX protocol claims from the EGM repository are **EGM-reported** / **upstream design doc**. Do **not** cite them as TIED outcomes, checklist success metrics, or methodology effectiveness.
+- Pipeline steps, personas, install targets, and UX protocol claims from the EGM repository and egm.dev are **EGM-reported** / **upstream design doc**. Do **not** cite them as TIED outcomes, checklist success metrics, or methodology effectiveness.
 - TIED surfaces referenced here describe **TIED-existing** committed behavior at authoring time; they are not effectiveness claims.
 - Cohort comparisons (Q1–Q6) remain **`not_measured`** until evaluation corpus and `comparable-arms.v1` arms exist per [evaluation framework](../tied-methodology-evaluation-framework.md).
 - This document introduces **no new** `[REQ-*]`, `[ARCH-*]`, or `[IMPL-*]` records **in its body**; bracketed tokens name **existing** methodology references only.
@@ -291,6 +300,7 @@ Operator skim: [authority-boundary operator checklist](../../tied-project/workin
 
 ## Related documents
 
+- [Google EGM Wave 1 capture (egm.dev)](google-egm-elephant-goldfish.md) — link + TL;DR only
 - [Methodology composition matrix](methodology-composition-matrix.md) (§2 rows 5 Spec Kit, 13 Traefik seam, 14 Cursor, 15 LangChain, 18 LangWatch — **row 19 EGM Defer**)
 - [Persante SDD × TIED](persante-sdd-skills-vs-tied-agent-management.md)
 - [Traefik harness/platform × TIED](traefik-harness-platform-vs-tied-agent-management.md)
