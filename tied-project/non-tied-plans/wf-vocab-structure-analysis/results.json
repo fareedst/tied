@@ -1,0 +1,2159 @@
+{
+  "closed_set_coverage": {
+    "aggregate_pct": 71.96,
+    "min_pct": 30.77,
+    "out_of_vocab_tail_all": {
+      "AFTER": 3,
+      "ALL": 1,
+      "APPEND": 2,
+      "APPLY": 1,
+      "ASSERT": 6,
+      "BEFORE": 1,
+      "BUILD": 3,
+      "BUILD_COMPARISON_MATRIX_SECTION": 1,
+      "BUILD_DISPOSABLE_TAG": 1,
+      "CLASSIFY": 1,
+      "COMPARE": 1,
+      "COMPUTE": 1,
+      "COPY": 1,
+      "Contract": 38,
+      "DERIVE": 1,
+      "DERIVE_DISPOSABLE_MODEL_BUCKET": 1,
+      "DISCOVER": 1,
+      "EMIT": 11,
+      "END": 3,
+      "ENDFOR": 1,
+      "ENDIF": 4,
+      "ENSURE": 1,
+      "EXPORT": 1,
+      "EXTEND": 1,
+      "EXTRACT": 3,
+      "FAIL": 1,
+      "FINAL": 1,
+      "FORMAT_MATRIX_WALL_MINS": 1,
+      "FOUR_PHASE_EXIT": 1,
+      "GLOB": 1,
+      "INSERT": 1,
+      "INVOKE": 2,
+      "LET": 1,
+      "LOAD": 2,
+      "LOG": 3,
+      "MC": 1,
+      "NORMALIZE": 1,
+      "PARSE": 3,
+      "PROCEDURE": 31,
+      "Pick": 1,
+      "READ": 1,
+      "RELABEL": 1,
+      "RENDER_WF_TRIAL_COMPARISON_MATRIX_CELL": 1,
+      "RESOLVE_REF_WITH_BUCKET": 1,
+      "SCAN": 2,
+      "SET": 7,
+      "SPLIT": 1,
+      "Source": 1,
+      "Tier": 3,
+      "UNLESS": 2,
+      "VALIDATE": 1,
+      "VERIFY": 1,
+      "WRITE": 5,
+      "adversarialResult": 1,
+      "args": 1,
+      "base": 1,
+      "body": 1,
+      "cell": 1,
+      "citdp": 2,
+      "citdpRaw": 1,
+      "client": 1,
+      "clone": 1,
+      "depth": 3,
+      "disposable": 1,
+      "fm": 1,
+      "gate": 1,
+      "gatePolicy": 1,
+      "gradesEm": 1,
+      "handoff": 1,
+      "minutes": 1,
+      "model_config": 1,
+      "normalized": 1,
+      "phase": 1,
+      "reasons": 1,
+      "registry": 1,
+      "result": 2,
+      "section": 1,
+      "sid": 1,
+      "store": 1,
+      "token": 3,
+      "tracker": 2,
+      "waiveLists": 1,
+      "wallEm": 1,
+      "wf_trial_process_log_finalize": 1
+    },
+    "out_of_vocab_tail_top": [
+      [
+        "Contract",
+        38
+      ],
+      [
+        "PROCEDURE",
+        31
+      ],
+      [
+        "EMIT",
+        11
+      ],
+      [
+        "SET",
+        7
+      ],
+      [
+        "ASSERT",
+        6
+      ],
+      [
+        "WRITE",
+        5
+      ],
+      [
+        "ENDIF",
+        4
+      ],
+      [
+        "BUILD",
+        3
+      ],
+      [
+        "EXTRACT",
+        3
+      ],
+      [
+        "LOG",
+        3
+      ],
+      [
+        "token",
+        3
+      ],
+      [
+        "depth",
+        3
+      ],
+      [
+        "PARSE",
+        3
+      ],
+      [
+        "AFTER",
+        3
+      ],
+      [
+        "Tier",
+        3
+      ],
+      [
+        "END",
+        3
+      ],
+      [
+        "SCAN",
+        2
+      ],
+      [
+        "citdp",
+        2
+      ],
+      [
+        "tracker",
+        2
+      ],
+      [
+        "LOAD",
+        2
+      ],
+      [
+        "result",
+        2
+      ],
+      [
+        "APPEND",
+        2
+      ],
+      [
+        "INVOKE",
+        2
+      ],
+      [
+        "UNLESS",
+        2
+      ],
+      [
+        "COMPUTE",
+        1
+      ],
+      [
+        "DISCOVER",
+        1
+      ],
+      [
+        "INSERT",
+        1
+      ],
+      [
+        "RELABEL",
+        1
+      ],
+      [
+        "EXTEND",
+        1
+      ],
+      [
+        "FINAL",
+        1
+      ],
+      [
+        "FOUR_PHASE_EXIT",
+        1
+      ],
+      [
+        "MC",
+        1
+      ],
+      [
+        "client",
+        1
+      ],
+      [
+        "section",
+        1
+      ],
+      [
+        "store",
+        1
+      ],
+      [
+        "wf_trial_process_log_finalize",
+        1
+      ],
+      [
+        "base",
+        1
+      ],
+      [
+        "disposable",
+        1
+      ],
+      [
+        "registry",
+        1
+      ],
+      [
+        "APPLY",
+        1
+      ]
+    ],
+    "per_sidecar": [
+      {
+        "coverage_pct": 30.77,
+        "head_tokens_in_vocab": 4,
+        "head_tokens_total": 13,
+        "non_token_lines": 7,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_MINIMAL_PROGRESSION_GATE_WAIVER-pseudocode.md",
+        "prose_bullet_lines": 15,
+        "unit": "WF_TRIAL_MINIMAL_PROGRESSION_GATE_WAIVER"
+      },
+      {
+        "coverage_pct": 47.62,
+        "head_tokens_in_vocab": 10,
+        "head_tokens_total": 21,
+        "non_token_lines": 6,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_RANGE_CANONICAL_INPUT-pseudocode.md",
+        "prose_bullet_lines": 0,
+        "unit": "WF_TRIAL_RANGE_CANONICAL_INPUT"
+      },
+      {
+        "coverage_pct": 48.28,
+        "head_tokens_in_vocab": 14,
+        "head_tokens_total": 29,
+        "non_token_lines": 6,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION-pseudocode.md",
+        "prose_bullet_lines": 21,
+        "unit": "WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION"
+      },
+      {
+        "coverage_pct": 52.94,
+        "head_tokens_in_vocab": 18,
+        "head_tokens_total": 34,
+        "non_token_lines": 9,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS-pseudocode.md",
+        "prose_bullet_lines": 28,
+        "unit": "WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS"
+      },
+      {
+        "coverage_pct": 57.14,
+        "head_tokens_in_vocab": 12,
+        "head_tokens_total": 21,
+        "non_token_lines": 8,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC-pseudocode.md",
+        "prose_bullet_lines": 18,
+        "unit": "WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC"
+      },
+      {
+        "coverage_pct": 58.82,
+        "head_tokens_in_vocab": 10,
+        "head_tokens_total": 17,
+        "non_token_lines": 2,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS-pseudocode.md",
+        "prose_bullet_lines": 0,
+        "unit": "WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS"
+      },
+      {
+        "coverage_pct": 61.11,
+        "head_tokens_in_vocab": 11,
+        "head_tokens_total": 18,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_SUMMARIES_PUBLISH-pseudocode.md",
+        "prose_bullet_lines": 0,
+        "unit": "WF_TRIAL_SUMMARIES_PUBLISH"
+      },
+      {
+        "coverage_pct": 61.54,
+        "head_tokens_in_vocab": 8,
+        "head_tokens_total": 13,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_COMPOSITION_EVIDENCE_SUBCHECK-pseudocode.md",
+        "prose_bullet_lines": 1,
+        "unit": "WF_TRIAL_COMPOSITION_EVIDENCE_SUBCHECK"
+      },
+      {
+        "coverage_pct": 63.64,
+        "head_tokens_in_vocab": 7,
+        "head_tokens_total": 11,
+        "non_token_lines": 2,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_SLIM_TRACKER_INTER_TURN-pseudocode.md",
+        "prose_bullet_lines": 0,
+        "unit": "WF_TRIAL_SLIM_TRACKER_INTER_TURN"
+      },
+      {
+        "coverage_pct": 66.67,
+        "head_tokens_in_vocab": 4,
+        "head_tokens_total": 6,
+        "non_token_lines": 2,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_INTERLEAVED_RESUME_CAPTURE-pseudocode.md",
+        "prose_bullet_lines": 0,
+        "unit": "WF_TRIAL_INTERLEAVED_RESUME_CAPTURE"
+      },
+      {
+        "coverage_pct": 69.23,
+        "head_tokens_in_vocab": 18,
+        "head_tokens_total": 26,
+        "non_token_lines": 6,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT-pseudocode.md",
+        "prose_bullet_lines": 18,
+        "unit": "WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT"
+      },
+      {
+        "coverage_pct": 70.0,
+        "head_tokens_in_vocab": 7,
+        "head_tokens_total": 10,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK-pseudocode.md",
+        "prose_bullet_lines": 1,
+        "unit": "WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK"
+      },
+      {
+        "coverage_pct": 71.43,
+        "head_tokens_in_vocab": 20,
+        "head_tokens_total": 28,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_PHASE_HANDOFF_GATE-pseudocode.md",
+        "prose_bullet_lines": 0,
+        "unit": "WF_TRIAL_PHASE_HANDOFF_GATE"
+      },
+      {
+        "coverage_pct": 71.43,
+        "head_tokens_in_vocab": 15,
+        "head_tokens_total": 21,
+        "non_token_lines": 2,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_READOUT_GRADING_RATIONALE-pseudocode.md",
+        "prose_bullet_lines": 0,
+        "unit": "WF_TRIAL_READOUT_GRADING_RATIONALE"
+      },
+      {
+        "coverage_pct": 71.79,
+        "head_tokens_in_vocab": 28,
+        "head_tokens_total": 39,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_SEQUENTIAL_PROCESS_TRANSCRIPT-pseudocode.md",
+        "prose_bullet_lines": 48,
+        "unit": "WF_TRIAL_SEQUENTIAL_PROCESS_TRANSCRIPT"
+      },
+      {
+        "coverage_pct": 72.0,
+        "head_tokens_in_vocab": 18,
+        "head_tokens_total": 25,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_COMPOSITION_GOAL_PROMPTS-pseudocode.md",
+        "prose_bullet_lines": 1,
+        "unit": "WF_TRIAL_COMPOSITION_GOAL_PROMPTS"
+      },
+      {
+        "coverage_pct": 72.0,
+        "head_tokens_in_vocab": 18,
+        "head_tokens_total": 25,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_MODEL_CATALOG_RESOLVE-pseudocode.md",
+        "prose_bullet_lines": 1,
+        "unit": "WF_TRIAL_MODEL_CATALOG_RESOLVE"
+      },
+      {
+        "coverage_pct": 74.07,
+        "head_tokens_in_vocab": 20,
+        "head_tokens_total": 27,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_COMPOSITION_SOC_PROMPTS-pseudocode.md",
+        "prose_bullet_lines": 1,
+        "unit": "WF_TRIAL_COMPOSITION_SOC_PROMPTS"
+      },
+      {
+        "coverage_pct": 74.24,
+        "head_tokens_in_vocab": 49,
+        "head_tokens_total": 66,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL-pseudocode.md",
+        "prose_bullet_lines": 44,
+        "unit": "WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL"
+      },
+      {
+        "coverage_pct": 75.0,
+        "head_tokens_in_vocab": 9,
+        "head_tokens_total": 12,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_PROOF_MANIFEST_LITE-pseudocode.md",
+        "prose_bullet_lines": 1,
+        "unit": "WF_TRIAL_PROOF_MANIFEST_LITE"
+      },
+      {
+        "coverage_pct": 77.36,
+        "head_tokens_in_vocab": 41,
+        "head_tokens_total": 53,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_MODEL_SPEC_CLI-pseudocode.md",
+        "prose_bullet_lines": 1,
+        "unit": "WF_TRIAL_MODEL_SPEC_CLI"
+      },
+      {
+        "coverage_pct": 81.58,
+        "head_tokens_in_vocab": 31,
+        "head_tokens_total": 38,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_MODEL_COMPOSE-pseudocode.md",
+        "prose_bullet_lines": 1,
+        "unit": "WF_TRIAL_MODEL_COMPOSE"
+      },
+      {
+        "coverage_pct": 82.22,
+        "head_tokens_in_vocab": 37,
+        "head_tokens_total": 45,
+        "non_token_lines": 2,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_MODEL_EFFORT-pseudocode.md",
+        "prose_bullet_lines": 0,
+        "unit": "WF_TRIAL_MODEL_EFFORT"
+      },
+      {
+        "coverage_pct": 84.38,
+        "head_tokens_in_vocab": 27,
+        "head_tokens_total": 32,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_COMPOSITION_PROMPTS-pseudocode.md",
+        "prose_bullet_lines": 1,
+        "unit": "WF_TRIAL_COMPOSITION_PROMPTS"
+      },
+      {
+        "coverage_pct": 88.0,
+        "head_tokens_in_vocab": 22,
+        "head_tokens_total": 25,
+        "non_token_lines": 2,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG-pseudocode.md",
+        "prose_bullet_lines": 0,
+        "unit": "WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG"
+      },
+      {
+        "coverage_pct": 88.46,
+        "head_tokens_in_vocab": 23,
+        "head_tokens_total": 26,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_AGENTSTREAM_OPERATOR_HELP-pseudocode.md",
+        "prose_bullet_lines": 1,
+        "unit": "WF_TRIAL_AGENTSTREAM_OPERATOR_HELP"
+      },
+      {
+        "coverage_pct": 88.46,
+        "head_tokens_in_vocab": 23,
+        "head_tokens_total": 26,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE-pseudocode.md",
+        "prose_bullet_lines": 1,
+        "unit": "WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE"
+      },
+      {
+        "coverage_pct": 91.67,
+        "head_tokens_in_vocab": 22,
+        "head_tokens_total": 24,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE-pseudocode.md",
+        "prose_bullet_lines": 4,
+        "unit": "WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE"
+      },
+      {
+        "coverage_pct": null,
+        "head_tokens_in_vocab": 0,
+        "head_tokens_total": 0,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_CURSOR_LIVE_SESSION_ORACLE-pseudocode.md",
+        "prose_bullet_lines": 39,
+        "unit": "WF_TRIAL_CURSOR_LIVE_SESSION_ORACLE"
+      },
+      {
+        "coverage_pct": null,
+        "head_tokens_in_vocab": 0,
+        "head_tokens_total": 0,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_EVALUATION_GUIDE-pseudocode.md",
+        "prose_bullet_lines": 21,
+        "unit": "WF_TRIAL_EVALUATION_GUIDE"
+      },
+      {
+        "coverage_pct": null,
+        "head_tokens_in_vocab": 0,
+        "head_tokens_total": 0,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_FOUR_PHASE_HARDENING-pseudocode.md",
+        "prose_bullet_lines": 29,
+        "unit": "WF_TRIAL_FOUR_PHASE_HARDENING"
+      },
+      {
+        "coverage_pct": null,
+        "head_tokens_in_vocab": 0,
+        "head_tokens_total": 0,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_IMPLEMENTATION_STACK-pseudocode.md",
+        "prose_bullet_lines": 29,
+        "unit": "WF_TRIAL_IMPLEMENTATION_STACK"
+      },
+      {
+        "coverage_pct": null,
+        "head_tokens_in_vocab": 0,
+        "head_tokens_total": 0,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_ORCHESTRATOR_PROCESS_LOG-pseudocode.md",
+        "prose_bullet_lines": 22,
+        "unit": "WF_TRIAL_ORCHESTRATOR_PROCESS_LOG"
+      },
+      {
+        "coverage_pct": null,
+        "head_tokens_in_vocab": 0,
+        "head_tokens_total": 0,
+        "non_token_lines": 1,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_RANGE_HMEP_AUTO_INGEST-pseudocode.md",
+        "prose_bullet_lines": 16,
+        "unit": "WF_TRIAL_RANGE_HMEP_AUTO_INGEST"
+      },
+      {
+        "coverage_pct": null,
+        "head_tokens_in_vocab": 0,
+        "head_tokens_total": 0,
+        "non_token_lines": 0,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST-pseudocode.md",
+        "prose_bullet_lines": 9,
+        "unit": "WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST"
+      }
+    ],
+    "sidecars": 28,
+    "sidecars_below_threshold": 28
+  },
+  "counts": {
+    "arch_records": 36,
+    "impl_yaml_records": 36,
+    "pseudocode_sidecars": 35,
+    "req_records": 36,
+    "units_total": 41,
+    "units_without_sidecar": [
+      "WF_TRIAL_COMPARISON_MATRIX_TOOLSET_FIX",
+      "WF_TRIAL_FOUR_PHASE_SHELL_EXIT",
+      "WF_TRIAL_MATRIX_CLAUDE_EFFORT_TIERS",
+      "WF_TRIAL_MATRIX_COLUMN_EFFORT_HEADERS",
+      "WF_TRIAL_MATRIX_COLUMN_LAYOUT",
+      "WF_TRIAL_MATRIX_GROK47_LOW_COLUMN"
+    ],
+    "working_dirs": 41
+  },
+  "cross_run_stability": {
+    "flagged": [
+      {
+        "blocks": 1,
+        "conformance_pct": 0.0,
+        "coverage_pct": 61.54,
+        "reasons": [
+          "coverage",
+          "conformance"
+        ],
+        "unit": "WF_TRIAL_COMPOSITION_EVIDENCE_SUBCHECK"
+      },
+      {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 52.94,
+        "reasons": [
+          "coverage"
+        ],
+        "unit": "WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS"
+      },
+      {
+        "blocks": 6,
+        "conformance_pct": 16.67,
+        "coverage_pct": 74.24,
+        "reasons": [
+          "conformance"
+        ],
+        "unit": "WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL"
+      },
+      {
+        "blocks": 1,
+        "conformance_pct": 0.0,
+        "coverage_pct": 70.0,
+        "reasons": [
+          "conformance"
+        ],
+        "unit": "WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK"
+      },
+      {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 30.77,
+        "reasons": [
+          "coverage"
+        ],
+        "unit": "WF_TRIAL_MINIMAL_PROGRESSION_GATE_WAIVER"
+      },
+      {
+        "blocks": 3,
+        "conformance_pct": 0.0,
+        "coverage_pct": 72.0,
+        "reasons": [
+          "conformance"
+        ],
+        "unit": "WF_TRIAL_MODEL_CATALOG_RESOLVE"
+      },
+      {
+        "blocks": 3,
+        "conformance_pct": 0.0,
+        "coverage_pct": 71.43,
+        "reasons": [
+          "conformance"
+        ],
+        "unit": "WF_TRIAL_PHASE_HANDOFF_GATE"
+      },
+      {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 48.28,
+        "reasons": [
+          "coverage"
+        ],
+        "unit": "WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION"
+      },
+      {
+        "blocks": 1,
+        "conformance_pct": 0.0,
+        "coverage_pct": 75.0,
+        "reasons": [
+          "conformance"
+        ],
+        "unit": "WF_TRIAL_PROOF_MANIFEST_LITE"
+      },
+      {
+        "blocks": 2,
+        "conformance_pct": 0.0,
+        "coverage_pct": 91.67,
+        "reasons": [
+          "conformance"
+        ],
+        "unit": "WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE"
+      },
+      {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 47.62,
+        "reasons": [
+          "coverage"
+        ],
+        "unit": "WF_TRIAL_RANGE_CANONICAL_INPUT"
+      },
+      {
+        "blocks": 3,
+        "conformance_pct": 0.0,
+        "coverage_pct": 88.46,
+        "reasons": [
+          "conformance"
+        ],
+        "unit": "WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE"
+      },
+      {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 58.82,
+        "reasons": [
+          "coverage"
+        ],
+        "unit": "WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS"
+      },
+      {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 63.64,
+        "reasons": [
+          "coverage"
+        ],
+        "unit": "WF_TRIAL_SLIM_TRACKER_INTER_TURN"
+      },
+      {
+        "blocks": 1,
+        "conformance_pct": 100.0,
+        "coverage_pct": 61.11,
+        "reasons": [
+          "coverage"
+        ],
+        "unit": "WF_TRIAL_SUMMARIES_PUBLISH"
+      },
+      {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 57.14,
+        "reasons": [
+          "coverage"
+        ],
+        "unit": "WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC"
+      }
+    ],
+    "mean_conformance_pct": 47.92,
+    "mean_coverage_pct": 69.71,
+    "units": {
+      "WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 88.0
+      },
+      "WF_TRIAL_AGENTSTREAM_OPERATOR_HELP": {
+        "blocks": 2,
+        "conformance_pct": 100.0,
+        "coverage_pct": 88.46
+      },
+      "WF_TRIAL_COMPOSITION_EVIDENCE_SUBCHECK": {
+        "blocks": 1,
+        "conformance_pct": 0.0,
+        "coverage_pct": 61.54
+      },
+      "WF_TRIAL_COMPOSITION_GOAL_PROMPTS": {
+        "blocks": 2,
+        "conformance_pct": 100.0,
+        "coverage_pct": 72.0
+      },
+      "WF_TRIAL_COMPOSITION_PROMPTS": {
+        "blocks": 3,
+        "conformance_pct": 100.0,
+        "coverage_pct": 84.38
+      },
+      "WF_TRIAL_COMPOSITION_SOC_PROMPTS": {
+        "blocks": 2,
+        "conformance_pct": 100.0,
+        "coverage_pct": 74.07
+      },
+      "WF_TRIAL_CURSOR_LIVE_SESSION_ORACLE": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": null
+      },
+      "WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 52.94
+      },
+      "WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 69.23
+      },
+      "WF_TRIAL_EVALUATION_GUIDE": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": null
+      },
+      "WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL": {
+        "blocks": 6,
+        "conformance_pct": 16.67,
+        "coverage_pct": 74.24
+      },
+      "WF_TRIAL_FOUR_PHASE_HARDENING": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": null
+      },
+      "WF_TRIAL_IMPLEMENTATION_STACK": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": null
+      },
+      "WF_TRIAL_INTERLEAVED_RESUME_CAPTURE": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 66.67
+      },
+      "WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK": {
+        "blocks": 1,
+        "conformance_pct": 0.0,
+        "coverage_pct": 70.0
+      },
+      "WF_TRIAL_MINIMAL_PROGRESSION_GATE_WAIVER": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 30.77
+      },
+      "WF_TRIAL_MODEL_CATALOG_RESOLVE": {
+        "blocks": 3,
+        "conformance_pct": 0.0,
+        "coverage_pct": 72.0
+      },
+      "WF_TRIAL_MODEL_COMPOSE": {
+        "blocks": 3,
+        "conformance_pct": 100.0,
+        "coverage_pct": 81.58
+      },
+      "WF_TRIAL_MODEL_EFFORT": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 82.22
+      },
+      "WF_TRIAL_MODEL_SPEC_CLI": {
+        "blocks": 3,
+        "conformance_pct": 100.0,
+        "coverage_pct": 77.36
+      },
+      "WF_TRIAL_ORCHESTRATOR_PROCESS_LOG": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": null
+      },
+      "WF_TRIAL_PHASE_HANDOFF_GATE": {
+        "blocks": 3,
+        "conformance_pct": 0.0,
+        "coverage_pct": 71.43
+      },
+      "WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 48.28
+      },
+      "WF_TRIAL_PROOF_MANIFEST_LITE": {
+        "blocks": 1,
+        "conformance_pct": 0.0,
+        "coverage_pct": 75.0
+      },
+      "WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE": {
+        "blocks": 2,
+        "conformance_pct": 0.0,
+        "coverage_pct": 91.67
+      },
+      "WF_TRIAL_RANGE_CANONICAL_INPUT": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 47.62
+      },
+      "WF_TRIAL_RANGE_HMEP_AUTO_INGEST": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": null
+      },
+      "WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE": {
+        "blocks": 3,
+        "conformance_pct": 0.0,
+        "coverage_pct": 88.46
+      },
+      "WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": null
+      },
+      "WF_TRIAL_READOUT_GRADING_RATIONALE": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 71.43
+      },
+      "WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 58.82
+      },
+      "WF_TRIAL_SEQUENTIAL_PROCESS_TRANSCRIPT": {
+        "blocks": 4,
+        "conformance_pct": 50.0,
+        "coverage_pct": 71.79
+      },
+      "WF_TRIAL_SLIM_TRACKER_INTER_TURN": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 63.64
+      },
+      "WF_TRIAL_SUMMARIES_PUBLISH": {
+        "blocks": 1,
+        "conformance_pct": 100.0,
+        "coverage_pct": 61.11
+      },
+      "WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC": {
+        "blocks": 0,
+        "conformance_pct": null,
+        "coverage_pct": 57.14
+      }
+    }
+  },
+  "frozen_vocab_sha256": "05aa6e652289b70fae25174c6b3efb2610409b8b1dcf8c9e24c655071992888e",
+  "presence": [
+    {
+      "arch": 1,
+      "evidence_files_excluded": 10,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 11,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_AGENTSTREAM_OPERATOR_HELP",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 0,
+      "evidence_files_excluded": 3,
+      "impl_yaml": 0,
+      "req": 0,
+      "sidecar": 0,
+      "unit": "WF_TRIAL_COMPARISON_MATRIX_TOOLSET_FIX",
+      "wf_text_files": 4,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 2,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_COMPOSITION_EVIDENCE_SUBCHECK",
+      "wf_text_files": 1,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 9,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_COMPOSITION_GOAL_PROMPTS",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 7,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_COMPOSITION_PROMPTS",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 12,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_COMPOSITION_SOC_PROMPTS",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 18,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_CURSOR_LIVE_SESSION_ORACLE",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 15,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 14,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 5,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_EVALUATION_GUIDE",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 13,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 13,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_FOUR_PHASE_HARDENING",
+      "wf_text_files": 2,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 9,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 0,
+      "unit": "WF_TRIAL_FOUR_PHASE_SHELL_EXIT",
+      "wf_text_files": 4,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 12,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_IMPLEMENTATION_STACK",
+      "wf_text_files": 2,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 11,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_INTERLEAVED_RESUME_CAPTURE",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 0,
+      "evidence_files_excluded": 9,
+      "impl_yaml": 0,
+      "req": 0,
+      "sidecar": 0,
+      "unit": "WF_TRIAL_MATRIX_CLAUDE_EFFORT_TIERS",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 0,
+      "evidence_files_excluded": 9,
+      "impl_yaml": 0,
+      "req": 0,
+      "sidecar": 0,
+      "unit": "WF_TRIAL_MATRIX_COLUMN_EFFORT_HEADERS",
+      "wf_text_files": 4,
+      "working_dir": true
+    },
+    {
+      "arch": 0,
+      "evidence_files_excluded": 2,
+      "impl_yaml": 0,
+      "req": 0,
+      "sidecar": 0,
+      "unit": "WF_TRIAL_MATRIX_COLUMN_LAYOUT",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 0,
+      "evidence_files_excluded": 2,
+      "impl_yaml": 0,
+      "req": 0,
+      "sidecar": 0,
+      "unit": "WF_TRIAL_MATRIX_GROK47_LOW_COLUMN",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 3,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 8,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_MINIMAL_PROGRESSION_GATE_WAIVER",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 6,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_MODEL_CATALOG_RESOLVE",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 6,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_MODEL_COMPOSE",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 15,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_MODEL_EFFORT",
+      "wf_text_files": 4,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 11,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_MODEL_SPEC_CLI",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 8,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_ORCHESTRATOR_PROCESS_LOG",
+      "wf_text_files": 1,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 10,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_PHASE_HANDOFF_GATE",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 19,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 3,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_PROOF_MANIFEST_LITE",
+      "wf_text_files": 1,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 9,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 11,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_RANGE_CANONICAL_INPUT",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 3,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_RANGE_HMEP_AUTO_INGEST",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 5,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE",
+      "wf_text_files": 2,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 7,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 11,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_READOUT_GRADING_RATIONALE",
+      "wf_text_files": 4,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 3,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS",
+      "wf_text_files": 4,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 9,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_SEQUENTIAL_PROCESS_TRANSCRIPT",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 10,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_SLIM_TRACKER_INTER_TURN",
+      "wf_text_files": 3,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 10,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_SUMMARIES_PUBLISH",
+      "wf_text_files": 4,
+      "working_dir": true
+    },
+    {
+      "arch": 1,
+      "evidence_files_excluded": 9,
+      "impl_yaml": 1,
+      "req": 1,
+      "sidecar": 1,
+      "unit": "WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC",
+      "wf_text_files": 3,
+      "working_dir": true
+    }
+  ],
+  "structural_conformance": {
+    "aggregate_pct": 47.5,
+    "blocks": 40,
+    "blocks_pass": 19,
+    "failing_blocks": [
+      {
+        "failed": [
+          "C2"
+        ],
+        "line": 8,
+        "name": "RUN_COMPOSITION_EVIDENCE_SUBCHECK",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_COMPOSITION_EVIDENCE_SUBCHECK-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2"
+        ],
+        "line": 14,
+        "name": "WF_TRIAL_ABORT_CLASSIFY",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2"
+        ],
+        "line": 34,
+        "name": "EXTRACT_SESSION_LIMIT_LINE",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2"
+        ],
+        "line": 55,
+        "name": "EMIT_SESSION_LIMIT_HIGHLIGHT",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2"
+        ],
+        "line": 77,
+        "name": "WF_TRIAL_PREFLIGHT_SESSION_LIMIT",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2"
+        ],
+        "line": 100,
+        "name": "WF_TRIAL_ABORT_HIGHLIGHT_POST_CLASSIFY",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2",
+          "C4"
+        ],
+        "line": 8,
+        "name": "MATERIALIZE_SLIM_TRACKER",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2",
+          "C4"
+        ],
+        "line": 9,
+        "name": "WF_TRIAL_RESOLVE_MODEL_REF",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_MODEL_CATALOG_RESOLVE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C4"
+        ],
+        "line": 23,
+        "name": "SYNC_WF_TRIAL_MODEL_CATALOG",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_MODEL_CATALOG_RESOLVE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C3",
+          "C4"
+        ],
+        "line": 35,
+        "name": "WORKFLOW_TRIAL_RANGE",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_MODEL_CATALOG_RESOLVE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2"
+        ],
+        "line": 7,
+        "name": "RESOLVE_PRODUCT_REQ",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_PHASE_HANDOFF_GATE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2",
+          "C4"
+        ],
+        "line": 22,
+        "name": "PHASE_HANDOFF_GATE",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_PHASE_HANDOFF_GATE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2",
+          "C4"
+        ],
+        "line": 33,
+        "name": "STRICT_CLOSEOUT_PREFLIGHT",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_PHASE_HANDOFF_GATE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2"
+        ],
+        "line": 8,
+        "name": "VALIDATE_WF_PROOF_MANIFEST",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_PROOF_MANIFEST_LITE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C1"
+        ],
+        "line": 7,
+        "name": "proofSubtypeValidationError",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C1"
+        ],
+        "line": 28,
+        "name": "manifestSubtypeValidationLoop",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2",
+          "C4"
+        ],
+        "line": 8,
+        "name": "GATE_ENABLED",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2",
+          "C4"
+        ],
+        "line": 17,
+        "name": "ORCHESTRATOR_MANIFEST_GATE",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2",
+          "C4"
+        ],
+        "line": 28,
+        "name": "MANIFEST_FILE_PRESENCE",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C4"
+        ],
+        "line": 76,
+        "name": "EXECUTE_LIVE_RUN_TURN_MARKER_HOOKS",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_SEQUENTIAL_PROCESS_TRANSCRIPT-pseudocode.md"
+      },
+      {
+        "failed": [
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "line": 98,
+        "name": "FINALIZE_LIVE_RUN_STREAMS",
+        "pass": false,
+        "path": "implementation-decisions/IMPL-WF_TRIAL_SEQUENTIAL_PROCESS_TRANSCRIPT-pseudocode.md"
+      }
+    ],
+    "file_header_failures": [
+      "implementation-decisions/IMPL-WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_INTERLEAVED_RESUME_CAPTURE-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_MODEL_EFFORT-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_RANGE_CANONICAL_INPUT-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_RANGE_HMEP_AUTO_INGEST-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_READOUT_GRADING_RATIONALE-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_SLIM_TRACKER_INTER_TURN-pseudocode.md"
+    ],
+    "grammar_version_failures": [
+      "implementation-decisions/IMPL-WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_INTERLEAVED_RESUME_CAPTURE-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_MODEL_EFFORT-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_RANGE_CANONICAL_INPUT-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_RANGE_HMEP_AUTO_INGEST-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_READOUT_GRADING_RATIONALE-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS-pseudocode.md",
+      "implementation-decisions/IMPL-WF_TRIAL_SLIM_TRACKER_INTER_TURN-pseudocode.md"
+    ],
+    "rules": {
+      "C1": "UPPER_SNAKE block name",
+      "C2": "# [IMPL-] lead comment first",
+      "C3": "Contract: present",
+      "C4": "PRE, POST, EFFECTS in contract"
+    },
+    "tracker_schema_checks_reported_only": [
+      {
+        "path": "working/REQ-WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_AGENTSTREAM_OPERATOR_HELP/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_AGENTSTREAM_OPERATOR_HELP"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_COMPARISON_MATRIX_TOOLSET_FIX/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_COMPARISON_MATRIX_TOOLSET_FIX"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_COMPOSITION_GOAL_PROMPTS/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_COMPOSITION_GOAL_PROMPTS"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_COMPOSITION_PROMPTS/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_COMPOSITION_PROMPTS"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_COMPOSITION_SOC_PROMPTS/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_COMPOSITION_SOC_PROMPTS"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_CURSOR_LIVE_SESSION_ORACLE/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_CURSOR_LIVE_SESSION_ORACLE"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_EVALUATION_GUIDE/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_EVALUATION_GUIDE"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_FOUR_PHASE_SHELL_EXIT/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_FOUR_PHASE_SHELL_EXIT"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_INTERLEAVED_RESUME_CAPTURE/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_INTERLEAVED_RESUME_CAPTURE"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_MATRIX_CLAUDE_EFFORT_TIERS/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_MATRIX_CLAUDE_EFFORT_TIERS"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_MATRIX_COLUMN_EFFORT_HEADERS/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_MATRIX_COLUMN_EFFORT_HEADERS"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_MATRIX_COLUMN_LAYOUT/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_MATRIX_COLUMN_LAYOUT"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_MATRIX_GROK47_LOW_COLUMN/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_MATRIX_GROK47_LOW_COLUMN"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_MINIMAL_PROGRESSION_GATE_WAIVER/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_MINIMAL_PROGRESSION_GATE_WAIVER"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_MODEL_CATALOG_RESOLVE/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_MODEL_CATALOG_RESOLVE"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_MODEL_COMPOSE/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_MODEL_COMPOSE"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_MODEL_EFFORT/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_MODEL_EFFORT"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_MODEL_SPEC_CLI/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_MODEL_SPEC_CLI"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_ORCHESTRATOR_PROCESS_LOG/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_ORCHESTRATOR_PROCESS_LOG"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_PHASE_HANDOFF_GATE/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_PHASE_HANDOFF_GATE"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_RANGE_CANONICAL_INPUT/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_RANGE_CANONICAL_INPUT"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_RANGE_HMEP_AUTO_INGEST/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_RANGE_HMEP_AUTO_INGEST"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_READOUT_GRADING_RATIONALE/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_READOUT_GRADING_RATIONALE"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_SEQUENTIAL_PROCESS_TRANSCRIPT/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_SEQUENTIAL_PROCESS_TRANSCRIPT"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_SLIM_TRACKER_INTER_TURN/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_SLIM_TRACKER_INTER_TURN"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_SUMMARIES_PUBLISH/checklist-tracker.yaml",
+        "schema_ok": false,
+        "unit": "WF_TRIAL_SUMMARIES_PUBLISH"
+      },
+      {
+        "path": "working/REQ-WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC/checklist-tracker.yaml",
+        "schema_ok": true,
+        "unit": "WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC"
+      }
+    ]
+  },
+  "thresholds": {
+    "closed_set_coverage_min_pct_each_sidecar": 95,
+    "cross_run_drift_max_points_below_mean": 5,
+    "structural_conformance_min_pct_aggregate": 90,
+    "type_token_last_quartile_new_share_max": 0.1
+  },
+  "type_token_curve": {
+    "all_text": {
+      "distinct_types": 4282,
+      "last_quartile_new_share": 0.1121,
+      "last_quartile_new_types": 480,
+      "last_quartile_units": 11,
+      "rows": [
+        {
+          "cum_types": 2245,
+          "new_types": 2245,
+          "unit": "WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG"
+        },
+        {
+          "cum_types": 2348,
+          "new_types": 103,
+          "unit": "WF_TRIAL_AGENTSTREAM_OPERATOR_HELP"
+        },
+        {
+          "cum_types": 2422,
+          "new_types": 74,
+          "unit": "WF_TRIAL_COMPARISON_MATRIX_TOOLSET_FIX"
+        },
+        {
+          "cum_types": 2471,
+          "new_types": 49,
+          "unit": "WF_TRIAL_COMPOSITION_EVIDENCE_SUBCHECK"
+        },
+        {
+          "cum_types": 2569,
+          "new_types": 98,
+          "unit": "WF_TRIAL_COMPOSITION_GOAL_PROMPTS"
+        },
+        {
+          "cum_types": 2611,
+          "new_types": 42,
+          "unit": "WF_TRIAL_COMPOSITION_PROMPTS"
+        },
+        {
+          "cum_types": 2654,
+          "new_types": 43,
+          "unit": "WF_TRIAL_COMPOSITION_SOC_PROMPTS"
+        },
+        {
+          "cum_types": 2752,
+          "new_types": 98,
+          "unit": "WF_TRIAL_CURSOR_LIVE_SESSION_ORACLE"
+        },
+        {
+          "cum_types": 2856,
+          "new_types": 104,
+          "unit": "WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS"
+        },
+        {
+          "cum_types": 2894,
+          "new_types": 38,
+          "unit": "WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT"
+        },
+        {
+          "cum_types": 3008,
+          "new_types": 114,
+          "unit": "WF_TRIAL_EVALUATION_GUIDE"
+        },
+        {
+          "cum_types": 3095,
+          "new_types": 87,
+          "unit": "WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL"
+        },
+        {
+          "cum_types": 3147,
+          "new_types": 52,
+          "unit": "WF_TRIAL_FOUR_PHASE_HARDENING"
+        },
+        {
+          "cum_types": 3208,
+          "new_types": 61,
+          "unit": "WF_TRIAL_FOUR_PHASE_SHELL_EXIT"
+        },
+        {
+          "cum_types": 3270,
+          "new_types": 62,
+          "unit": "WF_TRIAL_IMPLEMENTATION_STACK"
+        },
+        {
+          "cum_types": 3301,
+          "new_types": 31,
+          "unit": "WF_TRIAL_INTERLEAVED_RESUME_CAPTURE"
+        },
+        {
+          "cum_types": 3339,
+          "new_types": 38,
+          "unit": "WF_TRIAL_MATRIX_CLAUDE_EFFORT_TIERS"
+        },
+        {
+          "cum_types": 3366,
+          "new_types": 27,
+          "unit": "WF_TRIAL_MATRIX_COLUMN_EFFORT_HEADERS"
+        },
+        {
+          "cum_types": 3376,
+          "new_types": 10,
+          "unit": "WF_TRIAL_MATRIX_COLUMN_LAYOUT"
+        },
+        {
+          "cum_types": 3387,
+          "new_types": 11,
+          "unit": "WF_TRIAL_MATRIX_GROK47_LOW_COLUMN"
+        },
+        {
+          "cum_types": 3429,
+          "new_types": 42,
+          "unit": "WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK"
+        },
+        {
+          "cum_types": 3459,
+          "new_types": 30,
+          "unit": "WF_TRIAL_MINIMAL_PROGRESSION_GATE_WAIVER"
+        },
+        {
+          "cum_types": 3520,
+          "new_types": 61,
+          "unit": "WF_TRIAL_MODEL_CATALOG_RESOLVE"
+        },
+        {
+          "cum_types": 3557,
+          "new_types": 37,
+          "unit": "WF_TRIAL_MODEL_COMPOSE"
+        },
+        {
+          "cum_types": 3632,
+          "new_types": 75,
+          "unit": "WF_TRIAL_MODEL_EFFORT"
+        },
+        {
+          "cum_types": 3672,
+          "new_types": 40,
+          "unit": "WF_TRIAL_MODEL_SPEC_CLI"
+        },
+        {
+          "cum_types": 3697,
+          "new_types": 25,
+          "unit": "WF_TRIAL_ORCHESTRATOR_PROCESS_LOG"
+        },
+        {
+          "cum_types": 3718,
+          "new_types": 21,
+          "unit": "WF_TRIAL_PHASE_HANDOFF_GATE"
+        },
+        {
+          "cum_types": 3783,
+          "new_types": 65,
+          "unit": "WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION"
+        },
+        {
+          "cum_types": 3802,
+          "new_types": 19,
+          "unit": "WF_TRIAL_PROOF_MANIFEST_LITE"
+        },
+        {
+          "cum_types": 3836,
+          "new_types": 34,
+          "unit": "WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE"
+        },
+        {
+          "cum_types": 3871,
+          "new_types": 35,
+          "unit": "WF_TRIAL_RANGE_CANONICAL_INPUT"
+        },
+        {
+          "cum_types": 3944,
+          "new_types": 73,
+          "unit": "WF_TRIAL_RANGE_HMEP_AUTO_INGEST"
+        },
+        {
+          "cum_types": 3975,
+          "new_types": 31,
+          "unit": "WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE"
+        },
+        {
+          "cum_types": 4008,
+          "new_types": 33,
+          "unit": "WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST"
+        },
+        {
+          "cum_types": 4058,
+          "new_types": 50,
+          "unit": "WF_TRIAL_READOUT_GRADING_RATIONALE"
+        },
+        {
+          "cum_types": 4102,
+          "new_types": 44,
+          "unit": "WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS"
+        },
+        {
+          "cum_types": 4163,
+          "new_types": 61,
+          "unit": "WF_TRIAL_SEQUENTIAL_PROCESS_TRANSCRIPT"
+        },
+        {
+          "cum_types": 4184,
+          "new_types": 21,
+          "unit": "WF_TRIAL_SLIM_TRACKER_INTER_TURN"
+        },
+        {
+          "cum_types": 4257,
+          "new_types": 73,
+          "unit": "WF_TRIAL_SUMMARIES_PUBLISH"
+        },
+        {
+          "cum_types": 4282,
+          "new_types": 25,
+          "unit": "WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC"
+        }
+      ],
+      "type_token_ratio": 0.0152,
+      "units": 41
+    },
+    "sidecars_only_descriptive": {
+      "distinct_types": 1503,
+      "last_quartile_new_share": 0.1843,
+      "last_quartile_new_types": 277,
+      "last_quartile_units": 9,
+      "rows": [
+        {
+          "cum_types": 117,
+          "new_types": 117,
+          "unit": "WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG"
+        },
+        {
+          "cum_types": 214,
+          "new_types": 97,
+          "unit": "WF_TRIAL_AGENTSTREAM_OPERATOR_HELP"
+        },
+        {
+          "cum_types": 254,
+          "new_types": 40,
+          "unit": "WF_TRIAL_COMPOSITION_EVIDENCE_SUBCHECK"
+        },
+        {
+          "cum_types": 306,
+          "new_types": 52,
+          "unit": "WF_TRIAL_COMPOSITION_GOAL_PROMPTS"
+        },
+        {
+          "cum_types": 335,
+          "new_types": 29,
+          "unit": "WF_TRIAL_COMPOSITION_PROMPTS"
+        },
+        {
+          "cum_types": 354,
+          "new_types": 19,
+          "unit": "WF_TRIAL_COMPOSITION_SOC_PROMPTS"
+        },
+        {
+          "cum_types": 432,
+          "new_types": 78,
+          "unit": "WF_TRIAL_CURSOR_LIVE_SESSION_ORACLE"
+        },
+        {
+          "cum_types": 549,
+          "new_types": 117,
+          "unit": "WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS"
+        },
+        {
+          "cum_types": 585,
+          "new_types": 36,
+          "unit": "WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT"
+        },
+        {
+          "cum_types": 657,
+          "new_types": 72,
+          "unit": "WF_TRIAL_EVALUATION_GUIDE"
+        },
+        {
+          "cum_types": 739,
+          "new_types": 82,
+          "unit": "WF_TRIAL_FOUR_PHASE_ABORT_SIGNAL"
+        },
+        {
+          "cum_types": 808,
+          "new_types": 69,
+          "unit": "WF_TRIAL_FOUR_PHASE_HARDENING"
+        },
+        {
+          "cum_types": 841,
+          "new_types": 33,
+          "unit": "WF_TRIAL_IMPLEMENTATION_STACK"
+        },
+        {
+          "cum_types": 856,
+          "new_types": 15,
+          "unit": "WF_TRIAL_INTERLEAVED_RESUME_CAPTURE"
+        },
+        {
+          "cum_types": 862,
+          "new_types": 6,
+          "unit": "WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK"
+        },
+        {
+          "cum_types": 891,
+          "new_types": 29,
+          "unit": "WF_TRIAL_MINIMAL_PROGRESSION_GATE_WAIVER"
+        },
+        {
+          "cum_types": 917,
+          "new_types": 26,
+          "unit": "WF_TRIAL_MODEL_CATALOG_RESOLVE"
+        },
+        {
+          "cum_types": 950,
+          "new_types": 33,
+          "unit": "WF_TRIAL_MODEL_COMPOSE"
+        },
+        {
+          "cum_types": 1013,
+          "new_types": 63,
+          "unit": "WF_TRIAL_MODEL_EFFORT"
+        },
+        {
+          "cum_types": 1050,
+          "new_types": 37,
+          "unit": "WF_TRIAL_MODEL_SPEC_CLI"
+        },
+        {
+          "cum_types": 1077,
+          "new_types": 27,
+          "unit": "WF_TRIAL_ORCHESTRATOR_PROCESS_LOG"
+        },
+        {
+          "cum_types": 1107,
+          "new_types": 30,
+          "unit": "WF_TRIAL_PHASE_HANDOFF_GATE"
+        },
+        {
+          "cum_types": 1159,
+          "new_types": 52,
+          "unit": "WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION"
+        },
+        {
+          "cum_types": 1172,
+          "new_types": 13,
+          "unit": "WF_TRIAL_PROOF_MANIFEST_LITE"
+        },
+        {
+          "cum_types": 1207,
+          "new_types": 35,
+          "unit": "WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE"
+        },
+        {
+          "cum_types": 1226,
+          "new_types": 19,
+          "unit": "WF_TRIAL_RANGE_CANONICAL_INPUT"
+        },
+        {
+          "cum_types": 1252,
+          "new_types": 26,
+          "unit": "WF_TRIAL_RANGE_HMEP_AUTO_INGEST"
+        },
+        {
+          "cum_types": 1276,
+          "new_types": 24,
+          "unit": "WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE"
+        },
+        {
+          "cum_types": 1289,
+          "new_types": 13,
+          "unit": "WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST"
+        },
+        {
+          "cum_types": 1325,
+          "new_types": 36,
+          "unit": "WF_TRIAL_READOUT_GRADING_RATIONALE"
+        },
+        {
+          "cum_types": 1357,
+          "new_types": 32,
+          "unit": "WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS"
+        },
+        {
+          "cum_types": 1449,
+          "new_types": 92,
+          "unit": "WF_TRIAL_SEQUENTIAL_PROCESS_TRANSCRIPT"
+        },
+        {
+          "cum_types": 1459,
+          "new_types": 10,
+          "unit": "WF_TRIAL_SLIM_TRACKER_INTER_TURN"
+        },
+        {
+          "cum_types": 1477,
+          "new_types": 18,
+          "unit": "WF_TRIAL_SUMMARIES_PUBLISH"
+        },
+        {
+          "cum_types": 1503,
+          "new_types": 26,
+          "unit": "WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC"
+        }
+      ],
+      "units": 35
+    },
+    "total_words": 281218
+  },
+  "verdicts": {
+    "closed_set_coverage": "FAIL",
+    "cross_run_stability": "FAIL",
+    "structural_conformance": "FAIL",
+    "type_token_curve": "FAIL"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "frozen_before_run": true,
+  "description": "Closed head-token vocabulary for the WF-trial pseudocode structure check. Taken only from the repo's documented IMPL grammar. Not extended from the corpus.",
+  "head_tokens": [
+    "INPUT", "OUTPUT", "DATA", "CONTROL",
+    "PRE", "POST", "EFFECTS", "FAILURE_MODES", "DATA_TRANSITION", "TERMINATION",
+    "ON", "WHEN", "IF", "ELSE", "FOR", "WHILE", "RETURN", "AWAIT",
+    "procedure", "function", "block", "SWITCH", "CASE",
+    "CALL", "RUN", "SEND", "BROADCAST", "EXIT", "CATCH",
+    "ASYNC_BOUNDARY", "TIMEOUT", "CANCELLATION", "SEQUENCING", "MESSAGE_CONTRACT", "RETRY", "IDEMPOTENCY"
+  ],
+  "sources": {
+    "tied-project/vocab/pseudocode-and-citdp.md": "lines 193-210 (IMPL grammar keyword table: INPUT..TERMINATION, ON, WHEN, IF, ELSE, FOR, WHILE, RETURN, AWAIT, procedure, SWITCH, CASE, CALL, RUN)",
+    "tied-bundle/docs/implementation-decisions.md": "lines 105-112 (preferred vocabulary: SEND, BROADCAST line 108; CATCH, EXIT line 112), line 114 (optional async rows ASYNC_BOUNDARY, TIMEOUT, CANCELLATION, SEQUENCING, MESSAGE_CONTRACT, RETRY, IDEMPOTENCY)"
+  },
+  "head_token_rule": "For each line in a sidecar: skip blank lines; skip lines whose stripped form starts with '#', '- ', '##', or 'Grammar-Version:'. Otherwise the head token is the leading identifier of the stripped line (regex [A-Za-z_][A-Za-z0-9_]*). Lines with no leading identifier are counted as non-token lines and excluded from coverage. A head token is in-vocab iff it is in head_tokens (case-sensitive). Heading lines (column-0 procedure/function/block) contribute their keyword; the procedure NAME is a domain token and is not counted.",
+  "thresholds": {
+    "closed_set_coverage_min_pct_each_sidecar": 95,
+    "type_token_last_quartile_new_share_max": 0.10,
+    "structural_conformance_min_pct_aggregate": 90,
+    "cross_run_drift_max_points_below_mean": 5
+  }
+}
