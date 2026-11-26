@@ -1,0 +1,33 @@
+change_class: "comparisons_doc_only"
+gate_policy: "outreach_doc_only"
+no_req_mint: true
+profile_depth: "minimal"
+request_token: "DOC-EVOONTOLOGY-TIED-COMPARISON"
+steps:
+  session-bootstrap:
+    notes: "Template read: tied-bundle/docs/external-service-three-wave-comparison-template.md."
+    status: "done"
+  translate-sponsor-intent:
+    notes: "EvoOntology (ruc-datalab) × TIED agent-management lens; read-only GitHub API evidence."
+    status: "done"
+  change-definition:
+    notes: "Wave 1 stub + Wave 2 analysis + .gitignore allowlist; no YAML mint."
+    status: "done"
+  impact-discovery:
+    notes: "Files listed in PLAN-refine-pass1.md Implement section."
+    status: "done"
+  implement-doc-deliverables:
+    notes: "Wave 1 + Wave 2 + .gitignore written."
+    status: "done"
+  pre_implementation:
+    notes: "Not claimed. Outreach tracker is advisory; tied_checklist_gate_validate not invoked."
+    status: "not_measured"
+  risk-assessment:
+    notes: "Plugin SessionStart hook; LLM-judge vs TIED proof; autonomous evolution vs no-auto-mint."
+    status: "done"
+  test-strategy:
+    notes: "Passed: 14 ## headings; stub marker count 1; relative links resolve; check-ignore names the ! rules (.gitignore:366-367); no REQ/ARCH/IMPL token."
+    status: "done"
+  traceable-commit:
+    notes: "Not performed. Commit only on sponsor request."
+    status: "pending"

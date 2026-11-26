@@ -1,0 +1,28 @@
+docs(comparisons): add EvoOntology comparison
+
+Add Wave 1 stub and Wave 2 agent-management analysis for
+ruc-datalab/EvoOntology (target @ 607879b7, read-only GitHub API).
+
+- docs/comparisons/ruc-datalab-evoontology.md (Wave 1, link + TL;DR only)
+- docs/comparisons/ruc-datalab-evoontology-vs-tied-agent-management.md
+  (Wave 2, 14 sections)
+- .gitignore: allowlist both comparison paths
+- CHANGELOG.md: Unreleased entry
+- tied-project/working/DOC-EVOONTOLOGY-TIED-COMPARISON/: plan, tracker,
+  url-fetch receipt, git hygiene receipt, commit evidence
+
+Completion signals:
+- Machine close-out: not_run. No REQ token and no CITDP for this
+  doc-only outreach token; tied_checklist_gate_validate returned
+  "missing citdp or citdp_path". Same no-REQ outreach pattern as
+  LaneConductor and Craft Anything entries.
+- Process contract: partial. Doc-only; no tests of target repo run.
+- Adherence ledger: not_run.
+- Workspace cleanliness (scoped): yes. Staging map committed; no
+  other drift in tree at close-out start.
+
+Proof boundary: EvoOntology-reported metrics are vendor claims.
+TIED effectiveness is not_measured. No REQ/ARCH/IMPL token minted.
+Wave 3 not scoped (Defer).
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
