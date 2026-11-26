@@ -1,0 +1,38 @@
+# Working tracker for DOC-ZEROSHOT-COMPARISON (outreach only; not a TIED REQ tracker)
+doc_slug: ZEROSHOT
+prompt_type: external-service-comparison
+captured: "2026-11-26"
+reference_only: true
+req_token_minted: none
+steps:
+  - id: resolve
+    status: done
+    note: the-open-engine/zeroshot; MIT; Rust; read-only GitHub API
+  - id: bootstrap
+    status: done
+    note: template read
+  - id: working_folder
+    status: done
+    note: PLAN, this tracker, evidence/ created
+  - id: distinct_from
+    status: done
+    note: PLAN has Distinct-from table
+  - id: evidence_receipt
+    status: done
+    note: evidence/url-fetch-receipt.md themes only
+  - id: wave1_stub
+    status: done
+    path: docs/comparisons/the-open-engine-zeroshot.md
+  - id: wave2_analysis
+    status: done
+    path: docs/comparisons/the-open-engine-zeroshot-vs-tied-agent-management.md
+  - id: gitignore_allowlist
+    status: done
+  - id: verify
+    status: done
+  - id: wave3_handoff
+    status: proposed_not_executed
+gaps_not_read:
+  - docs/guides/review-loop.md
+  - docs/guides/active-memory.md
+  - docs/reference/cluster/graph.md (bodies)

@@ -28,6 +28,8 @@ docs/comparisons/*
 !docs/comparisons/tied-vs-well-known-methodologies.md
 !docs/comparisons/tied-vs-harness2.md
 !docs/comparisons/traefik-harness-platform-vs-tied-agent-management.md
+!docs/comparisons/the-open-engine-zeroshot.md
+!docs/comparisons/the-open-engine-zeroshot-vs-tied-agent-management.md
 !docs/comparisons/lamport-tla-tools.md
 !docs/comparisons/lamport-tla-tools-vs-tied-agent-management.md
 !docs/comparisons/traefik-harness-engineering-vs-platform-engineering.md
