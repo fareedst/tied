@@ -229,3 +229,65 @@ materialize_wf_trial_minimal_checklist_tracker() {
   printf 'DIAGNOSTIC: WF trial slim checklist tracker seeded: %s\n' "$dest" >&2
   return 0
 }
+
+# [REQ-WF_TRIAL_NL_PREDICTABILITY] [IMPL-WF_TRIAL_NL_PREDICTABILITY]
+wf_trial_parse_prompt_id_from_workspace() {
+  local ws="$1"
+  local working="${ws}/tied-project/working"
+  [[ -d "$working" ]] || return 1
+  local d plan pid
+  for d in "$working"/*; do
+    [[ -d "$d" ]] || continue
+    wf_trial_working_dir_excluded "$d" && continue
+    plan="${d}/PLAN.md"
+    [[ -f "$plan" ]] || continue
+    pid="$(gawk '
+      /PROMPT-WF-[0-9][0-9]/ {
+        if (match($0, /PROMPT-WF-[0-9][0-9]/, m)) { print toupper(m[0]); exit }
+      }
+    ' "$plan")"
+    [[ -n "$pid" ]] || continue
+    printf '%s' "$pid"
+    return 0
+  done
+  return 1
+}
+
+wf_trial_canonical_product_req_cli() {
+  local store_root="$1"
+  local root
+  root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+  if [[ -n "$store_root" && -f "${store_root}/tools/bootstrap/lib/wf-trial-canonical-product-req.mjs" ]]; then
+    printf '%s/tools/bootstrap/lib/wf-trial-canonical-product-req.mjs' "$store_root"
+    return 0
+  fi
+  printf '%s/tools/bootstrap/lib/wf-trial-canonical-product-req.mjs' "$root"
+}
+
+wf_trial_advise_product_req_canonical() {
+  local ws="$1"
+  local store_root="${2:-}"
+  local token prompt registry cli
+  token="$(wf_trial_resolve_product_req_token "$ws" || true)"
+  [[ -n "$token" ]] || return 0
+  if [[ -n "${WF_TRIAL_PROMPT_ID:-}" ]]; then
+    prompt="${WF_TRIAL_PROMPT_ID}"
+  else
+    prompt="$(wf_trial_parse_prompt_id_from_workspace "$ws" || true)"
+  fi
+  [[ -n "$prompt" ]] || {
+    printf 'DIAGNOSTIC: WF trial canonical product REQ: skip (no PROMPT-WF id)\n' >&2
+    return 0
+  }
+  if [[ -z "$store_root" ]]; then
+    store_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+  fi
+  registry="${store_root}/tied-project/config/wf-trial-canonical-product-req.v1.yaml"
+  if [[ ! -f "$registry" ]]; then
+    printf 'DIAGNOSTIC: WF trial canonical product REQ: registry missing (skip): %s\n' "$registry" >&2
+    return 0
+  fi
+  cli="$(wf_trial_canonical_product_req_cli "$store_root")"
+  node "$cli" check "$registry" "$prompt" "$token" || true
+  return 0
+}

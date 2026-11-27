@@ -193,3 +193,6 @@ Define prompt-type nuance once in [`prompt-composer.md`](prompt-composer.md); WF
 | vendor platform | Sponsor umbrella terms |
 | workflow trial orchestrator | Where `@tied/agentstream` lives |
 | workflow-trial disposable tag | Trial matrix dimensions |
+| canonical product REQ | Facilitator registry stem per PROMPT-WF-NN ([REQ-WF_TRIAL_NL_PREDICTABILITY](../requirements/REQ-WF_TRIAL_NL_PREDICTABILITY.yaml); `wf-trial-canonical-product-req.v1.yaml`) |
+| RESOLVED_POLICY | Refine-plan PLAN subsection for WF-02/WF-07 ambiguity (Decision / Rationale / Not guaranteed) |
+| criteria metric lint | Advisory `tied_project_lint` `include_criteria_metric_lint` warnings when testable criteria lack `metric` |

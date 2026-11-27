@@ -1,0 +1,53 @@
+copy_hygiene: "Close-out tracker REQ-WF_TRIAL_NL_PREDICTABILITY 2026-11-27"
+description: "Tracker — WF trial NL predictability (facilitator advisory)"
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: ""
+  completed:
+    - disposition: "completed"
+      slug: "verification-gate"
+    - disposition: "completed"
+      slug: "persist-implementation-records"
+  envelope_path: "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/evidence/request-evidence-envelope.v1.json"
+  operator_evidence:
+    command_seq:
+      - "node --test tools/bootstrap/lib/wf-trial-canonical-product-req.test.mjs"
+      - "node --test tools/bootstrap/lib/trial-readout-product-req-contract.test.mjs"
+      - "npx tsx --test mcp-server/src/analysis/satisfaction-criteria-metric-lint.test.ts"
+    status: "completed"
+  request: "REQ-WF_TRIAL_NL_PREDICTABILITY"
+metadata:
+  gate_policy: "advisory"
+  profile_depth: "minimal"
+profile:
+  depth_tier: "minimal"
+request_token: "REQ-WF_TRIAL_NL_PREDICTABILITY"
+steps:
+  - disposition: "not_applicable"
+    evidence_refs:
+      - "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/evidence/not-applicable-receipt.v1.json"
+      - "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/evidence/sub-adversarial-inquiry-pass-na.md"
+    policy: "minimal-depth-no-inquiry"
+    rationale: "Minimal depth; evidence from non-TIED analysis and bootstrap contracts."
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/evidence/not-applicable-receipt.v1.json"
+        - "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/evidence/sub-adversarial-inquiry-pass-na.md"
+      policy: "minimal-depth-no-inquiry"
+      status: "not_applicable"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/evidence/build-plan-verification-evidence.md"
+    slug: "verification-gate"
+    tracking:
+      status: "completed"
+      evidence_refs:
+        - "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/evidence/build-plan-verification-evidence.md"
+  - disposition: "pending"
+    slug: "traceable-commit"
+    tracking:
+      status: "pending"

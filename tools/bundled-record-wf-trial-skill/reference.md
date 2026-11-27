@@ -82,10 +82,10 @@ Readout: add **Orchestrator process log** (manifest path, `exit_code`, ≤12 fri
 
 Extends [record-gf-trial readout contract](../../tools/bundled-record-gf-trial-skill/reference.md#readout-document-contract-12-sections) with workflow-specific sections:
 
-1. Metadata table — include **Model config**, **Model slug**, **TIED methodology version (session)** (semver, source, evidence path), **Touchpoint** (`add-feature` → `refine-plan` → `build-plan` → `close-out` + facilitator inspection).
+1. Metadata table — include **Model config**, **Model slug**, **TIED methodology version (session)** (semver, source, evidence path), **Touchpoint** (`add-feature` → `refine-plan` → `build-plan` → `close-out` + facilitator inspection), **Product REQ** (backticked `REQ-*` token minted on the disposable client; facilitator canonical stems in [`wf-trial-canonical-product-req.v1.yaml`](../../tied-project/config/wf-trial-canonical-product-req.v1.yaml)).
 2. Sponsor intent (verbatim PROMPT-WF block).
 3. RESOLVE table (subject client).
-4. What was built.
+4. What was built — for new readouts (post 2026-11-27), prefer three short sub-bullets under the section when present: **`surface`** (library vs CLI entry), **`test_command`** (e.g. `npm test` summary), **`product_req_confirm`** (repeat the metadata Product REQ token).
 5. Outcome record.
 6. Completion signals (three-way).
 7. TIED db capture + **Workflow inventory** (`trial-workflow-interaction-inventory.v1.json`) + cohort extras (`feedback.yaml`).

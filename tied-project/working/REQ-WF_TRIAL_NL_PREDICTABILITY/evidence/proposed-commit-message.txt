@@ -1,0 +1,11 @@
+feat(wf-trial): advisory NL predictability registry and contracts
+
+Canonical product REQ per PROMPT-WF-NN, resolver DIAGNOSTIC,
+readout contracts, criteria metric lint, and pseudocode advisory hook.
+Paste unchanged; historical readouts grandfathered.
+
+REQ-WF_TRIAL_NL_PREDICTABILITY ARCH-WF_TRIAL_NL_PREDICTABILITY
+IMPL-WF_TRIAL_NL_PREDICTABILITY
+
+Close-out: allowed=true, envelope blocking_gap_count=0, thin_ledger advisory.
+Feedback ingest: N/A.

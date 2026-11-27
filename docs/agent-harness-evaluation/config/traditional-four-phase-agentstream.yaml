@@ -41,6 +41,8 @@ features:
       Read prompt-shared wf-trial-refine-plan-stack.md: stack pre-locked from preload + package.json;
       add PLAN **Locked stack** table; do not re-debate language or test runner.
       Read prompt-shared wf-trial-checklist-gates-adjunct.md (numbered gate script; slim tracker under working/{product_REQ}/checklist-tracker.yaml).
+      Product REQ stem: match facilitator registry `tied-project/config/wf-trial-canonical-product-req.v1.yaml` for this PROMPT-WF id (store preload); do not mint `REQ-WF_TRIAL_*` for product work.
+      For PROMPT-WF-02 and PROMPT-WF-07 only: add PLAN subsection **RESOLVED_POLICY** with headings **Decision** / **Rationale** / **Not guaranteed**; optionally record `dedupe_policy` or `null_override` in product REQ detail metadata (recommended keys, not paste).
       Write `evidence/phase-handoff-refine-plan.md` (locked decisions, gate receipts, next `@build-plan`).
     behavior: |
       Optional sponsor refine notes may appear in the phase-1 PLAN or working folder.

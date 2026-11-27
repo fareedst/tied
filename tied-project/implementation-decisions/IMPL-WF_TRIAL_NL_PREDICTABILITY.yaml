@@ -1,0 +1,13 @@
+IMPL-WF_TRIAL_NL_PREDICTABILITY:
+  cross_references:
+    architecture:
+      - "ARCH-WF_TRIAL_NL_PREDICTABILITY"
+    requirements:
+      - "REQ-WF_TRIAL_NL_PREDICTABILITY"
+  decision: "wf-trial-canonical-product-req.mjs registry loader; shell advisories in wf-trial-product-req.inc.sh and wf-trial-phase-handoff-gate.inc.sh; satisfaction-criteria-metric-lint.ts in tied_project_lint."
+  implementation_approach: "TDD bootstrap contracts plus MCP unit lint."
+  related_files:
+    - "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts"
+    - "tied-project/config/wf-trial-canonical-product-req.v1.yaml"
+    - "tools/bootstrap/lib/wf-trial-canonical-product-req.mjs"
+  status: "Implemented"

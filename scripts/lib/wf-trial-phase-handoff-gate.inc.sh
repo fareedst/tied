@@ -105,6 +105,43 @@ wf_trial_phase_handoff_gate_check() {
     fi
   fi
 
+  wf_trial_advise_product_req_canonical "$ws" "$_store_root"
+  wf_trial_pseudocode_advisory_check "$ws" "$_store_root"
+
+  return 0
+}
+
+# [REQ-WF_TRIAL_NL_PREDICTABILITY] [IMPL-WF_TRIAL_NL_PREDICTABILITY]
+wf_trial_pseudocode_advisory_check() {
+  local ws="$1"
+  local _store_root="${2:-}"
+
+  if [[ -z "${WF_TRIAL_PSEUDOCODE_ADVISORY:-}" || "${WF_TRIAL_PSEUDOCODE_ADVISORY}" == "0" ]]; then
+    return 0
+  fi
+
+  local token impl_glob impl_file
+  token="$(wf_trial_resolve_product_req_token "$ws" || true)"
+  [[ -n "$token" ]] || {
+    printf 'DIAGNOSTIC: WF_TRIAL_PSEUDOCODE_VALIDATE skip (no product REQ)\n' >&2
+    return 0
+  }
+
+  impl_glob="${ws}/tied-project/implementation-decisions/IMPL-"*-pseudocode.md
+  impl_file=""
+  for impl_file in $impl_glob; do
+    [[ -f "$impl_file" ]] && break
+  done
+  if [[ -z "$impl_file" || ! -f "$impl_file" ]]; then
+    printf 'DIAGNOSTIC: WF_TRIAL_PSEUDOCODE_VALIDATE skip (no IMPL sidecar on disposable client)\n' >&2
+    return 0
+  fi
+
+  local impl_token
+  impl_token="$(basename "$impl_file")"
+  impl_token="${impl_token%-pseudocode.md}"
+  printf 'DIAGNOSTIC: WF_TRIAL_PSEUDOCODE_VALIDATE token=%s sidecar=%s (advisory; run pseudocode_validate in facilitator session)\n' \
+    "$impl_token" "$impl_file" >&2
   return 0
 }
 

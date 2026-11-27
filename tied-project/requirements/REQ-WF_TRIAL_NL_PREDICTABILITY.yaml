@@ -1,0 +1,44 @@
+REQ-WF_TRIAL_NL_PREDICTABILITY:
+  category: "Functional"
+  name: "WF trial NL predictability"
+  priority: "P1"
+  rationale:
+    benefits:
+      - "Advisory DIAGNOSTICs and contract tests"
+      - "Facilitator canonical registry"
+    problems_solved:
+      - "High product REQ naming variance per PROMPT-WF"
+      - "Inconsistent readout metadata"
+      - "Sparse satisfaction-criteria metrics"
+    why: "Reduce machine-consumed NL entropy across WF trials without changing paste text."
+  related_requirements:
+    depends_on:
+      - "REQ-PSEUDOCODE_GRAMMAR_V2_DEFAULT"
+      - "REQ-PSEUDOCODE_STATIC_ANALYSIS"
+      - "REQ-WF_TRIAL_PHASE_HANDOFF_GATE"
+      - "REQ-WF_TRIAL_READOUT_GRADING_RATIONALE"
+    related_to: []
+    supersedes: []
+  satisfaction_criteria:
+    - criterion: "Canonical product REQ registry and resolver DIAGNOSTIC"
+      id: "SC-WF-NLP-01"
+      metric: "wf-trial-canonical-product-req.test.mjs"
+    - criterion: "Optional pseudocode advisory hook"
+      id: "SC-WF-NLP-04"
+      metric: "wf-trial-pseudocode-advisory.test.mjs"
+    - criterion: "Readout Product REQ and built-section contracts"
+      id: "SC-WF-NLP-03"
+      metric: "trial-readout-product-req-contract.test.mjs"
+    - criterion: "Satisfaction criteria metric lint advisory"
+      id: "SC-WF-NLP-02"
+      metric: "satisfaction-criteria-metric-lint.test.ts"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-WF_TRIAL_NL_PREDICTABILITY"
+    code_annotations:
+      - "REQ-WF_TRIAL_NL_PREDICTABILITY"
+    implementation:
+      - "IMPL-WF_TRIAL_NL_PREDICTABILITY"
+    tests:
+      - "wf-trial-canonical-product-req.test.mjs"

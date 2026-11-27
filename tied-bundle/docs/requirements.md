@@ -267,6 +267,12 @@ When a requirement introduces or modifies **async boundaries** (await, promise, 
 
 ---
 
+## WF trial criteria metrics (advisory)
+
+When a satisfaction **criterion** states testable behavior (`tests pass`, `npm test`, `CLI`, `library shall`, …), add a stable **`id`** and an executable **`metric`** (command name, contract test path, or `node --test …`). Advisory lint: MCP `tied_project_lint` with `include_criteria_metric_lint: true` ([REQ-WF_TRIAL_NL_PREDICTABILITY](../../tied-project/requirements/REQ-WF_TRIAL_NL_PREDICTABILITY.yaml)).
+
+---
+
 ## Future Enhancements (Out of Scope)
 
 The following features are documented but marked as future enhancements:

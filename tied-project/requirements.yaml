@@ -5382,6 +5382,12 @@ REQ-WF_TRIAL_MODEL_SPEC_CLI:
       - "REQ-WF_TRIAL_MODEL_EFFORT"
     related_to: []
   status: "Implemented"
+REQ-WF_TRIAL_NL_PREDICTABILITY:
+  category: "Functional"
+  detail_file: "requirements/REQ-WF_TRIAL_NL_PREDICTABILITY.yaml"
+  name: "WF trial NL predictability"
+  priority: "P1"
+  status: "Implemented"
 REQ-WF_TRIAL_ORCHESTRATOR_PROCESS_LOG:
   category: "Tooling"
   description: "Default-on tee capture of workflow_trial_agentstream stdout/stderr on disposable clients with wf-trial-orchestrator-run.v1.json manifest; @record-wf-trial consumes logs for process friction grading."

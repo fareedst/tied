@@ -770,6 +770,28 @@ describe("workflow-trial-agentstream.sh [REQ-TIED_SETUP] [REQ-TIED_CLI_OPERATOR_
     }
   });
 
+  it("wf_trial_advise_product_req_canonical mismatch DIAGNOSTIC [SC-WF-NLP-01]", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wf-nlp-canonical-"));
+    try {
+      const token = "REQ-SEMVER_WRONG";
+      const dir = path.join(tmp, "tied-project/working", token);
+      const ev = path.join(dir, "evidence");
+      fs.mkdirSync(ev, { recursive: true });
+      fs.writeFileSync(path.join(dir, "PLAN.md"), "**Trial:** PROMPT-WF-01\n");
+      fs.writeFileSync(path.join(ev, "phase-handoff-add-feature.md"), `request_token: ${token}\n`);
+      const bash = `
+        # shellcheck source=scripts/lib/wf-trial-product-req.inc.sh
+        source "${PRODUCT_REQ_INC}"
+        wf_trial_advise_product_req_canonical "${tmp}" "${REPO_ROOT}"
+      `;
+      const r = spawnSync("bash", ["-c", bash], { cwd: REPO_ROOT, encoding: "utf8", env: process.env });
+      assert.equal(r.status, 0, r.stderr);
+      assert.match(r.stderr, /WF_TRIAL_PRODUCT_REQ_CANONICAL_MISMATCH/);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
   it("wf_trial_phase_handoff_gate_check happy without package.json [SC-WF-PHG-06]", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wf-phg-happy-"));
     try {

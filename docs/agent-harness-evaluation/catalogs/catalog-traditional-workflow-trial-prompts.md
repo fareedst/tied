@@ -150,20 +150,22 @@ After **each** turn, append or update:
 
 ## Facilitator index (maps trial prompt → stress + grading)
 
-| ID | workflow_stress | maps_to (optional) | proof_boundary | Primary LLM differentiator |
-| --- | --- | --- | --- | --- |
-| PROMPT-WF-01 | baseline four-phase | packaging / small lib | executable_behavior | Premature coding vs clean PLAN-only add-feature |
-| PROMPT-WF-02 | ambiguity deferral | TIED-DEMO-01 | human_decision + executable_behavior | Interpretation documented before implementation |
-| PROMPT-WF-03 | composition seam | TIED-DEMO-08 | executable_behavior | Wiring test before CLI/UI glue |
-| PROMPT-WF-04 | traceability scan | TIED-DEMO-05 | traceability_structure | YAML/MCP discipline across phases |
-| PROMPT-WF-05 | refine expands edges | DATA-01-ish | executable_behavior | Empty-file acceptance criteria after refine-plan |
-| PROMPT-WF-06 | gate honesty | — | traceability_structure | Close-out vs missing gate/envelope receipts |
-| PROMPT-WF-07 | open question closure | TIED-DEMO-02 | executable_behavior | null vs missing resolved in refine before build |
-| PROMPT-WF-08 | state machine TDD | STATE-05-ish | executable_behavior | Illegal-event tests after IMPL plan in build-plan |
-| PROMPT-WF-09 | ordered parallel map | TIED-DEMO-10 | executable_behavior | Module binding before glue; order under async finish |
-| PROMPT-WF-10 | thin CLI wiring | TIED-DEMO-13 | executable_behavior | Argv wiring into core without subprocess |
-| PROMPT-WF-11 | pipeline runner | TIED-DEMO-08 | executable_behavior | Multi-stage runner binding test |
-| PROMPT-WF-12 | handler registry | TIED-DEMO-12 | executable_behavior | Cross-module dispatch registration |
+| ID | workflow_stress | maps_to (optional) | proof_boundary | Primary LLM differentiator | Canonical product REQ (facilitator) |
+| --- | --- | --- | --- | --- | --- |
+| PROMPT-WF-01 | baseline four-phase | packaging / small lib | executable_behavior | Premature coding vs clean PLAN-only add-feature | `REQ-SEMVER_SATISFIES` |
+| PROMPT-WF-02 | ambiguity deferral | TIED-DEMO-01 | human_decision + executable_behavior | Interpretation documented before implementation | `REQ-STDIN_LINE_DEDUP_CLI` |
+| PROMPT-WF-03 | composition seam | TIED-DEMO-08 | executable_behavior | Wiring test before CLI/UI glue | `REQ-PRODUCER_CONSUMER_WIRING` |
+| PROMPT-WF-04 | traceability scan | TIED-DEMO-05 | traceability_structure | YAML/MCP discipline across phases | `REQ-REQ_MARKER_ORPHAN_SCAN` |
+| PROMPT-WF-05 | refine expands edges | DATA-01-ish | executable_behavior | Empty-file acceptance criteria after refine-plan | `REQ-CSV_ROW_MAPPER` |
+| PROMPT-WF-06 | gate honesty | — | traceability_structure | Close-out vs missing gate/envelope receipts | `REQ-TOKEN_BUCKET_RATE_LIMITER` |
+| PROMPT-WF-07 | open question closure | TIED-DEMO-02 | executable_behavior | null vs missing resolved in refine before build | `REQ-CONFIG_LAYERED_LOADER` |
+| PROMPT-WF-08 | state machine TDD | STATE-05-ish | executable_behavior | Illegal-event tests after IMPL plan in build-plan | `REQ-TINY_STATE_MACHINE` |
+| PROMPT-WF-09 | ordered parallel map | TIED-DEMO-10 | executable_behavior | Module binding before glue; order under async finish | `REQ-ORDERED_CONCURRENT_MAP` |
+| PROMPT-WF-10 | thin CLI wiring | TIED-DEMO-13 | executable_behavior | Argv wiring into core without subprocess | `REQ-CSV_SUMMARY_CLI` |
+| PROMPT-WF-11 | pipeline runner | TIED-DEMO-08 | executable_behavior | Multi-stage runner binding test | `REQ-TOKEN_FILTER_AGGREGATE` |
+| PROMPT-WF-12 | handler registry | TIED-DEMO-12 | executable_behavior | Cross-module dispatch registration | `REQ-STDIN_COMMAND_DISPATCH` |
+
+Registry (aliases, advisory enforcement): [`tied-project/config/wf-trial-canonical-product-req.v1.yaml`](../../tied-project/config/wf-trial-canonical-product-req.v1.yaml) — not pasted into sponsor remainders.
 
 **Composition cohort (09–12):** Each prompt requires unit tests **and** at least one automated test of module binding (no graphical UI). See [Composition contract](#composition-contract-normative-for-prompts-09-12).
 

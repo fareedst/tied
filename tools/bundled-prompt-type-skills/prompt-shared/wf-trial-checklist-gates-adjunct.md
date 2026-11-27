@@ -6,6 +6,7 @@
 
 - Use **`tied-project/working/{product_REQ}/checklist-tracker.yaml`** (orchestrator may seed from slim template).
 - Turn-1 `evidence/phase-handoff-add-feature.md` must name the **product** REQ: `request_token: REQ-…` **or** table `| REQ token | \`REQ-…\` |` / `| REQ | \`REQ-…\` |` (dirname fallback when folder is already `REQ-*`).
+- **Canonical stems (facilitator, advisory):** For PROMPT-WF trials, prefer the product `REQ-*` in store [`wf-trial-canonical-product-req.v1.yaml`](../../../tied-project/config/wf-trial-canonical-product-req.v1.yaml); never mint `REQ-WF_TRIAL_*` for disposable product work ([REQ-WF_TRIAL_NL_PREDICTABILITY](../../../tied-project/requirements/REQ-WF_TRIAL_NL_PREDICTABILITY.yaml)).
 - **`execution_evidence.completed`** must list **checklist step slugs only** — never prompt-type names (`build-plan`, `add-feature`, …).
 - **`workflow_trial_disposable: true`** on the tracker enables MCP **disposable gate slug union** — slim template slugs (`red-tests`, `implement-code`, …) are valid at verification/close_out without renaming to methodology `unit-test-*` slugs ([REQ-WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT](../../../tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT.yaml)).
 - **Disposable template resolution:** MCP resolves `wf-trial-minimal-checklist-tracker.yaml` via client bundle → store → cwd; thin clients need store `TIED_STORE_ROOT` or install copy ([REQ-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS](../../../tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS.yaml)).

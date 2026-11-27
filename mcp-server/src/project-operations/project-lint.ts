@@ -10,6 +10,7 @@ import { validateCitdpDaeSizingFields } from "../citdp-express-lane.js";
 import { validateEssencePseudocode } from "../analysis/pseudocode-validator.js";
 import { getBasePath, validateIndex, type IndexName } from "../yaml-loader.js";
 import { getDetailPath } from "../detail-loader.js";
+import { lintSatisfactionCriteriaUnderDir } from "../analysis/satisfaction-criteria-metric-lint.js";
 
 const INDEX_NAMES: IndexName[] = [
   "requirements",
@@ -22,6 +23,7 @@ export type ProjectLintInput = {
   citdp?: Record<string, unknown>;
   impl_tokens?: string[];
   include_pseudocode?: boolean;
+  include_criteria_metric_lint?: boolean;
 };
 
 export type ProjectLintSection = {
@@ -38,6 +40,7 @@ export type ProjectLintResult = {
     consistency: ProjectLintSection;
     citdp_dae?: ProjectLintSection;
     pseudocode?: Record<string, ProjectLintSection>;
+    criteria_metric?: ProjectLintSection;
   };
   diagnostics: string[];
 };
@@ -128,6 +131,24 @@ export function runProjectLint(input: ProjectLintInput = {}): ProjectLintResult 
     }
   }
 
+  let criteria_metric: ProjectLintSection | undefined;
+  if (input.include_criteria_metric_lint) {
+    const findings = lintSatisfactionCriteriaUnderDir(path.join(basePath, "requirements"), {
+      excludeHarness: true,
+    });
+    const sectionOk = findings.length === 0;
+    criteria_metric = {
+      ok: sectionOk,
+      detail: { findings, advisory: true },
+      diagnostics: findings.map(
+        (f) => `criteria_metric:${f.req_file}:${f.criterion.slice(0, 80)}`,
+      ),
+    };
+    for (const f of findings) {
+      diagnostics.push(`DIAGNOSTIC: CRITERIA_MISSING_METRIC ${f.req_file}`);
+    }
+  }
+
   return {
     ok,
     base_path: basePath,
@@ -136,6 +157,7 @@ export function runProjectLint(input: ProjectLintInput = {}): ProjectLintResult 
       consistency,
       ...(citdp_dae ? { citdp_dae } : {}),
       ...(Object.keys(pseudocode).length ? { pseudocode } : {}),
+      ...(criteria_metric ? { criteria_metric } : {}),
     },
     diagnostics,
   };

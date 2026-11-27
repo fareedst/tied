@@ -1,0 +1,15 @@
+ARCH-WF_TRIAL_NL_PREDICTABILITY:
+  consequences:
+    negative:
+      - "Registry maintenance when corpus shifts"
+    positive:
+      - "Lower product REQ entropy on new runs"
+      - "Stable facilitator metadata"
+  cross_references:
+    implementation:
+      - "IMPL-WF_TRIAL_NL_PREDICTABILITY"
+    requirements:
+      - "REQ-WF_TRIAL_NL_PREDICTABILITY"
+  decision: "Facilitator registry YAML plus bootstrap resolver DIAGNOSTICs, readout contracts, optional MCP criteria lint and pseudocode advisory hook; enforcement advisory by default."
+  rationale: "Separates fixed paste from agent minting; preserves historical readouts."
+  status: "Implemented"

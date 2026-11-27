@@ -28,17 +28,20 @@ export const projectOperationsMcpTools = [
         citdp: z.record(z.string(), z.unknown()).optional(),
         impl_tokens: z.array(z.string()).optional(),
         include_pseudocode: z.boolean().optional(),
+        include_criteria_metric_lint: z.boolean().optional(),
       }),
     },
     handler: async (args: {
       citdp?: Record<string, unknown>;
       impl_tokens?: string[];
       include_pseudocode?: boolean;
+      include_criteria_metric_lint?: boolean;
     }) => {
       const result = runProjectLint({
         citdp: args.citdp,
         impl_tokens: args.impl_tokens,
         include_pseudocode: args.include_pseudocode,
+        include_criteria_metric_lint: args.include_criteria_metric_lint,
       });
       return textContent(prettyCanonicalJson(result));
     },

@@ -160,7 +160,9 @@ Command: `python3 tied-project/non-tied-plans/wf-trial-nl-nondeterminism-product
 
 ## Documentation self-check
 
-Claims in **Verification** and corpus counts are tied to `evidence/*` artifacts and the extractor source. Assumptions and open questions are labeled in section headings. **Do next:** extend corpus when WF-11/WF-12 readouts land; optional `@non-tied-close` to commit.
+Claims in **Verification** and corpus counts are tied to `evidence/*` artifacts and the extractor source. Assumptions and open questions are labeled in section headings. **Follow-up (2026-11-27):** [REQ-WF_TRIAL_NL_PREDICTABILITY](../../tied-project/requirements/REQ-WF_TRIAL_NL_PREDICTABILITY.yaml) shipped advisory registry (`tied-project/config/wf-trial-canonical-product-req.v1.yaml`), resolver DIAGNOSTIC, readout contracts, criteria metric lint, RESOLVED_POLICY batch adjunct — re-run extractor after new trials.
+
+**Do next:** extend corpus when WF-11/WF-12 readouts land; compare `distinct_product_req` counts on **new** readouts post-registry.
 
 ---
 

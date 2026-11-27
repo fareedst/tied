@@ -1,0 +1,46 @@
+CITDP-REQ-WF_TRIAL_NL_PREDICTABILITY:
+  change_definition:
+    current_behavior: "Product REQ ids, criteria metrics, and readout sections vary across disposable runs for the same PROMPT-WF-NN; paste text is fixed but refine/build naming stays high-entropy."
+    desired_behavior: "Facilitator registry + advisory DIAGNOSTICs, contract tests, and optional lint improve predictability without changing catalog paste or renaming historical readouts."
+    success_criteria:
+      - "SC-WF-NLP-01..04 in PLAN.md and test-strategy.md"
+      - "tied_validate_consistency ok after LEAP"
+    unchanged_behavior: "Twelve PROMPT-WF catalog ```text``` blocks; historical readout filenames; default orchestrator fail-closed gates."
+  impact_analysis:
+    modules_or_boundaries: "tied-project/config/wf-trial-canonical-product-req.v1.yaml; scripts/lib/wf-trial-product-req.inc.sh; tools/bootstrap/lib/wf-trial-canonical-product-req.mjs; mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts; record-wf-trial reference; catalog index table; traditional-four-phase-agentstream.yaml turn-2 adjunct for WF-02/WF-07"
+    tied_tokens_new:
+      - "REQ-WF_TRIAL_NL_PREDICTABILITY"
+      - "ARCH-WF_TRIAL_NL_PREDICTABILITY"
+      - "IMPL-WF_TRIAL_NL_PREDICTABILITY"
+  non_goals:
+    - "Semantic lint of REQ description/rationale prose"
+    - "Mass rename of historical readout Product REQ cells"
+    - "Hard-fail orchestrator on canonical mismatch (unless future strict env)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Wrong canonical stem mis-trains facilitators"
+        - "Criteria lint noise on legacy harness REQ files"
+        - "Built-section contract breaks grandfathered readouts"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Contract tests with grandfather allowlists and resolver fixture tests"
+      evidence_references:
+        - "docs/agent-harness-evaluation/analysis/wf-trial-nl-nondeterminism-and-product-lexicon.md"
+        - "tied-project/non-tied-plans/wf-trial-nl-nondeterminism-product-lexicon/evidence/extract-readout-stability.json"
+        - "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/test-strategy.md"
+      falsification_questions:
+        - "Does a new run minting canonical REQ avoid mismatch DIAGNOSTIC?"
+        - "Does product REQ entropy drop on new readouts without paste edits?"
+      gate_policy: "advisory"
+      rationale: "Documentation and advisory lint only; product correctness still test-gated on disposable clients."
+  risk_assessment:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+  test_strategy:
+  unit:
+    - "tools/bootstrap/lib/trial-readout-product-req-contract.test.mjs"
+    - "tools/bootstrap/lib/wf-trial-canonical-product-req.test.mjs"
+    - "mcp-server/src/analysis/satisfaction-criteria-metric-lint.test.ts"
+    - "tools/bootstrap/lib/wf-trial-pseudocode-advisory.test.mjs"
