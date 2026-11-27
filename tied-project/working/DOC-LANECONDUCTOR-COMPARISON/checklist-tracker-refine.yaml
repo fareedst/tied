@@ -1,41 +1,40 @@
-# Working tracker for DOC-LANECONDUCTOR-COMPARISON (outreach only; not a TIED REQ tracker)
-doc_slug: LANECONDUCTOR
-prompt_type: external-service-comparison
 captured: "2026-11-26"
-reference_only: true
-req_token_minted: none
-steps:
-  - id: resolve
-    status: done
-    note: Vendor LaneConductor, meller/laneconductor; article 2026-11-22
-  - id: bootstrap
-    status: done
-    note: template read; vocab routing read
-  - id: working_folder
-    status: done
-    note: PLAN, this tracker, evidence/ created
-  - id: distinct_from
-    status: done
-    note: PLAN has Distinct-from table
-  - id: evidence_receipt
-    status: done
-    note: evidence/url-fetch-receipt.md themes only
-  - id: wave1_article_capture
-    status: done
-    path: docs/comparisons/laneconductor-stop-guessing-what-your-agent-is-doing.md
-  - id: wave1_repo_capture
-    status: done
-    path: docs/comparisons/laneconductor-repository.md
-  - id: wave2_analysis
-    status: done
-    path: docs/comparisons/laneconductor-agent-management-vs-tied-agent-management.md
-  - id: gitignore_allowlist
-    status: done
-  - id: verify
-    status: done
-  - id: wave3_handoff
-    status: proposed_not_executed
+doc_slug: "LANECONDUCTOR"
 gaps_not_read:
-  - .claude/skills/laneconductor/** (skill bodies)
-  - docs/why-laneconductor.md
-  - explain command source
+  - ".claude/skills/laneconductor/** (skill bodies)"
+  - "docs/why-laneconductor.md"
+  - "explain command source"
+prompt_type: "external-service-comparison"
+reference_only: true
+req_token_minted: "none"
+steps:
+  - id: "resolve"
+    note: "Vendor LaneConductor, meller/laneconductor; article 2026-11-22"
+    status: "done"
+  - id: "bootstrap"
+    note: "template read; vocab routing read"
+    status: "done"
+  - id: "working_folder"
+    note: "PLAN, this tracker, evidence/ created"
+    status: "done"
+  - id: "distinct_from"
+    note: "PLAN has Distinct-from table"
+    status: "done"
+  - id: "evidence_receipt"
+    note: "evidence/url-fetch-receipt.md themes only"
+    status: "done"
+  - id: "wave1_article_capture"
+    path: "docs/comparisons/laneconductor-stop-guessing-what-your-agent-is-doing.md"
+    status: "done"
+  - id: "wave1_repo_capture"
+    path: "docs/comparisons/laneconductor-repository.md"
+    status: "done"
+  - id: "wave2_analysis"
+    path: "docs/comparisons/laneconductor-agent-management-vs-tied-agent-management.md"
+    status: "done"
+  - id: "gitignore_allowlist"
+    status: "done"
+  - id: "verify"
+    status: "done"
+  - id: "wave3_handoff"
+    status: "proposed_not_executed"

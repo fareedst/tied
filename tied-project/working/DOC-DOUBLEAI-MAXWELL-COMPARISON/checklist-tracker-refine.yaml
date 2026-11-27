@@ -1,21 +1,20 @@
-# Refine tracker for DOC-DOUBLEAI-MAXWELL-COMPARISON. Documentation-only; no REQ/ARCH/IMPL tokens minted.
-slug: DOUBLEAI-MAXWELL
-source: https://heymaxwell.ai/manifesto
-captured: 2026-11-26
+captured: {}
+slug: "DOUBLEAI-MAXWELL"
+source: "https://heymaxwell.ai/manifesto"
 steps:
-  - id: resolve
-    status: done
-  - id: working-folder
-    status: done
-  - id: evidence-receipt
-    status: done
-  - id: wave1-stub
-    status: done
-  - id: wave2-analysis
-    status: done
-  - id: gitignore-allowlist
-    status: done
-  - id: verify-links-and-sections
-    status: done
+  - id: "resolve"
+    status: "done"
+  - id: "working-folder"
+    status: "done"
+  - id: "evidence-receipt"
+    status: "done"
+  - id: "wave1-stub"
+    status: "done"
+  - id: "wave2-analysis"
+    status: "done"
+  - id: "gitignore-allowlist"
+    status: "done"
+  - id: "verify-links-and-sections"
+    status: "done"
 wave3:
-  status: none-proposed
+  status: "none-proposed"

@@ -4,12 +4,6 @@ no_req_mint: true
 profile_depth: "minimal"
 request_token: "DOC-EVOONTOLOGY-TIED-COMPARISON"
 steps:
-  session-bootstrap:
-    notes: "Template read: tied-bundle/docs/external-service-three-wave-comparison-template.md."
-    status: "done"
-  translate-sponsor-intent:
-    notes: "EvoOntology (ruc-datalab) × TIED agent-management lens; read-only GitHub API evidence."
-    status: "done"
   change-definition:
     notes: "Wave 1 stub + Wave 2 analysis + .gitignore allowlist; no YAML mint."
     status: "done"
@@ -25,9 +19,15 @@ steps:
   risk-assessment:
     notes: "Plugin SessionStart hook; LLM-judge vs TIED proof; autonomous evolution vs no-auto-mint."
     status: "done"
+  session-bootstrap:
+    notes: "Template read: tied-bundle/docs/external-service-three-wave-comparison-template.md."
+    status: "done"
   test-strategy:
     notes: "Passed: 14 ## headings; stub marker count 1; relative links resolve; check-ignore names the ! rules (.gitignore:366-367); no REQ/ARCH/IMPL token."
     status: "done"
   traceable-commit:
     notes: "Not performed. Commit only on sponsor request."
     status: "pending"
+  translate-sponsor-intent:
+    notes: "EvoOntology (ruc-datalab) × TIED agent-management lens; read-only GitHub API evidence."
+    status: "done"

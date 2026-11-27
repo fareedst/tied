@@ -1,169 +1,179 @@
-copy_hygiene: >-
-  Derived from tied-bundle/docs/agent-req-implementation-checklist.yaml for REQ-TIED_SKILL_QUALITY_CONTRACT.
-  Request-scoped; no inherited close-out evidence.
+copy_hygiene: "Derived from tied-bundle/docs/agent-req-implementation-checklist.yaml for REQ-TIED_SKILL_QUALITY_CONTRACT. Request-scoped; no inherited close-out evidence."
 execution_evidence:
   close_out_evidence:
     date: null
     deferred: []
     gates: {}
-    master_checklist: ''
+    master_checklist: ""
   completed:
-    - apply-token-comments
-    - author-architecture
-    - author-requirement
-    - catalog-pseudocode-contracts
-    - change-definition
-    - impact-discovery
-    - persist-implementation-records
-    - resolve-pseudocode
-    - risk-assessment
-    - session-bootstrap
-    - test-strategy
-    - translate-sponsor-intent
-    - unit-refactor
-    - unit-test-green
-    - unit-test-red
-  envelope_path: working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/request-evidence-envelope.v1.json
-  request: REQ-TIED_SKILL_QUALITY_CONTRACT
+    - "apply-token-comments"
+    - "author-architecture"
+    - "author-requirement"
+    - "catalog-pseudocode-contracts"
+    - "change-definition"
+    - "impact-discovery"
+    - "persist-implementation-records"
+    - "resolve-pseudocode"
+    - "risk-assessment"
+    - "session-bootstrap"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+    - "unit-refactor"
+    - "unit-test-green"
+    - "unit-test-red"
+  envelope_path: "working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/request-evidence-envelope.v1.json"
+  request: "REQ-TIED_SKILL_QUALITY_CONTRACT"
 profile:
-  change_class: skill_contract_test
-  depth_tier: minimal
-  gate_policy: advisory
-  plan_phase: pre-implementation
-request_token: REQ-TIED_SKILL_QUALITY_CONTRACT
+  change_class: "skill_contract_test"
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  plan_phase: "pre-implementation"
+request_token: "REQ-TIED_SKILL_QUALITY_CONTRACT"
 steps:
-  - evidence_refs: &ref_0
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/translate-sponsor-intent-evidence.md
-    slug: translate-sponsor-intent
-    status: completed
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/translate-sponsor-intent-evidence.md"
+    slug: "translate-sponsor-intent"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_0
-    disposition: completed
-  - evidence_refs: &ref_1
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/session-bootstrap-evidence.md
-    slug: session-bootstrap
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/translate-sponsor-intent-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/session-bootstrap-evidence.md"
+    slug: "session-bootstrap"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_1
-    disposition: completed
-  - evidence_refs: &ref_2
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/change-definition-evidence.md
-    slug: change-definition
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/session-bootstrap-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/change-definition-evidence.md"
+    slug: "change-definition"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_2
-    disposition: completed
-  - evidence_refs: &ref_3
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/impact-discovery-evidence.md
-    slug: impact-discovery
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/change-definition-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/impact-discovery-evidence.md"
+    slug: "impact-discovery"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_3
-    disposition: completed
-  - evidence_refs: &ref_4
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/risk-assessment-evidence.md
-    slug: risk-assessment
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/impact-discovery-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/risk-assessment-evidence.md"
+    slug: "risk-assessment"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_4
-    disposition: completed
-  - evidence_refs: &ref_5
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/test-strategy-evidence.md
-    slug: test-strategy
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/risk-assessment-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/test-strategy-evidence.md"
+    slug: "test-strategy"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_5
-    disposition: completed
-  - evidence_refs: &ref_6
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/author-requirement-evidence.md
-    slug: author-requirement
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/test-strategy-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/author-requirement-evidence.md"
+    slug: "author-requirement"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_6
-    disposition: completed
-  - evidence_refs: &ref_7
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/author-architecture-evidence.md
-    slug: author-architecture
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/author-requirement-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/author-architecture-evidence.md"
+    slug: "author-architecture"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_7
-    disposition: completed
-  - evidence_refs: &ref_8
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/catalog-pseudocode-contracts-evidence.md
-    slug: catalog-pseudocode-contracts
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/author-architecture-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/catalog-pseudocode-contracts-evidence.md"
+    slug: "catalog-pseudocode-contracts"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_8
-    disposition: completed
-  - evidence_refs: &ref_9
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/resolve-pseudocode-evidence.md
-    slug: resolve-pseudocode
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/catalog-pseudocode-contracts-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/resolve-pseudocode-evidence.md"
+    slug: "resolve-pseudocode"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_9
-    disposition: completed
-  - evidence_refs: &ref_10
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/apply-token-comments-evidence.md
-    slug: apply-token-comments
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/resolve-pseudocode-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/apply-token-comments-evidence.md"
+    slug: "apply-token-comments"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_10
-    disposition: completed
-  - evidence_refs: &ref_11
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/persist-implementation-records-evidence.md
-    slug: persist-implementation-records
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/apply-token-comments-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/persist-implementation-records-evidence.md"
+    slug: "persist-implementation-records"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_11
-    disposition: completed
-  - slug: persist-citdp-record
-    status: pending
-  - slug: three-way-alignment-unit
-    status: pending
-  - evidence_refs: &ref_12
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/unit-test-red-evidence.md
-    slug: unit-test-red
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/persist-implementation-records-evidence.md"
+      status: "completed"
+  - slug: "persist-citdp-record"
+    status: "pending"
+  - slug: "three-way-alignment-unit"
+    status: "pending"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/unit-test-red-evidence.md"
+    slug: "unit-test-red"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_12
-    disposition: completed
-  - evidence_refs: &ref_13
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/unit-test-green-evidence.md
-    slug: unit-test-green
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/unit-test-red-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/unit-test-green-evidence.md"
+    slug: "unit-test-green"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_13
-    disposition: completed
-  - evidence_refs: &ref_14
-      - tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/unit-refactor-evidence.md
-    slug: unit-refactor
-    status: completed
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/unit-test-green-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/unit-refactor-evidence.md"
+    slug: "unit-refactor"
+    status: "completed"
     tracking:
-      status: completed
-      evidence_refs: *ref_14
-    disposition: completed
-  - slug: verification-gate
-    status: pending
-  - slug: traceable-commit
-    status: pending
-  - policy: advisory minimal depth; blocking false
-    rationale: >-
-      Depth tier minimal (no eligibility trigger: no external input, auth, network, or persistence).
-      tied_adversarial_inquiry_run requires graph/fidelity input or Mode B Ruby/Go production paths; this change is
-      TypeScript test and Markdown only. Advisory pass skipped with this rationale.
-    slug: sub-adversarial-inquiry-pass
-    status: not_applicable
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_SKILL_QUALITY_CONTRACT/evidence/unit-refactor-evidence.md"
+      status: "completed"
+  - slug: "verification-gate"
+    status: "pending"
+  - slug: "traceable-commit"
+    status: "pending"
+  - policy: "advisory minimal depth; blocking false"
+    rationale: "Depth tier minimal (no eligibility trigger: no external input, auth, network, or persistence). tied_adversarial_inquiry_run requires graph/fidelity input or Mode B Ruby/Go production paths; this change is TypeScript test and Markdown only. Advisory pass skipped with this rationale."
+    slug: "sub-adversarial-inquiry-pass"
+    status: "not_applicable"

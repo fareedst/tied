@@ -40,6 +40,7 @@
 | 2k | [`as-operated-baseline.md`](as-operated-baseline.md) | As-operated baseline vs VRAI, RDB phases 0–7, snapshot-A/B, `as_operated_baseline` checklist facet, `[PROC-TIED_AS_OPERATED_BASELINE]` |
 | 2g | [`context-adaptive-engineering.md`](context-adaptive-engineering.md) | CASE / EDSE practice layer, practice contracts, context profiles, deterministic selection, reassessment receipts, method-effectiveness readout, `[PROC-CONTEXT_ADAPTIVE_PRACTICE]` |
 | 2b | [`feedback-to-tied.md`](feedback-to-tied.md) | Upstream feedback artifact (`feedback.yaml`) and MCP export |
+| 2l | [`agent-web-semantic-coordination.md`](agent-web-semantic-coordination.md) | Agent-web read-only coordination: semantic snapshot, present truth, causal history, pending-work register, change feed, gap signal, capability index, observation-only, `REQ-ACW-*` |
 | 3 | [`leap-proposal-queue.md`](leap-proposal-queue.md) | Non-canonical LEAP proposals, audit, diff/session import |
 | 4 | [`agentstream.md`](agentstream.md) | **`@tied/agentstream`** (TypeScript default, Phase **4d**): pipeline, checklist, executor, MCP preflight; legacy Go tree removed |
 | 4c | [`agent-instruction-markdown.md`](agent-instruction-markdown.md) | instruction-contract.v1, emitter/corpus validator modes, opt-in checklist emit, shell-like tasks, `[REQ-TIED_MARKDOWN_PROCESS_SEMANTICS]` |

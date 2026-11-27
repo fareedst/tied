@@ -3,23 +3,23 @@ CITDP-REQ-PSEUDOCODE_AGENT_VOCABULARY:
     current_behavior: "IMPL grammar keyword catalog in tied-project/vocab/pseudocode-and-citdp.md does not define EMIT, SET, ASSERT, WRITE, or LOG. Sidecar layouts beyond column-0 are undocumented. pseudocode_validate accepts flat-bulleted and comment-headed sidecars vacuously."
     desired_behavior: "Catalog defines EMIT, SET, ASSERT, WRITE, LOG as step verbs with one-line definitions. Canonical column-0 layout is documented; flat-bulleted and comment-headed layouts are documented as non-canonical. Preferred terms, naming bridges, and alphabetical index are updated to match."
     non_goals:
-      - "Validator or parser enforcement of the layouts (follow-on REQ)"
       - "Adopting ENDIF, AFTER, BUILD, EXTRACT, PARSE, or Tier"
       - "Editing tied-bundle/docs/implementation-decisions.md (methodology-owned)"
       - "Migrating existing IMPL sidecars"
       - "Re-scoring the WF-trial analysis against the new vocabulary"
+      - "Validator or parser enforcement of the layouts (follow-on REQ)"
     success_criteria:
-      - "ruby scripts/validate_vocab_index.rb exits 0"
       - "Each adopted verb appears in keyword catalog, preferred terms, and alphabetical index"
       - "git status limited to the vocab file and this working folder"
+      - "ruby scripts/validate_vocab_index.rb exits 0"
   impact_analysis:
     modules_or_boundaries: "tied-project/vocab/pseudocode-and-citdp.md only; no product code"
     tied_tokens_new:
       - "REQ-PSEUDOCODE_AGENT_VOCABULARY"
     tied_tokens_touched:
-      - "REQ-PSEUDOCODE_STATIC_ANALYSIS"
-      - "REQ-PSEUDOCODE_PARSER_UNIFICATION"
       - "PROC-VOCABULARY_INDEX"
+      - "REQ-PSEUDOCODE_PARSER_UNIFICATION"
+      - "REQ-PSEUDOCODE_STATIC_ANALYSIS"
   record_identity:
     change_request_id: "REQ-PSEUDOCODE_AGENT_VOCABULARY"
     citdp_id: "CITDP-REQ-PSEUDOCODE_AGENT_VOCABULARY"
@@ -27,16 +27,16 @@ CITDP-REQ-PSEUDOCODE_AGENT_VOCABULARY:
   risk_analysis:
     adversarial_inquiry:
       assurance_profile: "baseline-functional"
-      depth_tier: "minimal"
-      gate_policy: "advisory"
-      evidence_references:
-        - "tied-project/working/REQ-PSEUDOCODE_AGENT_VOCABULARY/evidence/sub-adversarial-inquiry-pass-minimal.md"
       counterexamples:
-        - "Vocabulary raises coverage in a rerun and is mistaken for better sidecars"
         - "Green validate_vocab_index read as proof that sidecars have structure"
         - "Non-canonical layouts keep passing pseudocode_validate after documentation"
+        - "Vocabulary raises coverage in a rerun and is mistaken for better sidecars"
+      depth_tier: "minimal"
       disconfirming_observations:
         - "Index validator passes but a new term is missing from one of the three places"
+      evidence_references:
+        - "tied-project/working/REQ-PSEUDOCODE_AGENT_VOCABULARY/evidence/sub-adversarial-inquiry-pass-minimal.md"
       falsification_questions:
         - "Does the index validator check that each adopted verb appears in the body, not just the index?"
+      gate_policy: "advisory"
     test_strategy_ref: "tied-project/working/REQ-PSEUDOCODE_AGENT_VOCABULARY/test-strategy.md"

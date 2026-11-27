@@ -1332,12 +1332,12 @@ sub_procedures:
     title: "Checklist-local adversarial inquiry pass"
     tracking:
       consideration_before_proceeding: "Report persisted under working/{REQ-TOKEN}/adversarial-inquiry; caller receives summary; blocking only when caller blocking=true, strict-eligible, and error finding unresolved."
-      retry_count: "0"
-      state_history: []
-      status: "completed"
       evidence_refs:
         - kind: "file_path"
           path: "tied-project/working/REQ-PSEUDOCODE_AGENT_VOCABULARY/evidence/sub-adversarial-inquiry-pass-minimal.md"
+      retry_count: "0"
+      state_history: []
+      status: "completed"
   - flow:
       return_to: "caller"
     goals: "Ensure every TIED YAML file is syntactically valid, skill-routed where applicable, and consistent before use. Use lint_yaml per [PROC-YAML_EDIT_LOOP] (processes.md); it accepts one or more paths and must process each file independently. Never use raw multi-argument `yq` pretty-print on multiple paths in one process."
