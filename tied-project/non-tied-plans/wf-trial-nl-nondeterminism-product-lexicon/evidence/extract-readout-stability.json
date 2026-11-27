@@ -1,0 +1,193 @@
+{
+  "PROMPT-WF-01": {
+    "catalog_lemma_count": 20,
+    "distinct_product_req": [
+      "REQ-SEMVER_COMPARATOR",
+      "REQ-SEMVER_COMPARATOR_CHECK",
+      "REQ-SEMVER_COMPARATOR_LIB",
+      "REQ-SEMVER_COMPARATOR_LIBRARY",
+      "REQ-SEMVER_COMPARATOR_SATISFIES",
+      "REQ-SEMVER_RANGE_SATISFIES",
+      "REQ-SEMVER_SATISFIES",
+      "REQ-UNKNOWN",
+      "REQ-WF_TRIAL_SEMVER_COMPARATOR",
+      "REQ-WF_TRIAL_SEMVER_LIBRARY",
+      "REQ-WF_TRIAL_SEMVER_SATISFACTION"
+    ],
+    "lemma_stability_pass": true,
+    "prompt_id": "PROMPT-WF-01",
+    "readout_count": 42,
+    "stable_lemma_fraction": 1.0,
+    "unstable_product_req_flag": false
+  },
+  "PROMPT-WF-02": {
+    "catalog_lemma_count": 27,
+    "distinct_product_req": [
+      "REQ-DEDUPLICATED_STDIN_STREAM",
+      "REQ-DEDUP_CLI",
+      "REQ-DEDUP_LINES_CLI",
+      "REQ-DEDUP_STREAM",
+      "REQ-DEDUP_STREAM_CLI",
+      "REQ-LINE_DEDUPE",
+      "REQ-LINE_DEDUPE_STREAM",
+      "REQ-STDIN_DEDUP_CLI",
+      "REQ-STDIN_LINE_DEDUP",
+      "REQ-STDIN_LINE_DEDUPE",
+      "REQ-STDIN_LINE_DEDUP_CLI",
+      "REQ-STREAM_LINE_DEDUPLICATION",
+      "REQ-WF_TRIAL_DEDUP_STREAM",
+      "REQ-WF_TRIAL_STDIN_DEDUP_STREAM"
+    ],
+    "lemma_stability_pass": false,
+    "prompt_id": "PROMPT-WF-02",
+    "readout_count": 22,
+    "stable_lemma_fraction": 0.1111111111111111,
+    "unstable_product_req_flag": true
+  },
+  "PROMPT-WF-03": {
+    "catalog_lemma_count": 24,
+    "distinct_product_req": [
+      "REQ-MODULE_COMPOSITION",
+      "REQ-PRODUCER_CONSUMER_WIRING",
+      "REQ-WF_TRIAL_PRODUCER_CONSUMER_WIRING",
+      "REQ-WF_TRIAL_TRADITIONAL_FOUR_PHASE"
+    ],
+    "lemma_stability_pass": true,
+    "prompt_id": "PROMPT-WF-03",
+    "readout_count": 21,
+    "stable_lemma_fraction": 1.0,
+    "unstable_product_req_flag": false
+  },
+  "PROMPT-WF-04": {
+    "catalog_lemma_count": 26,
+    "distinct_product_req": [
+      "REQ-FIXTURE_COMMENT_ID_SCAN",
+      "REQ-FIXTURE_COMMENT_MARKER_SCAN",
+      "REQ-FIXTURE_MARKER_ORPHAN_SCAN",
+      "REQ-FIXTURE_REQUIREMENT_MARKER_SCAN",
+      "REQ-FIXTURE_REQ_ID_SCAN",
+      "REQ-FIXTURE_REQ_MARKER_AUDIT",
+      "REQ-MARKER_ORPHAN_SCAN",
+      "REQ-REQID_MARKER_SCAN_CLI",
+      "REQ-REQ_MARKER_ORPHAN_SCAN",
+      "REQ-REQ_MARKER_ORPHAN_SCAN_CLI",
+      "REQ-SRC_MARKER_ORPHAN_SCAN",
+      "REQ-WF_TRIAL_REQUIREMENT_MARKER_SCAN"
+    ],
+    "lemma_stability_pass": true,
+    "prompt_id": "PROMPT-WF-04",
+    "readout_count": 17,
+    "stable_lemma_fraction": 1.0,
+    "unstable_product_req_flag": false
+  },
+  "PROMPT-WF-05": {
+    "catalog_lemma_count": 24,
+    "distinct_product_req": [
+      "REQ-CSV_OBJECT_MAPPER",
+      "REQ-CSV_ROW_MAP",
+      "REQ-CSV_ROW_MAPPER",
+      "REQ-CSV_ROW_OBJECTS",
+      "REQ-CSV_ROW_OBJECT_MAPPER",
+      "REQ-CSV_ROW_OBJECT_MAPPING",
+      "REQ-CSV_ROW_TO_OBJECT_MAPPER"
+    ],
+    "lemma_stability_pass": true,
+    "prompt_id": "PROMPT-WF-05",
+    "readout_count": 23,
+    "stable_lemma_fraction": 1.0,
+    "unstable_product_req_flag": false
+  },
+  "PROMPT-WF-06": {
+    "catalog_lemma_count": 16,
+    "distinct_product_req": [
+      "REQ-IN_MEMORY_TOKEN_BUCKET",
+      "REQ-TOKEN_BUCKET_RATE_LIMITER"
+    ],
+    "lemma_stability_pass": true,
+    "prompt_id": "PROMPT-WF-06",
+    "readout_count": 13,
+    "stable_lemma_fraction": 1.0,
+    "unstable_product_req_flag": true
+  },
+  "PROMPT-WF-07": {
+    "catalog_lemma_count": 20,
+    "distinct_product_req": [
+      "REQ-CONFIG_DEFAULTS_OVERRIDE",
+      "REQ-CONFIG_DEFAULTS_OVERRIDE_LOADER",
+      "REQ-CONFIG_DEFAULT_OVERRIDE_LOADING",
+      "REQ-CONFIG_LAYERED_LOADER",
+      "REQ-CONFIG_LOADER",
+      "REQ-CONFIG_OVERRIDE_MERGE",
+      "REQ-LAYERED_CONFIG_LOADER",
+      "REQ-WF_TRIAL_CONFIG_LOADER"
+    ],
+    "lemma_stability_pass": true,
+    "prompt_id": "PROMPT-WF-07",
+    "readout_count": 14,
+    "stable_lemma_fraction": 1.0,
+    "unstable_product_req_flag": true
+  },
+  "PROMPT-WF-08": {
+    "catalog_lemma_count": 15,
+    "distinct_product_req": [
+      "REQ-EXPLICIT_STATE_MACHINE",
+      "REQ-JOB_LIFECYCLE_STATE_MACHINE",
+      "REQ-JOB_STATE_MACHINE",
+      "REQ-ORDER_STATE_MACHINE",
+      "REQ-THREE_STATE_TWO_EVENT_MACHINE",
+      "REQ-TINY_EXPLICIT_STATE_MACHINE",
+      "REQ-TINY_STATE_MACHINE",
+      "REQ-TRIAL_EXPLICIT_STATE_MACHINE",
+      "REQ-TS_STATE_MACHINE",
+      "REQ-WF_TRIAL_STATE_MACHINE"
+    ],
+    "lemma_stability_pass": true,
+    "prompt_id": "PROMPT-WF-08",
+    "readout_count": 17,
+    "stable_lemma_fraction": 1.0,
+    "unstable_product_req_flag": false
+  },
+  "PROMPT-WF-09": {
+    "catalog_lemma_count": 24,
+    "distinct_product_req": [
+      "REQ-CONCURRENT_ORDERED_MAP",
+      "REQ-ORDERED_CONCURRENT_MAP",
+      "REQ-PARALLEL_ORDERED_MAP"
+    ],
+    "lemma_stability_pass": true,
+    "prompt_id": "PROMPT-WF-09",
+    "readout_count": 15,
+    "stable_lemma_fraction": 1.0,
+    "unstable_product_req_flag": false
+  },
+  "PROMPT-WF-10": {
+    "catalog_lemma_count": 32,
+    "distinct_product_req": [
+      "REQ-CSV_SUMMARIZER",
+      "REQ-CSV_SUMMARY_CLI"
+    ],
+    "lemma_stability_pass": true,
+    "prompt_id": "PROMPT-WF-10",
+    "readout_count": 21,
+    "stable_lemma_fraction": 1.0,
+    "unstable_product_req_flag": false
+  },
+  "PROMPT-WF-11": {
+    "catalog_lemma_count": 35,
+    "distinct_product_req": [],
+    "lemma_stability_pass": null,
+    "prompt_id": "PROMPT-WF-11",
+    "readout_count": 0,
+    "stable_lemma_fraction": 0.0,
+    "unstable_product_req_flag": false
+  },
+  "PROMPT-WF-12": {
+    "catalog_lemma_count": 28,
+    "distinct_product_req": [],
+    "lemma_stability_pass": null,
+    "prompt_id": "PROMPT-WF-12",
+    "readout_count": 0,
+    "stable_lemma_fraction": 0.0,
+    "unstable_product_req_flag": false
+  }
+}

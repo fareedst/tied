@@ -1,0 +1,41 @@
+CITDP-wf-trial-nl-nondeterminism-product-lexicon:
+  record_identity:
+    change_request_id: "wf-trial-nl-nondeterminism-product-lexicon"
+    citdp_id: "CITDP-wf-trial-nl-nondeterminism-product-lexicon"
+    status: "planned"
+  change_definition:
+    current_behavior: "WF-trial readouts document product REQ minting and NL fields but no consolidated determinism thesis or full-corpus stability metrics."
+    desired_behavior: "Published analysis doc + frozen extractor evidence on NL vs envelope determinism and product lexicon stability across 223 readouts."
+    non_goals:
+      - "New TIED REQ/ARCH/IMPL tokens"
+      - "Pseudo-code head-token re-measurement (wf-vocab v1/v2)"
+    success_criteria:
+      - "analysis-spec thresholds met or reported as Observation"
+      - "test-strategy.md verification green at non-tied-build"
+  impact_analysis:
+    tied_tokens_new: []
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "read-only-research"
+      counterexamples:
+        - "Product REQ tokens are stable per prompt but criteria prose diverges wildly — thesis still holds on identifiers only"
+        - "Readout table format changes break parser — stability metrics under-count legacy runs"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Every readout for a prompt shares one product REQ and identical satisfaction wording"
+      evidence_references:
+        - "tied-project/non-tied-plans/wf-trial-nl-nondeterminism-product-lexicon/evidence/not-applicable-receipt.v1.json"
+        - "tied-project/non-tied-plans/wf-trial-nl-nondeterminism-product-lexicon/evidence/sub-adversarial-inquiry-pass-na.md"
+      falsification_questions:
+        - "If harness REQ-WF_TRIAL_* criteria are as NL-heavy as disposable product REQs, is the two-layer thesis wrong?"
+      gate_policy: "advisory"
+      research_profile: "integrated-agent"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+  risk_assessment:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+  test_strategy:
+    composition:
+      - "Double-run extractor diff"
+      - "Ten-readout spot audit"

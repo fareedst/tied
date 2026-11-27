@@ -1,0 +1,8 @@
+{
+  "receipt_kind": "adversarial_inquiry_not_applicable",
+  "depth_tier": "minimal",
+  "phase": "pre_implementation",
+  "reason": "Read-only corpus analysis; integrated adversarial inquiry not activated per PLAN risk_assessment.",
+  "request_token": "wf-trial-nl-nondeterminism-product-lexicon",
+  "schema": "not-applicable-receipt.v1"
+}

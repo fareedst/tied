@@ -1,0 +1,164 @@
+{
+  "ARCH": {
+    "alternatives_considered": {
+      "class": "nl_only",
+      "validator": "sort by name only"
+    },
+    "cross_references": {
+      "class": "machine_checked",
+      "validator": "tied_validate_consistency"
+    },
+    "decision": {
+      "class": "nl_only",
+      "validator": "none"
+    },
+    "implementation_approach": {
+      "class": "nl_only",
+      "validator": "none"
+    },
+    "metadata": {
+      "class": "partial",
+      "validator": "shape"
+    },
+    "name": {
+      "class": "nl_only",
+      "validator": "detail-files-schema guidance"
+    },
+    "rationale": {
+      "class": "nl_only",
+      "validator": "none"
+    },
+    "related_decisions": {
+      "class": "machine_checked",
+      "validator": "token graph"
+    },
+    "status": {
+      "class": "partial",
+      "validator": "enum shape"
+    },
+    "token_coverage": {
+      "class": "partial",
+      "validator": "PROC-TOKEN_AUDIT optional"
+    },
+    "traceability": {
+      "class": "machine_checked",
+      "validator": "tied_validate_consistency"
+    },
+    "validation_evidence": {
+      "class": "partial",
+      "validator": "shape"
+    }
+  },
+  "IMPL": {
+    "code_examples": {
+      "class": "nl_only",
+      "validator": "none"
+    },
+    "code_locations": {
+      "class": "partial",
+      "validator": "path strings; semantics not checked"
+    },
+    "cross_references": {
+      "class": "machine_checked",
+      "validator": "tied_validate_consistency"
+    },
+    "decision": {
+      "class": "nl_only",
+      "validator": "none"
+    },
+    "essence_pseudocode": {
+      "class": "partial",
+      "validator": "token refs in comments; block prose not"
+    },
+    "implementation_approach": {
+      "class": "nl_only",
+      "validator": "none"
+    },
+    "metadata": {
+      "class": "partial",
+      "validator": "shape"
+    },
+    "name": {
+      "class": "nl_only",
+      "validator": "detail-files-schema guidance"
+    },
+    "rationale": {
+      "class": "nl_only",
+      "validator": "none"
+    },
+    "related_decisions": {
+      "class": "machine_checked",
+      "validator": "token graph"
+    },
+    "status": {
+      "class": "partial",
+      "validator": "enum shape"
+    },
+    "token_coverage": {
+      "class": "partial",
+      "validator": "checklist strings"
+    },
+    "traceability": {
+      "class": "machine_checked",
+      "validator": "tied_validate_consistency"
+    },
+    "validation_evidence": {
+      "class": "partial",
+      "validator": "shape"
+    }
+  },
+  "REQ": {
+    "behavioral_contracts": {
+      "class": "nl_only",
+      "validator": "none"
+    },
+    "category": {
+      "class": "partial",
+      "validator": "canonical lint / typed string"
+    },
+    "dependencies": {
+      "class": "machine_checked",
+      "validator": "token lists"
+    },
+    "description": {
+      "class": "nl_only",
+      "validator": "none"
+    },
+    "metadata": {
+      "class": "partial",
+      "validator": "shape only"
+    },
+    "name": {
+      "class": "nl_only",
+      "validator": "detail-files-schema guidance"
+    },
+    "priority": {
+      "class": "partial",
+      "validator": "canonical lint"
+    },
+    "rationale": {
+      "class": "nl_only",
+      "validator": "none"
+    },
+    "related_requirements": {
+      "class": "machine_checked",
+      "validator": "token graph"
+    },
+    "satisfaction_criteria": {
+      "class": "partial",
+      "validator": "sort by criterion; prose unchecked"
+    },
+    "status": {
+      "class": "partial",
+      "validator": "tied_verify when verification-gated"
+    },
+    "traceability": {
+      "class": "machine_checked",
+      "validator": "tied_validate_consistency"
+    },
+    "validation_criteria": {
+      "class": "partial",
+      "validator": "sort by method"
+    }
+  }
+}

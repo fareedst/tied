@@ -1,0 +1,12 @@
+{
+  "analysis_spec_sha256": "7affd61a1f5dccda5be6578a707ac76e0e6f57bbf524142d512f12fc2d2177f2",
+  "catalog_prompt_count": 12,
+  "harness_req_count": 36,
+  "parse_failure_count": 2,
+  "readout_count": 207,
+  "stability_thresholds": {
+    "stable_lemma_fraction": 0.9,
+    "stable_run_fraction": 0.8,
+    "unstable_min_readouts": 5
+  }
+}

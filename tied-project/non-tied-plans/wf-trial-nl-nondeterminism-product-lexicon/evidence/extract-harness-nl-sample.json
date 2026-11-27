@@ -1,0 +1,960 @@
+{
+  "criteria_class_counts": {
+    "executable_metric": 34,
+    "prose_only": 121
+  },
+  "criteria_rows": [
+    {
+      "classification": "prose_only",
+      "criterion": "Default bootstrap --tag is wf-agentstream-{wf-id}-{harness}-{modelBucket} with modelBucket from MODEL_CONFIG first else MODEL_SLUG (lowercase, no dots or hyphens).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "When MODEL_EFFORT is set, modelBucket appends normalized effort unless WF_TRIAL_DISPOSABLE_MODEL_BUCKET from resolve-ref is set (tier already in MODEL_CONFIG; composer-2.5 flat config unchanged).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "workflow-trial-agentstream-sh.test.mjs covers tag helper cases.",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Help path does not require gawk or valid TIED store root marker.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_AGENTSTREAM_OPERATOR_HELP.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Help uses section headers and command/note layout aligned with how() plain and textured modes (NO_COLOR vs TTY).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_AGENTSTREAM_OPERATOR_HELP.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "workflow-trial-agentstream.sh with zero args or --help/-h exits 0; stdout empty unless TIED_CLI_HELP_STDOUT=1 or --stdout.",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_AGENTSTREAM_OPERATOR_HELP.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "TypeScript hint in paste 09-12",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_GOAL_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "WF-09 concurrent order preservation",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_GOAL_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "no graphical UI in paste 09-12",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_GOAL_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "paste 09-12 omit architectural mandates",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_GOAL_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "twelve prompt headers",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_GOAL_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "WF-09 catalog extract stresses concurrent order (goal-first paste)",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "catalog has prompts 09-12",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "wf-09 accepted by orchestrator",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "wf-13 rejected",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "TypeScript hint in paste 09-12",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_SOC_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "WF-09 concurrent order preservation",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_SOC_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "WF-10 mutually exclusive file vs stdin paste stress",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_SOC_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "WF-11 text plus JSON ignore rules paste stress",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_SOC_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "WF-12 two command families paste stress",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_SOC_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "no graphical UI in paste 09-12",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_SOC_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "paste 09-12 omit architectural mandates",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_SOC_PROMPTS.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "twelve prompt headers",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-composition-prompts-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_COMPOSITION_SOC_PROMPTS.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Fresh tied-install client contains tied-bundle/templates/wf-trial-minimal-checklist-tracker.yaml.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Live workflow_trial_range claude haiku-5-5 low 1 1 on new disposable cell: verification allowed true; shell tier B acceptable per test-strategy grading table; orchestrator exit matches manifest; no ERROR on tier B alone.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Machine closeout tier A: missing receipt with attempted/blocked signals, allowed false close_out, incomplete inventory, or build handoff Verification gate pass claim without gates/verification-*.json (REQ-WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC claim parser) -> ERROR + exit 1; tier B: no receipt and no tier-A signals -> DIAGNOSTIC wf_trial_machine_closeout_reason=no_close_out_gate_receipt without ERROR + exit 0.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Orchestrator manifest wf-trial-orchestrator-run.v1.json exit_code matches final shell exit after all post-four-phase hooks including machine closeout.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "With thin client bundle (no local slim template) but store MCP env, validateCanonicalSlugs accepts red-tests/implement-code on workflow_trial_disposable true tracker.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "citdp_record_write persists minimal WF CITDP from disposable handoff shape without adversarial fabrication when depth_tier minimal and sub-adversarial-inquiry-pass not_applicable minimal-depth-no-inquiry.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Live WF-01 Haiku low cell yields machine complete close_out, or tier-B honest incomplete shell (DIAGNOSTIC no_close_out_gate_receipt without ERROR, exit 0) when verification allowed true per REQ-WF_TRIAL_DISPOSABLE_CLOSEOUT_READINESS test-strategy, or tier-A non-zero with DIAGNOSTIC machine-closeout reason (no silent split).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Slim template seeds rationale on sub-adversarial-inquiry-pass; default materialize/reconcile does not emit missing_not_applicable_policy_or_rationale.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Unit tests prove non-disposable trackers still reject unknown slugs (Wave 2 invalid_slug regression).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "validateCanonicalSlugs unions wf-trial-minimal-checklist-tracker.yaml slugs when workflow_trial_disposable is true; verification and close_out gates do not emit invalid_slug:red-tests or invalid_slug:implement-code on completed disposable trackers at minimal depth.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "wf_trial_machine_closeout_exit_check tier A: non-zero when close_out_turn.status is incomplete, close_out receipt allowed false, or build handoff Verification gate pass claim without gates/verification-*.json (handoff claim parser — REQ-WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC); tier B: exit 0 with DIAGNOSTIC only when no close_out receipt and no tier-A signals. WF_TRIAL_SKIP_MACHINE_CLOSEOUT_EXIT=1 opt-out.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "workflow-trial-agentstream-sh.test.mjs covers hook ordering after FOUR_PHASE_EXIT=0 and respects REQ-WF_TRIAL_FOUR_PHASE_SHELL_EXIT precedence; manifest exit_code matches final orchestrator exit after machine closeout.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "AHE README links guide",
+      "metric": "contract test",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_EVALUATION_GUIDE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Allowlisted links resolve",
+      "metric": "contract test",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_EVALUATION_GUIDE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Guide at AHE_WORKFLOW_TRIALS_GUIDE_REL",
+      "metric": "wf-trial-evaluation-guide-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_EVALUATION_GUIDE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Leaderboard guardrails and HMEP boundary",
+      "metric": "contract test",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_EVALUATION_GUIDE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Normative H2 sections",
+      "metric": "contract test",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_EVALUATION_GUIDE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "TIED consistency",
+      "metric": "tied_validate_consistency",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_EVALUATION_GUIDE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "After disposable bootstrap, tied-project/agent-preload-contract.yaml exists (copy-if-absent from tied-bundle/docs/agent-preload-contract-template.yaml); orchestrator calls materialize helper before four-phase exec.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_FOUR_PHASE_HARDENING.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Each batch turn goal references evidence/phase-handoff-{add-feature|refine-plan|build-plan|close-out}.md; agents write handoff at end of turn.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_FOUR_PHASE_HARDENING.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Store REPO_ROOT reconcile preflight checks mcp-server/dist/index.js; emits DIAGNOSTIC with ./build-workspace.sh remediation; WF_TRIAL_SKIP_RECONCILE_PREFLIGHT=1 skips; WF_TRIAL_STRICT_RECONCILE=1 fails closed (default off).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_FOUR_PHASE_HARDENING.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "build-plan adjunct requires archiving failing npm test stdout to evidence/quality-manifest/*-red.stdout.txt before GREEN manifest when product tests exist.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_FOUR_PHASE_HARDENING.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "prompt-shared wf-trial-four-phase-close-out-playbook.md documents sync-dispositions optional at minimal depth, single traceable commit (SHA in body not follow-up commit), project gates/ as commit source of truth vs tied-bundle/working mirrors.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_FOUR_PHASE_HARDENING.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "workflow-trial-agentstream-sh.test.mjs covers materialize_disposable_preload_contract and wf_trial_reconcile_preflight.",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_FOUR_PHASE_HARDENING.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "EXIT trap removes expanded batch temp file using a path baked at trap registration time; trap never references unbound expanded_batch when agentstream exits non-zero.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_FOUR_PHASE_SHELL_EXIT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Live four-phase wrapper captures node agentstream exit code under set -euo pipefail without triggering errexit before assignment (set +e or equivalent around the invocation).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_FOUR_PHASE_SHELL_EXIT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "run-traditional-four-phase-agentstream-sh.test.mjs includes regression for non-zero stub agentstream exit: stderr must not match expanded_batch: unbound variable; wrapper exit equals stub exit.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_FOUR_PHASE_SHELL_EXIT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Batch YAML and prompt-shared wf-trial-refine-plan-stack.md.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_IMPLEMENTATION_STACK.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Facilitator stack section in workflow catalog.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_IMPLEMENTATION_STACK.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Fixture seed copy-if-absent under tools/bootstrap/fixtures/wf-trial-typescript-stack/.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_IMPLEMENTATION_STACK.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "Shell tests pass.",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_IMPLEMENTATION_STACK.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "WF_TRIAL_SKIP_IMPLEMENTATION_STACK=1 opt-out documented.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_IMPLEMENTATION_STACK.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "tied-bundle/docs/wf-trial-agent-preload-contract.yaml materialized to tied-project.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_IMPLEMENTATION_STACK.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Interleaved runner parses session_id from per-turn stderr when stdout is empty (operator-only stdout suppressed).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_INTERLEAVED_RESUME_CAPTURE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "SC-WF-IST interleaved tests remain green.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_INTERLEAVED_RESUME_CAPTURE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "parseSessionIdFromText extracts id from 1794973656 stderr fixture.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_INTERLEAVED_RESUME_CAPTURE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Orchestrator seeds checklist-tracker.yaml under disposable product working/{product_REQ}/ when phase-handoff-add-feature names request_token; inter-turn reconcile after turn 1 may replace malformed shapes before turn 2; post-run copy-if-absent remains when interleaved reconcile did not run.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "prompt-shared wf-trial-checklist-gates-adjunct.md gives numbered tied-cli/MCP gate script for turns 2-4.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "tied-bundle/templates/wf-trial-minimal-checklist-tracker.yaml lists minimal greenfield slugs and forbids prompt-type slugs in execution_evidence.completed. When workflow_trial_disposable is true, slim slugs (e.g. red-tests, implement-code) are gate-valid via disposable slug union ([REQ-WF_TRIAL_DISPOSABLE_GATE_ALIGNMENT]).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "traditional-four-phase-agentstream.yaml and wf-trial-agent-preload-contract.yaml reference slim tracker and adjunct.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "wf-trial-build-plan-handoff.md documents verification receipt path, sub-adversarial not_applicable, and tracker slug list.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MINIMAL_CHECKLIST_PLAYBOOK.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "claude composer-2.5 errors",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-model-spec.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_CATALOG_RESOLVE.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "claude haiku-5-5 resolves MODEL_SLUG claude-haiku-5-5",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-model-spec.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_CATALOG_RESOLVE.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "cursor gpt-5.6-luna-low-fast resolves same as luna-low",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-model-spec.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_CATALOG_RESOLVE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "sync-wf-trial-model-catalog.mjs --check passes",
+      "metric": "node tools/bootstrap/sync-wf-trial-model-catalog.mjs --check",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_CATALOG_RESOLVE.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "workflow_trial_range usage documents MODEL_REF and catalog",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_CATALOG_RESOLVE.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "compose family requires effort; tier mismatch errors",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-model-spec.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_COMPOSE.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "cursor cursor-grok-4.6 + low composes cursor-grok-4.6-low-fast and grok46-low",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-model-spec.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_COMPOSE.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "cursor luna + medium composes gpt-5.6-luna-medium-fast and luna-med",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-model-compose.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_COMPOSE.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "luna-low with EFFORT=- still resolves",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_COMPOSE.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "workflow_trial_range usage documents compose families",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_COMPOSE.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "Bootstrap and agentstream unit tests green.",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_EFFORT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Claude harness agentArgv includes --effort when model effort configured.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_EFFORT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Cursor harness adds --add-dir for TIED store root when linked client resolves store.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_EFFORT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Cursor harness agentArgv --model uses hyphen catalog effort tier when model effort configured (no bracket effort=); Grok 4.5/4.6 slugs keep cursor-grok- prefix, Grok 4.7+ omit it.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_EFFORT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Cursor harness batch argv includes --approve-mcps by default.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_EFFORT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Disposable modelBucket appends normalized effort when MODEL_EFFORT set.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_EFFORT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Live Claude turns pass CLAUDE_CODE_EFFORT_LEVEL in spawn env.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_EFFORT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "wf-trial-orchestrator-run.v1.json includes model_effort when set.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_EFFORT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "workflow_trial_range 3rd positional effort or -; MODEL_EFFORT exported after CONFIG_ID resolve.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_EFFORT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "workflow_trial_range cursor composer-2.5 plus effort emits shell DIAGNOSTIC once.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_EFFORT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "workflow_trial_range with no args documents CONFIG_ID registry and Cursor effort behavior.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_EFFORT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Cursor-only specs error on claude harness.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_SPEC_CLI.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Unknown config id fails before WF loop.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_SPEC_CLI.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "Zero-arg usage documents 5-arg form and luna-low example.",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_SPEC_CLI.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "claude claude-sonnet-5-5 resolves claude-sonnet-5-5 slug.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_SPEC_CLI.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "wf-trial-model-spec unit tests green.",
+      "metric": "node --test tools/bootstrap/lib/wf-trial-model-spec.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_SPEC_CLI.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "workflow_trial_range cursor luna-low with dry-run exports MODEL_CONFIG=luna-low and MODEL_SLUG=gpt-5.6-luna-low-fast.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_SPEC_CLI.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "DIAGNOSTIC manifest line on finalize.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_ORCHESTRATOR_PROCESS_LOG.yaml"
+    },
+    {
+      "classification": "executable_metric",
+      "criterion": "TS-C1 TS-C2 pass.",
+      "metric": "node --test tools/bootstrap/workflow-trial-agentstream-sh.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_ORCHESTRATOR_PROCESS_LOG.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Unless WF_TRIAL_SKIP_PROCESS_LOG=1, orchestrator writes logs + manifest; bootstrap stderr prepended; trap on EXIT after bind.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_ORCHESTRATOR_PROCESS_LOG.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "record-wf-trial step 8 Process log review + --orchestrator-log-dir.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_ORCHESTRATOR_PROCESS_LOG.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "After turn 3, requires npm test pass count >= 1 and at least one src/**/*.test.ts when stack seeded.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PHASE_HANDOFF_GATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "After turns 1-3, orchestrator requires evidence/phase-handoff-{skill}.md under resolved product REQ folder.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PHASE_HANDOFF_GATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Optional WF_TRIAL_STRICT_CLOSEOUT_PREFLIGHT=1 checks persisted CITDP YAML and fails when build handoff Verification gate pass claim lacks gates/verification-*.json (REQ-WF_TRIAL_VERIFICATION_RECEIPT_CLOSEOUT_SYNC claim parser).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PHASE_HANDOFF_GATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "WF_TRIAL_SKIP_PHASE_HANDOFF_GATE=1 documented beside WF_TRIAL_SKIP_PROOF_MANIFEST in wf-trial agentstream help.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PHASE_HANDOFF_GATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "wf_trial_resolve_product_req_token accepts table turn-1 handoffs and dirname fallback under working/REQ-*/; resolve failure emits working basenames and found-unparsed handoff DIAGNOSTICs.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PHASE_HANDOFF_GATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "workflow-trial-agentstream-sh.test.mjs covers gate failure and skip env.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PHASE_HANDOFF_GATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Checklist CITDP with existing risk_analysis.adversarial_inquiry undergoes hydration no-op; validator sees unchanged adversarial shape.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Live replay on frozen 1794984015 product citdp plus disposable tracker against store mcp-server dist yields verification and close_out allowed true documented in working evidence.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Product citdp.v1 with profile_depth minimal and waiver disposable tracker yields tied_gate_check verification allowed true without malformed_citdp adversarial_inquiry.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Same fixture yields tied_gate_check close_out allowed true at minimal disposable depth with MPGW list waiver when adversarial section synthesized.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "profile_depth integrated product file without adversarial_inquiry still fails closed with malformed_citdp class diagnostics.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "tied_gate_check failure surfaces reasons from gate diagnostics not only gate_blocked when gate.allowed is false.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "FACET_AS_SUBTYPE error names row index and suggests fine labels (unit.default, composition.wiring, e2e.ui).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Gate stderr emits taxonomy path + tied_wf_proof_manifest_validate hint on subtype failures.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "validateMinManifestShape rejects every files[] row with invalid or coarse-as-subtype proof_subtype (not only files[0]).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_PROOF_MANIFEST_SUBTYPE_GATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Automated test: each compose family times effort yields catalog-known slug.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_CANONICAL_INPUT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Compose disposable tag encodes tier once (e.g. grok46med not grok46medmedium).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_CANONICAL_INPUT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Shell usage and workflow-trial-agentstream-sh tests cover dotted compose aliases.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_CANONICAL_INPUT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Tiered matrix id plus non-dash effort fails closed.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_CANONICAL_INPUT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "workflow_trial_range cursor grok-4.7 low resolves to catalog slug grok-4.7-low-fast.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_CANONICAL_INPUT.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Capture on writes turn-*.jsonl.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_HMEP_AUTO_INGEST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Claude JSONL import yields tokens and cost when complete.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_HMEP_AUTO_INGEST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Import after failed orchestrator when client present.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_HMEP_AUTO_INGEST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "No default capture on single-cell.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_HMEP_AUTO_INGEST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Range sets env and import hook.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_HMEP_AUTO_INGEST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Skip env disables both paths.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_HMEP_AUTO_INGEST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Four-phase non-zero exit preserved over gate.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Gate applies to PROMPT-WF-01..12 when enabled.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Gate rejects files[].path not found under workspace (FILE_EXISTS).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Help documents default-on gate and SKIP only.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Missing manifest fails gate when four-phase exit 0.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Scaffold seeds template at primary path when absent.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Valid minimal manifest on fixture workspace passes gate.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "WF_TRIAL_SKIP_PROOF_MANIFEST=1 disables gate with DIAGNOSTIC.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "When src/**/*.test.ts count positive, files[] length must be >= test file count (FILE_COVERAGE).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "wf_trial_proof_manifest_gate_enabled true with no env; WF_TRIAL_REQUIRE_PROOF_MANIFEST absent from shell/docs.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_PROOF_MANIFEST_MANDATE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Bootstrap contract test asserts export, skip branch, and usage text.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "CLI guide mentions range default assist and skip.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Orchestrator help documents single-cell opt-in; batch section documents range default.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "WF_TRIAL_SKIP_VERIFICATION_RECEIPT_ASSIST=1 disables assist for the range loop.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Zero-arg usage documents assist default and skip (HMEP-line parity).",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "workflow_trial_range exports WF_TRIAL_VERIFICATION_RECEIPT_ASSIST=1 when skip unset.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_VERIFICATION_RECEIPT_ASSIST.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "All PROMPT-WF readouts pass rationale contract",
+      "metric": "trial-readout-grading-rationale-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_READOUT_GRADING_RATIONALE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Bands unchanged vs registry (manual close-out spot-check)",
+      "metric": "facilitator",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_READOUT_GRADING_RATIONALE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Catalog facilitator grading Rationale column bullets",
+      "metric": "contract test",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_READOUT_GRADING_RATIONALE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "SKILL Grade step references rationale subsection",
+      "metric": "contract test",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_READOUT_GRADING_RATIONALE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "record-wf-trial reference Session grading rationale rules and examples",
+      "metric": "contract test",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_READOUT_GRADING_RATIONALE.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Grade line equals master Grades for winning row.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Wall line uses formatWallClockMinutes and m suffix.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "wf-trial-comparison-matrix.test.mjs green.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_REGISTRY_COMPARISON_MATRIX_CELLS.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "SC-WF-CLP-05 documents inter-turn reconcile semantics.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_SLIM_TRACKER_INTER_TURN.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Turn-1 batch cites wf-trial-add-feature-tracker-adjunct.md.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_SLIM_TRACKER_INTER_TURN.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "WF_TRIAL_SKIP_INTERLEAVED_TRACKER_SEED documented; skip restores monolithic four-phase invoke.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_SLIM_TRACKER_INTER_TURN.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "wf_trial_four_phase_run_interleaved runs orders 1-4 with resume chain; reconcile after turn 1.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_SLIM_TRACKER_INTER_TURN.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "wf_trial_reconcile_slim_checklist_tracker replaces legacy wrapper trackers with slim template and backup.",
+      "metric": null,
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_SLIM_TRACKER_INTER_TURN.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Catalog-linked readouts sync into master registry (append-only)",
+      "metric": "wf-trial-registry-author.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_SUMMARIES_PUBLISH.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Post-sync registry includes catalog trials such as 1795023644",
+      "metric": "wf-trial-summaries-publish-wave2.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_SUMMARIES_PUBLISH.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "Publish size batch uses unlimited discover",
+      "metric": "project-size-discover-clients.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_SUMMARIES_PUBLISH.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "STORE_FACILITATOR_SKILLS lists publish-wf-trial-summaries",
+      "metric": "store-facilitator-skills.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_SUMMARIES_PUBLISH.yaml"
+    },
+    {
+      "classification": "prose_only",
+      "criterion": "wf-trial-summaries-publish.mjs --check passes",
+      "metric": "wf-trial-summaries-publish-skill-contract.test.mjs",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_SUMMARIES_PUBLISH.yaml"
+    }
+  ],
+  "description_sample": [
+    {
+      "class": "nl_only",
+      "description": "",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_AGENTSTREAM_DISPOSABLE_TAG.yaml"
+    },
+    {
+      "class": "nl_only",
+      "description": "",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_EVALUATION_GUIDE.yaml"
+    },
+    {
+      "class": "nl_only",
+      "description": "",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_MODEL_COMPOSE.yaml"
+    },
+    {
+      "class": "nl_only",
+      "description": "",
+      "req_file": "tied-project/requirements/REQ-WF_TRIAL_RANGE_HMEP_AUTO_INGEST.yaml"
+    }
+  ]
+}
