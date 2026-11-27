@@ -1,0 +1,71 @@
+CITDP-REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
+  change_definition:
+    current_behavior: "tied_validate_consistency returns a single canonical JSON blob listing every index token, detail file row, and pseudocode tokens_in_text (~670KB on stdd store). Agents read only head/tail fragments and skip the payload. Prototype report_format agent exists in working tree but default remains full and uses lexical JSON key order."
+    desired_behavior: "Run-scoped report_profile on tied_validate_consistency: default agent_summary with head/tail ordered v2 envelope, issue-only body, optional agent_summary_spill writing full ConsistencyReport to report_out_path. report_format agent aliases agent_summary. full profile preserves legacy inventory. Transport shape only — issue parity with internal full report."
+    non_goals:
+      - "Automatic spill without path"
+      - "Changing validation ok semantics"
+      - "MCP resource streaming for full report"
+      - "New checklist gate authority"
+    sponsor_decisions:
+      default_profile: "agent_summary"
+      feedback_trace: "fb-mwz73n89-gyedpr"
+      spill_requires_path: true
+    success_criteria:
+      - "SC-ALIAS-REPORT-FORMAT-AGENT"
+      - "SC-ISSUE-PARITY-FULL-VS-SUMMARY"
+      - "SC-MCP-SIZE-BUDGET-STORE"
+      - "SC-PROFILE-DEFAULT-AGENT-SUMMARY"
+      - "SC-SPILL-MATCHES-FULL"
+    unchanged_behavior:
+      - "report_profile full inventory content"
+      - "tied_project_lint consistency counts"
+      - "yaml_updates_apply internal full validation semantics"
+  completion_criteria:
+    lint_yaml: "required on new tied-project YAML"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm run build && npm test"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
+    modules_or_boundaries: "mcp-server/src/consistency-validator.ts; consistency-report-present.ts (new); tools/index.ts tied_validate_consistency; consistency-validator-agent-report.test.ts; spill composition test"
+    tied_tokens_affected:
+      - "REQ-TIED_TOOL_INPUT_COMPATIBILITY"
+    tied_tokens_new:
+      - "ARCH-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
+      - "IMPL-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
+      - "REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
+  record_identity:
+    change_request_id: "REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-27"
+    title: "Agent-oriented tied_validate_consistency report profiles and spill"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Default agent_summary breaks automation expecting index_tokens arrays"
+        - "Issue parity regression hides failures from agents"
+        - "Spill path traversal outside tied-project root"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Parity deepEqual on issue sets between full and agent_summary"
+        - "Size budget test under 8KB on store fixture"
+      falsification_questions:
+        - "Does agent_summary omit a token_reference present in full?"
+        - "Does profile change ok from true to false for same corpus?"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/sub-adversarial-inquiry-pass-na.md"
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/not-applicable-receipt.v1.json"
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/test-strategy.md"
+  source_documents:
+    - "mcp-server/src/consistency-validator.ts"
+    - "tied-project/feedback.yaml (fb-mwz73n89-gyedpr)"
+    - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/PLAN.md"
+    - "tools/bundled-tied-yaml-skill/reference.md"

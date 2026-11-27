@@ -40,6 +40,7 @@ import {
 } from "../detail-loader.js";
 import { writeCitdpRecord } from "../citdp-writer.js";
 import { validateConsistency } from "../consistency-validator.js";
+import { presentConsistencyReport } from "../consistency-report-present.js";
 import {
   loadFeedback,
   appendEntry,
@@ -360,7 +361,7 @@ export const allTools = [
     name: "tied_validate_consistency",
     config: {
       description:
-        "Validate TIED index and detail YAML consistency: token existence, REQ→ARCH→IMPL traceability, detail file content, and IMPL essence_pseudocode token refs. When include_pseudocode is true, non-empty essence_pseudocode without any [REQ-], [ARCH-], or [IMPL-] token comments is reported as missing_token_comments and fails the report ([PROC-IMPL_PSEUDOCODE_TOKENS]). Returns a structured report with index syntax, index_tokens, token_references, traceability, detail_files, and pseudocode sections. Use before marking work complete to ensure every referenced token has an existing record and IMPL pseudo-code has token comments.",
+        "Validate TIED index and detail YAML consistency: token existence, REQ→ARCH→IMPL traceability, detail file content, and IMPL essence_pseudocode token refs. When include_pseudocode is true, non-empty essence_pseudocode without any [REQ-], [ARCH-], or [IMPL-] token comments is reported as missing_token_comments and fails the report ([PROC-IMPL_PSEUDOCODE_TOKENS]). Default report_profile agent_summary returns a bounded v2 envelope (index_token_summary, issue_counts; no index_tokens). Use report_profile full for legacy inventory. Optional agent_summary_spill writes full ConsistencyReport to report_out_path. report_format agent|full is a one-release alias for report_profile. Use before marking work complete.",
       inputSchema: z.object({
         include_detail_files: z
           .boolean()
@@ -390,6 +391,22 @@ export const allTools = [
           .string()
           .optional()
           .describe("Optional verifier session id paired with adherence_ledger"),
+        report_profile: z
+          .enum(["agent_summary", "full", "agent_summary_spill"])
+          .optional()
+          .describe(
+            "agent_summary (default): v2 head/tail issue-only envelope. full: legacy inventory with index_tokens. agent_summary_spill: agent_summary plus canonical full report at report_out_path.",
+          ),
+        report_format: z
+          .enum(["full", "agent"])
+          .optional()
+          .describe(
+            "Deprecated alias for report_profile: agent → agent_summary, full → full. Ignored when report_profile is set.",
+          ),
+        report_out_path: z
+          .string()
+          .optional()
+          .describe("Required when report_profile is agent_summary_spill; must resolve under tied-project/ root."),
       }),
     },
     handler: async ({
@@ -399,6 +416,9 @@ export const allTools = [
       ontology_rules,
       adherence_ledger,
       verifier_session_id,
+      report_profile,
+      report_format,
+      report_out_path,
     }: {
       include_detail_files?: boolean;
       include_pseudocode?: boolean;
@@ -406,16 +426,29 @@ export const allTools = [
       ontology_rules?: boolean;
       adherence_ledger?: unknown;
       verifier_session_id?: string;
+      report_profile?: "agent_summary" | "full" | "agent_summary_spill";
+      report_format?: "full" | "agent";
+      report_out_path?: string;
     }) => {
-      const report = validateConsistency({
+      const common = {
         include_detail_files,
         include_pseudocode,
         require_detail_record,
         ontology_rules,
         adherence_ledger,
         verifier_session_id,
+      };
+      const fullReport = validateConsistency(common);
+      const presented = presentConsistencyReport(fullReport, {
+        report_profile,
+        report_format,
+        report_out_path,
+        basePath: getBasePath(),
       });
-      return textContent(prettyCanonicalJson(report));
+      if ("error" in presented) {
+        return textContent(prettyCanonicalJson({ ok: false, error: presented.error }));
+      }
+      return textContent(presented.text);
     },
   },
   {

@@ -239,6 +239,9 @@ Validate TIED index and detail YAML consistency (traceability, detail files, pse
 | `include_detail_files` | boolean | no | Validate detail YAML existence and content (default: true) |
 | `include_pseudocode` | boolean | no | Validate IMPL `essence_pseudocode` token refs (default: true) |
 | `require_detail_record` | boolean | no | Treat referenced tokens as invalid without index record/detail file (default: true) |
+| `report_profile` | string | no | `agent_summary` (default): v2 envelope with `index_token_summary`, `issue_counts`, ordered head/tail; no `index_tokens`. `full`: legacy inventory. `agent_summary_spill`: agent summary plus canonical full report at `report_out_path` (required). |
+| `report_format` | string | no | Deprecated one-release alias: `agent` → `agent_summary`, `full` → `full`. Ignored when `report_profile` is set. |
+| `report_out_path` | string | no | Required for `agent_summary_spill`; must resolve under `tied-project/` root. |
 
 ### `tied_verify`
 

@@ -1,0 +1,11 @@
+{
+  "allowed": false,
+  "blocking": false,
+  "depth_tier": "minimal",
+  "diagnostics": ["missing_adversarial_evidence_references"],
+  "gate_policy": "advisory",
+  "note": "Expected at minimal depth after REQ mint; build-plan proceeded per PLAN gate_policy advisory.",
+  "phase": "pre_implementation",
+  "recorded_at": "2026-11-27",
+  "request_token": "REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
+}

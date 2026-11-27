@@ -61,6 +61,11 @@
 | **methodology_root_source** | bundle provenance, resolver branch | Enum matching **`resolveMethodologyRootWithMetadata`** branch order (`env_bundle`, `store_sibling`, `store_root_env`, `legacy_linked_degraded`, …) · same REQ |
 | **operator_note** | degraded read hint | Optional **`tied_config_get_base_path`** string when **`index_read_mode: project_only`** with actionable refresh/env guidance · same REQ |
 | **consistency validation** | lint only | `tied_validate_consistency` — graph + schema, not just YAML syntax |
+| **consistency report profile** | report_format alone | MCP `report_profile`: `agent_summary` (default) \| `full` \| `agent_summary_spill`; legacy `report_format` agent\|full aliases one release · [REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT](../requirements/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT.yaml) |
+| **report head** | ok first key | v2 agent payloads: `schema_version`, `report_profile`, `ok`, `index`, `index_token_summary`, `issue_counts` in JSON text order |
+| **report tail** | rerun hint | v2 tail group: optional `full_report_path`, `full_report_sha256`, `generated_at`, `rerun` |
+| **issue parity** | summary vs full | Profile payloads must match full `ConsistencyReport` on `ok` and issue row identity sets |
+| **full report artifact** | spill file | Complete internal consistency JSON at `report_out_path` when `agent_summary_spill` |
 | **MCP config preservation** | MCP config refresh, MCP config merge | `tied-install.sh` creates `.cursor/mcp.json` only when absent; an existing file remains byte-for-byte unchanged |
 | **Claude MCP safe merge** | repo mcp overwrite | Repo-root `.mcp.json` create-if-absent or add `mcpServers.tied-yaml` only when missing; Cursor create-only policy unchanged · [REQ-TIED_CLAUDE_HARNESS](../requirements/REQ-TIED_CLAUDE_HARNESS.yaml); Windows smoke asserts owned by [REQ-TIED_CLAUDE_BOOTSTRAP_OPS](../requirements/REQ-TIED_CLAUDE_BOOTSTRAP_OPS.yaml) |
 | **`TIED_MCP_HARNESS`** | harness env, client id suffix | Bootstrap-generated MCP env dimension `cursor` \| `claude` for usage metrics cohorts · [REQ-TIED_CLAUDE_HARNESS](../requirements/REQ-TIED_CLAUDE_HARNESS.yaml) |

@@ -156,6 +156,27 @@ entries:
     promotion_status: "canonical_ready"
     title: "Trial readout: node require(yaml) fails; tied_checklist_gate_validate -32602 cascade"
     type: "bug_report"
+  - capture_schema_version: "feedback-event.v1"
+    context:
+      capture:
+        delivery:
+          attempted_at: "2026-11-27T16:28:08.409Z"
+          idempotency_key: "feedback-tied-validate-consistency-output-2026-11-27"
+        entry_type_omitted: false
+        evidence:
+          redaction: "not_required"
+          refs: []
+        observation:
+          kind: "user_report"
+          title: "tied_validate_consistency payload too large for agent sessions"
+        schema_version: "feedback-event.v1"
+    created_at: "2026-11-27T16:28:08.409Z"
+    description: "## Observation\nSponsor witnessed a TIED client agent run parity or consistency checks against the stdd store corpus. The agent could not use the full `tied_validate_consistency` tool response (~674,000 characters) and instead relied on summary flags and a handful of tokens, skipping the bulk of the validator output.\n\n## Failure\nDefault `tied_validate_consistency` (`report_format: full`) emits complete `index_tokens`, `detail_files`, and `pseudocode` inventories for every token. On this client that payload is ~670KB and is not practical for agent turn budgets or reliable human review in-session.\n\n## Sponsor intent\nRecord Kaizen Phase 1 feedback and bound validator output so agents get an immediately actionable report (ok, counts, issue rows) without reading the full corpus mirror.\n\n## Workaround\nAgents were skipping full output and querying only `ok` and selective fields.\n\n## Countermeasure (same session)\nAdded `report_format: \"agent\"` to `tied_validate_consistency` — returns `index_token_summary` and issue-only `detail_files` / `pseudocode` while preserving `token_references` and `traceability`."
+    id: "fb-mwz73n89-gyedpr"
+    idempotency_key: "feedback-tied-validate-consistency-output-2026-11-27"
+    privacy_tier: "operator_local"
+    title: "tied_validate_consistency payload too large for agent sessions"
+    type: "methodology_improvement"
   - context:
       client_repo: "/Users/fareed/Documents/dev/test/1792857852"
       evidence_links:

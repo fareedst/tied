@@ -1,0 +1,13 @@
+ARCH-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
+  consequences:
+    negative:
+      - "Non-canonical JSON key order on v2 agent_summary differs from prettyCanonicalJson(full)"
+    positive:
+      - "Engine stays single source of truth"
+      - "Profiles are testable without MCP"
+  context: "validateConsistency produces full ConsistencyReport; presentation module shapes MCP/CLI payloads and optional spill without changing ok semantics."
+  decision: "Introduce consistency-report-present module between engine and tied_validate_consistency handler; spill uses atomic canonical JSON write under project root sandbox."
+  title: "Separate validation engine from MCP transport presentation"
+  traceability:
+    requirements:
+      - "REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"

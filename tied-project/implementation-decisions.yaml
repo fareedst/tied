@@ -3775,6 +3775,14 @@ IMPL-TIED_UNIFIED_TOOLCHAIN:
   related_requirements:
     - "REQ-TIED_UNIFIED_TOOLCHAIN"
   status: "Active"
+IMPL-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
+  cross_references:
+    - "ARCH-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
+    - "IMPL-TIED_FILES"
+    - "REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
+  detail_file: "implementation-decisions/IMPL-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT.yaml"
+  name: "consistency-report-present module and MCP handler wiring"
+  status: "Planned"
 IMPL-TIED_VERIFICATION_EVIDENCE_PROVENANCE:
   detail_file: "implementation-decisions/IMPL-TIED_VERIFICATION_EVIDENCE_PROVENANCE.yaml"
   name: "Verify manifest provenance module"

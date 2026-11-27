@@ -4822,6 +4822,31 @@ REQ-TIED_UNIFIED_TOOLCHAIN:
       - "ARCH-TIED_UNIFIED_TOOLCHAIN"
     implementation:
       - "IMPL-TIED_UNIFIED_TOOLCHAIN"
+REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
+  category: "Functional"
+  detail_file: "requirements/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT.yaml"
+  name: "Agent-oriented tied_validate_consistency report profiles"
+  priority: "P2"
+  related_requirements:
+    depends_on:
+      - "REQ-MCP_USAGE_METRICS"
+      - "REQ-TIED_TOOL_INPUT_COMPATIBILITY"
+    related_to:
+      - "REQ-KAIZEN-OBSERVATION-CAPTURE"
+      - "REQ-TIED_YAML_CANONICALIZATION"
+    supersedes: []
+  satisfaction_criteria:
+    - criterion: "SC-ALIAS-REPORT-FORMAT-AGENT: report_format agent aliases agent_summary"
+      metric: "P4"
+    - criterion: "SC-ISSUE-PARITY-FULL-VS-SUMMARY: ok and issue identity match full report"
+      metric: "P5 parity helper tests"
+    - criterion: "SC-MCP-SIZE-BUDGET-STORE: agent_summary JSON under 8KB when ok on store corpus"
+      metric: "B1 integration test"
+    - criterion: "SC-PROFILE-DEFAULT-AGENT-SUMMARY: MCP default returns agent_summary v2 envelope without index_tokens"
+      metric: "composition test C1 and P1"
+    - criterion: "SC-SPILL-MATCHES-FULL: spill file canonical full ConsistencyReport"
+      metric: "C2 composition test"
+  status: "Planned"
 REQ-TIED_VERIFICATION_EVIDENCE_PROVENANCE:
   category: "Non-Functional"
   description: "tied_verify status promotion requires a trusted verification-evidence-manifest.v1 covering passed tokens; stale or fabricated pass lists are rejected."

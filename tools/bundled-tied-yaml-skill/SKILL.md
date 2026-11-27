@@ -180,7 +180,7 @@ Re-read after critical writes; on older server builds, merge client-side per `do
 | Goal | Tool | Key args |
 |------|------|----------|
 | YAML syntax check | `yaml_index_validate` | (none) |
-| Full consistency check | `tied_validate_consistency` | optional: `include_detail_files`, `include_pseudocode`, `require_detail_record` |
+| Full consistency check | `tied_validate_consistency` | optional: `include_detail_files`, `include_pseudocode`, `require_detail_record`, `report_profile` (default `agent_summary`; `full` for legacy inventory; `agent_summary_spill` + `report_out_path` for disk spill) |
 | Detect dependency cycles | `tied_cycles` | optional `graph`: `requirements` or `implementation` |
 
 ### Planning and analysis

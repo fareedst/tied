@@ -1,0 +1,13 @@
+IMPL-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT-pseudocode.md"
+  implementation_approach:
+    modules:
+      - "mcp-server/src/consistency-report-present.ts"
+      - "mcp-server/src/consistency-validator.ts"
+      - "mcp-server/src/tools/index.ts"
+  summary: "Presentation profiles agent_summary, full, agent_summary_spill; normalizeConsistencyReportProfile; ordered v2 serialization; spill path sandbox."
+  traceability:
+    architecture:
+      - "ARCH-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
+    requirements:
+      - "REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"

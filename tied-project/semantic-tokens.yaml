@@ -1671,6 +1671,9 @@ ARCH-TIED_UNIFIED_TOOLCHAIN:
   source_index: "architecture-decisions.yaml"
   status: "Active"
   type: "ARCH"
+ARCH-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
+  description: "Consistency report presentation layer separation"
+  type: "architecture"
 ARCH-TIED_VOCABULARY_LAYERS:
   cross_references:
     - "IMPL-TIED_VOCABULARY_REFRESH"
@@ -3851,6 +3854,9 @@ IMPL-TIED_UNIFIED_TOOLCHAIN:
   source_index: "implementation-decisions.yaml"
   status: "Active"
   type: "IMPL"
+IMPL-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
+  description: "consistency-report-present module and MCP handler wiring"
+  type: "implementation"
 IMPL-TIED_VOCABULARY_REFRESH:
   cross_references:
     - "ARCH-TIED_VOCABULARY_LAYERS"
@@ -6309,6 +6315,9 @@ REQ-TIED_UNIFIED_TOOLCHAIN:
   source_index: "requirements.yaml"
   status: "In Progress"
   type: "REQ"
+REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
+  description: "Agent-oriented tied_validate_consistency report profiles and spill"
+  type: "requirement"
 REQ-TIED_VOCABULARY_OWNERSHIP:
   cross_references:
     - "ARCH-TIED_VOCABULARY_LAYERS"

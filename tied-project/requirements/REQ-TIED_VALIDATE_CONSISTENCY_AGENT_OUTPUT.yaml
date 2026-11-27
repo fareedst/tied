@@ -1,0 +1,18 @@
+REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
+  description: "Bounded run-scoped report_profile on tied_validate_consistency: default agent_summary with ordered v2 head/tail, issue-only body, optional spill to report_out_path. Transport shape only — issue parity with internal full ConsistencyReport."
+  rationale:
+    benefits:
+      - "Default MCP response fits agent context budgets"
+      - "Operators retain full inventory via report_profile full or spill"
+    problems_solved:
+      - "Agents skip or misread huge tied_validate_consistency payloads"
+      - "No stable head/tail contract for automation"
+    why: "Full consistency inventories (~670KB on large clients) are unusable in agent sessions; agents need ok, counts, and issue rows without corpus token lists."
+  traceability:
+    feedback:
+      - "fb-mwz73n89-gyedpr"
+  verification:
+    commands:
+      - "cd mcp-server && npm test"
+    test_tokens:
+      - "REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"

@@ -3143,6 +3143,13 @@ ARCH-TIED_UNIFIED_TOOLCHAIN:
   related_requirements:
     - "REQ-TIED_UNIFIED_TOOLCHAIN"
   status: "Proposed"
+ARCH-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
+  cross_references:
+    - "REQ-TIED_TOOL_INPUT_COMPATIBILITY"
+    - "REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
+  detail_file: "architecture-decisions/ARCH-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT.yaml"
+  name: "Consistency report presentation layer separation"
+  status: "Proposed"
 ARCH-TIED_VERIFICATION_EVIDENCE_PROVENANCE:
   detail_file: "architecture-decisions/ARCH-TIED_VERIFICATION_EVIDENCE_PROVENANCE.yaml"
   name: "Verify manifest provenance architecture"

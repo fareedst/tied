@@ -164,6 +164,12 @@ export interface ConsistencyReport {
   ok: boolean;
 }
 
+export interface ConsistencyIndexTokenSummary {
+  token_count: number;
+  with_detail_file_count: number;
+  detail_file_exists_count: number;
+}
+
 function dedupe<T>(arr: T[]): T[] {
   return [...new Set(arr)];
 }
@@ -178,14 +184,18 @@ export interface ValidateConsistencyOptions {
   verifier_session_id?: string;
 }
 
-const DEFAULT_OPTIONS: Required<Omit<ValidateConsistencyOptions, "adherence_ledger" | "verifier_session_id">> = {
+const DEFAULT_OPTIONS: Required<
+  Omit<ValidateConsistencyOptions, "adherence_ledger" | "verifier_session_id">
+> = {
   include_detail_files: true,
   include_pseudocode: true,
   require_detail_record: true,
   ontology_rules: false,
 };
 
-export function validateConsistency(options: ValidateConsistencyOptions = {}): ConsistencyReport {
+export function validateConsistency(
+  options: ValidateConsistencyOptions = {},
+): ConsistencyReport {
   const opts = { ...DEFAULT_OPTIONS, ...options };
 
   const report: ConsistencyReport = {

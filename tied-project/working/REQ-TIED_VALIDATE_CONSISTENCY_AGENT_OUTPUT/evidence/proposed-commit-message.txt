@@ -1,0 +1,11 @@
+feat(mcp): default agent_summary for tied_validate_consistency
+
+Agents get a bounded v2 consistency envelope by default; scripts
+opt into full inventory via report_profile. Adds presentation module,
+tests, REQ/ARCH/IMPL, and tied-yaml skill docs.
+
+REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT
+ARCH-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT
+IMPL-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT
+
+Feedback trace: fb-mwz73n89-gyedpr
