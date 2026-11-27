@@ -10,3 +10,5 @@
 **Hygiene:** `git-hygiene-receipt-2026-11-27.md`
 
 **Upstream feedback:** N/A + reason (store facilitator REQ; no disposable client ingest).
+
+**Commit SHA:** `f66abfaa`

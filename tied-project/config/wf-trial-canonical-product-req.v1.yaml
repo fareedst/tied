@@ -1,141 +1,140 @@
-# [REQ-WF_TRIAL_NL_PREDICTABILITY] Facilitator canonical product REQ per PROMPT-WF-NN (not pasted).
-schema_version: wf-trial-canonical-product-req.v1
-registry_id: wf-trial-canonical-product-req.v1
-forbidden_product_prefixes_global:
-- REQ-WF_TRIAL_
-enforcement: advisory
+enforcement: "advisory"
 entries:
-- prompt_id: PROMPT-WF-01
-  canonical_product_req: REQ-SEMVER_SATISFIES
-  allowed_aliases:
-  - REQ-SEMVER_COMPARATOR
-  - REQ-SEMVER_COMPARATOR_CHECK
-  - REQ-SEMVER_COMPARATOR_LIB
-  - REQ-SEMVER_COMPARATOR_LIBRARY
-  - REQ-SEMVER_COMPARATOR_SATISFIES
-  - REQ-SEMVER_RANGE_SATISFIES
-  - REQ-WF_TRIAL_SEMVER_COMPARATOR
-  - REQ-WF_TRIAL_SEMVER_LIBRARY
-  - REQ-WF_TRIAL_SEMVER_SATISFACTION
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: mode from readout corpus at refine-plan freeze (2026-11-27)
-- prompt_id: PROMPT-WF-02
-  canonical_product_req: REQ-STDIN_LINE_DEDUP_CLI
-  allowed_aliases:
-  - REQ-DEDUPLICATED_STDIN_STREAM
-  - REQ-DEDUP_CLI
-  - REQ-DEDUP_LINES_CLI
-  - REQ-DEDUP_STREAM
-  - REQ-DEDUP_STREAM_CLI
-  - REQ-LINE_DEDUPE
-  - REQ-LINE_DEDUPE_STREAM
-  - REQ-STDIN_DEDUP_CLI
-  - REQ-STDIN_LINE_DEDUP
-  - REQ-STDIN_LINE_DEDUPE
-  - REQ-STREAM_LINE_DEDUPLICATION
-  - REQ-WF_TRIAL_DEDUP_STREAM
-  - REQ-WF_TRIAL_STDIN_DEDUP_STREAM
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: mode from readout corpus at refine-plan freeze (2026-11-27)
-- prompt_id: PROMPT-WF-03
-  canonical_product_req: REQ-PRODUCER_CONSUMER_WIRING
-  allowed_aliases:
-  - REQ-MODULE_COMPOSITION
-  - REQ-WF_TRIAL_PRODUCER_CONSUMER_WIRING
-  - REQ-WF_TRIAL_TRADITIONAL_FOUR_PHASE
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: mode from readout corpus at refine-plan freeze (2026-11-27)
-- prompt_id: PROMPT-WF-04
-  canonical_product_req: REQ-REQ_MARKER_ORPHAN_SCAN
-  allowed_aliases:
-  - REQ-FIXTURE_COMMENT_ID_SCAN
-  - REQ-FIXTURE_COMMENT_MARKER_SCAN
-  - REQ-FIXTURE_MARKER_ORPHAN_SCAN
-  - REQ-FIXTURE_REQUIREMENT_MARKER_SCAN
-  - REQ-FIXTURE_REQ_ID_SCAN
-  - REQ-FIXTURE_REQ_MARKER_AUDIT
-  - REQ-MARKER_ORPHAN_SCAN
-  - REQ-REQID_MARKER_SCAN_CLI
-  - REQ-REQ_MARKER_ORPHAN_SCAN_CLI
-  - REQ-SRC_MARKER_ORPHAN_SCAN
-  - REQ-WF_TRIAL_REQUIREMENT_MARKER_SCAN
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: mode from readout corpus at refine-plan freeze (2026-11-27)
-- prompt_id: PROMPT-WF-05
-  canonical_product_req: REQ-CSV_ROW_MAPPER
-  allowed_aliases:
-  - REQ-CSV_OBJECT_MAPPER
-  - REQ-CSV_ROW_MAP
-  - REQ-CSV_ROW_OBJECTS
-  - REQ-CSV_ROW_OBJECT_MAPPER
-  - REQ-CSV_ROW_OBJECT_MAPPING
-  - REQ-CSV_ROW_TO_OBJECT_MAPPER
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: mode from readout corpus at refine-plan freeze (2026-11-27)
-- prompt_id: PROMPT-WF-06
-  canonical_product_req: REQ-TOKEN_BUCKET_RATE_LIMITER
-  allowed_aliases:
-  - REQ-IN_MEMORY_TOKEN_BUCKET
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: mode from readout corpus at refine-plan freeze (2026-11-27)
-- prompt_id: PROMPT-WF-07
-  canonical_product_req: REQ-CONFIG_LAYERED_LOADER
-  allowed_aliases:
-  - REQ-CONFIG_DEFAULTS_OVERRIDE
-  - REQ-CONFIG_DEFAULTS_OVERRIDE_LOADER
-  - REQ-CONFIG_DEFAULT_OVERRIDE_LOADING
-  - REQ-CONFIG_LOADER
-  - REQ-CONFIG_OVERRIDE_MERGE
-  - REQ-LAYERED_CONFIG_LOADER
-  - REQ-WF_TRIAL_CONFIG_LOADER
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: mode from readout corpus at refine-plan freeze (2026-11-27)
-- prompt_id: PROMPT-WF-08
-  canonical_product_req: REQ-TINY_STATE_MACHINE
-  allowed_aliases:
-  - REQ-EXPLICIT_STATE_MACHINE
-  - REQ-JOB_LIFECYCLE_STATE_MACHINE
-  - REQ-JOB_STATE_MACHINE
-  - REQ-ORDER_STATE_MACHINE
-  - REQ-THREE_STATE_TWO_EVENT_MACHINE
-  - REQ-TINY_EXPLICIT_STATE_MACHINE
-  - REQ-TRIAL_EXPLICIT_STATE_MACHINE
-  - REQ-TS_STATE_MACHINE
-  - REQ-WF_TRIAL_STATE_MACHINE
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: mode from readout corpus at refine-plan freeze (2026-11-27)
-- prompt_id: PROMPT-WF-09
-  canonical_product_req: REQ-ORDERED_CONCURRENT_MAP
-  allowed_aliases:
-  - REQ-CONCURRENT_ORDERED_MAP
-  - REQ-PARALLEL_ORDERED_MAP
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: mode from readout corpus at refine-plan freeze (2026-11-27)
-- prompt_id: PROMPT-WF-10
-  canonical_product_req: REQ-CSV_SUMMARY_CLI
-  allowed_aliases:
-  - REQ-CSV_SUMMARIZER
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: mode from readout corpus at refine-plan freeze (2026-11-27)
-- prompt_id: PROMPT-WF-11
-  canonical_product_req: REQ-TOKEN_FILTER_AGGREGATE
-  allowed_aliases: []
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: no readouts yet; facilitator provisional stem
-- prompt_id: PROMPT-WF-12
-  canonical_product_req: REQ-STDIN_COMMAND_DISPATCH
-  allowed_aliases: []
-  forbidden_prefixes:
-  - REQ-WF_TRIAL_
-  selection_note: no readouts yet; facilitator provisional stem
+  - allowed_aliases:
+      - "REQ-CONFIG_DEFAULT_OVERRIDE_LOADING"
+      - "REQ-CONFIG_DEFAULTS_OVERRIDE"
+      - "REQ-CONFIG_DEFAULTS_OVERRIDE_LOADER"
+      - "REQ-CONFIG_LOADER"
+      - "REQ-CONFIG_OVERRIDE_MERGE"
+      - "REQ-LAYERED_CONFIG_LOADER"
+      - "REQ-WF_TRIAL_CONFIG_LOADER"
+    canonical_product_req: "REQ-CONFIG_LAYERED_LOADER"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-07"
+    selection_note: "mode from readout corpus at refine-plan freeze (2026-11-27)"
+  - allowed_aliases:
+      - "REQ-CSV_OBJECT_MAPPER"
+      - "REQ-CSV_ROW_MAP"
+      - "REQ-CSV_ROW_OBJECT_MAPPER"
+      - "REQ-CSV_ROW_OBJECT_MAPPING"
+      - "REQ-CSV_ROW_OBJECTS"
+      - "REQ-CSV_ROW_TO_OBJECT_MAPPER"
+    canonical_product_req: "REQ-CSV_ROW_MAPPER"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-05"
+    selection_note: "mode from readout corpus at refine-plan freeze (2026-11-27)"
+  - allowed_aliases:
+      - "REQ-CSV_SUMMARIZER"
+    canonical_product_req: "REQ-CSV_SUMMARY_CLI"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-10"
+    selection_note: "mode from readout corpus at refine-plan freeze (2026-11-27)"
+  - allowed_aliases:
+      - "REQ-CONCURRENT_ORDERED_MAP"
+      - "REQ-PARALLEL_ORDERED_MAP"
+    canonical_product_req: "REQ-ORDERED_CONCURRENT_MAP"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-09"
+    selection_note: "mode from readout corpus at refine-plan freeze (2026-11-27)"
+  - allowed_aliases:
+      - "REQ-MODULE_COMPOSITION"
+      - "REQ-WF_TRIAL_PRODUCER_CONSUMER_WIRING"
+      - "REQ-WF_TRIAL_TRADITIONAL_FOUR_PHASE"
+    canonical_product_req: "REQ-PRODUCER_CONSUMER_WIRING"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-03"
+    selection_note: "mode from readout corpus at refine-plan freeze (2026-11-27)"
+  - allowed_aliases:
+      - "REQ-FIXTURE_COMMENT_ID_SCAN"
+      - "REQ-FIXTURE_COMMENT_MARKER_SCAN"
+      - "REQ-FIXTURE_MARKER_ORPHAN_SCAN"
+      - "REQ-FIXTURE_REQ_ID_SCAN"
+      - "REQ-FIXTURE_REQ_MARKER_AUDIT"
+      - "REQ-FIXTURE_REQUIREMENT_MARKER_SCAN"
+      - "REQ-MARKER_ORPHAN_SCAN"
+      - "REQ-REQ_MARKER_ORPHAN_SCAN_CLI"
+      - "REQ-REQID_MARKER_SCAN_CLI"
+      - "REQ-SRC_MARKER_ORPHAN_SCAN"
+      - "REQ-WF_TRIAL_REQUIREMENT_MARKER_SCAN"
+    canonical_product_req: "REQ-REQ_MARKER_ORPHAN_SCAN"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-04"
+    selection_note: "mode from readout corpus at refine-plan freeze (2026-11-27)"
+  - allowed_aliases:
+      - "REQ-SEMVER_COMPARATOR"
+      - "REQ-SEMVER_COMPARATOR_CHECK"
+      - "REQ-SEMVER_COMPARATOR_LIB"
+      - "REQ-SEMVER_COMPARATOR_LIBRARY"
+      - "REQ-SEMVER_COMPARATOR_SATISFIES"
+      - "REQ-SEMVER_RANGE_SATISFIES"
+      - "REQ-WF_TRIAL_SEMVER_COMPARATOR"
+      - "REQ-WF_TRIAL_SEMVER_LIBRARY"
+      - "REQ-WF_TRIAL_SEMVER_SATISFACTION"
+    canonical_product_req: "REQ-SEMVER_SATISFIES"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-01"
+    selection_note: "mode from readout corpus at refine-plan freeze (2026-11-27)"
+  - allowed_aliases: []
+    canonical_product_req: "REQ-STDIN_COMMAND_DISPATCH"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-12"
+    selection_note: "no readouts yet; facilitator provisional stem"
+  - allowed_aliases:
+      - "REQ-DEDUP_CLI"
+      - "REQ-DEDUP_LINES_CLI"
+      - "REQ-DEDUP_STREAM"
+      - "REQ-DEDUP_STREAM_CLI"
+      - "REQ-DEDUPLICATED_STDIN_STREAM"
+      - "REQ-LINE_DEDUPE"
+      - "REQ-LINE_DEDUPE_STREAM"
+      - "REQ-STDIN_DEDUP_CLI"
+      - "REQ-STDIN_LINE_DEDUP"
+      - "REQ-STDIN_LINE_DEDUPE"
+      - "REQ-STREAM_LINE_DEDUPLICATION"
+      - "REQ-WF_TRIAL_DEDUP_STREAM"
+      - "REQ-WF_TRIAL_STDIN_DEDUP_STREAM"
+    canonical_product_req: "REQ-STDIN_LINE_DEDUP_CLI"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-02"
+    selection_note: "mode from readout corpus at refine-plan freeze (2026-11-27)"
+  - allowed_aliases:
+      - "REQ-EXPLICIT_STATE_MACHINE"
+      - "REQ-JOB_LIFECYCLE_STATE_MACHINE"
+      - "REQ-JOB_STATE_MACHINE"
+      - "REQ-ORDER_STATE_MACHINE"
+      - "REQ-THREE_STATE_TWO_EVENT_MACHINE"
+      - "REQ-TINY_EXPLICIT_STATE_MACHINE"
+      - "REQ-TRIAL_EXPLICIT_STATE_MACHINE"
+      - "REQ-TS_STATE_MACHINE"
+      - "REQ-WF_TRIAL_STATE_MACHINE"
+    canonical_product_req: "REQ-TINY_STATE_MACHINE"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-08"
+    selection_note: "mode from readout corpus at refine-plan freeze (2026-11-27)"
+  - allowed_aliases:
+      - "REQ-IN_MEMORY_TOKEN_BUCKET"
+    canonical_product_req: "REQ-TOKEN_BUCKET_RATE_LIMITER"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-06"
+    selection_note: "mode from readout corpus at refine-plan freeze (2026-11-27)"
+  - allowed_aliases: []
+    canonical_product_req: "REQ-TOKEN_FILTER_AGGREGATE"
+    forbidden_prefixes:
+      - "REQ-WF_TRIAL_"
+    prompt_id: "PROMPT-WF-11"
+    selection_note: "no readouts yet; facilitator provisional stem"
+forbidden_product_prefixes_global:
+  - "REQ-WF_TRIAL_"
+registry_id: "wf-trial-canonical-product-req.v1"
+schema_version: "wf-trial-canonical-product-req.v1"

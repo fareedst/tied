@@ -1,111 +1,115 @@
-copy_hygiene: >-
-  Plan-mode tracker for REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT after refine-plan pass 3. Build c5fb5fb4; close-out
-  allowed. Cursor plan synced.
+copy_hygiene: "Plan-mode tracker for REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT after refine-plan pass 3. Build c5fb5fb4; close-out allowed. Cursor plan synced."
 execution_evidence:
   close_out_evidence:
     date: null
     deferred: []
     gates: {}
-    master_checklist: ''
+    master_checklist: ""
   completed:
-    - change-definition
-    - impact-discovery
-    - risk-assessment
-    - session-bootstrap
-    - sub-adversarial-inquiry-pass
-    - test-strategy
-    - translate-sponsor-intent
-  envelope_path: tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/request-evidence-envelope.v1.json
-  request: REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT
+    - "change-definition"
+    - "impact-discovery"
+    - "risk-assessment"
+    - "session-bootstrap"
+    - "sub-adversarial-inquiry-pass"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+  envelope_path: "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/request-evidence-envelope.v1.json"
+  request: "REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
 profile:
-  change_class: mcp_transport_contract
-  depth_tier: minimal
-  gate_policy: advisory
-  plan_phase: post-build
+  change_class: "mcp_transport_contract"
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  plan_phase: "post-build"
 references:
-  citdp: >-
-    tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/CITDP-REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT.yaml
-  plan: tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/PLAN.md
-  test_strategy: tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/test-strategy.md
-request_token: REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT
+  citdp: "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/CITDP-REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT.yaml"
+  plan: "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/PLAN.md"
+  test_strategy: "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/test-strategy.md"
+request_token: "REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT"
 steps:
-  - disposition: completed
-    evidence_refs: &ref_0
-      - tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/translate-sponsor-intent-evidence.md
-    slug: translate-sponsor-intent
-    tracking:
-      status: completed
-      evidence_refs: *ref_0
-  - disposition: completed
-    evidence_refs: &ref_1
-      - tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/session-bootstrap-evidence.md
-    slug: session-bootstrap
-    tracking:
-      status: completed
-      evidence_refs: *ref_1
-  - disposition: completed
-    evidence_refs: &ref_2
-      - tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/change-definition-evidence.md
-    slug: change-definition
-    tracking:
-      status: completed
-      evidence_refs: *ref_2
-  - disposition: completed
-    evidence_refs: &ref_3
-      - tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/impact-discovery-evidence.md
-    slug: impact-discovery
-    tracking:
-      status: completed
-      evidence_refs: *ref_3
-  - disposition: completed
-    evidence_refs: &ref_4
-      - tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/risk-assessment-evidence.md
-    slug: risk-assessment
-    tracking:
-      status: completed
-      evidence_refs: *ref_4
-  - disposition: completed
-    evidence_refs: &ref_5
-      - tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/test-strategy-evidence.md
-    slug: test-strategy
-    tracking:
-      status: completed
-      evidence_refs: *ref_5
-  - disposition: not_applicable
-    evidence_refs: &ref_6
-      - >-
-        tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/sub-adversarial-inquiry-pass-evidence.md
-      - tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/not-applicable-receipt.v1.json
-    policy: minimal-depth-no-inquiry
-    slug: sub-adversarial-inquiry-pass
-    tracking:
-      status: not_applicable
-      evidence_refs: *ref_6
-  - disposition: completed
-    slug: author-requirement
-  - disposition: completed
-    slug: author-architecture
-  - disposition: completed
-    slug: persist-implementation-records
-  - disposition: completed
-    slug: resolve-pseudocode
-  - disposition: completed
-    slug: unit-test-red
-  - disposition: completed
-    slug: unit-test-green
-  - disposition: completed
+  - disposition: "completed"
     evidence_refs:
-      - mcp-server/src/consistency-validate-consistency.binding.test.ts
-    slug: composition-integration
-  - disposition: completed
+      - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/translate-sponsor-intent-evidence.md"
+    slug: "translate-sponsor-intent"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/translate-sponsor-intent-evidence.md"
+      status: "completed"
+  - disposition: "completed"
     evidence_refs:
-      - tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/verification-gate-receipt.json
-    slug: verification-gate
-  - disposition: completed
+      - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/session-bootstrap-evidence.md"
+    slug: "session-bootstrap"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/session-bootstrap-evidence.md"
+      status: "completed"
+  - disposition: "completed"
     evidence_refs:
-      - tied-project/citdp/CITDP-REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT.yaml
-    slug: persist-citdp-record
-  - disposition: completed
+      - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/change-definition-evidence.md"
+    slug: "change-definition"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/change-definition-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/impact-discovery-evidence.md"
+    slug: "impact-discovery"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/impact-discovery-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/risk-assessment-evidence.md"
+    slug: "risk-assessment"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/risk-assessment-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/test-strategy-evidence.md"
+    slug: "test-strategy"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/test-strategy-evidence.md"
+      status: "completed"
+  - disposition: "not_applicable"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/not-applicable-receipt.v1.json"
+      - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/sub-adversarial-inquiry-pass-evidence.md"
+    policy: "minimal-depth-no-inquiry"
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/not-applicable-receipt.v1.json"
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/sub-adversarial-inquiry-pass-evidence.md"
+      status: "not_applicable"
+  - disposition: "completed"
+    slug: "author-requirement"
+  - disposition: "completed"
+    slug: "author-architecture"
+  - disposition: "completed"
+    slug: "persist-implementation-records"
+  - disposition: "completed"
+    slug: "resolve-pseudocode"
+  - disposition: "completed"
+    slug: "unit-test-red"
+  - disposition: "completed"
+    slug: "unit-test-green"
+  - disposition: "completed"
+    evidence_refs:
+      - "mcp-server/src/consistency-validate-consistency.binding.test.ts"
+    slug: "composition-integration"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/verification-gate-receipt.json"
+    slug: "verification-gate"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/citdp/CITDP-REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT.yaml"
+    slug: "persist-citdp-record"
+  - disposition: "completed"
     evidence_refs:
       - "c5fb5fb4"
-    slug: traceable-commit
+    slug: "traceable-commit"

@@ -57,13 +57,13 @@ CITDP-REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
       disconfirming_observations:
         - "Parity deepEqual on issue sets between full and agent_summary"
         - "Size budget test under 8KB on store fixture"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/not-applicable-receipt.v1.json"
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/sub-adversarial-inquiry-pass-na.md"
+        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/test-strategy.md"
       falsification_questions:
         - "Does agent_summary omit a token_reference present in full?"
         - "Does profile change ok from true to false for same corpus?"
-      evidence_references:
-        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/sub-adversarial-inquiry-pass-na.md"
-        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/evidence/not-applicable-receipt.v1.json"
-        - "tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/test-strategy.md"
   source_documents:
     - "mcp-server/src/consistency-validator.ts"
     - "tied-project/feedback.yaml (fb-mwz73n89-gyedpr)"

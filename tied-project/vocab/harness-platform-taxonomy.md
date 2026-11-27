@@ -172,6 +172,18 @@ Define prompt-type nuance once in [`prompt-composer.md`](prompt-composer.md); WF
 
 ---
 
+## WF trial facilitator lexicon (NL predictability)
+
+Advisory naming for workflow-trial readouts and refine-plan adjuncts ([REQ-WF_TRIAL_NL_PREDICTABILITY](../requirements/REQ-WF_TRIAL_NL_PREDICTABILITY.yaml)).
+
+| Preferred | Meaning |
+| --- | --- |
+| **canonical product REQ** | Facilitator registry stem per `PROMPT-WF-NN` in [`wf-trial-canonical-product-req.v1.yaml`](../config/wf-trial-canonical-product-req.v1.yaml); disposable clients mint product `REQ-*` aligned to that stem — not `REQ-WF_TRIAL_*` for product work |
+| **RESOLVED_POLICY** | Refine-plan PLAN subsection for **PROMPT-WF-02** and **PROMPT-WF-07** only: headings **Decision** / **Rationale** / **Not guaranteed** (see [`traditional-four-phase-agentstream.yaml`](../../docs/agent-harness-evaluation/config/traditional-four-phase-agentstream.yaml)) |
+| **criteria metric lint** | Advisory `tied_project_lint` pass with `include_criteria_metric_lint` when testable acceptance criteria lack a `metric` field |
+
+---
+
 ## Alphabetical index
 
 | Term | Section |
@@ -193,6 +205,6 @@ Define prompt-type nuance once in [`prompt-composer.md`](prompt-composer.md); WF
 | vendor platform | Sponsor umbrella terms |
 | workflow trial orchestrator | Where `@tied/agentstream` lives |
 | workflow-trial disposable tag | Trial matrix dimensions |
-| canonical product REQ | Facilitator registry stem per PROMPT-WF-NN ([REQ-WF_TRIAL_NL_PREDICTABILITY](../requirements/REQ-WF_TRIAL_NL_PREDICTABILITY.yaml); `wf-trial-canonical-product-req.v1.yaml`) |
-| RESOLVED_POLICY | Refine-plan PLAN subsection for WF-02/WF-07 ambiguity (Decision / Rationale / Not guaranteed) |
-| criteria metric lint | Advisory `tied_project_lint` `include_criteria_metric_lint` warnings when testable criteria lack `metric` |
+| canonical product REQ | WF trial facilitator lexicon (NL predictability) |
+| RESOLVED_POLICY | WF trial facilitator lexicon (NL predictability) |
+| criteria metric lint | WF trial facilitator lexicon (NL predictability) |

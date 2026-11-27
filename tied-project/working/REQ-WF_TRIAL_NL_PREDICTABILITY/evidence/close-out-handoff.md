@@ -20,4 +20,4 @@
 
 ## Commit
 
-See `evidence/traceable-commit-evidence.md` for SHA after traceable commit.
+**Commit SHA:** `f66abfaa`
