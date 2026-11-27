@@ -11,6 +11,8 @@ execution_evidence:
       slug: "verification-gate"
     - disposition: "completed"
       slug: "persist-implementation-records"
+    - disposition: "completed"
+      slug: "traceable-commit"
   envelope_path: "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/evidence/request-evidence-envelope.v1.json"
   operator_evidence:
     command_seq:
@@ -47,7 +49,11 @@ steps:
       status: "completed"
       evidence_refs:
         - "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/evidence/build-plan-verification-evidence.md"
-  - disposition: "pending"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/evidence/traceable-commit-evidence.md"
     slug: "traceable-commit"
     tracking:
-      status: "pending"
+      status: "completed"
+      evidence_refs:
+        - "tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/evidence/traceable-commit-evidence.md"
