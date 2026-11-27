@@ -23,7 +23,7 @@ Optional **`@non-tied-close`** if sponsor wants a scoped git commit.
 ### Optional
 
 - [ ] `lemma-tokenization` — deferred (PLAN Q5).
-- [ ] `non-tied-close` — git commit when sponsor requests.
+- [x] `non-tied-close` — `89d284df` (WF NL slug + analysis doc).
 
 ### Recommendations
 
@@ -38,3 +38,4 @@ Optional **`@non-tied-close`** if sponsor wants a scoped git commit.
 
 - 2026-11-27 refine-plan: materialized slug; Q1–Q8; gate pass after CITDP adversarial block.
 - 2026-11-27 non-tied-build: implemented `extract_wf_trial_lexicon.py`; 207 WF readouts mined (223 total readouts, 16 non-WF excluded); published analysis doc; verification green; `plan_phase` → `post-build`.
+- 2026-11-27 non-tied-close: committed `89d284df`.
