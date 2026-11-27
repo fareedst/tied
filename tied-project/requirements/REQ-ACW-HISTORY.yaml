@@ -1,0 +1,7 @@
+REQ-ACW-HISTORY:
+  acceptance_criteria:
+    - "SC-ACW-HI-01 history is limited by size or time and states its window"
+    - "SC-ACW-HI-02 each event identifies type, actor, affected entity, cause, prior and new state, outcome, timestamp, and related operation id"
+    - "SC-ACW-HI-03 older records are reachable through a continuation reference"
+    - "SC-ACW-HI-04 history responses declare they are not a complete audit log (D09)"
+  summary: "A bounded recent-activity window of causally useful events, each linking attempts to observed effects, with a continuation reference for older records and an explicit statement that it is not a complete audit log. Covers F07, B03, R02, D09."

@@ -1,0 +1,6 @@
+REQ-ACW-CAPABILITY_INDEX:
+  acceptance_criteria:
+    - "SC-ACW-CA-01 each available operation lists required arguments, preconditions, permission requirement, side effects, reversibility, risk, idempotency, and expected result classes"
+    - "SC-ACW-CA-02 blocked transitions carry machine-readable reasons so the agent need not trial-and-error"
+    - "SC-ACW-CA-03 availability and authorization are separate fields; a capability description grants no permission (D03, D04)"
+  summary: "Available operations are described with arguments, preconditions, permission requirement, side effects, reversibility, risk, idempotency, and expected result classes. Describing an action never grants permission to execute it. Covers F05, A10, B05, D03, D04."

@@ -1,0 +1,7 @@
+REQ-ACW-PRESENT_TRUTH:
+  acceptance_criteria:
+    - "SC-ACW-PT-01 each fact names its authoritative source and observation time"
+    - "SC-ACW-PT-02 provisional, stale, missing, and unknown facts are marked and never reported as confirmed"
+    - "SC-ACW-PT-03 rendered or optimistic client state is distinguished from committed state (D01)"
+    - "SC-ACW-PT-04 inferred conclusions are tagged as inferred with their basis (D02)"
+  summary: "Each published fact names its authoritative source and observation time; provisional, stale, missing, and unknown facts are marked; rendered state is distinct from committed state. Covers B02, F13, D01, D02, R05."

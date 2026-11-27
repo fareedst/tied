@@ -1,0 +1,43 @@
+IMPL-ACW-SNAPSHOT_CONTRACT:
+  code_locations:
+    files: []
+    functions: []
+  cross_references:
+    - "ARCH-ACW-REVISION_CONSISTENCY"
+    - "ARCH-ACW-SNAPSHOT_MODEL"
+    - "REQ-ACW-PRESENT_TRUTH"
+    - "REQ-ACW-SECURITY"
+    - "REQ-ACW-SNAPSHOT"
+  implementation_approach:
+    details:
+      - "No application code in this slice; shape is validated by contract tests (test-strategy.md)"
+      - "Sensitive fields are excluded by default and redacted per observation (REQ-ACW-SECURITY)"
+    summary: "Contract-level shape only. A snapshot object holds identity, context, facts, workflow, pending, errors, version, freshness, consistency boundary, and detail-query list. Each fact carries source, observed_at, and status (confirmed, provisional, stale, missing, unknown, inferred)."
+  name: "Snapshot contract shape"
+  rationale:
+    benefits:
+      - "Agent can choose what to inspect next from one response"
+      - "Each fact is traceable to its source"
+    problems_solved:
+      - "Agent infers business state from rendered HTML"
+      - "Snapshot does not say which source owns each fact"
+    why: "The agent needs one compact, versioned entry point that states what is confirmed, provisional, or unknown."
+  related_decisions:
+    depends_on:
+      - "ARCH-ACW-SNAPSHOT_MODEL"
+    see_also:
+      - "IMPL-ACW-CHANGE_FEED_CONTRACT"
+      - "IMPL-ACW-HISTORY_CONTRACT"
+    supersedes: []
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-ACW-REVISION_CONSISTENCY"
+      - "ARCH-ACW-SNAPSHOT_MODEL"
+    code_annotations: []
+    requirements:
+      - "REQ-ACW-PRESENT_TRUTH"
+      - "REQ-ACW-SECURITY"
+      - "REQ-ACW-SNAPSHOT"
+    tests:
+      - "test-strategy.md: contract (schema) level for snapshot"

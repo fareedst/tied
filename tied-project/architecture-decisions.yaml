@@ -1,3 +1,47 @@
+ARCH-ACW-EVENT_MODEL:
+  cross_references:
+    - "REQ-ACW-HISTORY"
+    - "REQ-ACW-PENDING_WORK"
+  detail_file: "architecture-decisions/ARCH-ACW-EVENT_MODEL.yaml"
+  name: "Causally informative compact event model"
+  status: "planned"
+ARCH-ACW-OPEN_QUESTIONS:
+  cross_references:
+    - "REQ-ACW-EXECUTION"
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "architecture-decisions/ARCH-ACW-OPEN_QUESTIONS.yaml"
+  name: "Deferred design questions"
+  status: "planned"
+ARCH-ACW-READ_ONLY_FIRST:
+  cross_references:
+    - "REQ-ACW-CAPABILITY_INDEX"
+    - "REQ-ACW-EXECUTION"
+    - "REQ-ACW-SECURITY"
+  detail_file: "architecture-decisions/ARCH-ACW-READ_ONLY_FIRST.yaml"
+  name: "Read-only observation first"
+  status: "planned"
+ARCH-ACW-REVISION_CONSISTENCY:
+  cross_references:
+    - "REQ-ACW-CHANGES"
+    - "REQ-ACW-PRESENT_TRUTH"
+    - "REQ-ACW-SNAPSHOT"
+  detail_file: "architecture-decisions/ARCH-ACW-REVISION_CONSISTENCY.yaml"
+  name: "Revision and consistency model"
+  status: "planned"
+ARCH-ACW-SNAPSHOT_MODEL:
+  cross_references:
+    - "REQ-ACW-DETAILS"
+    - "REQ-ACW-SNAPSHOT"
+  detail_file: "architecture-decisions/ARCH-ACW-SNAPSHOT_MODEL.yaml"
+  name: "Minimum snapshot model"
+  status: "planned"
+ARCH-ACW-STANDARD_CORE:
+  cross_references:
+    - "REQ-ACW-CAPABILITY_INDEX"
+    - "REQ-ACW-SNAPSHOT"
+  detail_file: "architecture-decisions/ARCH-ACW-STANDARD_CORE.yaml"
+  name: "Standardized core versus application extensions"
+  status: "planned"
 ARCH-AGENT_HARNESS_EVALUATION_DOCS:
   cross_references:
     - "ARCH-TIED_HARNESS_PLATFORM_TAXONOMY"

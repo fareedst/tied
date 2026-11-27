@@ -1,0 +1,6 @@
+REQ-ACW-CHANGES:
+  acceptance_criteria:
+    - "SC-ACW-CH-01 changes are returned relative to an acknowledged snapshot version"
+    - "SC-ACW-CH-02 a missing or unsafe delta yields an explicit gap signal and a route to a fresh snapshot (B15)"
+    - "SC-ACW-CH-03 action availability changes and invalidation events are included in the feed"
+  summary: "Changes are returned since an acknowledged snapshot version; an unsafe or missing delta yields an explicit gap signal and a resync route. Covers F08, A05, B06, B15."

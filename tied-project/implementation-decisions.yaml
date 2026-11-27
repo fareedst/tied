@@ -1,3 +1,29 @@
+IMPL-ACW-CHANGE_FEED_CONTRACT:
+  cross_references:
+    - "ARCH-ACW-REVISION_CONSISTENCY"
+    - "REQ-ACW-CAPABILITY_INDEX"
+    - "REQ-ACW-CHANGES"
+  detail_file: "implementation-decisions/IMPL-ACW-CHANGE_FEED_CONTRACT.yaml"
+  name: "Change feed contract shape"
+  status: "Active"
+IMPL-ACW-HISTORY_CONTRACT:
+  cross_references:
+    - "ARCH-ACW-EVENT_MODEL"
+    - "REQ-ACW-HISTORY"
+    - "REQ-ACW-PENDING_WORK"
+  detail_file: "implementation-decisions/IMPL-ACW-HISTORY_CONTRACT.yaml"
+  name: "History window contract shape"
+  status: "Active"
+IMPL-ACW-SNAPSHOT_CONTRACT:
+  cross_references:
+    - "ARCH-ACW-REVISION_CONSISTENCY"
+    - "ARCH-ACW-SNAPSHOT_MODEL"
+    - "REQ-ACW-PRESENT_TRUTH"
+    - "REQ-ACW-SECURITY"
+    - "REQ-ACW-SNAPSHOT"
+  detail_file: "implementation-decisions/IMPL-ACW-SNAPSHOT_CONTRACT.yaml"
+  name: "Snapshot contract shape"
+  status: "Active"
 IMPL-AGENT_HARNESS_EVALUATION_DOCS_PATHS:
   cross_references:
     - "ARCH-AGENT_HARNESS_EVALUATION_DOCS"

@@ -1,0 +1,3 @@
+ARCH-ACW-READ_ONLY_FIRST:
+  decision: "The first increment is observation only. Reading the interface never triggers business operations. Capabilities are descriptions and grant no permission. Controlled execution is reserved for a later increment."
+  summary: "Resolves Q10. Read-only observation ships before any execution contract."

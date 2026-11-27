@@ -1,0 +1,38 @@
+IMPL-ACW-CHANGE_FEED_CONTRACT:
+  code_locations:
+    files: []
+    functions: []
+  cross_references:
+    - "ARCH-ACW-REVISION_CONSISTENCY"
+    - "REQ-ACW-CAPABILITY_INDEX"
+    - "REQ-ACW-CHANGES"
+  implementation_approach:
+    details:
+      - "Feed includes entity changes, workflow transitions, action availability changes, and invalidations"
+      - "Gap is signalled explicitly and never inferred from absence"
+    summary: "Contract-level shape only. A change response lists changes since an acknowledged version; if the version is not contiguous, it returns a gap signal and a snapshot resync route instead of a partial delta."
+  name: "Change feed contract shape"
+  rationale:
+    benefits:
+      - "Explicit resync when a gap exists"
+      - "Incremental processing from an acknowledged version"
+    problems_solved:
+      - "Agent repeats full-state scans"
+      - "Missed events silently corrupt the agent's view"
+    why: "Agent should process differences rather than rediscover all state, and must know when a delta cannot be trusted."
+  related_decisions:
+    depends_on:
+      - "IMPL-ACW-SNAPSHOT_CONTRACT"
+    see_also:
+      - "IMPL-ACW-HISTORY_CONTRACT"
+    supersedes: []
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-ACW-REVISION_CONSISTENCY"
+    code_annotations: []
+    requirements:
+      - "REQ-ACW-CAPABILITY_INDEX"
+      - "REQ-ACW-CHANGES"
+    tests:
+      - "test-strategy.md: resync and gap contract cases"

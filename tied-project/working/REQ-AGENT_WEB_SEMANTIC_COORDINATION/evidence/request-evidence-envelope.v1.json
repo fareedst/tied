@@ -1,0 +1,69 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:afe5b69531d5ed423a2d8f89cdcf7b92d620c0c9a1729e6668f33259a3bc1f1e",
+      "kind": "not_applicable_receipt",
+      "path": "tied-project/working/REQ-AGENT_WEB_SEMANTIC_COORDINATION/evidence/not-applicable-receipt.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "not-applicable-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:b2978fc191e05a7ecb728af8f36ac2018184b6efcffdd85a0b657ceda7c3ecfe",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-AGENT_WEB_SEMANTIC_COORDINATION/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:d156d13bbcca207040d7467140122771de881821b741b11e663e5735b9a889c4",
+      "kind": "citdp_record",
+      "path": "tied-project/working/REQ-AGENT_WEB_SEMANTIC_COORDINATION/CITDP-REQ-AGENT_WEB_SEMANTIC_COORDINATION.yaml",
+      "phase": null,
+      "proof_boundaries": [
+        "citdp_snapshot_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:d8c0293324cc37a4112afa93e3544308032d4462e2fca13e168c9b2d2cb00161",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-bundle/working/REQ-AGENT_WEB_SEMANTIC_COORDINATION/gates/close_out-2026-11-27T16-19-40-048Z.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": "tied-project/working/REQ-AGENT_WEB_SEMANTIC_COORDINATION/CITDP-REQ-AGENT_WEB_SEMANTIC_COORDINATION.yaml",
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-11-27T16:20:01.361Z",
+    "generator": "request_evidence_envelope_backfill",
+    "revision": 1
+  },
+  "gaps": [],
+  "identity": {
+    "depth_tier": "minimal",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "43c95df716872c5d",
+    "request_token": "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  },
+  "runs": [],
+  "schema_version": "request-evidence-envelope.v1"
+}

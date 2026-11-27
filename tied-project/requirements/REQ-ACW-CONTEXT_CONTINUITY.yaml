@@ -1,0 +1,6 @@
+REQ-ACW-CONTEXT_CONTINUITY:
+  acceptance_criteria:
+    - "SC-ACW-CC-01 stable entity and workflow identifiers persist across view changes"
+    - "SC-ACW-CC-02 context switches and changes to the current task are reported explicitly"
+    - "SC-ACW-CC-03 UI-state correspondence links semantic objects to on-screen controls by stable reference when needed"
+  summary: "Stable entity and workflow identifiers persist across view changes; context switches are reported; UI-state correspondence links semantic objects to on-screen controls by stable reference. Covers F11, B14, F16."

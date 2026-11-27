@@ -1,0 +1,38 @@
+IMPL-ACW-HISTORY_CONTRACT:
+  code_locations:
+    files: []
+    functions: []
+  cross_references:
+    - "ARCH-ACW-EVENT_MODEL"
+    - "REQ-ACW-HISTORY"
+    - "REQ-ACW-PENDING_WORK"
+  implementation_approach:
+    details:
+      - "Response states it is not a complete audit log (D09)"
+      - "Window is limited by size or time and declared in the response"
+    summary: "Contract-level shape only. A history response is a bounded list of events, each with actor, entity, cause, prior and new state, outcome, timestamp, and operation id, plus window metadata and a continuation reference."
+  name: "History window contract shape"
+  rationale:
+    benefits:
+      - "Attempts link to observed effects"
+      - "Window size and continuation are explicit"
+    problems_solved:
+      - "Agent cannot tell what caused the present state"
+      - "Recent activity is mistaken for a full audit trail"
+    why: "Agent needs causal continuity without a complete audit log."
+  related_decisions:
+    depends_on:
+      - "ARCH-ACW-EVENT_MODEL"
+    see_also:
+      - "IMPL-ACW-SNAPSHOT_CONTRACT"
+    supersedes: []
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-ACW-EVENT_MODEL"
+    code_annotations: []
+    requirements:
+      - "REQ-ACW-HISTORY"
+      - "REQ-ACW-PENDING_WORK"
+    tests:
+      - "test-strategy.md: contract and negative cases for D05-D09"

@@ -1,0 +1,6 @@
+REQ-ACW-SNAPSHOT:
+  acceptance_criteria:
+    - "SC-ACW-SNAP-01 snapshot includes application identity, active context, current facts, workflow state, pending work, current errors, and a snapshot version"
+    - "SC-ACW-SNAP-02 snapshot carries contract version, snapshot id, freshness timestamp, and the list of available detail queries"
+    - "SC-ACW-SNAP-03 snapshot declares its consistency boundary and discloses cross-source partiality"
+  summary: "On entry the application publishes a compact semantic snapshot (identity, active context, current facts, workflow state, pending work, current errors, snapshot version) sufficient for the agent to choose what to inspect next. Covers F01, F02, F03, A07, A08, B01."

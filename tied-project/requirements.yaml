@@ -1,3 +1,101 @@
+REQ-ACW-CAPABILITY_INDEX:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "ARCH-ACW-READ_ONLY_FIRST"
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "requirements/REQ-ACW-CAPABILITY_INDEX.yaml"
+  name: "Capability index (descriptive only)"
+  priority: "P1"
+  status: "planned"
+REQ-ACW-CHANGES:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "ARCH-ACW-REVISION_CONSISTENCY"
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "requirements/REQ-ACW-CHANGES.yaml"
+  name: "Versioned change feed with gap signalling"
+  priority: "P1"
+  status: "planned"
+REQ-ACW-CONTEXT_CONTINUITY:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "requirements/REQ-ACW-CONTEXT_CONTINUITY.yaml"
+  name: "Continuity across navigation"
+  priority: "P2"
+  status: "planned"
+REQ-ACW-DETAILS:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "ARCH-ACW-SNAPSHOT_MODEL"
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "requirements/REQ-ACW-DETAILS.yaml"
+  name: "Bounded detail queries"
+  priority: "P1"
+  status: "planned"
+REQ-ACW-ERRORS:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "requirements/REQ-ACW-ERRORS.yaml"
+  name: "Machine-readable error register"
+  priority: "P2"
+  status: "planned"
+REQ-ACW-EXECUTION:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "ARCH-ACW-READ_ONLY_FIRST"
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "requirements/REQ-ACW-EXECUTION.yaml"
+  name: "Controlled execution interface (deferred)"
+  priority: "P3"
+  status: "deferred"
+REQ-ACW-HISTORY:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "ARCH-ACW-EVENT_MODEL"
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "requirements/REQ-ACW-HISTORY.yaml"
+  name: "Bounded causal history"
+  priority: "P1"
+  status: "planned"
+REQ-ACW-PENDING_WORK:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "ARCH-ACW-EVENT_MODEL"
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "requirements/REQ-ACW-PENDING_WORK.yaml"
+  name: "Pending-work register with lifecycle"
+  priority: "P1"
+  status: "planned"
+REQ-ACW-PRESENT_TRUTH:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "ARCH-ACW-REVISION_CONSISTENCY"
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "requirements/REQ-ACW-PRESENT_TRUTH.yaml"
+  name: "Present truth with provenance"
+  priority: "P1"
+  status: "planned"
+REQ-ACW-SECURITY:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "ARCH-ACW-READ_ONLY_FIRST"
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "requirements/REQ-ACW-SECURITY.yaml"
+  name: "Observation-only security boundary"
+  priority: "P1"
+  status: "planned"
+REQ-ACW-SNAPSHOT:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "ARCH-ACW-REVISION_CONSISTENCY"
+    - "ARCH-ACW-SNAPSHOT_MODEL"
+    - "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+  detail_file: "requirements/REQ-ACW-SNAPSHOT.yaml"
+  name: "Semantic snapshot on entry"
+  priority: "P1"
+  status: "planned"
 REQ-AGENT_HARNESS_EVALUATION_DOCS:
   cross_references:
     - "REQ-TIED_HARNESS_MODEL_EVAL_PLATFORM"
@@ -6,6 +104,24 @@ REQ-AGENT_HARNESS_EVALUATION_DOCS:
   detail_file: "requirements/REQ-AGENT_HARNESS_EVALUATION_DOCS.yaml"
   name: "Agent harness evaluation docs corpus"
   status: "implemented"
+REQ-AGENT_WEB_SEMANTIC_COORDINATION:
+  category: "Agent-Web Coordination"
+  cross_references:
+    - "REQ-ACW-CAPABILITY_INDEX"
+    - "REQ-ACW-CHANGES"
+    - "REQ-ACW-CONTEXT_CONTINUITY"
+    - "REQ-ACW-DETAILS"
+    - "REQ-ACW-ERRORS"
+    - "REQ-ACW-EXECUTION"
+    - "REQ-ACW-HISTORY"
+    - "REQ-ACW-PENDING_WORK"
+    - "REQ-ACW-PRESENT_TRUTH"
+    - "REQ-ACW-SECURITY"
+    - "REQ-ACW-SNAPSHOT"
+  detail_file: "requirements/REQ-AGENT_WEB_SEMANTIC_COORDINATION.yaml"
+  name: "Agent-Web application semantic coordination"
+  priority: "P1"
+  status: "planned"
 REQ-AGENTSTREAM_CLAUDE_WF_PARITY:
   category: "Tooling"
   description: "Close harness/orchestrator gaps so Claude live agentstream on PROMPT-WF-03 four-phase batch reaches the same product class and close_out fingerprint as Cursor gold (argv MCP load, harness-aware batch skills/preload, optional turn trace, dual-harness smoke)."

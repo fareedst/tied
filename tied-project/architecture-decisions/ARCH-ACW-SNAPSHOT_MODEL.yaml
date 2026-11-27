@@ -1,0 +1,3 @@
+ARCH-ACW-SNAPSHOT_MODEL:
+  decision: "The minimum universally useful snapshot is: application identity + active context + current facts + workflow state + pending work + current errors + snapshot version. The snapshot is compact by default; larger content is reached by reference through detail queries."
+  summary: "Resolves Q01. Snapshot is the compact entry point; detail is pulled on demand."

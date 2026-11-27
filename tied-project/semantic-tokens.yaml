@@ -1,3 +1,27 @@
+ARCH-ACW-EVENT_MODEL:
+  description: "Causally informative compact event model"
+  token: "ARCH-ACW-EVENT_MODEL"
+  type: "architecture"
+ARCH-ACW-OPEN_QUESTIONS:
+  description: "Deferred design questions"
+  token: "ARCH-ACW-OPEN_QUESTIONS"
+  type: "architecture"
+ARCH-ACW-READ_ONLY_FIRST:
+  description: "Read-only observation first"
+  token: "ARCH-ACW-READ_ONLY_FIRST"
+  type: "architecture"
+ARCH-ACW-REVISION_CONSISTENCY:
+  description: "Revision and consistency model"
+  token: "ARCH-ACW-REVISION_CONSISTENCY"
+  type: "architecture"
+ARCH-ACW-SNAPSHOT_MODEL:
+  description: "Minimum snapshot model"
+  token: "ARCH-ACW-SNAPSHOT_MODEL"
+  type: "architecture"
+ARCH-ACW-STANDARD_CORE:
+  description: "Standardized core versus application extensions"
+  token: "ARCH-ACW-STANDARD_CORE"
+  type: "architecture"
 ARCH-AGENT_HARNESS_EVALUATION_DOCS:
   description: "Layout split demos vs agent-harness-evaluation"
   token: "ARCH-AGENT_HARNESS_EVALUATION_DOCS"
@@ -1840,6 +1864,18 @@ ARCH-WF_TRIAL_SLIM_TRACKER_INTER_TURN:
     - "REQ-WF_TRIAL_SLIM_TRACKER_INTER_TURN"
   detail_file: "architecture-decisions/ARCH-WF_TRIAL_SLIM_TRACKER_INTER_TURN.yaml"
   type: "ARCH"
+IMPL-ACW-CHANGE_FEED_CONTRACT:
+  description: "Change feed contract shape"
+  token: "IMPL-ACW-CHANGE_FEED_CONTRACT"
+  type: "implementation"
+IMPL-ACW-HISTORY_CONTRACT:
+  description: "History window contract shape"
+  token: "IMPL-ACW-HISTORY_CONTRACT"
+  type: "implementation"
+IMPL-ACW-SNAPSHOT_CONTRACT:
+  description: "Snapshot contract shape"
+  token: "IMPL-ACW-SNAPSHOT_CONTRACT"
+  type: "implementation"
 IMPL-AGENT_HARNESS_EVALUATION_DOCS_PATHS:
   description: "agent-harness-eval-docs-paths.mjs"
   token: "IMPL-AGENT_HARNESS_EVALUATION_DOCS_PATHS"
@@ -4434,9 +4470,57 @@ PROC-YAML_EDIT_LOOP:
   source_index: "processes.md"
   status: "Active"
   type: "PROC"
+REQ-ACW-CAPABILITY_INDEX:
+  description: "Capability index (descriptive only)"
+  token: "REQ-ACW-CAPABILITY_INDEX"
+  type: "requirement"
+REQ-ACW-CHANGES:
+  description: "Versioned change feed with gap signalling"
+  token: "REQ-ACW-CHANGES"
+  type: "requirement"
+REQ-ACW-CONTEXT_CONTINUITY:
+  description: "Continuity across navigation"
+  token: "REQ-ACW-CONTEXT_CONTINUITY"
+  type: "requirement"
+REQ-ACW-DETAILS:
+  description: "Bounded detail queries"
+  token: "REQ-ACW-DETAILS"
+  type: "requirement"
+REQ-ACW-ERRORS:
+  description: "Machine-readable error register"
+  token: "REQ-ACW-ERRORS"
+  type: "requirement"
+REQ-ACW-EXECUTION:
+  description: "Controlled execution interface (deferred)"
+  token: "REQ-ACW-EXECUTION"
+  type: "requirement"
+REQ-ACW-HISTORY:
+  description: "Bounded causal history"
+  token: "REQ-ACW-HISTORY"
+  type: "requirement"
+REQ-ACW-PENDING_WORK:
+  description: "Pending-work register with lifecycle"
+  token: "REQ-ACW-PENDING_WORK"
+  type: "requirement"
+REQ-ACW-PRESENT_TRUTH:
+  description: "Present truth with provenance"
+  token: "REQ-ACW-PRESENT_TRUTH"
+  type: "requirement"
+REQ-ACW-SECURITY:
+  description: "Observation-only security boundary"
+  token: "REQ-ACW-SECURITY"
+  type: "requirement"
+REQ-ACW-SNAPSHOT:
+  description: "Semantic snapshot on entry"
+  token: "REQ-ACW-SNAPSHOT"
+  type: "requirement"
 REQ-AGENT_HARNESS_EVALUATION_DOCS:
   description: "Facilitator benchmarking docs corpus docs/agent-harness-evaluation"
   token: "REQ-AGENT_HARNESS_EVALUATION_DOCS"
+  type: "requirement"
+REQ-AGENT_WEB_SEMANTIC_COORDINATION:
+  description: "Agent-web application semantic coordination (feature level)"
+  token: "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
   type: "requirement"
 REQ-AGENTSTREAM_CLAUDE_WF_PARITY:
   category: "Tooling"

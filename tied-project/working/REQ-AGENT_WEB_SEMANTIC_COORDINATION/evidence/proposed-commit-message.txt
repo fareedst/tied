@@ -1,0 +1,29 @@
+docs(acw): add agent-web coordination TIED records
+
+Add TIED records for the read-only slice of the Agent-Web Application
+Semantic Coordination contract (conceptual baseline 1.0, proposed).
+
+- REQ-AGENT_WEB_SEMANTIC_COORDINATION (feature) and REQ-ACW-* (snapshot,
+  present truth, history, pending work, errors, change feed, details,
+  capability index, continuity, observation-only security); REQ-ACW-EXECUTION
+  deferred
+- ARCH-ACW-* resolving Q01, Q02, Q03, Q07, Q10; Q04, Q05, Q06, Q08 open
+- IMPL-ACW-* contract shapes with token-commented pseudo-code
+- tied-project/vocab/agent-web-semantic-coordination.md, routed from
+  vocab/routing.md; 21 tokens registered in semantic-tokens.yaml
+- CHANGELOG entry
+
+Spec-level only: no application code, no RED/GREEN tests, no target
+application bound.
+
+Completion signals:
+- Machine close-out: pass (close_out gate allowed=true, advisory;
+  envelope fail_on_error_gaps=true, blocking_gaps=0)
+- Process contract: pass with warnings (tracker integrity 100;
+  sync-dispositions run)
+- Adherence ledger: partial (thin_ledger warn; no waiver recorded)
+- Workspace (scoped REQ): pass; unrelated drift excluded
+
+Tokens: REQ-AGENT_WEB_SEMANTIC_COORDINATION, REQ-ACW-*, ARCH-ACW-*, IMPL-ACW-*
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>

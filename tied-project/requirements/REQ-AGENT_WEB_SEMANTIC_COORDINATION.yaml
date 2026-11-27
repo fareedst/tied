@@ -1,0 +1,6 @@
+REQ-AGENT_WEB_SEMANTIC_COORDINATION:
+  acceptance_criteria:
+    - "Every F01-F16, B01-B16, and D01-D10 item maps to a REQ-ACW-* token or is explicitly deferred"
+    - "Every R01-R12 result is covered by at least one REQ-ACW-* acceptance criterion"
+    - "Open questions Q01, Q02, Q03, Q07, Q10 are resolved in ARCH-ACW-* records; Q04, Q05, Q06 are recorded as open"
+  summary: "Feature-level requirement for a machine-readable coordination interface through which a web application publishes its semantic state to an agent. This slice covers read-only observation (snapshot, provenance, history, pending work, errors, change feed, bounded details, capability index, continuity, observation-only security). Controlled execution is deferred to REQ-ACW-EXECUTION. Source: Agent-Web Application Semantic Coordination conceptual baseline 1.0 (proposed, not implemented)."

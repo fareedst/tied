@@ -1,0 +1,55 @@
+CITDP-REQ-AGENT_WEB_SEMANTIC_COORDINATION:
+  change_definition:
+    current_behavior: "No requirement, architecture, or implementation record exists for a machine-readable semantic coordination interface between a web application and an agent. The repository is the TIED methodology repository and contains no web application."
+    desired_behavior: "TIED records (REQ-ACW-*, ARCH-ACW-*, IMPL-ACW-*) define the read-only observation slice of the Agent-Web Semantic Coordination contract: snapshot, present-truth provenance, causal history, pending work, errors, versioned change feed, bounded details, capability index, context continuity, and an observation-only security boundary. Execution (F15, B08-B12) is reserved as REQ-ACW-EXECUTION and not built."
+    non_goals:
+      - "Binding the contract to a target web application"
+      - "Changing tied-bundle/ methodology content"
+      - "Specifying authorization and confirmation for execution (Q06)"
+      - "Specifying transport or subscription mechanisms (Q04, Q05)"
+      - "Writing any product or application code"
+      - "Writing RED or GREEN tests (no code target exists in this slice)"
+    success_criteria:
+      - "Every F01-F16, B01-B16, and D01-D10 item maps to a REQ-ACW-* token or is explicitly deferred"
+      - "Every R01-R12 result is covered by at least one REQ-ACW-* acceptance criterion"
+      - "Open questions Q01, Q02, Q03, Q07, Q10 are resolved in ARCH-ACW-* records; Q04, Q05, Q06 are recorded as open"
+      - "tied_validate_consistency passes for all ACW tokens; lint_yaml passes for all changed YAML"
+  impact_analysis:
+    blast_radius: "tied-project/requirements.yaml, tied-project/requirements/REQ-ACW-*.yaml, tied-project/architecture-decisions.yaml, tied-project/architecture-decisions/ARCH-ACW-*.yaml, tied-project/implementation-decisions.yaml, tied-project/implementation-decisions/IMPL-ACW-*.yaml, tied-project/implementation-decisions/IMPL-ACW-*-pseudocode.md, tied-project/semantic-tokens.yaml, tied-project/vocab/, tied-project/working/REQ-AGENT_WEB_SEMANTIC_COORDINATION/"
+    modules_or_boundaries: "TIED project records only. No application modules are touched."
+    tied_tokens_affected: []
+  profile:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+  record_identity:
+    change_request_id: "REQ-AGENT_WEB_SEMANTIC_COORDINATION"
+    recorded_at: "2026-11-26"
+    status: "planned"
+    title: "Agent-Web Application Semantic Coordination (read-only slice)"
+  risk_analysis:
+    adversarial_inquiry:
+      counterexamples:
+        - "A history or snapshot record is presented as a complete audit log (violates D09)"
+        - "A REQ-ACW-* record states an observation behavior that a future application cannot satisfy without executing business operations"
+        - "An ARCH record presents a recommendation as a permission (violates D03/D04)"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Any ACW acceptance criterion that cannot be checked by a contract test"
+        - "Any spec item with no REQ mapping and no deferral marker"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "tied-project/working/REQ-AGENT_WEB_SEMANTIC_COORDINATION/PLAN.md"
+        - "tied-project/working/REQ-AGENT_WEB_SEMANTIC_COORDINATION/test-strategy.md"
+      falsification_questions:
+        - "Does any ACW record grant execution authority in the observation slice?"
+        - "Does every ACW acceptance criterion name an observable outcome?"
+    residual_risks:
+      - "No application binding, so semantic drift (B16) and Q08 reflection criteria cannot be exercised yet"
+      - "Spec is broad (about 40 items); coverage depends on the traceability check in PLAN.md section 6"
+  test_strategy:
+    command_seq: []
+    tests:
+      - "No RED or GREEN code tests: no code target in this slice (see test-strategy.md)"
+      - "Record validation: tied_validate_consistency and lint_yaml on every ACW token"
+      - "Traceability review: PLAN.md section 6 coverage check against the authored REQ and ARCH records"
+    verification_command_seq: []

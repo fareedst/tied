@@ -1,0 +1,3 @@
+ARCH-ACW-OPEN_QUESTIONS:
+  decision: "Recorded as open, not decided here: Q04 subscription and detail discovery mechanism; Q05 transport and browser integration (A14 keeps the model transport-independent); Q06 authorization and operation-confirmation representation (needed only for execution); Q08 reflection criteria (requires a bound application). Q09 is handled by REQ-ACW-SECURITY."
+  summary: "Open items for the execution and transport slices and for application binding."

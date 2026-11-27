@@ -1,0 +1,4 @@
+REQ-ACW-EXECUTION:
+  acceptance_criteria:
+    - "SC-ACW-EX-01 (deferred) typed-argument requests return correlated lifecycle results; not built in this slice"
+  summary: "Deferred: explicit typed-argument operation requests with accepted, rejected, pending, succeeded, failed, and partial lifecycle results, idempotency declarations, and correlation ids. Not built in the read-only slice. Covers F15, B09-B12, D05, D06, Q06 (deferred)."

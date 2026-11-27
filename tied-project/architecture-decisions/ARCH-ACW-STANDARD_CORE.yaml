@@ -1,0 +1,3 @@
+ARCH-ACW-STANDARD_CORE:
+  decision: "Standardized core concepts: snapshot, fact with provenance, event, pending item, error, capability, change, and detail. Application-specific concepts are extensions under a namespace and do not redefine core concepts."
+  summary: "Resolves Q02. The core is standardized across applications; extensions stay explicit."

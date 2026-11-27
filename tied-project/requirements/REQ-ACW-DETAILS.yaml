@@ -1,0 +1,6 @@
+REQ-ACW-DETAILS:
+  acceptance_criteria:
+    - "SC-ACW-DT-01 detail queries accept a specific entity, workflow branch, rule, event range, pending operation, or capability definition"
+    - "SC-ACW-DT-02 results identify omitted items and provide continuation references; nothing is silently truncated"
+    - "SC-ACW-DT-03 no detail query triggers a business operation (B08)"
+  summary: "The agent requests a specific entity, workflow branch, rule, event range, pending operation, or capability definition; results identify omissions and continuation references. Covers F14, B07, A04."

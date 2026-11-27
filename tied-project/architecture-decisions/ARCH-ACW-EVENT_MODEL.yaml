@@ -1,0 +1,3 @@
+ARCH-ACW-EVENT_MODEL:
+  decision: "An event carries actor, affected entity, cause, prior and new state, outcome, timestamp, and the related operation id. The recent-activity window is bounded by size or time and states its window. Older records are reached through a continuation reference."
+  summary: "Resolves Q07. Events are causally informative and compact, and they are never treated as a complete audit log."

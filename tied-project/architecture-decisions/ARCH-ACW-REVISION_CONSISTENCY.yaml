@@ -1,0 +1,3 @@
+ARCH-ACW-REVISION_CONSISTENCY:
+  decision: "Each application exposes a monotonically increasing snapshot version. Entities carry stable identifiers. Each snapshot declares a consistency boundary: a single source, or disclosed cross-source partiality. Change feeds are relative to an acknowledged version."
+  summary: "Resolves Q03. Identity, revision, and consistency are defined by a per-application version, stable IDs, and a declared boundary."

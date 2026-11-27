@@ -1,0 +1,7 @@
+REQ-ACW-PENDING_WORK:
+  acceptance_criteria:
+    - "SC-ACW-PW-01 each pending item has a lifecycle status from: requested, accepted, processing, waiting, blocked, succeeded, failed, abandoned, unknown"
+    - "SC-ACW-PW-02 requested, accepted, completed, and downstream-confirmed are reported as separate states (D05, D06, D07)"
+    - "SC-ACW-PW-03 absence of visible change is reported as unknown, never as failed or completed (B04, D08)"
+    - "SC-ACW-PW-04 no completion-time promise is published"
+  summary: "Pending items report a lifecycle status; requested, accepted, completed, and downstream-confirmed are separate states; absence of visible change is unknown, not failure. Covers F09, B04, D05-D08."

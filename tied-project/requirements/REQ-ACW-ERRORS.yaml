@@ -1,0 +1,6 @@
+REQ-ACW-ERRORS:
+  acceptance_criteria:
+    - "SC-ACW-ER-01 each active fault has severity, recoverability, impacted activity, and retry condition"
+    - "SC-ACW-ER-02 validation failures and blocked transitions carry a machine-readable reason"
+    - "SC-ACW-ER-03 the need for human intervention is flagged explicitly"
+  summary: "Active faults, validation failures, and blocked transitions carry machine-readable reasons, severity, recoverability, retry conditions, and a human-intervention flag. Covers F10, A09."

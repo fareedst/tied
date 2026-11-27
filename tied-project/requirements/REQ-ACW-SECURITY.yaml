@@ -1,0 +1,6 @@
+REQ-ACW-SECURITY:
+  acceptance_criteria:
+    - "SC-ACW-SE-01 reading the interface triggers no consequential business operation (B08)"
+    - "SC-ACW-SE-02 every exposed fact is limited by authorization, privacy, and data minimization"
+    - "SC-ACW-SE-03 sensitive fields are redacted per observation and excluded from snapshots by default (Q09)"
+  summary: "Every exposed fact and operation is limited by authorization, privacy, and data minimization; reading the interface never triggers consequential business operations. Covers A11, B08, Q09."
