@@ -1,6 +1,6 @@
 copy_hygiene: >-
-  Plan-mode tracker for REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT after refine-plan pass 2. No inherited close-out
-  evidence.
+  Plan-mode tracker for REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT after refine-plan pass 3. Build c5fb5fb4; close-out
+  allowed. Cursor plan synced.
 execution_evidence:
   close_out_evidence:
     date: null

@@ -5,8 +5,8 @@ linked_cursor_plan: /Users/fareed/.cursor/plans/validator_agent_output_072cced5.
 source_plan_id: validator_agent_output_072cced5
 request_token: REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT
 working_slug: REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT
-refine: "refine-plan pass 2"
-plan_phase: pre-implementation
+refine: "refine-plan pass 3"
+plan_phase: post-build
 depth_tier: minimal
 gate_policy: advisory
 ---
@@ -15,12 +15,34 @@ gate_policy: advisory
 
 **Primary REQ:** `[REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT]`  
 **Related:** `[REQ-TIED_TOOL_INPUT_COMPATIBILITY]`, `[REQ-MCP_USAGE_METRICS]`, `[REQ-KAIZEN-OBSERVATION-CAPTURE]`, `[REQ-TIED_YAML_CANONICALIZATION]`, feedback `fb-mwz73n89-gyedpr`  
-**Depth:** `minimal` · **gate_policy:** `advisory` · **Implement:** `@build-plan` only
+**Depth:** `minimal` · **gate_policy:** `advisory` · **Build:** completed in `c5fb5fb4` · **Close-out:** machine allowed 2026-11-27
 
 Canonical Cursor plan: [validator_agent_output_072cced5.plan.md](/Users/fareed/.cursor/plans/validator_agent_output_072cced5.plan.md)
 
 **Jev plan-skills adjunct:** skipped (single MCP presentation module).  
 **Plan process tools adjunct:** skipped.
+
+---
+
+## Refine pass 3 (Touchpoint 1 — RESOLVE)
+
+### Reconcile Cursor plan vs repo
+
+The linked [Cursor plan](/Users/fareed/.cursor/plans/validator_agent_output_072cced5.plan.md) still listed pre-build todos while the tracker and commit **`c5fb5fb4`** already delivered the feature. Pass 3 aligns documents only—no scope reopen.
+
+| Slice (PLAN) | Status | Evidence |
+| --- | --- | --- |
+| Presentation layer | Done | `mcp-server/src/consistency-report-present.ts` + tests |
+| MCP default `agent_summary` | Done | `mcp-server/src/tools/index.ts`, `consistency-validate-consistency.binding.test.ts` |
+| LEAP stack + vocab | Done | `tied-project/requirements/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT.yaml`, ARCH/IMPL, sidecar, `tied-yaml-mcp.md` |
+| Skill/README | Done | `tools/bundled-tied-yaml-skill/SKILL.md`, `reference.md`, `mcp-server/README.md` |
+| **`AGENTS.md` callout** | **Deferred** | Not in `c5fb5fb4`; agents still see generic “run `tied_validate_consistency`” without default profile note |
+| Size budget SC-MCP-SIZE-BUDGET-STORE | Done | Verification receipt: **928** bytes with `ok: true` on store fixture |
+
+**Falsification (CITDP):** not observed—parity tests and binding tests green in `c5fb5fb4`.
+
+**Jev plan-skills adjunct:** skipped (unchanged).  
+**Plan process tools adjunct:** skipped (unchanged).
 
 ---
 
@@ -158,7 +180,7 @@ flowchart TB
 | **0** | Extract `consistency-report-present.ts`; wire handler; alias + default flip |
 | **1** | RED tests: profile normalize, head/tail key order, issue parity, spill parity |
 | **2** | `report_out_path` sandbox (under project root); atomic JSON write |
-| **3** | LEAP REQ/ARCH/IMPL + pseudo-code; vocab; skill/README/AGENTS |
+| **3** | LEAP REQ/ARCH/IMPL + pseudo-code; vocab; skill/README (AGENTS.md deferred—see pass 3) |
 | **4** | Size budget test (store env); `npm test --prefix mcp-server`; `tied_validate_consistency` |
 
 **Internal callers (explicit `full` or no MCP):**
@@ -191,8 +213,9 @@ See [test-strategy.md](test-strategy.md).
 
 ---
 
-## Plan-mode handoff
+## Post-build handoff (refine pass 3)
 
-- **plan_phase:** `pre-implementation`
-- **Do next:** `@build-plan` linked to this folder and `REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT`
-- **Pre-implementation gate:** run after tracker exists; record receipt under `evidence/`
+- **plan_phase:** `post-build`
+- **Do next:** None required for this REQ—traceable commit and `close_out` gate already recorded ([session-handoff](evidence/session-handoff.md)).
+- **Optional follow-up (reversible):** One sentence in [`AGENTS.md`](../../../../AGENTS.md) §2 TIED data access: default MCP profile is `agent_summary`; use `report_profile: full` for full inventory (same as skill reference). Route as a small doc-only change outside this REQ if sponsor wants parity with original PLAN slice 3.
+- **Do not:** `@build-plan` unless scope reopens (e.g. streaming profiles, per-section dumps).

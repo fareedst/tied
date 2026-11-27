@@ -19,8 +19,14 @@
 ## Plan execution steps
 
 - [x] `traceable-commit` — `c5fb5fb4`
+- [x] `@refine-plan` pass 3 — reconcile Cursor plan; `PLAN.md` `plan_phase: post-build`; document `AGENTS.md` deferral
 
 ## Changelog (close-out)
 
 - Removed spill verification artifacts (`mcp-verify-spill*.json`, `tied-project/spill/full.json`).
 - `run-close-out-gates.mjs` with envelope blocking; git hygiene preview only.
+
+## Changelog (refine pass 3 — 2026-11-27)
+
+- Linked Cursor plan todos marked completed; working `PLAN.md` no longer recommends `@build-plan`.
+- **Open (optional):** `AGENTS.md` default `agent_summary` callout not shipped in `c5fb5fb4` (skill/README/vocab covered).

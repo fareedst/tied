@@ -47,6 +47,14 @@ No UI. Manual: `tied-cli.sh tied_validate_consistency '{}'` shows summary defaul
 - `report_out_path` must resolve under writable project root (same family as pseudocode path sandbox)
 - No spill on MCP tool path without explicit profile + path
 
+## Verification outcomes (post-build — `c5fb5fb4`)
+
+| ID | Result |
+| --- | --- |
+| B1 | `agent_summary_bytes_ok_true`: **928** (< 8192) per verification gate receipt |
+| C1–C3 | Binding tests in `consistency-validate-consistency.binding.test.ts` |
+| P1–P7 | `consistency-report-present.test.ts` |
+
 ## Commands (verification gate)
 
 ```bash
