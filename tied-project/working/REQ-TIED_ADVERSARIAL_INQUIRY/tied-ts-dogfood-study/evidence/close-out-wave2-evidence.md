@@ -33,7 +33,7 @@ Skipped (PLAN).
 
 ## Traceable commit
 
-See [traceable-commit-evidence.md](traceable-commit-evidence.md) (Wave 2 row).
+**sha:** `bf77e8c1` — [traceable-commit-evidence.md](traceable-commit-evidence.md).
 
 ## Excluded drift
 

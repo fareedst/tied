@@ -33,7 +33,7 @@
 | --- | --- | --- |
 | 0 + inventory | **closed** | `528d2fd6`, `38e2cca5` |
 | 1 Tier 1 | **closed** | `4d20916` |
-| 2 Tier 2 | **closed** | see traceable-commit-evidence.md |
+| 2 Tier 2 | **closed** | `bf77e8c1` |
 
 ## Environment
 
