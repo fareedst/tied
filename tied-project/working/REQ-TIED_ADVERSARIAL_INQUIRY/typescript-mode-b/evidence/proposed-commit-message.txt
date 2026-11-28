@@ -1,0 +1,9 @@
+feat(adversarial-inquiry): JavaScript Mode B adapter for Vitest/Jest/node:test
+
+Enable Mode B inquiry for .test.ts/.spec.ts/.test.js/.spec.js and __tests__/*
+paths with javascript classifier dispatch, framework provenance, and store fixtures.
+
+[REQ-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY]
+[IMPL-TIED_ADVERSARIAL_INQUIRY]
+
+Integrated close_out gate not claimed; sponsor-requested traceable commit.

@@ -2047,7 +2047,12 @@ export const allTools = [
         project_root: z.string().optional().describe("Absolute project root for Mode B."),
         tied_base_path: z.string().optional().describe("Optional tied/ directory override for Mode B; must remain under project_root."),
         impl_token: z.string().optional().describe("IMPL token for Mode B scope selection."),
-        test_path: z.string().optional().describe("Repository-relative Ruby Minitest (.rb), Go (_test.go), or C# (.cs) path for Mode B."),
+        test_path: z
+          .string()
+          .optional()
+          .describe(
+            "Repository-relative Ruby Minitest (.rb), Go (_test.go), C# (.cs), or JavaScript/TypeScript test path (.test.ts, .spec.ts, .test.js, .spec.js, or __tests__/*.ts|js) for Mode B.",
+          ),
         production_path: z.string().optional().describe("Repository-relative production source path for Mode B."),
         production_evidence_path: z.string().optional().describe("Relative production evidence JSON path for Mode B."),
         production_evidence: z.array(z.record(z.string(), z.unknown())).optional().describe("Inline production evidence observations for Mode B."),

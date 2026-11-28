@@ -12,6 +12,7 @@ import {
   type HumanStrictApproval,
 } from "./checklist-integration.js";
 import { parseCsharpTestEvidence } from "./csharp-evidence-adapter.js";
+import { parseJavascriptTestEvidence } from "./javascript-evidence-adapter.js";
 import { parseGoTestEvidence } from "./go-evidence-adapter.js";
 import { parseMinitestAssertions } from "./minitest-adapter.js";
 import type {
@@ -400,6 +401,19 @@ export function parseProjectTestEvidence(
       observations: parsed.observations,
       diagnostics: parsed.diagnostics.map((diagnostic) => diagnostic.code),
       adapter: "csharp",
+    };
+  }
+  if (classifier === "javascript") {
+    const parsed = parseJavascriptTestEvidence({
+      source: scope.testSource,
+      sourceRevision: scope.revisions.test,
+      blockRevision,
+      testCaseId: testPath,
+    });
+    return {
+      observations: parsed.observations,
+      diagnostics: parsed.diagnostics.map((diagnostic) => diagnostic.code),
+      adapter: "javascript",
     };
   }
   if (classifier === "minitest") {

@@ -1,0 +1,72 @@
+CITDP-TypeScript-Mode-B:
+  change_definition:
+    current_behavior: "Mode B tied_adversarial_inquiry_run accepts Ruby Minitest (.rb), Go (_test.go), and C# (.cs) test_path values only. resolveModeBManifestProfile returns INVALID_INPUT for .test.ts and similar JS/TS test paths. parseProjectTestEvidence has no javascript branch."
+    desired_behavior: "Mode B accepts repository-relative JavaScript/TypeScript test paths matching approved suffixes (.test.ts, .spec.ts, .test.js, .spec.js, __tests__/*.ts|js) with manifest languages javascript and classifier javascript. parseProjectTestEvidence dispatches explicitly to go-test, minitest, csharp, or javascript adapters. javascript-evidence-adapter detects Vitest, Jest, or node:test and extracts an approved assertion subset with unsupported_adapter and ambiguous_assertion diagnostics."
+    non_goals:
+      - "Full expect matcher catalog or snapshot semantic parsing"
+      - "Mocha-only or Playwright test runners in v1"
+      - "New REQ token (amend REQ-TIED_ADVERSARIAL_INQUIRY only)"
+      - "TypeScript compiler AST"
+    sponsor_decisions:
+      amend_only: true
+      classifier: "javascript"
+      fail_closed_dispatch: true
+      frameworks: "vitest,jest,node-test"
+      store_dogfood: "mcp-server/src/**/*.test.ts"
+    success_criteria:
+      - "SC-GO-RUBY-CSHARP-REGRESSION-GREEN"
+      - "SC-JS-ADAPTER-JEST-FIXTURE"
+      - "SC-JS-ADAPTER-NODE-TEST-FIXTURE"
+      - "SC-JS-ADAPTER-VITEST-FIXTURE"
+      - "SC-JS-MODEB-ACCEPT-TEST-TS"
+      - "SC-MODEB-NO-MINITEST-FALLTHROUGH"
+    unchanged_behavior:
+      - "Go, Ruby, and C# Mode B fixture outcomes"
+      - "Mode A inquiry and checklist-only paths"
+      - "Obligation graph pass/fail rules for existing fixtures"
+  completion_criteria:
+    lint_yaml: "required on changed tied-bundle YAML"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/project-scope-loader.ts; project-orchestrator.ts; javascript-evidence-adapter.ts (new); tools/index.ts; test fixtures adversarial-inquiry-javascript-mode-b"
+    tied_tokens_affected:
+      - "ARCH-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    tied_tokens_new: []
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-typescript-mode-b"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-27"
+    title: "Vitest/Jest/node:test Mode B adversarial inquiry adapter"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Bare .ts path confusion vs C# any-.cs rule"
+        - "Regex parser false positives on comments containing expect("
+        - "Store dogfood fails if sponsor expects zero UNRESOLVED on large *.test.ts files"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "Go/Ruby/C# composition tests unchanged"
+        - "Mode B run returns non-empty testEvidence for mcp-server adversarial-inquiry *.test.ts"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/typescript-mode-b/PLAN.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/typescript-mode-b/test-strategy.md"
+      falsification_questions:
+        - "Does .test.ts still return INVALID_INPUT after build?"
+        - "Does javascript classifier reach the new adapter?"
+  source_documents:
+    - "mcp-server/src/adversarial-inquiry/project-orchestrator.ts"
+    - "mcp-server/src/adversarial-inquiry/project-scope-loader.ts"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/csharp-mode-b/PLAN.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/typescript-mode-b/evidence/session-handoff.md"

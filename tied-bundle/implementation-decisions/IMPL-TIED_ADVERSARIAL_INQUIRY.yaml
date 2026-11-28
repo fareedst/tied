@@ -9,6 +9,8 @@ IMPL-TIED_ADVERSARIAL_INQUIRY:
         path: "docs/adversarial-inquiry-adoption.md"
       - description: "Explicit-context Mode B project scope loader"
         path: "mcp-server/src/adversarial-inquiry/project-scope-loader.ts"
+      - description: "JavaScript Vitest, Jest, and node:test Mode B evidence adapter"
+        path: "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts"
       - description: "Mode B project-input orchestrator and normalized checklist adapter"
         path: "mcp-server/src/adversarial-inquiry/project-orchestrator.ts"
     functions: []
@@ -21,6 +23,7 @@ IMPL-TIED_ADVERSARIAL_INQUIRY:
       - "C# Mode B uses classifier csharp with framework-specific observation provenance (csharp-xunit, csharp-nunit, csharp-mstest)."
       - "Core modules accept normalized records and never write canonical project YAML."
       - "Executable assurance uses argv-only commands, limits, redaction, and fail-closed unsupported commands."
+      - "JavaScript Mode B uses classifier javascript with framework-specific observation provenance (javascript-vitest, javascript-jest, javascript-node-test)."
       - "Language adapters emit normalized test assertions and production behavior evidence."
       - "Mode B dispatch remains additive and delegates gate policy and bounded artifact persistence to checklist integration."
       - "Mode B uses an explicit project scope loader with realpath confinement and no global TIED_BASE_PATH loader state."
@@ -28,7 +31,7 @@ IMPL-TIED_ADVERSARIAL_INQUIRY:
       - "Ruby Minitest supports assert, assert_equal, assert_empty, assert_raises, and refute; unsupported constructs are unresolved."
       - "The core implementation remains language-neutral and read-only; checklist orchestration belongs to IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST."
       - "The core returns pure graph, fidelity, and scoped status results; it does not claim adapter execution or working-artifact persistence."
-      - "The project orchestrator converts declared Ruby Minitest, Go _test.go, or C# .cs sources and structured production evidence into ChecklistInquiryInput; production source contributes loci only."
+      - "The project orchestrator converts declared Ruby Minitest, Go _test.go, C# .cs, or JavaScript/TypeScript test sources and structured production evidence into ChecklistInquiryInput; production source contributes loci only."
       - "Unknown Mode B testClassifiers fail closed without implicit Minitest parsing."
     summary: "Use pure core modules for identity, graph, fidelity, findings, and eligibility, then compose language adapters and bounded command runners."
   metadata:

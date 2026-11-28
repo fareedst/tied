@@ -43,7 +43,7 @@ describe("BUILD_PROJECT_INQUIRY_INPUT C# project scope loader REQ-TIED_ADVERSARI
   it("S2 rejects unsupported test_path extensions before reading", async () => {
     const result = await loadProjectScope({
       ...baseInput,
-      testPath: "internal/divide/divide.spec.ts",
+      testPath: "internal/divide/divide.ts",
     });
     assert.equal(result.ok, false);
     if (!result.ok) assert.equal(result.error.code, "INVALID_INPUT");

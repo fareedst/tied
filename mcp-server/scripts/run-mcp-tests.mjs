@@ -28,7 +28,9 @@ const tsPatterns = [
   "packages/*/src/**/*.test.ts",
 ];
 
-const tsFiles = globSync(tsPatterns, { cwd: mcpRoot, absolute: true, nodir: true }).sort();
+const tsFiles = globSync(tsPatterns, { cwd: mcpRoot, absolute: true, nodir: true })
+  .filter((file) => !file.includes(`${path.sep}test${path.sep}fixtures${path.sep}`))
+  .sort();
 
 if (tsFiles.length === 0) {
   console.error("DIAGNOSTIC: run-mcp-tests — no *.test.ts files matched");
