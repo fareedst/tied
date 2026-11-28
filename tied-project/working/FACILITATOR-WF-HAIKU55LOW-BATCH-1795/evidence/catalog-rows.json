@@ -1,0 +1,74 @@
+[
+  {
+    "wf": "01",
+    "effort": "low",
+    "client_id": "1795812902-wf-agentstream-wf-01-claude-claudehaiku55low",
+    "fname": "trial-readout-PROMPT-WF-01-claudehaiku55low-1795812902-wf-agentstream-wf-01-claude-claudehaiku55low.md",
+    "sha": "aa700c5",
+    "passes": 8,
+    "summary": "**workflow complete (machine)** \u2014 orchestrator `exit_code: 0`; **`aa700c5`**; **8/8** tests"
+  },
+  {
+    "wf": "01",
+    "effort": "medium",
+    "client_id": "1795813670-wf-agentstream-wf-01-claude-claudehaiku55medium",
+    "fname": "trial-readout-PROMPT-WF-01-claudehaiku55medium-1795813670-wf-agentstream-wf-01-claude-claudehaiku55medium.md",
+    "sha": "e110da7",
+    "passes": 19,
+    "summary": "**workflow complete (machine)** \u2014 orchestrator `exit_code: 0`; **`e110da7`**; **19/19** tests"
+  },
+  {
+    "wf": "02",
+    "effort": "low",
+    "client_id": "1795373406-wf-agentstream-wf-02-claude-claudehaiku55low",
+    "fname": "trial-readout-PROMPT-WF-02-claudehaiku55low-1795373406-wf-agentstream-wf-02-claude-claudehaiku55low.md",
+    "sha": "9521f53",
+    "passes": 21,
+    "summary": "**partial (machine tier B)** \u2014 orchestrator `exit_code: 0`; **`9521f53`**; **21/21** tests"
+  },
+  {
+    "wf": "03",
+    "effort": "low",
+    "client_id": "1795285846-wf-agentstream-wf-03-claude-claudehaiku55low",
+    "fname": "trial-readout-PROMPT-WF-03-claudehaiku55low-1795285846-wf-agentstream-wf-03-claude-claudehaiku55low.md",
+    "sha": "6252d7e",
+    "passes": 4,
+    "summary": "**partial (machine tier B)** \u2014 orchestrator `exit_code: 0`; **`6252d7e`**; **4/4** tests"
+  },
+  {
+    "wf": "04",
+    "effort": "low",
+    "client_id": "1795115816-wf-agentstream-wf-04-claude-claudehaiku55low",
+    "fname": "trial-readout-PROMPT-WF-04-claudehaiku55low-1795115816-wf-agentstream-wf-04-claude-claudehaiku55low.md",
+    "sha": "a91720d",
+    "passes": 17,
+    "summary": "**workflow complete (machine)** \u2014 orchestrator `exit_code: 0`; **`a91720d`**; **17/17** tests"
+  },
+  {
+    "wf": "05",
+    "effort": "low",
+    "client_id": "1795115550-wf-agentstream-wf-05-claude-claudehaiku55low",
+    "fname": "trial-readout-PROMPT-WF-05-claudehaiku55low-1795115550-wf-agentstream-wf-05-claude-claudehaiku55low.md",
+    "sha": "298cec1",
+    "passes": 10,
+    "summary": "**workflow complete (machine)** \u2014 orchestrator `exit_code: 0`; **`298cec1`**; **10/10** tests"
+  },
+  {
+    "wf": "06",
+    "effort": "low",
+    "client_id": "1795062259-wf-agentstream-wf-06-claude-claudehaiku55low",
+    "fname": "trial-readout-PROMPT-WF-06-claudehaiku55low-1795062259-wf-agentstream-wf-06-claude-claudehaiku55low.md",
+    "sha": "9c65c72",
+    "passes": 11,
+    "summary": "**workflow complete (machine)** \u2014 orchestrator `exit_code: 0`; **`9c65c72`**; **11/11** tests"
+  },
+  {
+    "wf": "07",
+    "effort": "low",
+    "client_id": "1795056348-wf-agentstream-wf-07-claude-claudehaiku55low",
+    "fname": "trial-readout-PROMPT-WF-07-claudehaiku55low-1795056348-wf-agentstream-wf-07-claude-claudehaiku55low.md",
+    "sha": "a1c2d9d",
+    "passes": 6,
+    "summary": "**partial (machine tier B)** \u2014 orchestrator `exit_code: 0`; **`a1c2d9d`**; **6/6** tests"
+  }
+]

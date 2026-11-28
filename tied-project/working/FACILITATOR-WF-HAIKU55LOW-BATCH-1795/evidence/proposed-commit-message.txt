@@ -1,0 +1,3 @@
+docs(wf-trial): record Haiku 4.3.0 batch readouts and fix registry run time
+
+Publish eight @record-wf-trial readouts (WF-01 low/medium through WF-07), catalog and runs-registry rows, cohort comparison-table snapshots, and manifest hydration from orchestrator evidence when readouts omit wall prose.

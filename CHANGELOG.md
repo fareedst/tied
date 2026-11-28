@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **WF trial readouts (Haiku 5.5 batch @ TIED 4.3.0)** — facilitator `@record-wf-trial` for eight disposable clients: WF-01 low `1795812902` (**8/8**, machine complete), WF-01 medium `1795813670` (**19/19**, machine complete), WF-02 `1795373406` (**21/21**, tier B — no `close_out` gate), WF-03 `1795285846` (**4/4**, verify-only), WF-04 `1795115816` (**17/17**, close_out in `evidence/gates/`), WF-05 `1795115550` (**10/10**, machine complete), WF-06 `1795062259` (**11/11**, machine complete), WF-07 `1795056348` (**6/6**, tier B). Readouts under `docs/agent-harness-evaluation/readouts/`; catalog + `docs/demos/README.md`; batch plan [FACILITATOR-WF-HAIKU55LOW-BATCH-1795](tied-project/working/FACILITATOR-WF-HAIKU55LOW-BATCH-1795/PLAN.md).
+
 - **WF trial NL predictability ([REQ-WF_TRIAL_NL_PREDICTABILITY], [ARCH-WF_TRIAL_NL_PREDICTABILITY], [IMPL-WF_TRIAL_NL_PREDICTABILITY])** — facilitator canonical product REQ registry (`wf-trial-canonical-product-req.v1.yaml`), advisory `WF_TRIAL_PRODUCT_REQ_CANONICAL_MISMATCH` resolver, readout Product REQ / built-section contracts, satisfaction-criteria metric lint (`include_criteria_metric_lint`), RESOLVED_POLICY refine adjunct for WF-02/WF-07, optional pseudocode advisory hook. Catalog paste unchanged. Close-out **allowed** (minimal, advisory); envelope zero blocking gaps. Plan: [PLAN.md](tied-project/working/REQ-WF_TRIAL_NL_PREDICTABILITY/PLAN.md).
 
 - **Agent-oriented `tied_validate_consistency` output ([REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT])** — default MCP `report_profile: agent_summary` returns bounded v2 JSON (`consistency-validation-report.v2`, `index_token_summary`, `issue_counts`); `full` preserves legacy inventory; optional `agent_summary_spill` writes canonical full report under sandboxed `report_out_path`. Presentation module `mcp-server/src/consistency-report-present.ts`; tests and REQ/ARCH/IMPL records. Feedback trace `fb-mwz73n89-gyedpr`. Close_out gate **allowed** (minimal, advisory). Plan: [PLAN.md](tied-project/working/REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT/PLAN.md).
@@ -35,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **WF trial registry run time collection ([REQ-WF_TRIAL_SUMMARIES_PUBLISH])** — `@publish-wf-trial-summaries` / `wf-trial-readout-registry-fields.mjs` hydrates **Run time** from disposable-client `wf-trial-orchestrator-run.v1.json` when readouts omit wall prose; unit test `wf-trial-readout-registry-fields.test.mjs`.
+
 - **DeFragment GenAI safety comparison** — sibling cross-link to [deployment comparison](docs/comparisons/defragment-simplifying-genai-technology-deployment-vs-tied-agent-management.md).
 
 - **DeFragment deployment variance envelope Wave 3 ([REQ-TIED_DEFRAGMENT_DEPLOYMENT_VARIANCE_ENVELOPE_WAVE3])** — optional `deployment_context_variances[]` on request-evidence-envelope v1; opt-in MCP `request_evidence_envelope_deployment_variance_patch`; advisory validate gaps; [defragment-deployment-variance-envelope-compose.md](tied-bundle/docs/defragment-deployment-variance-envelope-compose.md); operator checklist; deployment comparison reciprocals; contract tests (patch, validate, compose doc). close_out **allowed** (minimal, advisory).
@@ -54,8 +58,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Plannotator review Inbox Wave 3 compose ([REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3])** — [plannotator-sponsor-review-plane-compose.md](tied-bundle/docs/plannotator-sponsor-review-plane-compose.md); harness-platform-taxonomy sponsor review plane slice; comparison stubs + analysis Wave 3 reciprocals; `plannotator-sponsor-review-plane-compose-doc.test.mjs` (6/6). Plan: [PLAN.md](tied-project/working/REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3/PLAN.md).
 
 - **Hide This provable vs attributed Wave 3 ([REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3])** — `provable-attributed-proof-boundary-compose.md`, operator checklist, Hide This × TIED comparison Wave 1–2 stubs + Wave 3 reciprocals, OGS pair-read cross-link, `provable-attributed-proof-boundary-compose-doc.test.mjs` (7/7); plan under `tied-project/working/REQ-TIED_PROVABLE_ATTRIBUTED_BOUNDARY_WAVE3/`. Close-out: `close_out` gate advisory block at minimal depth; sponsor-requested traceable commit.
-
-- **WF trial readout — PROMPT-WF-08 Haiku 5.5 low @ 1795049554** — SC-DCR-06 **partial_tier_b**; orchestrator **`exit_code: 0`**; **3/3** tests; close_out **allowed** (no persisted receipt); commit **`9710583`**; session **4.3.0**. [Readout](docs/agent-harness-evaluation/readouts/trial-readout-PROMPT-WF-08-claudehaiku55low-1795049554-wf-agentstream-wf-08-claude-claudehaiku55low.md).
 
 - **MCP index read introspection ([REQ-TIED_MCP_INDEX_READ_INTROSPECTION], [ARCH-TIED_MCP_INDEX_READ_INTROSPECTION], [IMPL-TIED_MCP_INDEX_READ_INTROSPECTION])** — `resolveMethodologyRootWithMetadata`, `TIED_STORE_ROOT` fallback before linked null, `tied_config_get_base_path` fields (`index_read_mode`, `methodology_root_source`, `operator_note`), store-mode `server_info` methodology corpus health; RDB **GAP-005** / **DAT-011**. Plan: [PLAN.md](tied-project/working/REQ-TIED_MCP_INDEX_READ_INTROSPECTION/PLAN.md).
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "project-size-batch-manifest.v1",
-  "generated_at": "2026-11-19T00:59:27.565Z",
+  "generated_at": "2026-11-27T23:57:25.466Z",
   "options": {
     "store_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
     "parent": "/Users/fareed/Documents/dev/test",
@@ -24,6 +24,38 @@
     }
   ],
   "targets": [
+    {
+      "label": "1795813670-wf-agentstream-wf-01-claude-claudehaiku55medium",
+      "repo_root": "/Users/fareed/Documents/dev/test/1795813670-wf-agentstream-wf-01-claude-claudehaiku55medium"
+    },
+    {
+      "label": "1795812902-wf-agentstream-wf-01-claude-claudehaiku55low",
+      "repo_root": "/Users/fareed/Documents/dev/test/1795812902-wf-agentstream-wf-01-claude-claudehaiku55low"
+    },
+    {
+      "label": "1795373406-wf-agentstream-wf-02-claude-claudehaiku55low",
+      "repo_root": "/Users/fareed/Documents/dev/test/1795373406-wf-agentstream-wf-02-claude-claudehaiku55low"
+    },
+    {
+      "label": "1795285846-wf-agentstream-wf-03-claude-claudehaiku55low",
+      "repo_root": "/Users/fareed/Documents/dev/test/1795285846-wf-agentstream-wf-03-claude-claudehaiku55low"
+    },
+    {
+      "label": "1795115816-wf-agentstream-wf-04-claude-claudehaiku55low",
+      "repo_root": "/Users/fareed/Documents/dev/test/1795115816-wf-agentstream-wf-04-claude-claudehaiku55low"
+    },
+    {
+      "label": "1795115550-wf-agentstream-wf-05-claude-claudehaiku55low",
+      "repo_root": "/Users/fareed/Documents/dev/test/1795115550-wf-agentstream-wf-05-claude-claudehaiku55low"
+    },
+    {
+      "label": "1795062259-wf-agentstream-wf-06-claude-claudehaiku55low",
+      "repo_root": "/Users/fareed/Documents/dev/test/1795062259-wf-agentstream-wf-06-claude-claudehaiku55low"
+    },
+    {
+      "label": "1795056348-wf-agentstream-wf-07-claude-claudehaiku55low",
+      "repo_root": "/Users/fareed/Documents/dev/test/1795056348-wf-agentstream-wf-07-claude-claudehaiku55low"
+    },
     {
       "label": "1795049554-wf-agentstream-wf-08-claude-claudehaiku55low",
       "repo_root": "/Users/fareed/Documents/dev/test/1795049554-wf-agentstream-wf-08-claude-claudehaiku55low"
@@ -1146,6 +1178,14 @@
     }
   ],
   "receipt_paths": [
+    "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1795813670-wf-agentstream-wf-01-claude-claudehaiku55medium.json",
+    "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1795812902-wf-agentstream-wf-01-claude-claudehaiku55low.json",
+    "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1795373406-wf-agentstream-wf-02-claude-claudehaiku55low.json",
+    "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1795285846-wf-agentstream-wf-03-claude-claudehaiku55low.json",
+    "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1795115816-wf-agentstream-wf-04-claude-claudehaiku55low.json",
+    "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1795115550-wf-agentstream-wf-05-claude-claudehaiku55low.json",
+    "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1795062259-wf-agentstream-wf-06-claude-claudehaiku55low.json",
+    "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1795056348-wf-agentstream-wf-07-claude-claudehaiku55low.json",
     "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1795049554-wf-agentstream-wf-08-claude-claudehaiku55low.json",
     "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1795030819-wf-agentstream-wf-10-claude-claudehaiku55low.json",
     "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1795023644-wf-agentstream-wf-03-cursor-grok47low.json",
@@ -1427,5 +1467,5 @@
     "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1793604353-wf-agentstream-wf-01.json",
     "/Users/fareed/Documents/dev/chatgpt/stdd/docs/agent-harness-evaluation/cohort/evidence/receipts/1793597183-wf-agentstream.json"
   ],
-  "snapshot_count": 280
+  "snapshot_count": 288
 }
