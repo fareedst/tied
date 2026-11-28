@@ -1,0 +1,64 @@
+copy_hygiene: "Plan-mode tracker for REQ-TIED_ADVERSARIAL_INQUIRY append-ledger-disposition-roundtrip. Pre-implementation."
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: ""
+  completed:
+    - "change-definition"
+    - "impact-discovery"
+    - "refine-plan"
+    - "risk-assessment"
+    - "session-bootstrap"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+  envelope_path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/evidence/request-evidence-envelope.v1.json"
+  request: "REQ-TIED_ADVERSARIAL_INQUIRY"
+profile:
+  change_class: "append_ledger_disposition_roundtrip"
+  depth_tier: "integrated"
+  gate_policy: "advisory"
+  plan_phase: "pre-implementation"
+  sub_scope: "append-ledger-disposition-roundtrip"
+references:
+  citdp: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/CITDP-Append-Ledger-Disposition-Roundtrip.yaml"
+  plan: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/PLAN.md"
+  test_strategy: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/test-strategy.md"
+request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+steps:
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/evidence/translate-sponsor-intent-evidence.md"
+    slug: "translate-sponsor-intent"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/evidence/session-bootstrap-evidence.md"
+    slug: "session-bootstrap"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/evidence/change-definition-evidence.md"
+    slug: "change-definition"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/CITDP-Append-Ledger-Disposition-Roundtrip.yaml"
+    slug: "impact-discovery"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/test-strategy.md"
+    slug: "test-strategy"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/CITDP-Append-Ledger-Disposition-Roundtrip.yaml"
+    slug: "risk-assessment"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/evidence/session-handoff.md"
+    slug: "refine-plan"

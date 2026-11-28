@@ -1,0 +1,12 @@
+fix(adversarial-inquiry): appendLedger disposition round-trip
+
+appendLedger now skips kind disposition lines and rejects unknown kinds
+instead of treating every non-finding row as duplicate_link (TypeError after
+Mode B disposition apply). Regression tests T-APPEND-D1/D2/D3.
+
+REQ-TIED_ADVERSARIAL_INQUIRY · IMPL-TIED_ADVERSARIAL_INQUIRY ·
+IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION
+
+Machine close_out: not claimed (integrated tracker sparse). Sponsor-requested
+traceable commit. Tests: checklist-integration + finding-disposition suites;
+tied_validate_consistency ok.

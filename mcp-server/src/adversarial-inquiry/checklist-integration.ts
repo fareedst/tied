@@ -329,7 +329,36 @@ async function atomicWrite(filePath: string, value: unknown): Promise<void> {
 
 type LedgerLine =
   | { schemaVersion: "adversarial-inquiry-finding.v1"; kind: "finding"; finding: FindingLedger["findings"][number] }
-  | { schemaVersion: "adversarial-inquiry-finding.v1"; kind: "duplicate_link"; link: [string, string] };
+  | { schemaVersion: "adversarial-inquiry-finding.v1"; kind: "duplicate_link"; link: [string, string] }
+  | { schemaVersion: "adversarial-inquiry-finding.v1"; kind: "disposition" };
+
+// [IMPL-TIED_ADVERSARIAL_INQUIRY] [IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION] [REQ-TIED_ADVERSARIAL_INQUIRY]
+// How: APPEND_FINDING_LEDGER — scan existing JSONL with the same kinds as ledger-replay (disposition is audit-only).
+function ingestExistingLedgerLine(
+  parsed: Record<string, unknown>,
+  findingIds: Set<string>,
+  links: Set<string>,
+): void {
+  const kind = parsed.kind;
+  if (kind === "finding") {
+    const finding = parsed.finding;
+    if (isRecord(finding) && typeof finding.id === "string") {
+      findingIds.add(finding.id);
+    }
+    return;
+  }
+  if (kind === "duplicate_link") {
+    const link = parsed.link;
+    if (Array.isArray(link) && link.length === 2) {
+      links.add(link.join("\0"));
+    }
+    return;
+  }
+  if (kind === "disposition") {
+    return;
+  }
+  throw new Error(`unknown_ledger_line_kind:${String(kind)}`);
+}
 
 async function appendLedger(filePath: string, ledger: FindingLedger): Promise<void> {
   let existing = "";
@@ -341,9 +370,8 @@ async function appendLedger(filePath: string, ledger: FindingLedger): Promise<vo
   const findingIds = new Set<string>();
   const links = new Set<string>();
   for (const line of existing.split("\n").filter(Boolean)) {
-    const parsed = JSON.parse(line) as LedgerLine;
-    if (parsed.kind === "finding") findingIds.add(parsed.finding.id);
-    else links.add(parsed.link.join("\0"));
+    const parsed = JSON.parse(line) as Record<string, unknown>;
+    ingestExistingLedgerLine(parsed, findingIds, links);
   }
   const additions: string[] = [];
   for (const finding of [...ledger.findings].sort((left, right) => left.id.localeCompare(right.id))) {

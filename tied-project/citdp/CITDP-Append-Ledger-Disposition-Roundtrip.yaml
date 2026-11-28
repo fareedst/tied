@@ -1,0 +1,62 @@
+CITDP-Append-Ledger-Disposition-Roundtrip:
+  change_definition:
+    current_behavior: "tied_adversarial_inquiry_finding_disposition_apply appends kind disposition lines to finding-ledger.jsonl. A subsequent tied_adversarial_inquiry_run calls appendLedger, which treats every non-finding line as duplicate_link and invokes parsed.link.join — crashing when disposition lines are present. Client verification cannot complete a second inquiry pass on the same phase after disposition."
+    desired_behavior: "appendLedger skips disposition lines when building existing link keys and finding id sets; unknown kind values throw a clear, catchable error with kind in the message. Ledgers containing disposition lines accept later finding/duplicate_link appends idempotently."
+    non_goals:
+      - "Client-side ledger filtering"
+      - "Merging disposition logic into finding-disposition.ts writer"
+      - "Changing ledger-replay semantics"
+    sponsor_decisions:
+      approach: "store_append_ledger_kind_parity"
+      predecessor: "mode-b-finding-disposition-pending"
+      ownership: "mcp-server store only"
+    success_criteria:
+      - "SC-APPEND-D1-DISPOSITION-SKIP-NO-CRASH"
+      - "SC-APPEND-D2-UNKNOWN-KIND-FAIL-CLOSED"
+      - "SC-APPEND-D3-SECOND-RUN-APPENDS-AFTER-DISPOSITION"
+    unchanged_behavior:
+      - "finding and duplicate_link dedup semantics"
+      - "finding-disposition.ts append path"
+      - "replayEffectiveFindingLifecycles"
+  completion_criteria:
+    lint_yaml: "required if IMPL/REQ detail amended"
+    pre_implementation_gate: "advisory"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test -- src/adversarial-inquiry/checklist-integration.test.ts"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/checklist-integration.ts; checklist-integration.test.ts; optional ledger-line-kinds.ts shared with ledger-replay.ts"
+    tied_tokens_affected:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    tied_tokens_new: []
+  implementation_status: "built 2026-11-28; checklist-integration appendLedger kind parity"
+  program_reqs:
+    - owns: "Inquiry run ledger append"
+      token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-append-ledger-disposition-roundtrip"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-28"
+    title: "appendLedger disposition kind round-trip"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      costly_choices:
+        - "Silently ignoring unknown kinds would hide ledger corruption"
+      counterexamples:
+        - "Unknown kind skipped like disposition — must not happen"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "Second inquiry run still crashes after fix"
+        - "Disposition lines duplicated or reordered by appendLedger"
+      falsification_questions:
+        - "Does appendLedger preserve disposition line bytes on disk?"
+        - "Does duplicate_link dedup still work with disposition lines interleaved?"

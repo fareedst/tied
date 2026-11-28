@@ -298,3 +298,132 @@ describe("CHECKLIST_INQUIRY_INTEGRATION [REQ-TIED_ADVERSARIAL_INQUIRY]", () => {
     assert.equal(fs.existsSync(rootGate), false, "phase-scoped persistence must not write root projections [REQ-TIED_ADVERSARIAL_INQUIRY]");
   });
 });
+
+// [REQ-TIED_ADVERSARIAL_INQUIRY] [IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION] SC-APPEND-D3: disposition lines must not break a later inquiry append.
+describe("appendLedger disposition round-trip [REQ-TIED_ADVERSARIAL_INQUIRY]", () => {
+  function gateInput() {
+    return evaluateScopedGate({
+      policy: "advisory",
+      scope: ["obligation-1"],
+      verdict: "PASS",
+      eligibility: eligible(),
+    });
+  }
+
+  function baseReport() {
+    return {
+      schemaVersion: "adversarial-inquiry-report.v1" as const,
+      projectId: "project-1",
+      scope: ["obligation-1"],
+      graph: { projectId: "project-1", nodes: [], edges: [] },
+      findings: [],
+      proofBoundaries: ["semantic_fidelity" as const],
+      readOnly: true as const,
+      canonicalMutation: false as const,
+    };
+  }
+
+  it("T-APPEND-D1/D3: second persistWorkingArtifacts succeeds after disposition line", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "ledger-disposition-"));
+    const ledger: FindingLedger = { findings: [], duplicateLinks: [] };
+    appendFinding(ledger, {
+      obligationId: "obligation-1",
+      blockRevision: "block-rev-1",
+      dimension: "semantic_fidelity",
+      message: "first-finding",
+      evidenceRefs: ["ev-1"],
+      proofBoundary: "semantic_fidelity",
+    });
+    const firstFindingId = ledger.findings[0]!.id;
+
+    const paths = await persistWorkingArtifacts({
+      repositoryRoot: root,
+      requestToken: TOKENS.req,
+      phase: "verification",
+      report: baseReport(),
+      ledger,
+      gate: gateInput(),
+      provenance: { observations: [] },
+    });
+
+    const dispositionLine = JSON.stringify({
+      schemaVersion: "adversarial-inquiry-finding.v1",
+      kind: "disposition",
+      target_finding_id: firstFindingId,
+      to_lifecycle: "accepted",
+      run_id: "run-1",
+      scope_hash: "scope-1",
+      disposed_at: "2026-11-28T00:00:00.000Z",
+      disposed_by: "tied_adversarial_inquiry_finding_disposition_apply",
+      ledger_hash_before: "abc",
+    });
+    fs.appendFileSync(paths.findingLedger, `${dispositionLine}\n`, "utf8");
+    const afterDisposition = fs.readFileSync(paths.findingLedger, "utf8");
+
+    const ledger2: FindingLedger = { findings: [], duplicateLinks: [] };
+    appendFinding(ledger2, {
+      obligationId: "obligation-1",
+      blockRevision: "block-rev-2",
+      dimension: "semantic_fidelity",
+      message: "second-finding",
+      evidenceRefs: ["ev-2"],
+      proofBoundary: "semantic_fidelity",
+    });
+
+    await persistWorkingArtifacts({
+      repositoryRoot: root,
+      requestToken: TOKENS.req,
+      phase: "verification",
+      report: baseReport(),
+      ledger: ledger2,
+      gate: gateInput(),
+      provenance: { observations: [] },
+    });
+
+    const finalText = fs.readFileSync(paths.findingLedger, "utf8");
+    assert.ok(finalText.includes(dispositionLine), "disposition line bytes preserved");
+    assert.ok(finalText.includes(ledger2.findings[0]!.id), "new finding appended");
+    assert.equal(finalText.split("\n").filter(Boolean).length, 3);
+    assert.ok(finalText.includes(afterDisposition.split("\n")[1]!));
+  });
+
+  it("T-APPEND-D2: rejects unknown ledger line kind", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "ledger-unknown-kind-"));
+    const ledger: FindingLedger = { findings: [], duplicateLinks: [] };
+    appendFinding(ledger, {
+      obligationId: "obligation-1",
+      blockRevision: "block-rev-1",
+      dimension: "semantic_fidelity",
+      message: "only-finding",
+      evidenceRefs: [],
+      proofBoundary: "semantic_fidelity",
+    });
+    const paths = await persistWorkingArtifacts({
+      repositoryRoot: root,
+      requestToken: TOKENS.req,
+      phase: "verification",
+      report: baseReport(),
+      ledger,
+      gate: gateInput(),
+      provenance: {},
+    });
+    fs.appendFileSync(
+      paths.findingLedger,
+      `${JSON.stringify({ schemaVersion: "adversarial-inquiry-finding.v1", kind: "future_kind" })}\n`,
+      "utf8",
+    );
+
+    await assert.rejects(
+      () => persistWorkingArtifacts({
+        repositoryRoot: root,
+        requestToken: TOKENS.req,
+        phase: "verification",
+        report: baseReport(),
+        ledger: { findings: [], duplicateLinks: [] },
+        gate: gateInput(),
+        provenance: {},
+      }),
+      /unknown_ledger_line_kind:future_kind/,
+    );
+  });
+});

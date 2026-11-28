@@ -4,7 +4,8 @@ overview: "Hash-stable append-only finding disposition MCP tool + ledger replay 
 request_token: REQ-TIED_ADVERSARIAL_INQUIRY
 working_slug: REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-finding-disposition-pending
 refine: complete
-plan_phase: post-build
+refine_plan: "2026-11-28"
+plan_phase: close-out-ready
 depth_tier: integrated
 gate_policy: advisory
 amend_reqs:
@@ -97,6 +98,14 @@ flowchart LR
 
 ---
 
+## Release blocker (store — discovered post-build)
+
+B2 writer and replay are shipped, but a **second** `tied_adversarial_inquiry_run` on a ledger that already contains `kind: disposition` crashes in `appendLedger` (`checklist-integration.ts`) because non-`finding` lines are treated as `duplicate_link`. Client workarounds cannot repair [REQ-TIED_ADVERSARIAL_INQUIRY]; the fix is store-only.
+
+**Sibling plan (pre-implementation):** [append-ledger-disposition-roundtrip](../append-ledger-disposition-roundtrip/PLAN.md) — must **`@build-plan`** before this folder’s close-out counts as complete for “disposition then optional re-inquiry” operator paths.
+
+---
+
 ## Parallel (non-TIED)
 
 Escalation + post-ship client recheck: `tied-project/non-tied-plans/csharp-client-inquiry-disposition-gap/` (optional; not blocking build).
@@ -105,4 +114,4 @@ Escalation + post-ship client recheck: `tied-project/non-tied-plans/csharp-clien
 
 ## Handoff
 
-**Do next:** `@close-out` (LEAP YAML, fixture refresh, client disposition smoke) or client retest with rebuilt `mcp-server/dist`.
+**Do next:** `@build-plan` on [append-ledger-disposition-roundtrip](../append-ledger-disposition-roundtrip/PLAN.md), then `@close-out` here (LEAP YAML, fixture refresh, full client smoke including step 3 in sibling verification table).

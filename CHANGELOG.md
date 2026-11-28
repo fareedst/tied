@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **appendLedger disposition round-trip ([REQ-TIED_ADVERSARIAL_INQUIRY])** — `checklist-integration.ts` `ingestExistingLedgerLine` skips `kind: disposition` when scanning existing JSONL and fails closed on unknown kinds (`unknown_ledger_line_kind:*`), so a ledger written by `tied_adversarial_inquiry_finding_disposition_apply` survives a later `tied_adversarial_inquiry_run` append. Tests T-APPEND-D1/D2/D3 in `checklist-integration.test.ts`. Plan: [append-ledger-disposition-roundtrip](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/PLAN.md). Integrated machine `close_out` **not claimed**; sponsor-requested traceable commit.
+
 ### Added
 
 - **Mode B finding disposition apply ([REQ-TIED_AI_MODE_B_FINDING_DISPOSITION])** — MCP `tied_adversarial_inquiry_finding_disposition_apply` appends disposition JSONL; `ledger-replay.ts` drives `validateFindingDisposition`; client checklist §E disposition steps. Feedback mirror `fb-mx0t6xh6-7hshg3` / client `fb-mx0t56kr-letiv3`. Plan: [mode-b-finding-disposition-pending](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-finding-disposition-pending/PLAN.md). Integrated machine `close_out` **not claimed**; sponsor-requested traceable commit.
