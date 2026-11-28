@@ -100,7 +100,7 @@ Minimum JSON shape (paths and tokens are examples — use your repo):
 - [ ] **`verdict`:** `PASS` | `UNRELIABLE` | `RELIABLE_INCOMPLETE` | `UNRESOLVED` — see adoption § proof boundaries.
 - [ ] **`informational`** findings may list without driving `UNRELIABLE` (tag-bound kind labels).
 - [ ] Adapter diagnostics (`unsupported_adapter`, `helper_assertion_unbound`) explain partial parsing — not automatic waiver.
-- [ ] **Do not confuse** inquiry **verdict** with **checklist gate** `allowed`: phase ledgers may still list `lifecycle: observed` findings until a **store disposition** path exists (see store feedback on informational findings).
+- [ ] **Do not confuse** inquiry **verdict** with **checklist gate** `allowed`: after PASS, run **`tied_adversarial_inquiry_finding_disposition_apply`** (per-id `dispositions` or `bulk.informational_observed` when gate snapshot is PASS), then apply `activation_patch.artifact_hashes` or re-collect activation.
 
 ---
 
@@ -123,7 +123,7 @@ Only when the sponsor sets **`depth_tier: integrated`** on the change:
 | `MISSING_RECORD` / wrong IMPL | Indexes and `impl_token` in client `tied-project/` |
 | Completeness for all `statement-N`, reliability for all `S-nn` | Spec ids not joined — add structured `specification` or `S-nn` in pseudo-code |
 | `csharp-xunit` in evidence but “old” behavior | §A stale MCP / fingerprint |
-| Verdict `PASS` but verification gate blocked | Observed findings in ledger; disposition not recorded (not adapter failure) |
+| Verdict `PASS` but verification gate blocked | Run disposition apply; stale MCP if tool missing — §A rebuild |
 | Many `tag_bound_semantic` reliability rows | Store version / tag-bound rules — refresh dist; confirm `outcome` on spec if using polarity rules |
 
 ---

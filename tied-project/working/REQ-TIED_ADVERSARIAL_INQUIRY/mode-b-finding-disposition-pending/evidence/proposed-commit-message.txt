@@ -1,0 +1,10 @@
+feat(adversarial-inquiry): Mode B finding disposition MCP tool
+
+Append-only phase ledger disposition with lifecycle replay in
+validateFindingDisposition; unblocks client verification after Option C PASS.
+
+REQ-TIED_AI_MODE_B_FINDING_DISPOSITION, REQ-TIED_ADVERSARIAL_INQUIRY,
+REQ-TIED_CHECKLIST_GATE_ENFORCEMENT.
+
+Machine close_out: incomplete (integrated activation deferred).
+Sponsor-requested traceable commit.

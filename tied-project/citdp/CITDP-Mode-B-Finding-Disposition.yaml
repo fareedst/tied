@@ -1,0 +1,84 @@
+CITDP-Mode-B-Finding-Disposition:
+  change_definition:
+    current_behavior: "tied_adversarial_inquiry_run appends finding-ledger.jsonl rows with lifecycle observed. validateFindingDisposition treats any observed row as finding_unresolved. Clients cannot clear verification/close_out after Mode B PASS (Option C informational rows) without hand-editing ledgers, which breaks activation artifact_hashes."
+    desired_behavior: "New MCP tool tied_adversarial_inquiry_finding_disposition_apply appends disposition JSONL lines; REPLAY_EFFECTIVE_FINDING_LIFECYCLE drives validateFindingDisposition. Sponsors disposition findings with run_id/scope_hash binding; updated ledger hash flows to activation pairing."
+    non_goals:
+      - "Auto-disposition inside tied_adversarial_inquiry_run (B3)"
+      - "B1-only informational waiver without audit trail"
+      - "Client repo validator forks"
+      - "In-place mutation of existing finding JSONL lines"
+    sponsor_decisions:
+      approach: "B2_disposition_tool_append_only"
+      feedback_trace: "fb-mx0t56kr-letiv3"
+      store_feedback: "fb-mx0t6xh6-7hshg3"
+      token_shape: "amend_REQ-TIED_ADVERSARIAL_INQUIRY_and_REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    success_criteria:
+      - "SC-DISP-CLIENT-PAYLOAD-DISPOSITION-CLEARS-GATE"
+      - "SC-DISP-T1-REPLAY-CLEARS-ADVISORY"
+      - "SC-DISP-T2-RELIABILITY-STILL-UNRESOLVED"
+      - "SC-DISP-T3-HAND-EDIT-HASH-MISMATCH"
+    unchanged_behavior:
+      - "Inquiry run append-only finding lines (kind finding)"
+      - "Option C informational verdict semantics in core.ts"
+      - "Strict policy still blocks unresolved reliability findings"
+  completion_criteria:
+    lint_yaml: "required on amended REQ/ARCH/IMPL"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test -- src/checklist-validator.test.ts"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    modules_or_boundaries: "mcp-server/src/checklist-validator.ts; mcp-server/src/adversarial-inquiry/checklist-integration.ts; new finding-disposition module; mcp-server/src/tools/index.ts; docs/adversarial-inquiry-client-checklist.md"
+    tied_tokens_affected:
+      - "ARCH-TIED_ADVERSARIAL_INQUIRY"
+      - "ARCH-TIED_CHECKLIST_GATE_ENFORCEMENT"
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    tied_tokens_new:
+      - "ARCH-TIED_AI_MODE_B_FINDING_DISPOSITION"
+      - "IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION"
+      - "REQ-TIED_AI_MODE_B_FINDING_DISPOSITION"
+  implementation_status: "built 2026-11-28; LEAP indexes registered; close-out pending"
+  program_reqs:
+    - owns: "Mode B finding disposition operator path"
+      token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+    - owns: "VALIDATE_FINDING_DISPOSITION ledger replay"
+      token: "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-mode-b-finding-disposition-pending"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-28"
+    title: "Mode B finding disposition (B2 append-only tool)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      costly_choices:
+        - "Bulk informational disposition without strict gate snapshot checks could waive reliability rows"
+        - "Incomplete activation_patch contract leaves clients in artifact_hash_mismatch loop"
+      counterexamples:
+        - "Disposition applied with mismatched scope_hash but matching run_id"
+        - "Second disposition line on waived finding without explicit supersede policy"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "Hand-edited ledger still passes gate (must fail T3)"
+        - "Option C PASS regresses after tool ships"
+      evidence_references:
+        - "tied-project/feedback.yaml fb-mx0t6xh6-7hshg3"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-tag-bound-kind-informational/evidence/client-feedback-fb-mx0t56kr.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-tag-bound-kind-informational/evidence/client-smoke-evidence.md"
+      falsification_questions:
+        - "Does replay honor last disposition line per finding id?"
+        - "Does strict policy still block observed reliability without disposition?"
+  source_documents:
+    - "/Users/fareed/.cursor/plans/c#_disposition_escalation_cac0b90c.plan.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-finding-disposition-pending/PLAN.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-finding-disposition-pending/pseudo-code-draft.md"

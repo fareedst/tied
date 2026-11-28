@@ -191,6 +191,7 @@ import {
   runProjectInquiry,
   type ModeBInput,
 } from "../adversarial-inquiry/project-orchestrator.js";
+import { applyFindingDisposition } from "../adversarial-inquiry/finding-disposition.js";
 import { generateEvidenceChainProfile } from "../fidelity-research/evidence-chain-profile.js";
 import { createLiveStructuralValidators } from "../fidelity-research/live-structural-validators.js";
 import { hydrateGateEvidenceFromActivation } from "../checklist-gate-evidence-hydration.js";
@@ -2144,6 +2145,45 @@ export const allTools = [
           provenance: args.provenance,
           redact: args.redact,
         });
+        return textContent(prettyCanonicalJson(result));
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        return textContent(prettyCanonicalJson({ ok: false, error: msg }));
+      }
+    },
+  },
+  {
+    name: "tied_adversarial_inquiry_finding_disposition_apply",
+    config: {
+      description:
+        "Append sanctioned disposition lines to a phase finding-ledger.jsonl for [REQ-TIED_ADVERSARIAL_INQUIRY] Mode B activation. Recomputes ledger hash for activation_patch; does not edit finding lines in place.",
+      inputSchema: z.object({
+        repository_root: z.string().describe("Repository root containing working/{REQ}/adversarial-inquiry."),
+        request_token: z.string().describe("REQ token for artifact paths."),
+        phase: z.enum(["pre_implementation", "verification", "close_out", "post_test"]),
+        run_id: z.string().describe("Inquiry run id bound to activation."),
+        scope_hash: z.string().describe("Scope hash from inquiry activation receipt."),
+        dispositions: z
+          .array(
+            z.object({
+              finding_id: z.string(),
+              to_lifecycle: z.enum(["accepted", "resolved", "waived"]),
+              rationale: z.string().optional(),
+              sponsor_ref: z.string().optional(),
+            }),
+          )
+          .optional(),
+        bulk: z
+          .object({
+            mode: z.literal("informational_observed"),
+            gate_verdict: z.literal("PASS"),
+          })
+          .optional(),
+      }),
+    },
+    handler: async (args: Parameters<typeof applyFindingDisposition>[0]) => {
+      try {
+        const result = await applyFindingDisposition(args);
         return textContent(prettyCanonicalJson(result));
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);

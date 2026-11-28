@@ -1,0 +1,26 @@
+IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION:
+  cross_references:
+    - "ARCH-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    - "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    - "REQ-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    - "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+  decision: "Implement ledger-replay.ts, finding-disposition.ts applyFindingDisposition, MCP tied_adversarial_inquiry_finding_disposition_apply; amend validateFindingDisposition to replay lifecycles."
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION-pseudocode.md"
+  implementation_approach:
+    summary: "mcp-server adversarial-inquiry ledger replay and disposition apply; tools/index.ts registration."
+  token_coverage:
+    code_files:
+      - "mcp-server/src/adversarial-inquiry/finding-disposition.ts"
+      - "mcp-server/src/adversarial-inquiry/ledger-replay.ts"
+      - "mcp-server/src/checklist-validator.ts"
+      - "mcp-server/src/tools/index.ts"
+    tests:
+      - "mcp-server/src/adversarial-inquiry/finding-disposition.test.ts"
+      - "mcp-server/src/adversarial-inquiry/ledger-replay.test.ts"
+      - "mcp-server/src/checklist-remediation-acceptance.test.ts"
+  traceability:
+    architecture:
+      - "ARCH-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    requirements:
+      - "REQ-TIED_AI_MODE_B_FINDING_DISPOSITION"

@@ -239,14 +239,25 @@ procedure VALIDATE_PROVENANCE_COMPLETE(provenance):
   TERMINATION: total
 
 procedure VALIDATE_FINDING_DISPOSITION(gate_result, finding_ledger, gate_policy):
-# [IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT] [ARCH-TIED_CHECKLIST_GATE_ENFORCEMENT] [REQ-TIED_CHECKLIST_GATE_ENFORCEMENT] — How: unresolved or warn findings block under strict policy; advisory policy keeps them visible but non-blocking (Wave 1 W1-D2).
+# [IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT] [ARCH-TIED_CHECKLIST_GATE_ENFORCEMENT] [REQ-TIED_CHECKLIST_GATE_ENFORCEMENT] [REQ-TIED_AI_MODE_B_FINDING_DISPOSITION] — How: unresolved or warn findings block under strict policy; advisory policy keeps them visible but non-blocking (Wave 1 W1-D2); ledger replay honors append-only disposition lines (mode-b-finding-disposition-pending 2026-11-28).
   Contract:
   INPUT: gate_result, finding_ledger, gate_policy
   PRE: gate_result may include verdict UNRESOLVED or status warn
   OUTPUT: validation result with diagnostics and optional advisoryDiagnostics
-  POST: strict policy — UNRESOLVED or observed lifecycle fails with finding_unresolved; warn status fails with warn_not_success; advisory policy — same codes returned as advisoryDiagnostics without blocking allowed
+  POST: replay effective lifecycle per finding id; strict policy — UNRESOLVED or effective lifecycle observed fails with finding_unresolved; warn status fails with warn_not_success; advisory policy — same codes returned as advisoryDiagnostics without blocking allowed
   FAILURE_MODES: finding_unresolved, warn_not_success
   EFFECTS: pure
+  TERMINATION: total
+
+procedure APPLY_FINDING_DISPOSITION(input):
+# [IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION] [REQ-TIED_ADVERSARIAL_INQUIRY] — How: tied_adversarial_inquiry_finding_disposition_apply appends disposition JSONL; returns activation_patch artifact_hashes.
+  Contract:
+  INPUT: repository_root, request_token, phase, run_id, scope_hash, dispositions or bulk informational_observed
+  PRE: finding-ledger.jsonl exists under working/{REQ}/adversarial-inquiry/phase-{phase}
+  OUTPUT: ledger_path, artifact_hash, disposition_line_count, activation_patch
+  POST: append-only disposition lines; never mutates finding lines in place
+  FAILURE_MODES: INVALID_BINDING, UNKNOWN_FINDING_ID, NOT_OBSERVED, BULK_GATE_MISMATCH
+  EFFECTS: append filesystem
   TERMINATION: total
 
 procedure HYDRATE_GATE_EVIDENCE_FROM_ACTIVATION(phase, activation, evidence, project_root):

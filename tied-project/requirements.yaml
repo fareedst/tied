@@ -2380,6 +2380,17 @@ REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE:
   name: "C# helper assertion evidence trace"
   priority: "P1"
   status: "implemented"
+REQ-TIED_AI_MODE_B_FINDING_DISPOSITION:
+  category: "Functional"
+  cross_references:
+    - "ARCH-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    - "IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    - "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+  detail_file: "requirements/REQ-TIED_AI_MODE_B_FINDING_DISPOSITION.yaml"
+  name: "Mode B finding disposition apply"
+  priority: "P1"
+  status: "Implemented"
 REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS:
   cross_references:
     - "ARCH-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"

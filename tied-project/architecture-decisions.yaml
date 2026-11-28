@@ -1835,6 +1835,15 @@ ARCH-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE:
   detail_file: "architecture-decisions/ARCH-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE.yaml"
   name: "C# helper one-hop trace"
   status: "implemented"
+ARCH-TIED_AI_MODE_B_FINDING_DISPOSITION:
+  cross_references:
+    - "IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    - "REQ-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    - "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+  detail_file: "architecture-decisions/ARCH-TIED_AI_MODE_B_FINDING_DISPOSITION.yaml"
+  name: "Mode B finding disposition ledger architecture"
+  status: "Active"
 ARCH-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS:
   cross_references:
     - "IMPL-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"

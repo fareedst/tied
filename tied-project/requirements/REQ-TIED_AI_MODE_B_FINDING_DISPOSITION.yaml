@@ -1,0 +1,27 @@
+REQ-TIED_AI_MODE_B_FINDING_DISPOSITION:
+  category: "Functional"
+  description: "Provide tied_adversarial_inquiry_finding_disposition_apply so sponsors append disposition JSONL on phase finding-ledger.jsonl with run_id and scope_hash binding, refresh ledger artifact hash for activation pairing, and clear finding_unresolved after Mode B PASS without hand-editing ledgers."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    related_to:
+      - "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+  satisfaction_criteria:
+    - criterion: "SC-DISP-CLIENT-PAYLOAD-DISPOSITION-CLEARS-GATE"
+      metric: "client verification after bulk informational_observed"
+    - criterion: "SC-DISP-T1-REPLAY-CLEARS-ADVISORY"
+      metric: "validateFindingDisposition ok after disposition append"
+    - criterion: "SC-DISP-T2-RELIABILITY-STILL-UNRESOLVED"
+      metric: "observed reliability without disposition still finding_unresolved"
+    - criterion: "SC-DISP-T3-HAND-EDIT-HASH-MISMATCH"
+      metric: "artifact_hash_mismatch without sanctioned tool"
+  traceability:
+    architecture:
+      - "ARCH-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    implementation:
+      - "IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    tests:
+      - "mcp-server/src/adversarial-inquiry/finding-disposition.test.ts"
+      - "mcp-server/src/adversarial-inquiry/ledger-replay.test.ts"
+      - "mcp-server/src/checklist-remediation-acceptance.test.ts"

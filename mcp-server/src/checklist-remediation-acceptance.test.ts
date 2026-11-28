@@ -152,6 +152,27 @@ describe("remediation acceptance matrix A1–A18 [REQ-TIED_CHECKLIST_GATE_ENFORC
     assert.ok(result.diagnostics.includes("warn_not_success"));
   });
 
+  it("A5 disposition replay clears observed finding_unresolved", () => {
+    const finding = JSON.stringify({
+      schemaVersion: "adversarial-inquiry-finding.v1",
+      kind: "finding",
+      finding: { id: "f1", lifecycle: "observed" },
+    });
+    const disposition = JSON.stringify({
+      schemaVersion: "adversarial-inquiry-finding.v1",
+      kind: "disposition",
+      target_finding_id: "f1",
+      to_lifecycle: "accepted",
+    });
+    const ledger = `${finding}\n${disposition}\n`;
+    const result = validateFindingDisposition({
+      findingLedger: ledger,
+      gatePolicy: "advisory",
+    });
+    assert.equal(result.ok, true);
+    assert.equal(result.diagnostics.includes("finding_unresolved"), false);
+  });
+
   it("W1-D2 advisory policy surfaces finding diagnostics without blocking", () => {
     const result = validateFindingDisposition({
       gateResult: { verdict: "UNRESOLVED", status: "warn" },

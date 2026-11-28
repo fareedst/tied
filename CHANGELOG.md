@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Mode B finding disposition apply ([REQ-TIED_AI_MODE_B_FINDING_DISPOSITION])** — MCP `tied_adversarial_inquiry_finding_disposition_apply` appends disposition JSONL; `ledger-replay.ts` drives `validateFindingDisposition`; client checklist §E disposition steps. Feedback mirror `fb-mx0t6xh6-7hshg3` / client `fb-mx0t56kr-letiv3`. Plan: [mode-b-finding-disposition-pending](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-finding-disposition-pending/PLAN.md). Integrated machine `close_out` **not claimed**; sponsor-requested traceable commit.
+
 - **Adversarial inquiry client checklist** — Distributable linked-store procedure for Mode B (C#, Go, Ruby, JS/TS): [adversarial-inquiry-client-checklist.md](docs/adversarial-inquiry-client-checklist.md); linked from adoption guide and [client-development-index](tied-bundle/docs/client-development-index.md).
 
 - **Mode B tag-bound kind informational Option C ([REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH])** — Tag-bound direction-A **kind** mismatches emit `informational` + `tag_bound_semantic` (not verdict-driving); `isTagBoundPolarityContradiction` with v1 heuristic and **`statement.outcome`** + observation **`polarity`** (Throws → reject). C# adapter sets polarity; orchestrator reads `outcome` on structured spec rows. Client smoke `fb-mx0p37mi-lzy37z`: verdict **PASS**, 19 informational. Store mirror `fb-mx0rfic7-na7kia`. Plan: [mode-b-tag-bound-kind-informational](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-tag-bound-kind-informational/PLAN.md).

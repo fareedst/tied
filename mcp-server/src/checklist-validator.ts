@@ -21,6 +21,7 @@ import {
 } from "./as-operated-baseline/facet.js";
 import { validateEasarEngagementFacet } from "./easar-receipts/engagement-facet.js";
 import { auditMidLaneSponsorDeferral } from "./relationship/sponsor-decision-lane.js";
+import { hasUnresolvedObservedLifecycles } from "./adversarial-inquiry/ledger-replay.js";
 
 export type GatePhase = "pre_implementation" | "verification" | "close_out";
 export type AdversarialDepth = "minimal" | "integrated" | "strict_candidate";
@@ -826,18 +827,8 @@ export function validateFindingDisposition(input: {
     if (status === "warn") diagnostics.push("warn_not_success");
   }
   if (typeof input.findingLedger === "string") {
-    for (const line of input.findingLedger.split("\n").filter(Boolean)) {
-      try {
-        const record = JSON.parse(line) as Record<string, unknown>;
-        const finding = isRecord(record.finding) ? record.finding : record;
-        if (identityValue(finding.lifecycle) === "observed") {
-          diagnostics.push("finding_unresolved");
-          break;
-        }
-      } catch {
-        diagnostics.push("finding_unresolved");
-        break;
-      }
+    if (hasUnresolvedObservedLifecycles(input.findingLedger)) {
+      diagnostics.push("finding_unresolved");
     }
   }
   const uniqueDiagnostics = [...new Set(diagnostics)];

@@ -47,8 +47,8 @@ describe("tool-profiles [REQ-MCP_USAGE_METRICS]", () => {
   });
 
   it("selectToolsForProfile counts match plan targets", () => {
-    assert.equal(selectToolsForProfile(allTools, "core").length, 106);
+    assert.equal(selectToolsForProfile(allTools, "core").length, 107);
     assert.equal(selectToolsForProfile(allTools, "optin").length, 38);
-    assert.equal(selectToolsForProfile(allTools, "full").length, 144);
+    assert.equal(selectToolsForProfile(allTools, "full").length, 145);
   });
 });

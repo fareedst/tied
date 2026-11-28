@@ -1,0 +1,13 @@
+ARCH-TIED_AI_MODE_B_FINDING_DISPOSITION:
+  cross_references:
+    - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    - "REQ-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    - "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+  decision: "Append-only adversarial-inquiry-finding.v1 disposition JSONL lines bind to run_id and scope_hash; REPLAY_EFFECTIVE_FINDING_LIFECYCLE feeds validateFindingDisposition; activation_patch carries recomputed finding-ledger.jsonl hash."
+  implementation_approach:
+    summary: "ledger-replay module, finding-disposition apply tool, checklist-validator replay integration."
+  traceability:
+    implementation:
+      - "IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    requirements:
+      - "REQ-TIED_AI_MODE_B_FINDING_DISPOSITION"
