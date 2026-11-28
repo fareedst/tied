@@ -1,0 +1,48 @@
+{
+  "provenance": {
+    "adapter": "csharp",
+    "adapterDiagnostics": [
+      "unsupported_adapter"
+    ],
+    "blockScope": [
+      "BUILD_PROJECT_INQUIRY_INPUT"
+    ],
+    "command": "tied_adversarial_inquiry_run",
+    "manifest": {
+      "ignoreRules": [],
+      "languages": [
+        "csharp"
+      ],
+      "projectRoot": "/Users/fareed/Documents/dev/chatgpt/stdd/mcp-server/test/fixtures/adversarial-inquiry-csharp-mode-b/mini-project",
+      "testClassifiers": [
+        "csharp"
+      ],
+      "tiedBasePath": "/Users/fareed/Documents/dev/chatgpt/stdd/mcp-server/test/fixtures/adversarial-inquiry-csharp-mode-b/mini-project/tied-project",
+      "version": "mode-b-fixture"
+    },
+    "mode": "project",
+    "primaryBlock": "BUILD_PROJECT_INQUIRY_INPUT",
+    "proofBoundaries": [
+      "semantic_fidelity",
+      "traceability_structure"
+    ],
+    "request_token": "REQ-FIXTURE-ADVERSARIAL",
+    "run_id": "run-unknown",
+    "scopeMode": "criterion",
+    "sourceRevisions": {
+      "architecture": "8a1d88abf64f4184",
+      "architectureDetail": "64bab37eac7590d7",
+      "implementation": "61b629e2bd8b8b0b",
+      "implementationDetail": "945b8037013bdf0c",
+      "implementationPseudocode": "eb3f3a97da702ad8",
+      "production": "6848cf71f1090e68",
+      "productionEvidence": "7c6693d9cbc89017",
+      "requirementDetail": "4d83d02442290f99",
+      "requirements": "9b8c9858f44c6d5f",
+      "semanticTokens": "bf20d2bd56262e13",
+      "test": "0a079e027b1b57f0"
+    },
+    "tool_version": "1.0.0"
+  },
+  "schemaVersion": "adversarial-inquiry-provenance.v1"
+}

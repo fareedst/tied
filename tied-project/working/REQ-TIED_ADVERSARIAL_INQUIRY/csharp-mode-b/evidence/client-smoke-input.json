@@ -1,0 +1,31 @@
+{
+  "mode": "project",
+  "project_root": "/Users/fareed/Documents/persante/repos/clipboard-file-deployment",
+  "tied_base_path": "/Users/fareed/Documents/persante/repos/clipboard-file-deployment/tied-project",
+  "request_token": "REQ-CSHARP_DEPLOY_APP",
+  "impl_token": "IMPL-CSHARP_PAYLOAD_PARSER",
+  "test_path": "csharp/tests/ClipboardInstall.Tests/PayloadParserTests.cs",
+  "production_path": "csharp/src/ClipboardInstall.Core/Payload.cs",
+  "production_evidence": [
+    {
+      "id": "smoke-prod-1",
+      "direction": "production",
+      "statementId": "smoke-prod-1",
+      "kind": "behavior",
+      "value": "ParsePayload enforces schema clipboard-file-install/v1",
+      "order": 1,
+      "reliable": true,
+      "source": {
+        "location": "csharp/src/ClipboardInstall.Core/Payload.cs:1",
+        "line": 1,
+        "column": 1
+      },
+      "provenance": "client-smoke",
+      "blockRevision": "smoke-1"
+    }
+  ],
+  "policy": "advisory",
+  "repository_root": "/Users/fareed/Documents/persante/repos/clipboard-file-deployment",
+  "phase": "pre_implementation",
+  "run_id": "csharp-modeb-client-smoke-2026-11-27"
+}

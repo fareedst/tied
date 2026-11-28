@@ -299,3 +299,15 @@ entries:
     promotion_status: "canonical_ready"
     title: "GF-05: persist close_out gate receipt and pass checklist_gate to tied_verify after run-close-out-gates"
     type: "methodology_improvement"
+  - context:
+      client_project: "clipboard-file-deployment"
+      related_tokens:
+        - "REQ-CSHARP_DEPLOY_APP"
+        - "REQ-TIED_ADVERSARIAL_INQUIRY"
+      source_feedback_id: "fb-mwznzvqn-utrsnm"
+      working_scope: "REQ-TIED_ADVERSARIAL_INQUIRY/csharp-mode-b"
+    created_at: "2026-11-27T01:00:00.000Z"
+    description: "Mirrored client feature_request for C# Mode B adversarial inquiry adapter (xUnit, NUnit, MSTest). Store implementation under mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts."
+    id: "fb-store-csharp-modeb-mwznzvqn"
+    title: "C# Mode B adapter (mirror fb-mwznzvqn-utrsnm)"
+    type: "feature_request"

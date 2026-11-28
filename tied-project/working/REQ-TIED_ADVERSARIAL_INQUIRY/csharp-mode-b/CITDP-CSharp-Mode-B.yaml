@@ -1,0 +1,72 @@
+CITDP-CSharp-Mode-B:
+  change_definition:
+    current_behavior: "Mode B tied_adversarial_inquiry_run accepts only Ruby Minitest (.rb) and Go (_test.go) test_path values. resolveModeBManifestProfile returns INVALID_INPUT for .cs. parseProjectTestEvidence routes every non-go-test classifier through parseMinitestAssertions, so an erroneous csharp profile would be parsed as Ruby."
+    desired_behavior: "Mode B accepts repository-relative .cs test paths with manifest languages csharp and classifier csharp. parseProjectTestEvidence dispatches explicitly to go-test, minitest, or csharp adapters. csharp-evidence-adapter detects xUnit, NUnit, or MSTest from usings and extracts an approved assertion subset with unsupported_adapter and ambiguous_assertion diagnostics. Production .cs paths remain unconstrained text reads."
+    non_goals:
+      - "FluentAssertions or full Assert API coverage"
+      - "Mandatory client test rewrite for Assert.Single/Contains"
+      - "New REQ token (amend REQ-TIED_ADVERSARIAL_INQUIRY only)"
+      - "Roslyn or dotnet test execution"
+    sponsor_decisions:
+      amend_only: true
+      client_req: "REQ-CSHARP_DEPLOY_APP"
+      fail_closed_dispatch: true
+      feedback_trace: "fb-mwznzvqn-utrsnm"
+      frameworks: "xunit,nunit,mstest"
+    success_criteria:
+      - "SC-CSHARP-ADAPTER-MSTEST-FIXTURE"
+      - "SC-CSHARP-ADAPTER-NUNIT-FIXTURE"
+      - "SC-CSHARP-ADAPTER-XUNIT-SUBSET"
+      - "SC-CSHARP-MODEB-ACCEPT-CS"
+      - "SC-GO-RUBY-REGRESSION-GREEN"
+      - "SC-MODEB-NO-MINITEST-FALLTHROUGH"
+    unchanged_behavior:
+      - "Go and Ruby Mode B fixture outcomes"
+      - "Mode A inquiry and checklist-only paths"
+      - "Obligation graph pass/fail rules for existing fixtures"
+  completion_criteria:
+    lint_yaml: "required on changed tied-bundle YAML"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/project-scope-loader.ts; project-orchestrator.ts; csharp-evidence-adapter.ts (new); tools/index.ts; test fixtures adversarial-inquiry-csharp-mode-b"
+    tied_tokens_affected:
+      - "ARCH-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    tied_tokens_new: []
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-csharp-mode-b"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-27"
+    title: "C# xUnit/NUnit/MSTest Mode B adversarial inquiry adapter"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Client integrated gate fails if sponsor expects zero UNRESOLVED for Assert.Single"
+        - "Minitest fallback removal breaks unknown-classifier callers"
+        - "Regex parser emits false behavior observations on partial lines"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "Client Mode B run returns non-empty testEvidence for PayloadParserTests.cs"
+        - "Go/Ruby composition tests unchanged"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/csharp-mode-b/PLAN.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/csharp-mode-b/test-strategy.md"
+      falsification_questions:
+        - "Does .cs still return INVALID_INPUT after build?"
+        - "Does an unknown classifier still produce Minitest provenance?"
+  source_documents:
+    - "/Users/fareed/Documents/persante/repos/clipboard-file-deployment/tied-project/feedback.yaml (fb-mwznzvqn-utrsnm)"
+    - "mcp-server/src/adversarial-inquiry/project-orchestrator.ts"
+    - "mcp-server/src/adversarial-inquiry/project-scope-loader.ts"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/csharp-mode-b/PLAN.md"

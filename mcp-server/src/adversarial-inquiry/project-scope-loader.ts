@@ -5,6 +5,7 @@ import yaml from "js-yaml";
 
 import { resolveProjectManifest, type ProjectManifest } from "../fidelity-research/manifest.js";
 import { resolveTiedLayout } from "../tied-layout.js";
+import { detectCsharpTestClassifier } from "./csharp-evidence-adapter.js";
 import { detectGoTestClassifier } from "./go-evidence-adapter.js";
 
 type JsonObject = Record<string, unknown>;
@@ -219,12 +220,15 @@ export function resolveModeBManifestProfile(testPath: string): {
   if (detectGoTestClassifier(testPath)) {
     return { languages: ["go"], testClassifiers: ["go-test"] };
   }
+  if (detectCsharpTestClassifier(testPath)) {
+    return { languages: ["csharp"], testClassifiers: ["csharp"] };
+  }
   if (testPath.endsWith(".rb")) {
     return { languages: ["ruby"], testClassifiers: ["minitest"] };
   }
   return {
     code: "INVALID_INPUT",
-    message: "Mode B test_path must be a supported Ruby Minitest (.rb) or Go (_test.go) file.",
+    message: "Mode B test_path must be a supported Ruby Minitest (.rb), Go (_test.go), or C# (.cs) file.",
     path: testPath,
   };
 }

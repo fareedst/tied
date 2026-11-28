@@ -3,6 +3,8 @@ IMPL-TIED_ADVERSARIAL_INQUIRY:
     files:
       - description: "Adversarial inquiry core, Ruby Minitest adapter boundary, workflow, assurance, and pilot modules"
         path: "mcp-server/src/adversarial-inquiry/"
+      - description: "C# xUnit, NUnit, and MSTest Mode B evidence adapter"
+        path: "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts"
       - description: "Client configuration and offline adoption guidance"
         path: "docs/adversarial-inquiry-adoption.md"
       - description: "Explicit-context Mode B project scope loader"
@@ -16,6 +18,7 @@ IMPL-TIED_ADVERSARIAL_INQUIRY:
   implementation_approach:
     details:
       - "Bounded command results and human decisions are evidence inputs with explicit proof boundaries, not implicit PASS signals."
+      - "C# Mode B uses classifier csharp with framework-specific observation provenance (csharp-xunit, csharp-nunit, csharp-mstest)."
       - "Core modules accept normalized records and never write canonical project YAML."
       - "Executable assurance uses argv-only commands, limits, redaction, and fail-closed unsupported commands."
       - "Language adapters emit normalized test assertions and production behavior evidence."
@@ -25,7 +28,8 @@ IMPL-TIED_ADVERSARIAL_INQUIRY:
       - "Ruby Minitest supports assert, assert_equal, assert_empty, assert_raises, and refute; unsupported constructs are unresolved."
       - "The core implementation remains language-neutral and read-only; checklist orchestration belongs to IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST."
       - "The core returns pure graph, fidelity, and scoped status results; it does not claim adapter execution or working-artifact persistence."
-      - "The project orchestrator converts one declared Ruby Minitest source and structured production evidence into ChecklistInquiryInput; production source contributes loci only."
+      - "The project orchestrator converts declared Ruby Minitest, Go _test.go, or C# .cs sources and structured production evidence into ChecklistInquiryInput; production source contributes loci only."
+      - "Unknown Mode B testClassifiers fail closed without implicit Minitest parsing."
     summary: "Use pure core modules for identity, graph, fidelity, findings, and eligibility, then compose language adapters and bounded command runners."
   metadata:
     created:

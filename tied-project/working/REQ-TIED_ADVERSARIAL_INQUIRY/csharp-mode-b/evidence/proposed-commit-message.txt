@@ -1,0 +1,10 @@
+feat(adversarial-inquiry): C# Mode B adapter for xUnit/NUnit/MSTest
+
+Enable Mode B inquiry for .cs test paths with csharp classifier dispatch,
+fail-closed unknown-classifier handling, and store fixtures/tests.
+
+[REQ-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY]
+[IMPL-TIED_ADVERSARIAL_INQUIRY]
+
+Feedback: fb-mwznzvqn-utrsnm (client), fb-store-csharp-modeb-mwznzvqn (store).
+Integrated close_out gate not claimed; sponsor-requested traceable commit.

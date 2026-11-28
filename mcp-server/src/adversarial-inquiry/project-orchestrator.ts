@@ -11,8 +11,9 @@ import {
   type GatePolicy,
   type HumanStrictApproval,
 } from "./checklist-integration.js";
-import { parseMinitestAssertions } from "./minitest-adapter.js";
+import { parseCsharpTestEvidence } from "./csharp-evidence-adapter.js";
 import { parseGoTestEvidence } from "./go-evidence-adapter.js";
+import { parseMinitestAssertions } from "./minitest-adapter.js";
 import type {
   ArchitectureConstraint,
   EvidenceObservation,
@@ -363,11 +364,17 @@ function humanApproval(value: Record<string, unknown> | undefined): HumanStrictA
   };
 }
 
-function parseProjectTestEvidence(
+type ParsedProjectTestEvidence = {
+  observations: EvidenceObservation[];
+  diagnostics: string[];
+  adapter: string;
+};
+
+export function parseProjectTestEvidence(
   scope: LoadedProjectScope,
   testPath: string,
   blockRevision: string,
-): { observations: EvidenceObservation[]; diagnostics: string[]; adapter: string } {
+): ParsedProjectTestEvidence | ProjectOrchestratorError {
   const classifier = scope.manifest.testClassifiers[0];
   if (classifier === "go-test") {
     const parsed = parseGoTestEvidence({
@@ -382,16 +389,36 @@ function parseProjectTestEvidence(
       adapter: "go-test",
     };
   }
-  const parsed = parseMinitestAssertions({
-    source: scope.testSource,
-    sourceRevision: scope.revisions.test,
-    blockRevision,
-    testCaseId: testPath,
-  });
+  if (classifier === "csharp") {
+    const parsed = parseCsharpTestEvidence({
+      source: scope.testSource,
+      sourceRevision: scope.revisions.test,
+      blockRevision,
+      testCaseId: testPath,
+    });
+    return {
+      observations: parsed.observations,
+      diagnostics: parsed.diagnostics.map((diagnostic) => diagnostic.code),
+      adapter: "csharp",
+    };
+  }
+  if (classifier === "minitest") {
+    const parsed = parseMinitestAssertions({
+      source: scope.testSource,
+      sourceRevision: scope.revisions.test,
+      blockRevision,
+      testCaseId: testPath,
+    });
+    return {
+      observations: parsed.observations,
+      diagnostics: parsed.diagnostics.map((diagnostic) => diagnostic.code),
+      adapter: "ruby-minitest",
+    };
+  }
   return {
-    observations: parsed.observations,
-    diagnostics: parsed.diagnostics.map((diagnostic) => diagnostic.code),
-    adapter: "ruby-minitest",
+    code: "INVALID_INPUT",
+    message: `Unsupported Mode B test classifier: ${classifier ?? "missing"}.`,
+    path: testPath,
   };
 }
 
@@ -433,6 +460,7 @@ function projectInput(
   const criteria = extractCriteria(scope, input.criterion_scope, uniqueConstraints);
   if ("error" in criteria) return criteria.error;
   const parsedTest = parseProjectTestEvidence(scope, input.test_path, primaryBlock.revision);
+  if ("code" in parsedTest) return parsedTest;
   const structured = productionEvidence(scope.productionEvidence, primaryBlock.revision);
   if (!structured.ok) return structured.error;
   const graph: ObligationGraphInput = {
@@ -551,6 +579,14 @@ export async function buildProjectInquiryInput(input: ModeBInput): Promise<Build
     input.test_path,
     normalized.fidelity.blockRevision,
   );
+  if ("code" in parsed) {
+    return {
+      ok: false,
+      mode: "project",
+      stage: "project-orchestrator",
+      error: parsed,
+    };
+  }
   adapterDiagnostics.push(...parsed.diagnostics);
   const withDiagnostics = {
     ...normalized,

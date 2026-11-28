@@ -54,6 +54,7 @@ implementation decisions and pseudo-code for the research tooling.
 | **phase artifact directory** | phase folder, snapshot folder | Request-scoped `working/{REQ-TOKEN}/adversarial-inquiry/phase-{phase}/` storage that prevents one inquiry phase from overwriting another; each receipt references only its own phase directory. |
 | **metrics client attribution** | client label, tied-cli tag | Operator-facing label in MCP usage JSONL; resolved from env, `--client`, or `/dev/test/{id}` auto-detect in tied-cli; supports provenance only and never gates activation alone. |
 | **Go Mode B adapter** | go-test adapter, PARSE_GO_TEST_EVIDENCE | Native Go project-input Mode B dispatch with realpath confinement; `_test.go` paths select the go-test manifest profile. |
+| **C# Mode B adapter** | csharp-xunit adapter, PARSE_CSHARP_TEST_EVIDENCE | Mode B dispatch for repository-relative `.cs` test paths; manifest classifier `csharp`; framework-specific observation `provenance` (`csharp-xunit`, `csharp-nunit`, `csharp-mstest`). |
 | **Go Mode A builder** | build_adversarial_inquiry_from_tied, from-tied builder | Ruby script emitting normalized graph/fidelity for Go and language-neutral stacks from TIED tokens, declared paths, and optional build-config; optional when Mode B suffices. |
 | **reference fixture** | adversarial-inquiry-go-rootjobs | Checked-in 1787507684 / REQ-ROOTJOBS graph/fidelity + build-config for CI regression; repo-relative paths only. |
 | **PSA reference fixture** | adversarial-inquiry-psa | Checked-in REQ-PSEUDOCODE_STATIC_ANALYSIS Mode A graph/fidelity + build-config aligned to DEFAULT_PROOF_BOUNDARY, read-only, and path-safety evidence. |
@@ -101,6 +102,7 @@ implementation decisions and pseudo-code for the research tooling.
 | Metrics client attribution | `TIED_MCP_METRICS_CLIENT` / tied-cli `--client` | JSONL client label for operator provenance; auto-detect from `project_root` under `/dev/test/{id}` when unset. |
 | Go Mode A builder | `build_adversarial_inquiry_from_tied.rb` | Emits normalized graph/fidelity for Go stacks; optional `--build-config`; `--emit-mode-a` delegates envelope assembly. |
 | Go Mode B fixture | `mcp-server/test/fixtures/adversarial-inquiry-go-mode-b/` | Deterministic Go divide mini-project for Mode B loader/orchestrator regression. |
+| C# Mode B fixture | `mcp-server/test/fixtures/adversarial-inquiry-csharp-mode-b/` | xUnit/NUnit/MSTest mini-project cases for C# adapter and orchestrator regression (planned). |
 | Reference fixture | `mcp-server/test/fixtures/adversarial-inquiry-go-rootjobs/` | 1787507684 REQ-ROOTJOBS pilot layout for Mode A builder regression. |
 | Phase-aware activation report | `integrated_activation_complete` in metrics analyzer | Offline completeness signal combining three phase dirs and inquiry count; does not replace checklist gate receipts. |
 | Activation expected identity | `activation.expected` / `expected` | Derived gate identity fields from `activation.receipt` when safe and complete. |
