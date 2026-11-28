@@ -25,7 +25,7 @@
 
 ## Study wave rollup (Wave 4 — 2026-11-27)
 
-**Inventory:** 17 modules in [inventory/tied-ts-modules.yaml](inventory/tied-ts-modules.yaml) (tiers 0–3). Field `selected_count: 32` is **stale** — amend in a follow-up hygiene slice.
+**Inventory:** 17 modules in [inventory/tied-ts-modules.yaml](inventory/tied-ts-modules.yaml) (tiers 0–3). `selected_count: 17` aligned with YAML row count (2026-11-27 resume hygiene).
 
 ### Coverage (Waves 0–3)
 

@@ -155,5 +155,5 @@ modules:
     tier: 1
     unsupported_adapter_ratio: null
 repo_root_note: "mcp-server primary; no production .test.ts under scripts/ or tools/"
-selected_count: 32
+selected_count: 17
 selection_target: "25-40"
