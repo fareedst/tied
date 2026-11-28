@@ -107,7 +107,7 @@
 | Signal | Status |
 | --- | --- |
 | Machine close-out | blocked — [closeout-run-close-out-gates.json](closeout-run-close-out-gates.json) |
-| Process contract | partial — commit `af0c0768` |
+| Process contract | partial — commit `ace52037` |
 | Adherence ledger | not_run |
 
 ## Environment

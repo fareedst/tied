@@ -28,7 +28,7 @@
 
 ## Commit
 
-**SHA:** `af0c0768` — `feat(adversarial-inquiry): Mode B tag-bound fidelity waves`
+**SHA:** `ace52037` — `feat(adversarial-inquiry): Mode B tag-bound fidelity waves`
 
 ## Client
 
