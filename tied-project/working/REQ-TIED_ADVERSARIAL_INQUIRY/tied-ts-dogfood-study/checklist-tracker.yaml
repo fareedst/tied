@@ -7,6 +7,7 @@ execution_evidence:
       - "wave-3-tier3-sample"
     gates:
       close_out_wave1: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/close-out-wave1-evidence.md"
+      close_out_wave2: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/close-out-wave2-evidence.md"
     master_checklist: ""
   completed:
     - "change-definition"
@@ -22,7 +23,7 @@ profile:
   depth_tier: "minimal"
   depth_tier_note: "Integrated checklist activation deferred; Mode B dogfood waves in build-plan"
   gate_policy: "advisory"
-  plan_phase: "post-wave1-closed"
+  plan_phase: "post-wave2-closed"
   sub_scope: "tied-ts-dogfood-study"
 references:
   citdp: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/CITDP-tied-ts-dogfood-study.yaml"

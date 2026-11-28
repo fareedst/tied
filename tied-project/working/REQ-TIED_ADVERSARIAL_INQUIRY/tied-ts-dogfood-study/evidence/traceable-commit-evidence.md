@@ -9,7 +9,7 @@
 | Wave | sha | message |
 | --- | --- | --- |
 | 0 | `528d2fd6` | `docs(working): TIED TS dogfood study Wave 0 smoke and module inventory` |
-| 1 | `f067c654` | `docs(working): TIED TS dogfood study Wave 1 Tier 1 Mode B Pass A` |
+| 1 | `4d20916` | `docs(working): TIED TS dogfood study Wave 1 Tier 1 Mode B Pass A` |
 
 ## Feedback capture
 

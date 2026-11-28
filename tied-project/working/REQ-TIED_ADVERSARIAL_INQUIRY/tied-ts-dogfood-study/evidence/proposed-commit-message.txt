@@ -1,12 +1,7 @@
-docs(working): TIED TS dogfood study Wave 1 Tier 1 Mode B Pass A
+docs(working): TIED TS dogfood study Wave 2 Tier 2 Mode B Pass A
 
-[REQ-TIED_ADVERSARIAL_INQUIRY] Wave 1 operational dogfood: eight Tier 1 MCP modules,
-Mode B inputs (evidence/wave1/), rollup wave1-evidence.md, ledger TS-AI-101..108,
-test-strategy-wave1.md. Five modules dispatch ok (advisory UNRESOLVED); three
-orchestrator blockers logged (REQ-TIED_SETUP criterion_id, envelope IMPL link).
-close_out allowed (minimal, advisory). Waves 2-4 deferred.
-
-Machine: Wave 1 W1-SC-01..04 pass. Process: Wave 1 close-out scoped. Ledger: confirmed
-gaps TS-AI-105..108 deferred per ledger-first.
-
-Feedback capture: N/A.
+[REQ-TIED_ADVERSARIAL_INQUIRY] Wave 2: four Tier 2 modules (agentstream, DAE,
+checklist-validator); evidence/wave2 inputs and wave2-evidence rollup; ledger
+TS-AI-201..204; test-strategy-wave2.md. One dispatch ok (UNRESOLVED); three
+MISSING_RECORD traceability blockers logged confirmed. close_out allowed (minimal).
+Wave 3 deferred. Feedback: N/A.

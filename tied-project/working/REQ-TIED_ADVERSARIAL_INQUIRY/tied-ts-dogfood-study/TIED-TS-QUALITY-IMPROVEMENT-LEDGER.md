@@ -9,9 +9,9 @@
 | Category | Count |
 | --- | ---: |
 | Spec / pseudo-code insufficiency | 1 |
-| Test–production fidelity gap | 8 |
+| Test–production fidelity gap | 9 |
 | Adapter blind spot (`unsupported_adapter`) | 1 |
-| Traceability gap (Mode B blocker) | 4 |
+| Traceability gap (Mode B blocker) | 7 |
 | Documentation / operator friction | 1 |
 
 ## Rows
@@ -31,3 +31,7 @@
 | TS-AI-106 | 1 | mod-yaml-canonicalizer | Same REQ-TIED_SETUP criterion shape blocker | Same as TS-AI-105 | Orchestrator blocked | confirmed | N |
 | TS-AI-107 | 1 | mod-consistency-validate | Same REQ-TIED_SETUP criterion shape blocker | Same as TS-AI-105 | Orchestrator blocked | confirmed | N |
 | TS-AI-108 | 1 | mod-envelope | `traceability_gap`: IMPL index missing `essence_pseudocode_path` despite sidecar | Link sidecar in IMPL index; align REQ criterion ids | `MISSING_BLOCK` at orchestrator | confirmed | N |
+| TS-AI-201 | 2 | mod-agentstream-preflight | `traceability_gap`: REQ missing `traceability.architecture` for Mode B scope loader | Add ARCH edges in REQ detail or Mode A fallback | `MISSING_RECORD` at scope loader | confirmed | N |
+| TS-AI-202 | 2 | mod-agentstream-resume | `REQ-AGENTSTREAM` not in project `requirements.yaml` (inventory token stale) | Map to `REQ-AGENTSTREAM_CLAUDE_WF_PARITY` or mint REQ | `MISSING_RECORD` absent token | confirmed | N |
+| TS-AI-203 | 2 | mod-checklist-validator | Pass A fidelity gap (126 behavior obs) | Observe; sponsor_pick for Pass B | `ok: true`, UNRESOLVED (`tts-w2-mod-checklist-validator`) | observed | N |
+| TS-AI-204 | 2 | mod-dae-citdp-hydration | REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION lacks architecture traceability | Add ARCH traceability or Mode A | `MISSING_RECORD` at scope loader | confirmed | N |

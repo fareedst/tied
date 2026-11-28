@@ -1,0 +1,13 @@
+{
+  "mode": "project",
+  "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "tied_base_path": "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project",
+  "repository_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "request_token": "REQ-TIED_JEV_DECISION_COPROCESSOR",
+  "impl_token": "IMPL-TIED_JEV_DECISION_COPROCESSOR",
+  "test_path": "mcp-server/packages/agentstream/src/jev-harness-preflight.test.ts",
+  "production_path": "mcp-server/packages/agentstream/src/jev-harness-preflight.ts",
+  "policy": "advisory",
+  "phase": "verification",
+  "run_id": "tts-w2-mod-agentstream-preflight"
+}

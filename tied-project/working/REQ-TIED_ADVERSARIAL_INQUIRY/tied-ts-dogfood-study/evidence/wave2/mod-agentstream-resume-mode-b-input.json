@@ -1,0 +1,13 @@
+{
+  "mode": "project",
+  "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "tied_base_path": "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project",
+  "repository_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "request_token": "REQ-AGENTSTREAM",
+  "impl_token": "IMPL-AGENTSTREAM",
+  "test_path": "mcp-server/packages/agentstream/src/checklist-resume-config.test.ts",
+  "production_path": "mcp-server/packages/agentstream/src/checklist-resume-config.ts",
+  "policy": "advisory",
+  "phase": "verification",
+  "run_id": "tts-w2-mod-agentstream-resume"
+}
