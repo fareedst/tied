@@ -32,4 +32,4 @@ Add `outcome: reject | accept` to 21 `adversarial_inquiry.specification` rows in
 
 ## Commit
 
-**SHA:** `ace52037` (sponsor-requested despite blocked machine `close_out`).
+**SHA:** `786d9532` (sponsor-requested despite blocked machine `close_out`).

@@ -107,7 +107,7 @@
 | Signal | Status |
 | --- | --- |
 | Machine close-out | blocked — [closeout-run-close-out-gates.json](closeout-run-close-out-gates.json) |
-| Process contract | partial — commit `ace52037` |
+| Process contract | partial — commit `786d9532` |
 | Adherence ledger | not_run |
 
 ## Environment
@@ -123,7 +123,8 @@
 
 | id | kind | status | blocks_current | evidence_link |
 | --- | --- | --- | --- | --- |
-| fb-mx0p37mi-lzy37z | methodology_improvement | store implemented; mirror pending | no | [client-smoke-evidence.md](client-smoke-evidence.md) |
+| fb-mx0p37mi-lzy37z | methodology_improvement | store implemented; mirror `fb-mx0rfic7-na7kia` | no | [client-smoke-evidence.md](client-smoke-evidence.md) |
+| fb-mx0t56kr-letiv3 | methodology_improvement | store mirror `fb-mx0t6xh6-7hshg3` — disposition path open | **yes** (client verify gate) | [client-feedback-fb-mx0t56kr.md](client-feedback-fb-mx0t56kr.md) |
 
 ## Do next
 

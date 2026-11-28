@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Adversarial inquiry client checklist** — Distributable linked-store procedure for Mode B (C#, Go, Ruby, JS/TS): [adversarial-inquiry-client-checklist.md](docs/adversarial-inquiry-client-checklist.md); linked from adoption guide and [client-development-index](tied-bundle/docs/client-development-index.md).
+
 - **Mode B tag-bound kind informational Option C ([REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH])** — Tag-bound direction-A **kind** mismatches emit `informational` + `tag_bound_semantic` (not verdict-driving); `isTagBoundPolarityContradiction` with v1 heuristic and **`statement.outcome`** + observation **`polarity`** (Throws → reject). C# adapter sets polarity; orchestrator reads `outcome` on structured spec rows. Client smoke `fb-mx0p37mi-lzy37z`: verdict **PASS**, 19 informational. Store mirror `fb-mx0rfic7-na7kia`. Plan: [mode-b-tag-bound-kind-informational](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-tag-bound-kind-informational/PLAN.md).
 
 - **Mode B tag-bound kind-class match ([REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH])** — Direction A `evidenceBinding: statement_tag` satisfaction on **statement id + kind** only (silent on prose vs assertion value; skip order on tag-bound A). Tests K1–K4 in `core.test.ts`. Client smoke `fb-mx0nem3a-5cwple`: `tag_bound_semantic` **106 → 46** (kind-mismatch residual). Plan: [mode-b-fidelity-tag-kind-class](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-tag-kind-class/PLAN.md). Integrated `close_out` **not claimed**; commit deferred.

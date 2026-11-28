@@ -1,10 +1,5 @@
-feat(adversarial-inquiry): Mode B tag-bound fidelity waves
+docs(adversarial-inquiry): client Mode B checklist
 
-Ship statement-tag binding, spec S-nn join, kind-class match, C# rejection-chain
-collapse, and Option C informational kind mismatches with outcome/polarity
-contradiction guard (REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH,
-REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE). Client ParsePayload smoke PASS
-(19 informational); store feedback fb-mx0rfic7-na7kia.
-
-Machine close_out: blocked (integrated activation / envelope). Sponsor-requested
-traceable commit with documented blockers.
+Add distributable linked-store checklist for C#/Go/Ruby/JS Mode B inquiry;
+mirror client feedback fb-mx0t56kr-letiv3 as fb-mx0t6xh6-7hshg3; link from
+adoption guide and client-development-index.

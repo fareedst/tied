@@ -234,6 +234,8 @@ graph/fidelity files or need declarative `build-config.yaml` mapping.
 
 ### Mode B — supported bounded project-input inquiry
 
+**Client operator checklist (distributable):** [adversarial-inquiry-client-checklist.md](adversarial-inquiry-client-checklist.md) — linked store setup, per-language `test_path`, IMPL `S-nn` spec, Mode B JSON, and troubleshooting. Use it in client repos; this adoption guide remains authoritative for proof boundaries and activation depth.
+
 **Project-input inquiry (Mode B)** is an additive adapter in the live handler.
 It accepts an explicit project boundary and declared repository-relative paths,
 loads canonical TIED data read-only, and converts those inputs into the

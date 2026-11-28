@@ -28,7 +28,8 @@
 
 ## Commit
 
-**SHA:** `ace52037` — `feat(adversarial-inquiry): Mode B tag-bound fidelity waves`
+**SHA:** `786d9532` — `feat(adversarial-inquiry): Mode B tag-bound fidelity waves`  
+**Follow-on:** client checklist + feedback mirror (this close-out; SHA TBD)
 
 ## Client
 
