@@ -42,7 +42,7 @@ Wave 1 Tier 1 Mode B Pass A: eight module inputs, [wave1-evidence.md](wave1-evid
 
 ## Traceable commit
 
-**sha:** `5d443dfd` — see [traceable-commit-evidence.md](traceable-commit-evidence.md).
+**sha:** `f067c654` — see [traceable-commit-evidence.md](traceable-commit-evidence.md).
 
 ## Excluded drift
 

@@ -31,7 +31,7 @@
 | Wave | Status | Commits |
 | --- | --- | --- |
 | 0 + inventory | **closed** | `528d2fd6`, `38e2cca5` |
-| 1 Tier 1 | **closed** | `5d443dfd` |
+| 1 Tier 1 | **closed** | `f067c654` |
 
 ## Environment
 
