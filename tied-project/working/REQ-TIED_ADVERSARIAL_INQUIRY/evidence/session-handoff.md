@@ -73,7 +73,7 @@
 
 ## Do next
 
-1. Tier 2 **complete** (`ced5936e`). Next: Tier 3 sponsor_pick (`TS-AI-301`…`302`) or separate PLAN.
+1. Tier 2 **complete** (`40fd54a2`). Next: Tier 3 sponsor_pick (`TS-AI-301`…`302`) or separate PLAN.
 2. Optional **`sponsor_pick`** on remaining dogfood ledger backlog.
 3. Optional **`@refine-plan`** — next adversarial-inquiry language or adapter v2 (new PLAN).
 4. No required build-plan for dogfood sub-scope.
