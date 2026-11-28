@@ -8,11 +8,20 @@
 
 | Category | Count |
 | --- | ---: |
-| Spec / pseudo-code insufficiency | 1 |
+| Spec / pseudo-code insufficiency | 2 |
 | Test–production fidelity gap | 9 |
 | Adapter blind spot (`unsupported_adapter`) | 1 |
-| Traceability gap (Mode B blocker) | 7 |
-| Documentation / operator friction | 1 |
+| Traceability gap (Mode B blocker) | 9 |
+| Documentation / operator friction | 2 |
+| Inventory path / token hygiene | 4 |
+
+### Adapter blind spots (Wave 3 sample)
+
+| Pattern | Evidence | Disposition |
+| --- | --- | --- |
+| CLI integration tests with sparse top-level `assert.*` | mod-hmep-verify preflight: 1 behavior / 0 unsupported — [wave3-evidence.md](evidence/wave3-evidence.md) | confirmed (v1 proof boundary) |
+| Inline-snippet vs file-level assert parsing | TS-AI-002 (Wave 0); unchanged in Tier 3 | confirmed |
+| Stale inventory `production_path` / `impl_token` on Tier 3 rows | Wave 3 input corrections documented in evidence | confirmed |
 
 ## Rows
 
@@ -35,3 +44,6 @@
 | TS-AI-202 | 2 | mod-agentstream-resume | `REQ-AGENTSTREAM` not in project `requirements.yaml` (inventory token stale) | Map to `REQ-AGENTSTREAM_CLAUDE_WF_PARITY` or mint REQ | `MISSING_RECORD` absent token | confirmed | N |
 | TS-AI-203 | 2 | mod-checklist-validator | Pass A fidelity gap (126 behavior obs) | Observe; sponsor_pick for Pass B | `ok: true`, UNRESOLVED (`tts-w2-mod-checklist-validator`) | observed | N |
 | TS-AI-204 | 2 | mod-dae-citdp-hydration | REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION lacks architecture traceability | Add ARCH traceability or Mode A | `MISSING_RECORD` at scope loader | confirmed | N |
+| TS-AI-006 | 3 | Tier 3 modules (batch) | Wave 3 placeholder | Executed as `TS-AI-301`…`302` — [wave3-evidence.md](evidence/wave3-evidence.md) | Wave 3 Pass A closed | addressed | N |
+| TS-AI-301 | 3 | mod-hmep-verify | `traceability_gap`: IMPL sidecar lacks procedure/block headings; inventory phantom `verify.ts` | Correct paths/tokens in input JSON; pseudo-code LEAP (`sponsor_pick`) | `MISSING_BLOCK` at orchestrator (`tts-w3-mod-hmep-verify`) | confirmed | N |
+| TS-AI-302 | 3 | mod-mps-validate | `traceability_gap`: REQ has no satisfaction criteria; stale IMPL index token in inventory | Map IMPL in inventory; REQ criteria LEAP (`sponsor_pick`) | `MISSING_CRITERION` at orchestrator (`tts-w3-mod-mps-validate`) | confirmed | N |

@@ -1,0 +1,13 @@
+{
+  "mode": "project",
+  "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "tied_base_path": "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project",
+  "repository_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "request_token": "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS",
+  "impl_token": "IMPL-TIED_MARKDOWN_INSTRUCTION_VALIDATE",
+  "test_path": "mcp-server/packages/markdown-process-semantics/src/validate.test.ts",
+  "production_path": "mcp-server/packages/markdown-process-semantics/src/validate.ts",
+  "policy": "advisory",
+  "phase": "verification",
+  "run_id": "tts-w3-mod-mps-validate"
+}

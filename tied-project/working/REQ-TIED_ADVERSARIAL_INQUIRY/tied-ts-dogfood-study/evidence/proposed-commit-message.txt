@@ -1,7 +1,5 @@
-docs(working): TIED TS dogfood study Wave 2 Tier 2 Mode B Pass A
+docs(working): TIED TS dogfood study Wave 3 Tier 3 Mode B Pass A
 
-[REQ-TIED_ADVERSARIAL_INQUIRY] Wave 2: four Tier 2 modules (agentstream, DAE,
-checklist-validator); evidence/wave2 inputs and wave2-evidence rollup; ledger
-TS-AI-201..204; test-strategy-wave2.md. One dispatch ok (UNRESOLVED); three
-MISSING_RECORD traceability blockers logged confirmed. close_out allowed (minimal).
-Wave 3 deferred. Feedback: N/A.
+Wave 3 samples both Tier 3 inventory modules (harness-eval verify CLI,
+markdown-process-semantics validate); ledger TS-AI-301…302 and adapter
+blind spots rollup; close_out allowed (minimal). No product changes.
