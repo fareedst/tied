@@ -42,7 +42,7 @@ Wave 3 Tier 3 statistical sample (2/2 inventory modules, 100%): [wave3-evidence.
 
 ## Traceable commit
 
-**sha:** *(recorded in [traceable-commit-evidence.md](traceable-commit-evidence.md) after commit)*
+**sha:** `4a38b04c` — [traceable-commit-evidence.md](traceable-commit-evidence.md).
 
 ## Excluded drift
 

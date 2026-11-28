@@ -20,7 +20,7 @@
 | Wave | Status | Commits |
 | --- | --- | --- |
 | 0–2 | **closed** | `528d2fd6`, `4d20916`, `bf77e8c1` |
-| 3 Tier 3 | **closed** | see traceable-commit-evidence |
+| 3 Tier 3 | **closed** | `4a38b04c` |
 | 4 rollup / adoption | **deferred** | — |
 
 ## Completion signals (Wave 3 scoped)
