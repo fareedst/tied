@@ -14,7 +14,7 @@ gate_policy: advisory
 **Primary REQ:** `[REQ-TIED_ADVERSARIAL_INQUIRY]` (amend-only — no new REQ token)  
 **Predecessor:** [C# Mode B](../csharp-mode-b/PLAN.md) (commits `c43cdea3`, `7c9b4799`)  
 **Depth:** `integrated` · **gate_policy:** `advisory`  
-**Build authority:** exercised in build-plan (2026-11-27)
+**Build authority:** closed (`22f34e53`)
 
 **Jev plan-skills adjunct:** skipped (MCP adapter slice; no store dogfood uses `node:test` + `node:assert`, not Vitest `expect`).  
 **Plan process tools adjunct:** skipped.
