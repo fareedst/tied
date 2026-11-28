@@ -12,8 +12,8 @@ execution_evidence:
     - "risk-assessment"
     - "session-bootstrap"
     - "test-strategy"
-    - "translate-sponsor-intent"
     - "traceable-commit"
+    - "translate-sponsor-intent"
   envelope_path: null
   request: "REQ-TIED_ADVERSARIAL_INQUIRY"
 profile:

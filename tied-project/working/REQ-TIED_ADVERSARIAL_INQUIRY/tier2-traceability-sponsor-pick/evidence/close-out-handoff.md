@@ -2,7 +2,7 @@
 
 **date:** 2026-11-27  
 **prompt_type:** `@close-out`  
-**commit:** `40fd54a2`
+**commit:** `c19c7c66`
 
 ## Completion signals
 
