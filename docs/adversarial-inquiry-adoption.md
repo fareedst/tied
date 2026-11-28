@@ -252,6 +252,54 @@ an owner, expiry, proof boundary, rationale, and residual risk.
 Unsupported constructs (`cmp.Equal`, `assert.InDelta`, bare `reflect.DeepEqual`,
 etc.) emit `unsupported_adapter` and remain `UNRESOLVED`.
 
+**JavaScript / TypeScript (node:test, Vitest, Jest)** — approved test path suffixes:
+`.test.ts`, `.spec.ts`, `.test.js`, `.spec.js`, and `__tests__/*`. Manifest
+classifier `javascript` (not `typescript`). Plain `.ts` / `.js` without a test
+suffix returns `INVALID_INPUT`.
+
+Supported subsets (v1):
+
+- **node:test + `node:assert`:** `assert.equal`, `assert.deepEqual`,
+  `assert.strictEqual`, `assert.ok`, `assert.match`, `assert.throws`,
+  `assert.rejects`
+- **Vitest / Jest `expect`:** `toBe`, `toEqual`, `toStrictEqual`, truthy/falsy
+  matchers, `toThrow`, `rejects.toThrow` (line-local)
+
+Unsupported: snapshots, Testing Library queries, `expect.soft`, unlisted
+matchers → `unsupported_adapter`.
+
+#### JavaScript / TypeScript Mode B operator sequence
+
+1. Set `project_root` to the repository root that contains `tied-project/`
+   (store: TIED source repo root; clients: project root).
+2. Set `tied_base_path` to `…/tied-project` when it is not `project_root/tied`.
+3. Declare repository-relative `test_path` and `production_path` only.
+4. Provide inline `production_evidence` or `production_evidence_path` aligned
+   to IMPL specification statement ids when claiming bidirectional fidelity;
+   smoke without production evidence may return advisory `UNRESOLVED`.
+5. Dispatch Mode B through MCP or `tied-cli.sh`:
+
+```json
+{
+  "mode": "project",
+  "project_root": "/absolute/repo",
+  "tied_base_path": "/absolute/repo/tied-project",
+  "repository_root": "/absolute/repo",
+  "request_token": "REQ-TIED_ADVERSARIAL_INQUIRY",
+  "impl_token": "IMPL-TIED_ADVERSARIAL_INQUIRY",
+  "test_path": "mcp-server/src/adversarial-inquiry/javascript-project-scope-loader.test.ts",
+  "production_path": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts",
+  "policy": "advisory",
+  "phase": "verification",
+  "run_id": "tts-w0-smoke-002"
+}
+```
+
+Reference fixture:
+`mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/`. Store dogfood
+evidence:
+`tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/store-smoke-evidence.md`.
+
 #### Go Mode B operator sequence
 
 1. Ensure `project_root/tied/` holds the REQ/ARCH/IMPL records for the scope.

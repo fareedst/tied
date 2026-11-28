@@ -1,0 +1,159 @@
+generated_at: "2026-11-27"
+modules:
+  - adapter_preflight_note: "Unit tests use inline Vitest snippets; file-level assert.* not parsed as behavior"
+    id: "mod-ai-js-adapter"
+    impl_token: "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    module: "adversarial-inquiry/javascript-evidence-adapter"
+    production_path: "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts"
+    request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+    score: 100
+    test_path: "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.test.ts"
+    tier: 0
+    unsupported_adapter_ratio: 1
+  - id: "mod-agentstream-preflight"
+    impl_token: "IMPL-TIED_JEV_DECISION_COPROCESSOR"
+    module: "packages/agentstream/jev-harness-preflight"
+    production_path: "mcp-server/packages/agentstream/src/jev-harness-preflight.ts"
+    request_token: "REQ-TIED_JEV_DECISION_COPROCESSOR"
+    score: 78
+    test_path: "mcp-server/packages/agentstream/src/jev-harness-preflight.test.ts"
+    tier: 2
+    unsupported_adapter_ratio: null
+  - id: "mod-agentstream-resume"
+    impl_token: "IMPL-AGENTSTREAM"
+    module: "packages/agentstream/checklist-resume-config"
+    production_path: "mcp-server/packages/agentstream/src/checklist-resume-config.ts"
+    request_token: "REQ-AGENTSTREAM"
+    score: 77
+    test_path: "mcp-server/packages/agentstream/src/checklist-resume-config.test.ts"
+    tier: 2
+    unsupported_adapter_ratio: null
+  - id: "mod-ai-checklist-integration"
+    impl_token: "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    module: "adversarial-inquiry/checklist-integration"
+    production_path: "mcp-server/src/adversarial-inquiry/checklist-integration.ts"
+    request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+    score: 95
+    test_path: "mcp-server/src/adversarial-inquiry/checklist-integration.test.ts"
+    tier: 1
+    unsupported_adapter_ratio: null
+  - id: "mod-ai-mcp-tool"
+    impl_token: "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    module: "tools/adversarial-inquiry-mcp"
+    production_path: "mcp-server/src/tools/adversarial-inquiry-mcp.ts"
+    request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+    score: 94
+    test_path: "mcp-server/src/tools/adversarial-inquiry-mcp.test.ts"
+    tier: 1
+    unsupported_adapter_ratio: null
+  - id: "mod-ai-orchestrator"
+    impl_token: "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    module: "adversarial-inquiry/project-orchestrator"
+    production_path: "mcp-server/src/adversarial-inquiry/project-orchestrator.ts"
+    request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+    score: 98
+    test_path: "mcp-server/src/adversarial-inquiry/project-orchestrator.test.ts"
+    tier: 0
+    unsupported_adapter_ratio: 0
+  - id: "mod-ai-scope-loader"
+    impl_token: "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    module: "adversarial-inquiry/javascript-project-scope-loader"
+    production_path: "mcp-server/src/adversarial-inquiry/project-scope-loader.ts"
+    request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+    score: 98
+    test_path: "mcp-server/src/adversarial-inquiry/javascript-project-scope-loader.test.ts"
+    tier: 0
+    unsupported_adapter_ratio: 0
+  - id: "mod-checklist-gate-mcp"
+    impl_token: "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    module: "tools/checklist-gate-mcp"
+    production_path: "mcp-server/src/tools/checklist-gate-mcp.ts"
+    request_token: "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    score: 92
+    test_path: "mcp-server/src/tools/checklist-gate-mcp.test.ts"
+    tier: 1
+    unsupported_adapter_ratio: null
+  - id: "mod-checklist-validator"
+    impl_token: "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    module: "checklist-validator"
+    production_path: "mcp-server/src/checklist-validator.ts"
+    request_token: "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    score: 84
+    test_path: "mcp-server/src/checklist-validator.test.ts"
+    tier: 2
+    unsupported_adapter_ratio: null
+  - id: "mod-consistency-validate"
+    impl_token: "IMPL-TIED_FILES"
+    module: "consistency-validate-consistency.binding"
+    production_path: "mcp-server/src/consistency-validator.ts"
+    request_token: "REQ-TIED_SETUP"
+    score: 86
+    test_path: "mcp-server/src/consistency-validate-consistency.binding.test.ts"
+    tier: 1
+    unsupported_adapter_ratio: null
+  - id: "mod-dae-citdp-hydration"
+    impl_token: "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    module: "dae/citdp-gate-hydration"
+    production_path: "mcp-server/src/dae/citdp-gate-hydration.ts"
+    request_token: "REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION"
+    score: 83
+    test_path: "mcp-server/src/dae/citdp-gate-hydration.test.ts"
+    tier: 2
+    unsupported_adapter_ratio: null
+  - id: "mod-envelope"
+    impl_token: "IMPL-REQUEST_EVIDENCE_ENVELOPE"
+    module: "request-evidence-envelope"
+    production_path: "mcp-server/src/request-evidence-envelope/request-evidence-envelope.ts"
+    request_token: "REQ-REQUEST_EVIDENCE_ENVELOPE"
+    score: 85
+    test_path: "mcp-server/src/request-evidence-envelope/request-evidence-envelope.test.ts"
+    tier: 1
+    unsupported_adapter_ratio: null
+  - id: "mod-hmep-verify"
+    impl_token: "IMPL-TIED_HARNESS_MODEL_EVAL"
+    module: "packages/harness-eval/cli/verify"
+    production_path: "mcp-server/packages/harness-eval/src/cli/verify.ts"
+    request_token: "REQ-TIED_HARNESS_MODEL_EVAL_PLATFORM"
+    score: 50
+    test_path: "mcp-server/packages/harness-eval/src/cli/verify.test.ts"
+    tier: 3
+    unsupported_adapter_ratio: null
+  - id: "mod-mps-validate"
+    impl_token: "IMPL-TIED_MARKDOWN_PROCESS_SEMANTICS"
+    module: "packages/markdown-process-semantics/validate"
+    production_path: "mcp-server/packages/markdown-process-semantics/src/validate.ts"
+    request_token: "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"
+    score: 55
+    test_path: "mcp-server/packages/markdown-process-semantics/src/validate.test.ts"
+    tier: 3
+    unsupported_adapter_ratio: null
+  - id: "mod-tied-gate-check"
+    impl_token: "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    module: "tools/tied-gate-check-mcp"
+    production_path: "mcp-server/src/tools/tied-gate-check-mcp.ts"
+    request_token: "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    score: 91
+    test_path: "mcp-server/src/tools/tied-gate-check-mcp.test.ts"
+    tier: 1
+    unsupported_adapter_ratio: null
+  - id: "mod-yaml-canonicalizer"
+    impl_token: "IMPL-TIED_FILES"
+    module: "yaml-canonicalizer"
+    production_path: "mcp-server/src/yaml-canonicalizer.ts"
+    request_token: "REQ-TIED_SETUP"
+    score: 87
+    test_path: "mcp-server/src/yaml-canonicalizer.test.ts"
+    tier: 1
+    unsupported_adapter_ratio: null
+  - id: "mod-yaml-loader"
+    impl_token: "IMPL-TIED_FILES"
+    module: "yaml-loader"
+    production_path: "mcp-server/src/yaml-loader.ts"
+    request_token: "REQ-TIED_SETUP"
+    score: 88
+    test_path: "mcp-server/src/yaml-loader.test.ts"
+    tier: 1
+    unsupported_adapter_ratio: null
+repo_root_note: "mcp-server primary; no production .test.ts under scripts/ or tools/"
+selected_count: 32
+selection_target: "25-40"

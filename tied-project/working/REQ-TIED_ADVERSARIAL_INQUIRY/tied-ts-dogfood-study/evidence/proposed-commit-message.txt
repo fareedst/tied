@@ -1,0 +1,5 @@
+docs(working): TIED TS dogfood study Wave 0 smoke and module inventory
+
+Record Mode B store smoke on mcp-server adversarial-inquiry tests, 32-module
+inventory, quality improvement ledger, and JavaScript Mode B operator docs.
+Closes typescript-mode-b deferred store dogfood. Waves 1–3 deferred.

@@ -1,0 +1,80 @@
+CITDP-tied-ts-dogfood-study:
+  change_definition:
+    current_behavior: "JavaScript Mode B adapter accepts mcp-server .test.ts paths but store dogfood is deferred. No prioritized module inventory, no single improvement ledger, and docs/adversarial-inquiry-adoption.md lacks a JavaScript Mode B operator sequence."
+    desired_behavior: "Tiered store dogfood study runs tied_adversarial_inquiry_run Mode B on ~25–40 selected modules; all insufficiencies rollup to TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md; Tier 0 smoke closes typescript-mode-b slice 5; Tier 0–1 confirmed findings receive address and improvement columns or explicit waiver; adoption doc gains JS operator steps."
+    non_goals:
+      - "Integrated close_out for entire MCP without sponsor opt-in"
+      - "Javascript adapter v2 assertion expansion"
+      - "Mode B on every *.test.ts in mcp-server"
+      - "New REQ token"
+    sponsor_decisions:
+      amend_only: true
+      corpus: "mcp-server plus repo-root scripts/tools when .test.ts exists"
+      ledger_first: true
+      single_tracker: "TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md"
+    success_criteria:
+      - "SC-TTS-ADOPTION-DOC-JS-MODEB"
+      - "SC-TTS-TIER01-CONFIRMED-ADDRESSED-OR-WAIVED"
+      - "SC-TTS-TIER1-LEDGER-COVERAGE"
+      - "SC-TTS-WAVE0-SMOKE-DOCUMENTED"
+    unchanged_behavior:
+      - "Advisory gate_policy"
+      - "Go Ruby C# Mode B fixtures"
+      - "javascript adapter v1 proof boundary"
+  completion_criteria:
+    lint_yaml: "required on changed project YAML if any"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before study close-out commit"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm run build"
+      - "tied-cli.sh tied_adversarial_inquiry_run (per test-strategy wave payloads)"
+      - "cd mcp-server && npm test"
+      - "cd mcp-server && npx tsc -b"
+      - "tied-cli.sh tied_validate_consistency"
+    manifest_reference: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/request-evidence-envelope.v1.json"
+    proof_boundaries:
+      - "traceability_structure for Mode B ARCH gaps"
+      - "unsupported_adapter density on large node:test files"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    modules_or_boundaries: "mcp-server/src/**; mcp-server/packages/**; docs/adversarial-inquiry-adoption.md; tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/"
+    tied_tokens_affected:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    tied_tokens_new: []
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-tied-ts-dogfood-study"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-27"
+    title: "TIED TypeScript adversarial inquiry dogfood study"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Mode B run on module without ARCH edge returns MISSING_RECORD and never reaches ledger"
+        - "Sponsor treats UNRESOLVED adapter noise as study failure"
+        - "Tier 3 fixes applied without sponsor_pick violates policy"
+      depth_tier: "minimal"
+      depth_tier_note: "Checklist activation minimal (ledger-first study). Tier 0–2 waves still run Mode B inquiry operationally; integrated activation optional after Wave 0 with prior_depth_tier minimal upgrade."
+      disconfirming_observations:
+        - "Ledger row count matches inventory tier-1 module count after Wave 1"
+        - "Wave 0 smoke shows javascript-node-test provenance on adversarial-inquiry tests"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/PLAN.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/test-strategy.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md"
+      falsification_questions:
+        - "Does every Tier 1 inventory module have a ledger row after Wave 1?"
+        - "Does Tier 0 produce non-empty testEvidence for supported assert lines?"
+      gate_policy: "advisory"
+      rationale: "Operational dogfood to improve TIED TS quality using shipped JavaScript Mode B; selective application limits cost."
+      research_profile: "integrated-agent"
+    quality_profiles:
+      - "baseline-functional"
+  source_documents:
+    - "docs/adversarial-inquiry-adoption.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/csharp-mode-b/evidence/client-smoke-evidence.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/typescript-mode-b/evidence/session-handoff.md"

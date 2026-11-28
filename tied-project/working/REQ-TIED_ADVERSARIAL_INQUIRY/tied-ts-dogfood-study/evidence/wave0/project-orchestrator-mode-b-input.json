@@ -1,0 +1,13 @@
+{
+  "mode": "project",
+  "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "tied_base_path": "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project",
+  "repository_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "request_token": "REQ-TIED_ADVERSARIAL_INQUIRY",
+  "impl_token": "IMPL-TIED_ADVERSARIAL_INQUIRY",
+  "test_path": "mcp-server/src/adversarial-inquiry/project-orchestrator.test.ts",
+  "production_path": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts",
+  "policy": "advisory",
+  "phase": "verification",
+  "run_id": "tts-w0-smoke-003"
+}

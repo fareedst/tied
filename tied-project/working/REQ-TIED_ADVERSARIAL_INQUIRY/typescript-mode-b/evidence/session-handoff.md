@@ -1,4 +1,4 @@
-# Session handoff — TypeScript Mode B adversarial inquiry (next)
+# Session handoff — TypeScript/JavaScript Mode B adversarial inquiry
 
 | Field | Value |
 | --- | --- |
@@ -6,77 +6,73 @@
 | **date** | 2026-11-27 |
 | **request_token** | REQ-TIED_ADVERSARIAL_INQUIRY |
 | **sub_scope** | typescript-mode-b |
-| **prompt_type** | close-out-store-amendment (complete) |
+| **prompt_type** | handoff (post close-out-store-amendment) |
 | **plan_phase** | `post-build` |
 | **gate_policy** | `advisory` |
-| **depth_tier** | `integrated` (proposed — match C# amendment) |
+| **depth_tier** | `integrated` |
 
 ## Resume prompt
 
-> **`@refine-plan`** — TypeScript/JavaScript Mode B for `[REQ-TIED_ADVERSARIAL_INQUIRY]`, amend-only. Mirror C# slices; first smoke on store `mcp-server` `*.test.ts`.
+> **Store dogfood smoke** — run Mode B `tied_adversarial_inquiry_run` on a representative `mcp-server/src/adversarial-inquiry/*.test.ts` (node:test + `assert.*`); record `client-smoke-evidence.md` or integrated inquiry artifacts if sponsor wants `sub-adversarial-inquiry-pass`.
 
-## Predecessor (done)
+## Plan spine
 
-| Sub-scope | Evidence |
+- **Canonical PLAN:** [`../PLAN.md`](../PLAN.md) — amend-only `[REQ-TIED_ADVERSARIAL_INQUIRY]`; Vitest + Jest + node:test; classifier `javascript`; `depth_tier: integrated`; `gate_policy: advisory`.
+- **Build authority:** closed (`22f34e53` feature, `53f45276` handoff SHA).
+- **Predecessor:** [C# Mode B](../../csharp-mode-b/) · `c43cdea3`, `7c9b4799`.
+
+## Delivered (store)
+
+| Slice | Artifact |
 | --- | --- |
-| C# Mode B | [`../../csharp-mode-b/`](../csharp-mode-b/) · commits `c43cdea3`, `7c9b4799` |
-| Parent handoff | [`../../evidence/session-handoff.md`](../../evidence/session-handoff.md) |
-
-## Problem (current)
-
-- `resolveModeBManifestProfile` accepts `.rb`, `_test.go`, `.cs` only.
-- No adapter for Vitest/Jest/Mocha-style `expect(...)` in `.ts` / `.js` test files.
-
-## Desired (draft — sponsor refine)
-
-| Slice | Deliverable |
-| --- | --- |
-| 0 | Test path profile (e.g. `.test.ts`, `.spec.ts`, `.test.js`) → `languages: ["javascript"]`, `testClassifiers: ["javascript"]` (or `typescript` — **decide in refine**) |
-| 1 | `javascript-evidence-adapter.ts` (or `typescript-evidence-adapter.ts`) — framework detection; provenance `javascript-vitest` / `javascript-jest` |
-| 2 | Orchestrator dispatch + fail-closed (same contract as C#) |
+| 0 | `detectJavascriptTestClassifier`; profile `javascript` |
+| 1 | `mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts` |
+| 2 | Orchestrator + MCP `test_path` schema |
 | 3 | `mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/` |
-| 4 | LEAP: `PARSE_JAVASCRIPT_TEST_EVIDENCE` (name TBD) in `IMPL-TIED_ADVERSARIAL_INQUIRY-pseudocode.md` |
-| 5 | Client/smoke: **`mcp-server/src/**/*.test.ts`** (dogfood before external client) |
+| 4 | LEAP `PARSE_JAVASCRIPT_TEST_EVIDENCE` in `tied-bundle/` |
+| 5 | **Deferred** — manual dogfood on store `*.test.ts` |
 
-## Sponsor decisions (open — Touchpoint 1)
-
-| Decision | Options | Notes |
-| --- | --- | --- |
-| Classifier token | `javascript` vs `typescript` | C# uses single `csharp` + framework in provenance |
-| Framework v1 | Vitest + Jest vs +Mocha vs +node:test | Cost scales like C# three-framework ship |
-| Path suffixes | `.test.ts`, `.spec.ts`, `.test.js`, `__tests__/*` | Explicit deny list for `.spec.ts` in non-test dirs if needed |
-| Unsupported v1 | snapshots, `testing-library`, long chains | Document `unsupported_adapter` boundary (advisory) |
-| Parser | Line/regex (no AST) | Same as C#/Go |
-
-## Code touchpoints (read first)
-
-| File | Role |
-| --- | --- |
-| `mcp-server/src/adversarial-inquiry/project-scope-loader.ts` | Add TS/JS path detection |
-| `mcp-server/src/adversarial-inquiry/project-orchestrator.ts` | Dispatch branch |
-| `mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts` | Reference adapter shape |
-| `tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/csharp-mode-b/test-strategy.md` | RED ID pattern (S/X/O*) |
-
-## Plan execution steps
-
-### Required
-
-- [x] `refine-plan-pass-1` — PLAN.md, test-strategy.md, CITDP, tracker, vocab RECORD
-- [x] `build-plan` — RED → implementation slices 0–5 ([build-plan-evidence.md](build-plan-evidence.md))
-- [x] `close-out-store-amendment` — traceable commit ([close-out-evidence.md](close-out-evidence.md))
-
-### Optional
-
-- [ ] Store feedback row if sponsor files client feedback
+**Sponsor decisions (locked):** classifier `javascript`; frameworks Vitest/Jest/node:test; paths `.test.ts`, `.spec.ts`, `.test.js`, `.spec.js`, `__tests__/*`; plain `.ts` → `INVALID_INPUT`.
 
 ## Authoritative refs
 
 | Kind | Path |
 | --- | --- |
-| PLAN | [../PLAN.md](../PLAN.md) |
-| Test strategy | [../test-strategy.md](../test-strategy.md) |
-| CITDP | [../CITDP-TypeScript-Mode-B.yaml](../CITDP-TypeScript-Mode-B.yaml) |
-| Tracker | [../checklist-tracker.yaml](../checklist-tracker.yaml) |
+| PLAN | [`../PLAN.md`](../PLAN.md) |
+| Test strategy | [`../test-strategy.md`](../test-strategy.md) |
+| CITDP | [`../CITDP-TypeScript-Mode-B.yaml`](../CITDP-TypeScript-Mode-B.yaml) |
+| Tracker | [`../checklist-tracker.yaml`](../checklist-tracker.yaml) |
+| Close-out | [`close-out-evidence.md`](close-out-evidence.md) |
+| Commits | [`traceable-commit-evidence.md`](traceable-commit-evidence.md) |
+| Vocab | [`../../../../vocab/fidelity-research.md`](../../../../vocab/fidelity-research.md) (JavaScript Mode B row) |
+
+## Plan execution steps
+
+**Last updated:** 2026-11-27
+
+### Required
+
+- [x] `refine-plan-pass-1`
+- [x] `build-plan` — [`build-plan-evidence.md`](build-plan-evidence.md)
+- [x] `close-out-store-amendment` — commits `22f34e53`, `53f45276`
+
+### Optional / next
+
+- [x] **Store smoke** — recorded under [tied-ts-dogfood-study](../../tied-ts-dogfood-study/evidence/store-smoke-evidence.md) (`tts-w0-smoke-*`, 2026-11-27)
+- [ ] **`sub-adversarial-inquiry-pass`** — integrated depth; four phase artifacts if sponsor wants checklist activation
+- [ ] Store feedback row if sponsor files client request for TS/JS Mode B
+
+### Recommendations
+
+- Integrated `close_out` / `pre_implementation` gates **`allowed: false`** until inquiry activation — same as C#; do not hand-edit gate receipts.
+- Large store `*.test.ts` files may emit advisory **`unsupported_adapter`** for unlisted `assert.*` — expected v1 boundary.
+- Fixture `mini-project/tied-project/` is **gitignored** under `mcp-server/.gitignore`; local copy required for fixture tests (copied from C# template during build).
+
+### Changelog (this sub-scope)
+
+- 2026-11-27 refine-plan: PLAN, test-strategy, CITDP, tracker, vocab.
+- 2026-11-27 build-plan: adapter, fixtures, `run-mcp-tests` fixture exclusion; `npm test` green.
+- 2026-11-27 close-out: CHANGELOG + traceable commits `22f34e53` / `53f45276`.
 
 ## Environment
 
@@ -85,20 +81,23 @@
 | **workspace_root** | `/Users/fareed/Documents/dev/chatgpt/stdd` |
 | **TIED_BASE_PATH** | `/Users/fareed/Documents/dev/chatgpt/stdd/tied-project` |
 | **execution_site** | TIED store (`mcp-server/`) |
+| **git policy** | Committed `22f34e53` / `53f45276` (2026-11-27); push at sponsor discretion |
 
 ## Completion signals
 
-- **Machine:** `cd mcp-server && npm test` green (see [build-plan-evidence.md](build-plan-evidence.md))
-- **Process:** build-plan evidence recorded; integrated `sub-adversarial-inquiry-pass` still pending
-- **Ledger:** traceable commit — see [traceable-commit-evidence.md](traceable-commit-evidence.md)
-- **Integrated `close_out`:** not claimed (`sub-adversarial-inquiry-pass` pending)
+| Signal | Status |
+| --- | --- |
+| **Machine** | `cd mcp-server && npm test` + `tied_validate_consistency` — **pass** |
+| **Process** | Integrated `close_out` — **not claimed** (`sub-adversarial-inquiry-pass` pending) |
+| **Ledger** | Traceable commit — **done** (`22f34e53`) |
 
 ## Do next
 
-Manual store smoke: `tied_adversarial_inquiry_run` on `mcp-server/src/adversarial-inquiry/*.test.ts`.
+1. Optional store smoke (above).
+2. Parent REQ handoff: [`../../evidence/session-handoff.md`](../../evidence/session-handoff.md).
 
 ## Constraints
 
-- Amend-only `[REQ-TIED_ADVERSARIAL_INQUIRY]`; methodology LEAP in `tied-bundle/`.
-- Preserve C# / Go / Ruby regression fixtures.
+- Amend-only `[REQ-TIED_ADVERSARIAL_INQUIRY]`; methodology in `tied-bundle/` (force-add when committing).
+- Preserve Go / Ruby / C# regression fixtures.
 - Fail-closed unknown `testClassifiers` (no Minitest fall-through).
