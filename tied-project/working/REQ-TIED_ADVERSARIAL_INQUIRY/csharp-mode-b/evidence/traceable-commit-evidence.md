@@ -8,6 +8,10 @@
 
 C# Mode B terms in `tied-project/vocab/fidelity-research.md`.
 
+## Commit
+
+**SHA:** `c43cdea3` — `feat(adversarial-inquiry): C# Mode B adapter for xUnit/NUnit/MSTest`
+
 ## Verification
 
 - `cd mcp-server && npm test` — pass (2026-11-27 close-out)

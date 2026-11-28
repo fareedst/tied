@@ -87,7 +87,7 @@
 
 ## Completion signals
 
-**Machine:** `npm test` green; `tied_validate_consistency` ok — **pass**. **Process:** integrated `close_out` — **not claimed**. **Ledger:** traceable commit — **done** (SHA in `traceable-commit-evidence.md` after commit).
+**Machine:** `npm test` green; `tied_validate_consistency` ok — **pass**. **Process:** integrated `close_out` — **not claimed**. **Ledger:** traceable commit — **done** (`c43cdea3`).
 
 ## Do next
 
