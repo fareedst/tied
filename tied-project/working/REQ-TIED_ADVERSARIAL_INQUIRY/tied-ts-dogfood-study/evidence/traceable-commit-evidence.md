@@ -14,7 +14,7 @@
 | 2 (sha handoff) | `7b0b58f2` | `docs(working): record Wave 2 close-out commit SHA in handoff` |
 | 3 | `4a38b04c` | `docs(working): TIED TS dogfood study Wave 3 Tier 3 Mode B Pass A` |
 | 3 (sha handoff) | `8d9ff820` | `docs(working): record Wave 3 close-out commit SHA in handoff` |
-| 4 | *(post-commit)* | `docs: TIED TS dogfood study Wave 4 rollup and adoption synthesis` |
+| 4 | `e8a39d11` | `docs: TIED TS dogfood study Wave 4 rollup and adoption synthesis` |
 
 ## Feedback capture
 

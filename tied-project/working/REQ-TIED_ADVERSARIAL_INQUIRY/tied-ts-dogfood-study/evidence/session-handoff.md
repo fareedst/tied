@@ -13,7 +13,7 @@
 
 ## Resume prompt
 
-> **`tied-ts-dogfood-study`**: Planned waves **0–4 closed** (Wave 4 sha in [traceable-commit-evidence.md](traceable-commit-evidence.md)). Next: optional **`sponsor_pick`** on ledger backlog, inventory `selected_count` hygiene, or parent REQ rollup — not required for study PLAN completion.
+> **`tied-ts-dogfood-study`**: Planned waves **0–4 closed** (Wave 4 `e8a39d11`). Next: optional **`sponsor_pick`** on ledger backlog, inventory `selected_count` hygiene, or parent REQ rollup — not required for study PLAN completion.
 
 ## Build authority
 
