@@ -20,10 +20,10 @@ modules:
     tier: 2
     unsupported_adapter_ratio: null
   - id: "mod-agentstream-resume"
-    impl_token: "IMPL-AGENTSTREAM"
+    impl_token: "IMPL-TIED_DURABLE_CHECKLIST_CONTROLLER"
     module: "packages/agentstream/checklist-resume-config"
     production_path: "mcp-server/packages/agentstream/src/checklist-resume-config.ts"
-    request_token: "REQ-AGENTSTREAM"
+    request_token: "REQ-TIED_DURABLE_CHECKLIST_CONTROLLER"
     score: 77
     test_path: "mcp-server/packages/agentstream/src/checklist-resume-config.test.ts"
     tier: 2

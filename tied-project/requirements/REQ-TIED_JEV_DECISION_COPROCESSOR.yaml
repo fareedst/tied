@@ -45,3 +45,13 @@ REQ-TIED_JEV_DECISION_COPROCESSOR:
       id: "SC-JEV-W6d-TIEBREAK-TRIAGE"
       metric: "cd mcp-server && npx tsx --test src/jev/plan-skills.test.ts (T-TB, T-TR, T-GATE)"
   status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_JEV_DECISION_COPROCESSOR"
+    code_annotations:
+      - "REQ-TIED_JEV_DECISION_COPROCESSOR"
+    implementation:
+      - "IMPL-TIED_JEV_DECISION_COPROCESSOR"
+    tests:
+      - "jev-harness-preflight.test.ts"
+      - "jev-harness-shared.test.ts"

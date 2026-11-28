@@ -1,0 +1,15 @@
+feat(adversarial-inquiry): tier2 traceability sponsor_pick TS-AI-201–204
+
+Clear Wave 2 Mode B scope-loader blockers via REQ architecture edges,
+resume inventory remap to REQ-TIED_DURABLE_CHECKLIST_CONTROLLER, and
+Mode B re-run (ok: true, advisory UNRESOLVED). Ledger rows addressed.
+
+REQ-TIED_ADVERSARIAL_INQUIRY, REQ-TIED_JEV_DECISION_COPROCESSOR,
+REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION, REQ-TIED_DURABLE_CHECKLIST_CONTROLLER,
+IMPL-TIED_JEV_DECISION_COPROCESSOR
+
+Machine: Mode B ×3 green; tied_validate_consistency ok.
+Process: close_out allowed (minimal, advisory).
+Ledger: TS-AI-201/202/204 sponsor_pick Y.
+
+Upstream feedback: N/A (store dogfood LEAP; no fb capture).

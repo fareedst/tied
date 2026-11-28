@@ -6,6 +6,7 @@ IMPL-TIED_JEV_DECISION_COPROCESSOR:
     requirements:
       - "REQ-TIED_JEV_DECISION_COPROCESSOR"
   description: "Server-side Jev /v1/decide client per essence_pseudocode sidecar."
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_JEV_DECISION_COPROCESSOR-pseudocode.md"
   implementation_approach:
     details:
       - approach: "prompt-type-taxonomy, heuristic explicit scan, advisePromptTypes, replay script"

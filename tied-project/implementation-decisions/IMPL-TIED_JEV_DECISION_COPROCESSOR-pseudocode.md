@@ -3,6 +3,14 @@
 
 Grammar-Version: v2
 
+procedure JEV_MODE_B_SCOPE_ANCHOR():
+  Contract:
+    INPUT: Mode B scope loader and orchestrator dispatch for Jev harness modules
+    PRE: essence_pseudocode sidecar loaded for IMPL-TIED_JEV_DECISION_COPROCESSOR
+    POST: at least one column-0 procedure heading is discoverable by scanProcedureBlocks
+    EFFECTS: none
+    TERMINATION: total
+
 ## Summary contract
 
 - [IMPL-TIED_JEV_DECISION_COPROCESSOR] [ARCH-TIED_JEV_DECISION_COPROCESSOR] [REQ-TIED_JEV_DECISION_COPROCESSOR] How: W1 delivers HTTP client only; MCP and agentstream hooks are later waves.

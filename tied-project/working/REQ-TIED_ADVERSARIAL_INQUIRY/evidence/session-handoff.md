@@ -11,7 +11,7 @@
 
 ## Resume prompt
 
-> Continue **REQ-TIED_ADVERSARIAL_INQUIRY**: **`@build-plan`** [tier1-traceability-sponsor-pick](../tier1-traceability-sponsor-pick/evidence/session-handoff.md) (`TS-AI-105`…`108`). Dogfood study complete — [tied-ts-dogfood-study handoff](../tied-ts-dogfood-study/evidence/session-handoff.md). Build entry: [phase-handoff-build-plan.md](../tier1-traceability-sponsor-pick/evidence/phase-handoff-build-plan.md).
+> Continue **REQ-TIED_ADVERSARIAL_INQUIRY**: Tier 1 **complete** (`206504dc`). **`@build-plan`** [tier2-traceability-sponsor-pick](../tier2-traceability-sponsor-pick/evidence/session-handoff.md) (`TS-AI-201`/`202`/`204`). Build entry: [phase-handoff-build-plan.md](../tier2-traceability-sponsor-pick/evidence/phase-handoff-build-plan.md).
 
 ## Completed sub-scope: C# Mode B
 
@@ -50,7 +50,8 @@
 | id | kind | status | blocks_current | evidence_link |
 | --- | --- | --- | --- | --- |
 | tied-ts-dogfood-study | study PLAN | **complete** | no | [../tied-ts-dogfood-study/evidence/session-handoff.md](../tied-ts-dogfood-study/evidence/session-handoff.md) |
-| tier1-traceability-sponsor-pick | sponsor_pick PLAN | **pre-implementation** | no | [../tier1-traceability-sponsor-pick/evidence/session-handoff.md](../tier1-traceability-sponsor-pick/evidence/session-handoff.md) |
+| tier1-traceability-sponsor-pick | sponsor_pick PLAN | **complete** | no | [../tier1-traceability-sponsor-pick/evidence/wave1-rerun-evidence.md](../tier1-traceability-sponsor-pick/evidence/wave1-rerun-evidence.md) |
+| tier2-traceability-sponsor-pick | sponsor_pick PLAN | **complete** (`ced5936e`) | no | [../tier2-traceability-sponsor-pick/evidence/wave2-rerun-evidence.md](../tier2-traceability-sponsor-pick/evidence/wave2-rerun-evidence.md) |
 | ledger sponsor_pick (Tier 2–3) | remediation | **open** | no | ledger § Sponsor_pick backlog |
 | next language adapter | REQ slice | **not started** | no | — |
 
@@ -72,7 +73,7 @@
 
 ## Do next
 
-1. **`@build-plan`** [tier1-traceability-sponsor-pick](../tier1-traceability-sponsor-pick/PLAN.md) (`TS-AI-105`…`108`).
+1. Tier 2 **complete** (`ced5936e`). Next: Tier 3 sponsor_pick (`TS-AI-301`…`302`) or separate PLAN.
 2. Optional **`sponsor_pick`** on remaining dogfood ledger backlog.
 3. Optional **`@refine-plan`** — next adversarial-inquiry language or adapter v2 (new PLAN).
 4. No required build-plan for dogfood sub-scope.

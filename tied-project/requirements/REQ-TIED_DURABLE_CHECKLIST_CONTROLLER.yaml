@@ -1,26 +1,30 @@
 REQ-TIED_DURABLE_CHECKLIST_CONTROLLER:
-  REQ-TIED_DURABLE_CHECKLIST_CONTROLLER:
-    metadata:
-      created: "2026-10-30"
-      status: "Implemented"
-    name: "Durable checklist controller resume"
-    rationale:
-      benefits:
-        - "Interrupted agentstream batches resume from Authoritative Tracker"
-      problems_solved:
-        - "Manual --first-turn counting after crash"
-      why: "REQ-CTRL-007 requires execution resume from last accepted checklist state."
-    satisfaction_criteria:
-      - criterion: "agentstream --resume-from-tracker requires --checklist-tracker-yaml."
-      - criterion: "deriveChecklistResumePlan selects first pending stubbed turn."
-      - criterion: "MCP and agentstream import shared @tied/checklist-resume module (no duplicate checklist-controller-resume.ts)."
-      - criterion: "tied_checklist_controller_resume_plan returns first_turn and session_id_hint read-only."
-      - criterion: "When tied-project/config.yaml checklist.resume_from_tracker is true, agentstream auto-applies resume when --checklist-tracker-yaml is set without requiring --resume-from-tracker."
-    traceability:
-      architecture:
-        - "ARCH-TIED_DURABLE_CHECKLIST_CONTROLLER"
-      implementation:
-        - "IMPL-TIED_DURABLE_CHECKLIST_CONTROLLER"
-      requirements:
-        - "REQ-TIED_DURABLE_CHECKLIST_CONTROLLER"
-        - "REQ-TIED_INTENT_CONTROL_PLANE"
+  metadata:
+    created: "2026-10-30"
+    status: "Implemented"
+  name: "Durable checklist controller resume"
+  rationale:
+    benefits:
+      - "Interrupted agentstream batches resume from Authoritative Tracker"
+    problems_solved:
+      - "Manual --first-turn counting after crash"
+    why: "REQ-CTRL-007 requires execution resume from last accepted checklist state."
+  satisfaction_criteria:
+    - criterion: "agentstream --resume-from-tracker requires --checklist-tracker-yaml."
+      id: "SC-DCC-001"
+    - criterion: "deriveChecklistResumePlan selects first pending stubbed turn."
+      id: "SC-DCC-002"
+    - criterion: "MCP and agentstream import shared @tied/checklist-resume module (no duplicate checklist-controller-resume.ts)."
+      id: "SC-DCC-003"
+    - criterion: "tied_checklist_controller_resume_plan returns first_turn and session_id_hint read-only."
+      id: "SC-DCC-004"
+    - criterion: "When tied-project/config.yaml checklist.resume_from_tracker is true, agentstream auto-applies resume when --checklist-tracker-yaml is set without requiring --resume-from-tracker."
+      id: "SC-DCC-005"
+  traceability:
+    architecture:
+      - "ARCH-TIED_DURABLE_CHECKLIST_CONTROLLER"
+    implementation:
+      - "IMPL-TIED_DURABLE_CHECKLIST_CONTROLLER"
+    requirements:
+      - "REQ-TIED_DURABLE_CHECKLIST_CONTROLLER"
+      - "REQ-TIED_INTENT_CONTROL_PLANE"

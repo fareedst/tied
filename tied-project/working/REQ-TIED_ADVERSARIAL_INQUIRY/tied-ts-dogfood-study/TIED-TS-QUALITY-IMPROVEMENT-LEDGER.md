@@ -33,7 +33,7 @@
 | --- | ---: | ---: | ---: | ---: |
 | 0 | 3 | 3 (Wave 0) | 3 | 0 |
 | 1 | 8 | 8 (Wave 1) | 4 | 4 |
-| 2 | 4 | 4 (Wave 2) | 1 | 3 |
+| 2 | 4 | 4 (Wave 2) | 4 | 0 |
 | 3 | 2 | 2 (Wave 3) | 0 | 2 |
 | **Total** | **17** | **17** | **9** | **9** |
 
@@ -43,9 +43,9 @@ Wave evidence: [store-smoke-evidence.md](evidence/store-smoke-evidence.md), [wav
 
 | disposition | Row count (TS-AI-###) |
 | --- | ---: |
-| addressed | 11 |
+| addressed | 14 |
 | observed | 5 |
-| confirmed (open / sponsor_pick) | 6 |
+| confirmed (open / sponsor_pick) | 3 |
 
 ### Sponsor_pick backlog (confirmed traceability / policy)
 
@@ -80,10 +80,10 @@ Wave 4 closed (`@close-out`); `sponsor_pick` backlog remains for traceability LE
 | TS-AI-106 | 1 | mod-yaml-canonicalizer | Same REQ-TIED_SETUP criterion shape blocker | Same as TS-AI-105 | Re-run `ok: true` UNRESOLVED | addressed | Y |
 | TS-AI-107 | 1 | mod-consistency-validate | Same REQ-TIED_SETUP criterion shape blocker | Same as TS-AI-105 | Re-run `ok: true` UNRESOLVED | addressed | Y |
 | TS-AI-108 | 1 | mod-envelope | `traceability_gap`: IMPL index missing `essence_pseudocode_path` despite sidecar | Link sidecar in IMPL index; align REQ criterion ids | Re-run `ok: true` UNRESOLVED (sidecar `procedure` headings + REQ-REQUEST_EVIDENCE_ENVELOPE ids) | addressed | Y |
-| TS-AI-201 | 2 | mod-agentstream-preflight | `traceability_gap`: REQ missing `traceability.architecture` for Mode B scope loader | Add ARCH edges in REQ detail or Mode A fallback | `MISSING_RECORD` at scope loader | confirmed | N |
-| TS-AI-202 | 2 | mod-agentstream-resume | `REQ-AGENTSTREAM` not in project `requirements.yaml` (inventory token stale) | Map to `REQ-AGENTSTREAM_CLAUDE_WF_PARITY` or mint REQ | `MISSING_RECORD` absent token | confirmed | N |
+| TS-AI-201 | 2 | mod-agentstream-preflight | `traceability_gap`: REQ missing `traceability.architecture` for Mode B scope loader | Add ARCH edges in REQ detail or Mode A fallback | Re-run `ok: true` UNRESOLVED — [tier2 wave2-rerun](../tier2-traceability-sponsor-pick/evidence/wave2-rerun-evidence.md) | addressed | Y |
+| TS-AI-202 | 2 | mod-agentstream-resume | `REQ-AGENTSTREAM` not in project `requirements.yaml` (inventory token stale) | Map to `REQ-AGENTSTREAM_CLAUDE_WF_PARITY` or mint REQ | Re-run `ok: true` UNRESOLVED; inventory remap + `REQ-TIED_DURABLE_CHECKLIST_CONTROLLER` flatten | addressed | Y |
 | TS-AI-203 | 2 | mod-checklist-validator | Pass A fidelity gap (126 behavior obs) | Observe; sponsor_pick for Pass B | `ok: true`, UNRESOLVED (`tts-w2-mod-checklist-validator`) | observed | N |
-| TS-AI-204 | 2 | mod-dae-citdp-hydration | REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION lacks architecture traceability | Add ARCH traceability or Mode A | `MISSING_RECORD` at scope loader | confirmed | N |
+| TS-AI-204 | 2 | mod-dae-citdp-hydration | REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION lacks architecture traceability | Add ARCH traceability or Mode A | Re-run `ok: true` UNRESOLVED — [tier2 wave2-rerun](../tier2-traceability-sponsor-pick/evidence/wave2-rerun-evidence.md) | addressed | Y |
 | TS-AI-006 | 3 | Tier 3 modules (batch) | Wave 3 placeholder | Executed as `TS-AI-301`…`302` — [wave3-evidence.md](evidence/wave3-evidence.md) | Wave 3 Pass A closed | addressed | N |
 | TS-AI-301 | 3 | mod-hmep-verify | `traceability_gap`: IMPL sidecar lacks procedure/block headings; inventory phantom `verify.ts` | Correct paths/tokens in input JSON; pseudo-code LEAP (`sponsor_pick`) | `MISSING_BLOCK` at orchestrator (`tts-w3-mod-hmep-verify`) | confirmed | N |
 | TS-AI-302 | 3 | mod-mps-validate | `traceability_gap`: REQ has no satisfaction criteria; stale IMPL index token in inventory | Map IMPL in inventory; REQ criteria LEAP (`sponsor_pick`) | `MISSING_CRITERION` at orchestrator (`tts-w3-mod-mps-validate`) | confirmed | N |

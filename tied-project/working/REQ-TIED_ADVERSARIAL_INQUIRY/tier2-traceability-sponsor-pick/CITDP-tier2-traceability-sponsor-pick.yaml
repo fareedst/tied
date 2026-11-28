@@ -1,0 +1,81 @@
+CITDP-tier2-traceability-sponsor-pick:
+  change_definition:
+    current_behavior: "Three Tier 2 dogfood modules fail Mode B Pass A at project-scope-loader with MISSING_RECORD: REQ-TIED_JEV_DECISION_COPROCESSOR and REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION lack traceability.architecture; mod-agentstream-resume references absent REQ-AGENTSTREAM."
+    desired_behavior: "REQ detail files declare architecture traceability edges; dogfood inventory and resume Mode B input use REQ-TIED_DURABLE_CHECKLIST_CONTROLLER; three Wave 2 runs reach advisory UNRESOLVED; ledger TS-AI-201, 202, 204 marked sponsor_pick addressed."
+    non_goals:
+      - "Minting REQ-AGENTSTREAM"
+      - "Orchestrator relaxation"
+      - "Tier 3 dogfood backlog"
+      - "TS-AI-203 Pass B"
+    sponsor_decisions:
+      amend_only: true
+      sponsor_pick_rows:
+        - "TS-AI-201"
+        - "TS-AI-202"
+        - "TS-AI-204"
+    success_criteria:
+      - "SC-T2-SP-01"
+      - "SC-T2-SP-02"
+      - "SC-T2-SP-03"
+      - "SC-T2-SP-04"
+    unchanged_behavior:
+      - "Advisory gate_policy"
+      - "mod-checklist-validator dispatch"
+      - "Pass A without production_evidence"
+  completion_criteria:
+    lint_yaml: "required on changed project YAML"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out commit"
+  evidence:
+    command_seq:
+      - "lint_yaml on changed REQ YAML and inventory"
+      - "tied-cli.sh tied_adversarial_inquiry_run (3 wave2 blocker inputs)"
+      - "cd mcp-server && npm test"
+      - "tied-cli.sh tied_validate_consistency"
+    proof_boundaries:
+      - "inventory_hygiene for resume module tokens"
+      - "traceability_structure for REQ architecture edge"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+      - "IMPL-TIED_DURABLE_CHECKLIST_CONTROLLER"
+      - "IMPL-TIED_JEV_DECISION_COPROCESSOR"
+    modules_or_boundaries: "tied-project/requirements detail; tied-ts-dogfood-study inventory; dogfood ledger"
+    tied_tokens_affected:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_DURABLE_CHECKLIST_CONTROLLER"
+      - "REQ-TIED_JEV_DECISION_COPROCESSOR"
+      - "REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION"
+    tied_tokens_new: []
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-tier2-traceability-sponsor-pick"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-27"
+    title: "Tier 2 traceability sponsor_pick (dogfood TS-AI-201, 202, 204)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Inventory remap without input JSON leaves wave2 evidence stale"
+        - "Wrong ARCH token breaks downstream consistency validation"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Three Mode B runs return ok true after YAML-only fix"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/wave2-evidence.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/PLAN.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/test-strategy.md"
+      falsification_questions:
+        - "After architecture edges, does mod-agentstream-preflight still return MISSING_RECORD?"
+        - "After resume remap, does scope loader still fail on absent REQ token?"
+      gate_policy: "advisory"
+      rationale: "Sponsor requested tier 2 refine-plan after tier 1 close; ledger-first traceability LEAP."
+      research_profile: "integrated-agent"
+    quality_profiles:
+      - "baseline-functional"
+  source_documents:
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/wave2-evidence.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier1-traceability-sponsor-pick/evidence/wave1-rerun-evidence.md"

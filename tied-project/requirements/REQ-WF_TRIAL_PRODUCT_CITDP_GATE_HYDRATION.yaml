@@ -13,3 +13,12 @@ REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION:
     - criterion: "tied_gate_check failure surfaces reasons from gate diagnostics not only gate_blocked when gate.allowed is false."
       id: "SC-CGH-05"
   status: "proposed"
+  traceability:
+    architecture:
+      - "ARCH-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION"
+    code_annotations:
+      - "REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION"
+    implementation:
+      - "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    tests:
+      - "citdp-gate-hydration.test.ts"

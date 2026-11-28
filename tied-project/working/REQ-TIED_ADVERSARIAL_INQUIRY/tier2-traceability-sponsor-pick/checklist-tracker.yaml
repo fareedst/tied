@@ -1,0 +1,131 @@
+copy_hygiene: "Plan-mode tracker for tier2-traceability-sponsor-pick. Refine complete; @build-plan executes slices 1-4."
+execution_evidence:
+  close_out_evidence:
+    date: "2026-11-27"
+    deferred: []
+    gates:
+      close_out: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/gates/close_out-2026-11-28T04-31-27-545Z.json"
+    master_checklist: ""
+  completed:
+    - "change-definition"
+    - "impact-discovery"
+    - "risk-assessment"
+    - "session-bootstrap"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+    - "traceable-commit"
+  envelope_path: null
+  request: "REQ-TIED_ADVERSARIAL_INQUIRY"
+profile:
+  change_class: "sponsor_pick_traceability_leap"
+  depth_tier: "minimal"
+  depth_tier_note: "REQ traceability YAML + inventory remap + Mode B re-run"
+  gate_policy: "advisory"
+  plan_phase: "build_complete"
+  sub_scope: "tier2-traceability-sponsor-pick"
+references:
+  citdp: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/CITDP-tier2-traceability-sponsor-pick.yaml"
+  ledger: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md"
+  plan: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/PLAN.md"
+  test_strategy: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/test-strategy.md"
+request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+steps:
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/translate-sponsor-intent-evidence.md"
+    slug: "translate-sponsor-intent"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/translate-sponsor-intent-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/session-bootstrap-evidence.md"
+    slug: "session-bootstrap"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/session-bootstrap-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/change-definition-evidence.md"
+    slug: "change-definition"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/change-definition-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/impact-discovery-evidence.md"
+    slug: "impact-discovery"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/impact-discovery-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/risk-assessment-evidence.md"
+    slug: "risk-assessment"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/risk-assessment-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/test-strategy-evidence.md"
+    slug: "test-strategy"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/test-strategy-evidence.md"
+      status: "completed"
+  - disposition: "not_applicable"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/depth-tier-minimal-evidence.md"
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/sub-adversarial-inquiry-pass-na.md"
+    policy: "minimal-depth-yaml-leap"
+    rationale: "Minimal depth; REQ traceability + inventory remap only."
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/depth-tier-minimal-evidence.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/sub-adversarial-inquiry-pass-na.md"
+      policy: "minimal-depth-yaml-leap"
+      rationale: "Minimal depth; REQ traceability + inventory remap only."
+      status: "not_applicable"
+  - disposition: "not_applicable"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/depth-tier-minimal-evidence.md"
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/gate-pseudocode-validation-na.md"
+    policy: "no-impl-pseudocode-amendment"
+    rationale: "No IMPL sidecar edits at refine; REQ traceability only at build."
+    slug: "gate-pseudocode-validation"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/depth-tier-minimal-evidence.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/gate-pseudocode-validation-na.md"
+      policy: "no-impl-pseudocode-amendment"
+      rationale: "No IMPL sidecar edits at refine; REQ traceability only at build."
+      status: "not_applicable"
+  - disposition: "completed"
+    slug: "author-requirement"
+    tracking:
+      notes: "Slice 1 REQ traceability.architecture at build-plan"
+      status: "completed"
+  - disposition: "not_applicable"
+    slug: "author-architecture"
+    tracking:
+      notes: "Link existing ARCH tokens only; no new ARCH records"
+      status: "not_applicable"
+  - disposition: "not_applicable"
+    slug: "unit-test-red"
+    tracking:
+      notes: "YAML/inventory LEAP only"
+      status: "not_applicable"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/traceable-commit-evidence.md"
+    slug: "traceable-commit"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier2-traceability-sponsor-pick/evidence/traceable-commit-evidence.md"
+      status: "completed"

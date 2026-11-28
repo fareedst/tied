@@ -17,7 +17,7 @@
 | module_id | test_path | request_token | impl_token | production_path |
 | --- | --- | --- | --- | --- |
 | `mod-agentstream-preflight` | `mcp-server/packages/agentstream/src/jev-harness-preflight.test.ts` | REQ-TIED_JEV_DECISION_COPROCESSOR | IMPL-TIED_JEV_DECISION_COPROCESSOR | `mcp-server/packages/agentstream/src/jev-harness-preflight.ts` |
-| `mod-agentstream-resume` | `mcp-server/packages/agentstream/src/checklist-resume-config.test.ts` | REQ-AGENTSTREAM | IMPL-AGENTSTREAM | `mcp-server/packages/agentstream/src/checklist-resume-config.ts` |
+| `mod-agentstream-resume` | `mcp-server/packages/agentstream/src/checklist-resume-config.test.ts` | REQ-TIED_DURABLE_CHECKLIST_CONTROLLER | IMPL-TIED_DURABLE_CHECKLIST_CONTROLLER | `mcp-server/packages/agentstream/src/checklist-resume-config.ts` |
 | `mod-checklist-validator` | `mcp-server/src/checklist-validator.test.ts` | REQ-TIED_CHECKLIST_GATE_ENFORCEMENT | IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT | `mcp-server/src/checklist-validator.ts` |
 | `mod-dae-citdp-hydration` | `mcp-server/src/dae/citdp-gate-hydration.test.ts` | REQ-WF_TRIAL_PRODUCT_CITDP_GATE_HYDRATION | IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT | `mcp-server/src/dae/citdp-gate-hydration.ts` |
 
