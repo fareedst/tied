@@ -300,6 +300,34 @@ Reference fixture:
 evidence:
 `tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/store-smoke-evidence.md`.
 
+#### Store TypeScript dogfood study (Waves 0–4)
+
+The store program **`tied-ts-dogfood-study`** ([PLAN](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/PLAN.md))
+runs Mode B Pass A over a scored [inventory](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/inventory/tied-ts-modules.yaml)
+and records outcomes in a single [quality improvement ledger](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md).
+
+| Wave | Scope | Evidence |
+| --- | --- | --- |
+| 0 | Tier 0 smoke (3 paths) | [store-smoke-evidence.md](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/store-smoke-evidence.md) |
+| 1 | Tier 1 core MCP (8 modules) | [wave1-evidence.md](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/wave1-evidence.md) |
+| 2 | Tier 2 agentstream / DAE (4 modules) | [wave2-evidence.md](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/wave2-evidence.md) |
+| 3 | Tier 3 sample (2 modules) | [wave3-evidence.md](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/wave3-evidence.md) |
+| 4 | Rollup + this section | [wave4-evidence.md](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/wave4-evidence.md) |
+
+**Operator triage (Pass A):**
+
+- `ok: true` with advisory **`UNRESOLVED`** — dispatch and adapter preflight succeeded; missing
+  `production_evidence` is expected on Pass A (not a study failure).
+- `ok: false` at **scope loader** or **orchestrator** — treat as **`traceability_gap`**;
+  prefer Mode A or LEAP on REQ/ARCH/IMPL index shape; do not mass-edit YAML mid-study
+  without **`sponsor_pick`** (ledger rows `TS-AI-105`…`108`, `201`…`204`, `301`…`302`).
+- Before dispatch, **verify** `production_path` exists and `impl_token` is present in
+  `implementation-decisions.yaml` — stale inventory caused first-pass `MISSING_FILE` /
+  `MISSING_RECORD` on Tier 1–3 (see ledger **inventory hygiene** rows).
+
+Integrated checklist activation is **optional**; study depth remains **minimal** unless the
+sponsor opts in per PLAN.
+
 #### Go Mode B operator sequence
 
 1. Ensure `project_root/tied/` holds the REQ/ARCH/IMPL records for the scope.

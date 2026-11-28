@@ -1,5 +1,4 @@
-docs(working): TIED TS dogfood study Wave 3 Tier 3 Mode B Pass A
+docs: TIED TS dogfood study Wave 4 rollup and adoption synthesis
 
-Wave 3 samples both Tier 3 inventory modules (harness-eval verify CLI,
-markdown-process-semantics validate); ledger TS-AI-301…302 and adapter
-blind spots rollup; close_out allowed (minimal). No product changes.
+Ledger study rollup (Waves 0–3), TS-AI-007, adoption store dogfood
+section; close_out allowed (minimal). No product changes.

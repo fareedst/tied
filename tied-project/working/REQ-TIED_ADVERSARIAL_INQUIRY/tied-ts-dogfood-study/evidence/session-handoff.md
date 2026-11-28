@@ -6,35 +6,34 @@
 | **date** | 2026-11-27 |
 | **request_token** | REQ-TIED_ADVERSARIAL_INQUIRY |
 | **sub_scope** | tied-ts-dogfood-study |
-| **prompt_type** | `@close-out` Wave 3 |
-| **plan_phase** | `post-wave3-closed` |
+| **prompt_type** | `@close-out` Wave 4 |
+| **plan_phase** | `post-wave4-closed` |
 | **gate_policy** | `advisory` |
 | **depth_tier** | `minimal` |
 
 ## Resume prompt
 
-> Continue **`tied-ts-dogfood-study`**: Waves 0–3 **closed** (Wave 3 sha in [traceable-commit-evidence.md](traceable-commit-evidence.md)). **`@build-plan` Wave 4** — ledger synthesis + [adversarial-inquiry-adoption.md](../../../../docs/adversarial-inquiry-adoption.md). Optional **sponsor_pick** on `TS-AI-105`–`108`, `TS-AI-201`–`204`, `TS-AI-301`–`302`.
+> **`tied-ts-dogfood-study`**: Planned waves **0–4 closed** (Wave 4 sha in [traceable-commit-evidence.md](traceable-commit-evidence.md)). Next: optional **`sponsor_pick`** on ledger backlog, inventory `selected_count` hygiene, or parent REQ rollup — not required for study PLAN completion.
 
 ## Build authority
 
-| Wave | Status | Commits |
-| --- | --- | --- |
-| 0–2 | **closed** | `528d2fd6`, `4d20916`, `bf77e8c1` |
-| 3 Tier 3 | **closed** | `4a38b04c` |
-| 4 rollup / adoption | **deferred** | — |
+| Wave | Status |
+| --- | --- |
+| 0–4 | **closed** — [traceable-commit-evidence.md](traceable-commit-evidence.md) |
 
-## Completion signals (Wave 3 scoped)
+## Completion signals (study PLAN)
 
 | Signal | Status |
 | --- | --- |
-| **Machine** | **pass** — `close_out` `allowed: true` |
-| **Process** | **pass** — [close-out-wave3-evidence.md](close-out-wave3-evidence.md) |
-| **Ledger** | `TS-AI-301`…`302` |
+| **Machine** | **pass** — Waves 0–4 close_out allowed (minimal) |
+| **Process** | **pass** — PLAN waves complete |
+| **Ledger** | Rollup + `sponsor_pick` backlog explicit |
 
-## Do next
+## Open (optional)
 
-**`@build-plan` Wave 4** per [PLAN.md](../PLAN.md).
+- `sponsor_pick`: `TS-AI-105`…`108`, `201`…`204`, `301`…`302`, `TS-AI-002`
+- Inventory: fix `selected_count` vs 17 YAML rows
 
 ## Evidence index
 
-- Wave 3: [wave3-evidence.md](wave3-evidence.md) · [close-out-wave3-evidence.md](close-out-wave3-evidence.md)
+- Wave 4: [close-out-wave4-evidence.md](close-out-wave4-evidence.md) · [wave4-evidence.md](wave4-evidence.md)

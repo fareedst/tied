@@ -4,8 +4,8 @@ overview: "Phased Mode B inquiry over store TypeScript (mcp-server plus repo .te
 request_token: REQ-TIED_ADVERSARIAL_INQUIRY
 working_slug: REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study
 refine: "refine-plan pass 2 (wave 1)"
-plan_phase: post-wave3-closed
-wave: 3
+plan_phase: post-wave4-closed
+wave: 4
 depth_tier: minimal
 gate_policy: advisory
 profile_depth: minimal
@@ -150,6 +150,6 @@ Product code changes are **in scope only** when a ledger row is confirmed and Ti
 
 ## Do next
 
-**`@close-out`** Wave 3 per [test-strategy-wave3.md](test-strategy-wave3.md) and [wave3-evidence.md](evidence/wave3-evidence.md); then **`@build-plan`** Wave 4 rollup.
+Planned waves **closed**. Optional **`sponsor_pick`** on ledger backlog; inventory `selected_count` hygiene.
 
 Do **not** start product mutations without ledger `sponsor_pick`.

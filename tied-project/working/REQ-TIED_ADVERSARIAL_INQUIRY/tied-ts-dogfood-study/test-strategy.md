@@ -73,6 +73,7 @@ cd mcp-server && npm test && npx tsc -b
 | --- | --- | --- |
 | 2 | integrated (one test per submodule) | Row per submodule; `sponsor_pick` for fixes |
 | 3 | minimal | Sample ≥15% Tier 3 inventory; summary section **adapter blind spots** |
+| 4 | synthesis | Ledger study rollup + adoption § store dogfood — [test-strategy-wave4.md](test-strategy-wave4.md) |
 
 ## Mode A fallback
 
