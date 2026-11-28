@@ -1,0 +1,13 @@
+{
+  "mode": "project",
+  "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "tied_base_path": "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project",
+  "repository_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "request_token": "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT",
+  "impl_token": "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT",
+  "test_path": "mcp-server/src/tools/checklist-gate-mcp.test.ts",
+  "production_path": "mcp-server/src/checklist-validator.ts",
+  "policy": "advisory",
+  "phase": "verification",
+  "run_id": "tts-w1-mod-checklist-gate-mcp"
+}

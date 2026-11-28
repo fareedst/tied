@@ -8,10 +8,10 @@
 
 | Category | Count |
 | --- | ---: |
-| Spec / pseudo-code insufficiency | 0 |
-| Test–production fidelity gap | 3 |
+| Spec / pseudo-code insufficiency | 1 |
+| Test–production fidelity gap | 8 |
 | Adapter blind spot (`unsupported_adapter`) | 1 |
-| Traceability gap (Mode B blocker) | 0 |
+| Traceability gap (Mode B blocker) | 4 |
 | Documentation / operator friction | 1 |
 
 ## Rows
@@ -22,4 +22,12 @@
 | TS-AI-002 | 0 | javascript-evidence-adapter tests | Adapter preflight: 0 behavior obs on unit file (inline Vitest strings, not file-level asserts) | Log as v1 proof boundary; defer adapter v2 | Operators know W0-1 UNRESOLVED is expected for this file shape | confirmed | N |
 | TS-AI-003 | 0 | Mode B full inquiry (all W0 runs) | Missing inline/path `production_evidence` → criterion UNRESOLVED | Document in adoption doc §JS sequence step 4 | Smoke distinguishes dispatch pass vs fidelity pass | addressed | N |
 | TS-AI-004 | 4 | adoption doc | No JavaScript Mode B operator sequence | Added § in [adversarial-inquiry-adoption.md](../../../docs/adversarial-inquiry-adoption.md) | SC-TTS-ADOPTION-DOC-JS-MODEB partial | addressed | N |
-| TS-AI-005 | 1 | Tier 1 modules (pending) | Wave 1 not executed this session | `@build-plan` continue per [inventory/tied-ts-modules.yaml](inventory/tied-ts-modules.yaml) | — | deferred | N |
+| TS-AI-005 | 1 | Tier 1 modules (batch) | Wave 1 placeholder | Executed as `TS-AI-101`…`108` — [wave1-evidence.md](evidence/wave1-evidence.md) | Wave 1 Pass A closed | addressed | N |
+| TS-AI-101 | 1 | mod-ai-checklist-integration | Pass A: no `production_evidence`; preflight 31 behavior / 4 unsupported | Observe; optional Pass B inline evidence | Dispatch `ok: true`, advisory UNRESOLVED (`tts-w1-mod-ai-checklist-integration`) | observed | N |
+| TS-AI-102 | 1 | mod-ai-mcp-tool | Pass A fidelity gap; inventory `production_path` phantom file | Correct input JSON → `adversarial-inquiry/core.ts` | Mode B dispatch green; UNRESOLVED | observed | N |
+| TS-AI-103 | 1 | mod-checklist-gate-mcp | Inventory `production_path` pointed at non-existent tool file | Input JSON → `checklist-validator.ts` | Mode B dispatch green; UNRESOLVED | observed | N |
+| TS-AI-104 | 1 | mod-tied-gate-check | Same stale inventory path pattern | Input JSON → `checklist-validator.ts` | Mode B dispatch green; UNRESOLVED | observed | N |
+| TS-AI-105 | 1 | mod-yaml-loader | `traceability_gap`: `REQ-TIED_SETUP` satisfaction criteria missing `criterion_id` | Mode A or REQ criterion_id LEAP (sponsor_pick) | `INVALID_CANONICAL_RECORD` at orchestrator | confirmed | N |
+| TS-AI-106 | 1 | mod-yaml-canonicalizer | Same REQ-TIED_SETUP criterion shape blocker | Same as TS-AI-105 | Orchestrator blocked | confirmed | N |
+| TS-AI-107 | 1 | mod-consistency-validate | Same REQ-TIED_SETUP criterion shape blocker | Same as TS-AI-105 | Orchestrator blocked | confirmed | N |
+| TS-AI-108 | 1 | mod-envelope | `traceability_gap`: IMPL index missing `essence_pseudocode_path` despite sidecar | Link sidecar in IMPL index; align REQ criterion ids | `MISSING_BLOCK` at orchestrator | confirmed | N |

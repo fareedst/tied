@@ -1,9 +1,12 @@
 copy_hygiene: "Plan-mode tracker for REQ-TIED_ADVERSARIAL_INQUIRY tied-ts-dogfood-study. Refine complete; build-plan executes study waves."
 execution_evidence:
   close_out_evidence:
-    date: null
-    deferred: []
-    gates: {}
+    date: "2026-11-27"
+    deferred:
+      - "wave-2-agentstream-dae"
+      - "wave-3-tier3-sample"
+    gates:
+      close_out_wave1: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/close-out-wave1-evidence.md"
     master_checklist: ""
   completed:
     - "change-definition"
@@ -19,7 +22,7 @@ profile:
   depth_tier: "minimal"
   depth_tier_note: "Integrated checklist activation deferred; Mode B dogfood waves in build-plan"
   gate_policy: "advisory"
-  plan_phase: "post-build-wave0"
+  plan_phase: "post-wave1-closed"
   sub_scope: "tied-ts-dogfood-study"
 references:
   citdp: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/CITDP-tied-ts-dogfood-study.yaml"

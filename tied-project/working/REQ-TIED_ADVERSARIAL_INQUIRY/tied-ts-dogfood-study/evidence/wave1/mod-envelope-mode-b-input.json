@@ -1,0 +1,13 @@
+{
+  "mode": "project",
+  "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "tied_base_path": "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project",
+  "repository_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "request_token": "REQ-REQUEST_EVIDENCE_ENVELOPE",
+  "impl_token": "IMPL-REQUEST_EVIDENCE_ENVELOPE",
+  "test_path": "mcp-server/src/request-evidence-envelope/request-evidence-envelope.test.ts",
+  "production_path": "mcp-server/src/request-evidence-envelope/build.ts",
+  "policy": "advisory",
+  "phase": "verification",
+  "run_id": "tts-w1-mod-envelope"
+}

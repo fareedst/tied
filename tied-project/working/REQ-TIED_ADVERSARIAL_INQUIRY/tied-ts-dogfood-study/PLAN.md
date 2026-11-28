@@ -3,8 +3,9 @@ name: TIED TypeScript adversarial inquiry dogfood study
 overview: "Phased Mode B inquiry over store TypeScript (mcp-server plus repo .test.ts paths); selective tiers; single TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md; ledger-first fixes for Tier 0–1 or sponsor-picked rows."
 request_token: REQ-TIED_ADVERSARIAL_INQUIRY
 working_slug: REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study
-refine: "refine-plan pass 1"
-plan_phase: post-build-wave0
+refine: "refine-plan pass 2 (wave 1)"
+plan_phase: pre-implementation-wave1
+wave: 1
 depth_tier: minimal
 gate_policy: advisory
 profile_depth: minimal
@@ -134,8 +135,21 @@ Product code changes are **in scope only** when a ledger row is confirmed and Ti
 
 ---
 
+## Wave 1 (refine pass 2 — current)
+
+**Tier 1 core MCP** — 8 modules; detail [test-strategy-wave1.md](test-strategy-wave1.md).
+
+| Step | Owner |
+| --- | --- |
+| Preflight adapter per `test_path` | build-plan |
+| Mode B Pass A (no production_evidence) | build-plan |
+| Ledger triage | build-plan + sponsor |
+| Tier 1 fix only if `confirmed` | build-plan |
+
+**Commits (Wave 0 closed):** `528d2fd6`, `38e2cca5`.
+
 ## Do next
 
-**`@build-plan`** — execute study waves per [test-strategy.md](test-strategy.md); populate [TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md](TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md).
+**`@build-plan`** Wave 1 per [test-strategy-wave1.md](test-strategy-wave1.md); then optional scoped `@close-out` for Wave 1.
 
 Do **not** start product mutations in refine-plan.

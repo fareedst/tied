@@ -17,6 +17,8 @@ CITDP-tied-ts-dogfood-study:
       - "SC-TTS-TIER01-CONFIRMED-ADDRESSED-OR-WAIVED"
       - "SC-TTS-TIER1-LEDGER-COVERAGE"
       - "SC-TTS-WAVE0-SMOKE-DOCUMENTED"
+      - "SC-TTS-WAVE1-LEDGER-ROWS"
+      - "SC-TTS-WAVE1-MODEB-EIGHT-MODULES"
     unchanged_behavior:
       - "Advisory gate_policy"
       - "Go Ruby C# Mode B fixtures"
