@@ -114,4 +114,4 @@ Escalation + post-ship client recheck: `tied-project/non-tied-plans/csharp-clien
 
 ## Handoff
 
-**Do next:** `@build-plan` on [append-ledger-disposition-roundtrip](../append-ledger-disposition-roundtrip/PLAN.md), then `@close-out` here (LEAP YAML, fixture refresh, full client smoke including step 3 in sibling verification table).
+**Do next:** `@close-out` here (LEAP YAML, fixture refresh, client smoke with rebuilt dist). append-ledger fix shipped in `887f9b22`.
