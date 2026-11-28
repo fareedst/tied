@@ -2,8 +2,13 @@ export type ProofBoundary =
   | "traceability_structure"
   | "pseudocode_structure"
   | "semantic_fidelity"
+  | "tag_bound_semantic"
   | "executable_behavior"
   | "human_decision";
+
+export type EvidenceBinding = "statement_tag";
+
+export type EvidenceLocusProfile = "test_only" | "full";
 
 export type SourceLocation = {
   location: string;
@@ -127,12 +132,18 @@ export type GraphBuildResult = {
   diagnostics: GraphDiagnostic[];
 };
 
+export type StatementOutcome = "reject" | "accept" | "any";
+
+export type ObservationPolarity = "reject" | "neutral";
+
 export type FidelityStatement = {
   id: string;
   kind: "precondition" | "behavior" | "effect" | "failure" | "transition" | "delegation";
   value: string;
   order?: number;
   source?: SourceLocation;
+  /** When set, tag-bound contradiction uses outcome vs observation polarity (Option C part 2). */
+  outcome?: StatementOutcome;
 };
 
 export type EvidenceDirection = "test" | "production";
@@ -149,6 +160,9 @@ export type EvidenceObservation = {
   provenance: string;
   blockRevision: string;
   unresolvedReason?: string;
+  evidenceBinding?: EvidenceBinding;
+  /** Adapter signal: reject only for Assert.Throws* witnesses; neutral otherwise. */
+  polarity?: ObservationPolarity;
 };
 
 export type NormalizedFidelityEvidence = {
@@ -158,7 +172,7 @@ export type NormalizedFidelityEvidence = {
   productionEvidence: EvidenceObservation[];
 };
 
-export type FidelityFindingKind = "reliability" | "completeness";
+export type FidelityFindingKind = "reliability" | "completeness" | "informational";
 export type FidelityFindingDirection = "A" | "B";
 export type FidelityVerdict =
   | "PASS"
@@ -172,9 +186,13 @@ export type FidelityFinding = {
   direction: FidelityFindingDirection;
   statementId?: string;
   message: string;
-  proofBoundary: "semantic_fidelity";
+  proofBoundary: "semantic_fidelity" | "tag_bound_semantic";
   source?: SourceLocation;
   evidenceRefs?: string[];
+};
+
+export type ClassifyFidelityOptions = {
+  evidenceLocusProfile?: EvidenceLocusProfile;
 };
 
 export type FidelityNormalizationInput = {

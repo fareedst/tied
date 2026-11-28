@@ -1,0 +1,102 @@
+copy_hygiene: "Plan-mode tracker for REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION (clipboard-file-deployment linked MCP). Cleared build-phase dispositions."
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: ""
+  completed:
+    - "change-definition"
+    - "impact-discovery"
+    - "risk-assessment"
+    - "session-bootstrap"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+  envelope_path: "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/request-evidence-envelope.v1.json"
+  request: "REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION"
+profile:
+  change_class: "linked_client_mcp_introspection"
+  depth_tier: "integrated"
+  gate_policy: "advisory"
+  plan_phase: "pre-implementation"
+  sub_scope: null
+references:
+  citdp: "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/CITDP-REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION.yaml"
+  plan: "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/PLAN.md"
+  test_strategy: "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/test-strategy.md"
+request_token: "REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION"
+steps:
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/translate-sponsor-intent-evidence.md"
+    slug: "translate-sponsor-intent"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/translate-sponsor-intent-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/session-bootstrap-evidence.md"
+    slug: "session-bootstrap"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/session-bootstrap-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/change-definition-evidence.md"
+    slug: "change-definition"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/change-definition-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/impact-discovery-evidence.md"
+    slug: "impact-discovery"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/impact-discovery-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/risk-assessment-evidence.md"
+    slug: "risk-assessment"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/risk-assessment-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/test-strategy-evidence.md"
+    slug: "test-strategy"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/evidence/test-strategy-evidence.md"
+      status: "completed"
+  - disposition: "pending"
+    slug: "author-requirement"
+    tracking:
+      status: "pending"
+  - disposition: "pending"
+    slug: "author-architecture"
+    tracking:
+      status: "pending"
+  - disposition: "pending"
+    slug: "gate-pseudocode-validation"
+    tracking:
+      status: "pending"
+  - disposition: "pending"
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      status: "pending"
+  - disposition: "pending"
+    slug: "unit-test-red"
+    tracking:
+      status: "pending"

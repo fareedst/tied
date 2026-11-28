@@ -1,0 +1,18 @@
+{
+  "run_id": "close-out-option-c-2026-11-28",
+  "merged_decision": {
+    "allowed": false,
+    "gate_allowed": false,
+    "envelope_ok": false,
+    "blocking": true
+  },
+  "gate_diagnostics_sample": [
+    "missing_completion_activation",
+    "pending_required_step:sub-adversarial-inquiry-pass",
+    "missing_required_step:verification-gate",
+    "missing_required_step:traceable-commit",
+    "tracker_sparse",
+    "activation_pairing_incomplete"
+  ],
+  "sponsor_commit": "explicit — traceable commit despite blocked machine close_out"
+}

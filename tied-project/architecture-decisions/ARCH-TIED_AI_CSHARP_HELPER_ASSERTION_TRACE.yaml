@@ -1,0 +1,2 @@
+ARCH-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE:
+  decision: "csharp-evidence-adapter expands AssertRejected body in-file; untagged calls emit helper_assertion_unbound; COLLAPSE_REJECTION_ASSERTION_CHAIN post-pass suppresses chained message behavior on shared S-nn."

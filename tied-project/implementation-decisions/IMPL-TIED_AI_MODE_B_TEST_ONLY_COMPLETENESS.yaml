@@ -1,0 +1,2 @@
+IMPL-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS:
+  implementation_approach: "project-orchestrator.ts sets classifyOptions; core.classifyFidelity skips direction B when test_only."

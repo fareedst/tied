@@ -1828,6 +1828,27 @@ ARCH-TIED_AGENT_LOADER_REFRESH:
       - "REQ-TIED_AGENT_LOADER_REFRESH"
   decision: "Store AGENTS.md template is loader authority; semver compare gates overwrite; preserve flag is explicit brownfield contract."
   detail_file: "architecture-decisions/ARCH-TIED_AGENT_LOADER_REFRESH.yaml"
+ARCH-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE:
+  cross_references:
+    - "IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+    - "REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+  detail_file: "architecture-decisions/ARCH-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE.yaml"
+  name: "C# helper one-hop trace"
+  status: "implemented"
+ARCH-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS:
+  cross_references:
+    - "IMPL-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"
+    - "REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"
+  detail_file: "architecture-decisions/ARCH-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS.yaml"
+  name: "Test-only evidence locus profile"
+  status: "implemented"
+ARCH-TIED_AI_TAG_BOUND_STATEMENT_MATCH:
+  cross_references:
+    - "IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    - "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+  detail_file: "architecture-decisions/ARCH-TIED_AI_TAG_BOUND_STATEMENT_MATCH.yaml"
+  name: "Tag-bound semantic proof boundary"
+  status: "implemented"
 ARCH-TIED_AS_OPERATED_BASELINE:
   description: "working/{REQ}/replacement-discovery layout, snapshot receipts, EDPC/BFIE compose boundaries, checklist validator facet."
   detail_file: "architecture-decisions/ARCH-TIED_AS_OPERATED_BASELINE.yaml"
@@ -2581,6 +2602,10 @@ ARCH-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
       - "IMPL-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
     requirements:
       - "REQ-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
+ARCH-TIED_LINKED_CLIENT_MCP_CONSUMPTION:
+  detail_file: "architecture-decisions/ARCH-TIED_LINKED_CLIENT_MCP_CONSUMPTION.yaml"
+  name: "Boot snapshot seam for linked MCP adversarial-inquiry dist"
+  status: "Draft"
 ARCH-TIED_MARKDOWN_PROCESS_LAYERS:
   cross_references:
     - "REQ-TIED_MARKDOWN_PROCESS_SEMANTICS"

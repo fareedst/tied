@@ -16,22 +16,6 @@
       "message": "Specification statement has no corresponding evidence.",
       "proofBoundary": "semantic_fidelity",
       "statementId": "gotest-9-t.Errorf"
-    },
-    {
-      "direction": "B",
-      "id": "4a3ed3285e2bb6b9",
-      "kind": "completeness",
-      "message": "Specification statement has no corresponding evidence.",
-      "proofBoundary": "semantic_fidelity",
-      "statementId": "gotest-13-t.Errorf"
-    },
-    {
-      "direction": "B",
-      "id": "7e4c277374b921ad",
-      "kind": "completeness",
-      "message": "Specification statement has no corresponding evidence.",
-      "proofBoundary": "semantic_fidelity",
-      "statementId": "gotest-9-t.Errorf"
     }
   ],
   "graph": {

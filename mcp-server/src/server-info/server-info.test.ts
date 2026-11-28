@@ -22,8 +22,11 @@ import {
 import {
   MCP_PROTOCOL_2026_07_28,
   RESPONSE_SCHEMA_VERSION,
+  TOOL_CONTRACT_VERSION,
   resolveEffectiveSupportedMcpProtocolVersions,
 } from "./constants.js";
+import { captureAdversarialInquiryBootSnapshot } from "../linked-mcp-capability/runtime-snapshot.js";
+import { ADVERSARIAL_INQUIRY_TOOL_REVISION, resolveMcpPackageVersion } from "../server-version.js";
 
 const mcpServerRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const repoRoot = path.resolve(mcpServerRoot, "..");
@@ -120,6 +123,30 @@ describe("server_info builder [REQ-MCP_SERVER_INFO]", () => {
       snapshot.compatibility.mcp_protocol_version,
       effective[effective.length - 1],
     );
+  });
+
+  it("exposes package version, tool contract, git build_commit, and adversarial tool revision", async () => {
+    process.env.TIED_STORE_ROOT = repoRoot;
+    setServerInfoRuntimeContext({
+      implementation: { name: "tied-yaml", version: resolveMcpPackageVersion() },
+      toolProfile: "core",
+      activeToolCount: 3,
+      resourcesRegistered: false,
+      processEnv: process.env,
+    });
+    captureAdversarialInquiryBootSnapshot(process.env);
+    const snapshot = await buildServerInfoSnapshot(getServerInfoRuntimeContext());
+    assert.equal(snapshot.server.version, resolveMcpPackageVersion());
+    assert.equal(snapshot.compatibility.tool_contract_version, TOOL_CONTRACT_VERSION);
+    assert.match(snapshot.server.build_commit ?? "", /^[0-9a-f]+$/u);
+    const ai = snapshot.extensions["tied.adversarial-inquiry"] as {
+      tool_revision?: string;
+      mode_b_test_classifiers?: string[];
+      dist_fingerprint?: string | null;
+    };
+    assert.equal(ai?.tool_revision, ADVERSARIAL_INQUIRY_TOOL_REVISION);
+    assert.ok(ai?.mode_b_test_classifiers?.includes("csharp"));
+    assert.ok(typeof ai?.dist_fingerprint === "string" && ai.dist_fingerprint.length > 0);
   });
 
   it("schema rejects unknown root property", () => {

@@ -140,9 +140,9 @@
     "tracker_path": null
   },
   "envelope_meta": {
-    "generated_at": "2026-11-28T02:55:35.122Z",
+    "generated_at": "2026-11-28T18:52:55.258Z",
     "generator": "request_evidence_envelope_patch",
-    "revision": 2465
+    "revision": 2475
   },
   "gaps": [
     {

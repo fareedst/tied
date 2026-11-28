@@ -16,8 +16,8 @@ import {
 } from "./tool-profiles.js";
 import { setServerInfoRuntimeContext } from "./server-info/runtime-context.js";
 import type { ServerInfoBuildOptions } from "./server-info/types.js";
-
-const SERVER_IMPLEMENTATION = { name: "tied-yaml", version: "1.0.0" } as const;
+import { captureAdversarialInquiryBootSnapshot } from "./linked-mcp-capability/runtime-snapshot.js";
+import { resolveMcpServerImplementation } from "./server-version.js";
 
 export type TiedMcpAssembly = {
   server: McpServer;
@@ -47,19 +47,20 @@ export function createTiedYamlMcpServer(
   const resourcesRegistered = shouldRegisterResources(profile);
 
   setServerInfoRuntimeContext({
-    implementation: { ...SERVER_IMPLEMENTATION },
+    implementation: { ...resolveMcpServerImplementation() },
     toolProfile: profile,
     activeToolCount: activeTools.length,
     resourcesRegistered,
     transport: serverInfoExtras?.transport ?? "stdio",
     httpListen: serverInfoExtras?.httpListen ?? null,
   });
+  captureAdversarialInquiryBootSnapshot(process.env);
 
   if (process.env.TIED_MCP_DIAGNOSTICS?.trim()) {
     console.error(`DIAGNOSTIC: TIED_MCP_TOOL_PROFILE=${profile} tools=${activeTools.length}`);
   }
 
-  const server = new McpServer(SERVER_IMPLEMENTATION, {
+  const server = new McpServer(resolveMcpServerImplementation(), {
     capabilities: {
       tools: {},
       resources: {},

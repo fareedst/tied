@@ -1,0 +1,74 @@
+CITDP-Mode-B-CSharp-Rejection-Assertion-Chain:
+  change_definition:
+    current_behavior: "C# adapter emits separate failure and behavior observations when rejection tests use Assert.Throws plus Assert.True on exception message, both tagged with the same S-nn. Client structured specification uses kind failure for rejection statements. After kind-class compareDirection, tag_bound_semantic kind mismatches remain (~46-70 on PayloadParserTests, fb-mx0p37mi-lzy37z witness ~70)."
+    desired_behavior: "Option B: post-pass in csharp-evidence-adapter suppresses behavior observations that are identity checks chained to a preceding Assert.Throws on the same statementId within the same test method (var ex = Throws; Assert.True(ex.Message...)). Helper AssertRejected trace unchanged. core.compareDirection unchanged."
+    non_goals:
+      - "New REQ token (amend helper trace REQ only)"
+      - "Option A statement kind sets"
+      - "Option C downgrade kind mismatch to informational only"
+      - "Option D client splits statements"
+      - "Store feedback.yaml mirror (close-out)"
+    sponsor_decisions:
+      feedback_trace: "fb-mx0p37mi-lzy37z"
+      kind_rule: "option_b_rejection_assertion_chain"
+      mechanism: "suppress_redundant_behavior_obs"
+      token_shape: "amend_REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+    success_criteria:
+      - "SC-REJ-CLIENT-PAYLOAD-PARSER-SMOKE-ZERO-KIND-MISMATCH"
+      - "SC-REJ-R1-THROWS-PLUS-MESSAGE-SUPPRESS"
+      - "SC-REJ-R2-DUAL-BEHAVIOR-UNCHANGED"
+      - "SC-REJ-R3-DIFFERENT-TAG-KEPT"
+      - "SC-REJ-R4-THROWS-ONLY-REGRESSION"
+    unchanged_behavior:
+      - "AssertRejected one-hop helper expansion"
+      - "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH kind-class compareDirection"
+      - "Untagged strict compare"
+  completion_criteria:
+    lint_yaml: "required on amended REQ/ARCH/IMPL"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test -- src/adversarial-inquiry/csharp-evidence-adapter.test.ts"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts; docs/adversarial-inquiry-adoption.md; tied-project/vocab/fidelity-research.md"
+    tied_tokens_affected:
+      - "ARCH-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+      - "IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+      - "REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+    tied_tokens_new: []
+  program_reqs:
+    - owns: "C# rejection assertion chain collapse beside helper trace"
+      token: "REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-mode-b-csharp-rejection-assertion-chain"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-28"
+    title: "Mode B C# rejection assertion chain (Option B, fb-mx0p37mi-lzy37z)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      costly_choices:
+        - "Heuristic exception variable binding may suppress a genuine second behavior fact if mis-tuned"
+        - "Option A still required for true dual-kind single-tag tests without Throws chain"
+      counterexamples:
+        - "Renamed exception variable breaks ex. binding"
+        - "Two behavior asserts same tag without Throws (R2 must still fail compare)"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "PayloadParserTests tag_bound_semantic kind count 0 after chain pass"
+        - "R2 still emits two behavior obs"
+      evidence_references:
+        - "clipboard-file-deployment/tied-project/feedback.yaml fb-mx0p37mi-lzy37z"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-tag-kind-class/evidence/client-smoke-evidence.md"
+      falsification_questions:
+        - "Do S-20 behavior multi-assertions still compare as behavior?"
+        - "Does Throws-only test still emit one failure obs?"
+  source_documents:
+    - "/Users/fareed/.cursor/plans/rejection_assertion_chain_7e7464d5.plan.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-csharp-rejection-assertion-chain/PLAN.md"

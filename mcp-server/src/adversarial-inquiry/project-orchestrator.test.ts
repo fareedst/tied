@@ -71,6 +71,19 @@ describe("BUILD_PROJECT_INQUIRY_INPUT project orchestrator REQ-TIED_ADVERSARIAL_
     }
   });
 
+  it("B3 applies test_only and skips direction B when production evidence is omitted", async () => {
+    const input = { ...fixtureInput("case-good") };
+    delete (input as { production_evidence_path?: string }).production_evidence_path;
+    const built = await buildProjectInquiryInput(input);
+    assert.equal(built.ok, true);
+    if (!built.ok) return;
+    assert.equal(built.input.classifyOptions?.evidenceLocusProfile, "test_only");
+    const run = await runProjectInquiry(input);
+    assert.equal(run.ok, true);
+    if (!run.ok) return;
+    assert.equal(run.report.findings.some((finding) => finding.direction === "B"), false);
+  });
+
   it("produces criterion-scoped report scope for Mode B REQ-TIED_ADVERSARIAL_INQUIRY", async () => {
     const result = await runProjectInquiry(fixtureInput("case-good"));
     assert.equal(result.ok, true);

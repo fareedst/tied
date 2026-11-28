@@ -15,6 +15,7 @@ import { parseCsharpTestEvidence } from "./csharp-evidence-adapter.js";
 import { parseJavascriptTestEvidence } from "./javascript-evidence-adapter.js";
 import { parseGoTestEvidence } from "./go-evidence-adapter.js";
 import { parseMinitestAssertions } from "./minitest-adapter.js";
+import { parseSpecificationFromPseudocode } from "./specification-from-pseudocode.js";
 import type {
   ArchitectureConstraint,
   EvidenceObservation,
@@ -148,6 +149,9 @@ function statementFrom(value: unknown, index: number): FidelityStatement | undef
   const kind = stringValue(value.kind);
   const text = stringValue(value.value) ?? stringValue(value.statement);
   const order = typeof value.order === "number" ? value.order : index + 1;
+  const outcomeRaw = stringValue(value.outcome);
+  const outcome =
+    outcomeRaw === "reject" || outcomeRaw === "accept" || outcomeRaw === "any" ? outcomeRaw : undefined;
   if (
     !id
     || !text
@@ -159,6 +163,7 @@ function statementFrom(value: unknown, index: number): FidelityStatement | undef
     kind: kind as FidelityStatement["kind"],
     value: text,
     order,
+    ...(outcome ? { outcome } : {}),
   };
 }
 
@@ -208,8 +213,11 @@ function extractSpecification(
     const statements = values.map(statementFrom).filter((statement): statement is FidelityStatement => Boolean(statement));
     if (statements.length === values.length && statements.length > 0) return statements;
   }
-  if (typeof values === "string" && values.trim()) return values;
-  return scope.implementationPseudocode;
+  if (typeof values === "string" && values.trim()) {
+    return parseSpecificationFromPseudocode(values);
+  }
+  const pseudo = scope.implementationPseudocode;
+  return pseudo.trim() ? parseSpecificationFromPseudocode(pseudo) : [];
 }
 
 function extractConstraints(scope: LoadedProjectScope, blockId: string, blockName: string): ArchitectureConstraint[] {
@@ -477,6 +485,7 @@ function projectInput(
   if ("code" in parsedTest) return parsedTest;
   const structured = productionEvidence(scope.productionEvidence, primaryBlock.revision);
   if (!structured.ok) return structured.error;
+  const evidenceLocusProfile = structured.evidence.length === 0 ? "test_only" : "full";
   const graph: ObligationGraphInput = {
     projectId: scope.manifest.projectRoot,
     criteria,
@@ -514,7 +523,8 @@ function projectInput(
     humanApproval: humanApproval(input.human_approval),
     repositoryRoot: input.repository_root ?? scope.manifest.projectRoot,
     requestToken: input.request_token,
-    provenance: input.provenance ?? {
+    provenance: {
+      ...(input.provenance && typeof input.provenance === "object" ? input.provenance : {}),
       mode: "project",
       scopeMode: "criterion",
       blockScope: blockNames.names,
@@ -524,7 +534,12 @@ function projectInput(
       adapter: parsedTest.adapter,
       adapterDiagnostics: parsedTest.diagnostics,
       proofBoundaries: ["traceability_structure", "semantic_fidelity"],
+      evidence_locus_profile: evidenceLocusProfile,
+      ...(evidenceLocusProfile === "test_only"
+        ? { production_completeness: "not_applicable_test_only" }
+        : {}),
     },
+    classifyOptions: { evidenceLocusProfile },
     redact: input.redact,
   };
 }

@@ -51,7 +51,8 @@
 | --- | --- | --- | --- | --- |
 | tied-ts-dogfood-study | study PLAN | **complete** | no | [../tied-ts-dogfood-study/evidence/session-handoff.md](../tied-ts-dogfood-study/evidence/session-handoff.md) |
 | tier1-traceability-sponsor-pick | sponsor_pick PLAN | **complete** | no | [../tier1-traceability-sponsor-pick/evidence/wave1-rerun-evidence.md](../tier1-traceability-sponsor-pick/evidence/wave1-rerun-evidence.md) |
-| tier2-traceability-sponsor-pick | sponsor_pick PLAN | **complete** (`ced5936e`) | no | [../tier2-traceability-sponsor-pick/evidence/wave2-rerun-evidence.md](../tier2-traceability-sponsor-pick/evidence/wave2-rerun-evidence.md) |
+| tier2-traceability-sponsor-pick | sponsor_pick PLAN | **complete** (`c19c7c66`) | no | [../tier2-traceability-sponsor-pick/evidence/wave2-rerun-evidence.md](../tier2-traceability-sponsor-pick/evidence/wave2-rerun-evidence.md) |
+| mode-b-fidelity-spec-join | feedback follow-on | **pre-implementation** | no | [../mode-b-fidelity-spec-join/evidence/session-handoff.md](../mode-b-fidelity-spec-join/evidence/session-handoff.md) (`fb-mx0jr2s0-7jzzoy`) |
 | ledger sponsor_pick (Tier 2–3) | remediation | **open** | no | ledger § Sponsor_pick backlog |
 | next language adapter | REQ slice | **not started** | no | — |
 
@@ -73,7 +74,8 @@
 
 ## Do next
 
-1. Tier 2 **complete** (`40fd54a2`). Next: Tier 3 sponsor_pick (`TS-AI-301`…`302`) or separate PLAN.
+1. **`@refine-plan`** [mode-b-fidelity-spec-join](../mode-b-fidelity-spec-join/evidence/session-handoff.md) — store feedback `fb-mx0jr2s0-7jzzoy` (spec `statement-N` vs evidence `S-nn`).
+2. Tier 3 sponsor_pick (`TS-AI-301`…`302`) or separate PLAN when sponsored.
 2. Optional **`sponsor_pick`** on remaining dogfood ledger backlog.
 3. Optional **`@refine-plan`** — next adversarial-inquiry language or adapter v2 (new PLAN).
 4. No required build-plan for dogfood sub-scope.

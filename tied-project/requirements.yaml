@@ -2371,6 +2371,33 @@ REQ-TIED_AGENT_LOADER_REFRESH:
       - "IMPL-TIED_AGENT_LOADER_REFRESH"
   description: "Bootstrap syncs client AGENTS.md from store when client loader semver lags store; --preserve-agent-loader retains create-if-absent."
   detail_file: null
+REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE:
+  cross_references:
+    - "ARCH-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+    - "IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+    - "REQ-TIED_ADVERSARIAL_INQUIRY"
+  detail_file: "requirements/REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE.yaml"
+  name: "C# helper assertion evidence trace"
+  priority: "P1"
+  status: "implemented"
+REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS:
+  cross_references:
+    - "ARCH-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"
+    - "IMPL-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"
+    - "REQ-TIED_ADVERSARIAL_INQUIRY"
+  detail_file: "requirements/REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS.yaml"
+  name: "Mode B test-only production completeness"
+  priority: "P1"
+  status: "implemented"
+REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH:
+  cross_references:
+    - "ARCH-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    - "IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    - "REQ-TIED_ADVERSARIAL_INQUIRY"
+  detail_file: "requirements/REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH.yaml"
+  name: "Tag-bound statement match (direction A)"
+  priority: "P1"
+  status: "implemented"
 REQ-TIED_AS_OPERATED_BASELINE:
   category: "Functional"
   description: "Enroll Replacement Discovery analysis slice as TIED as-operated evidence with checklist facet and snapshot gates at composition-integration and verification-gate when mode is active."
@@ -3722,6 +3749,12 @@ REQ-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
       id: "SC-LAYOUT-DOC-README-TEST"
       metric: "node test store-readme-structure.test.ts"
   status: "Implemented"
+REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION:
+  category: "Functional"
+  detail_file: "requirements/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION.yaml"
+  name: "Linked client MCP capability consumption"
+  priority: "P2"
+  status: "Draft"
 REQ-TIED_MARKDOWN_PROCESS_SEMANTICS:
   category: "Tooling"
   description: "TIED emitter Markdown that instructs humans to run shell commands MUST be machine-checkable via instruction-contract.v1 blocks, emitter registry, and opt-in checklist emission without changing default agentstream output."

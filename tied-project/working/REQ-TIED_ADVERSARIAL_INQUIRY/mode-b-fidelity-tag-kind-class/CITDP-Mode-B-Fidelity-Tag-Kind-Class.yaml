@@ -1,0 +1,80 @@
+CITDP-Mode-B-Fidelity-Tag-Kind-Class:
+  change_definition:
+    current_behavior: "After mode-b-fidelity-abc, tag-bound observations on direction A still fail compareDirection when observation.value !== statement.value (core.ts ~435-447), emitting tag_bound_semantic reliability. Client PayloadParserTests Mode B (fb-mx0nem3a-5cwple) reports 106× tag_bound_semantic while completeness is 0 and orphans are 0. One prose statement.value per S-nn cannot equal many assertion texts sharing the same tag."
+    desired_behavior: "LEAP amend REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH: on direction A with evidenceBinding statement_tag, matching observation.kind and statement.kind satisfies the pair (no value text compare, no order mismatch finding). Kind mismatch still emits reliability (tag_bound_semantic). Untagged observations keep strict kind + value + order compare."
+    non_goals:
+      - "Changes to B/C abc behavior"
+      - "Client IMPL or test edits"
+      - "Informational value-drift findings (sponsor chose silent)"
+      - "New REQ token (amend-only)"
+      - "Store feedback.yaml mirror (close-out)"
+    sponsor_decisions:
+      feedback_trace: "fb-mx0nem3a-5cwple"
+      leap: "supersedes_abc_A1_tag_bound_semantic_on_value_mismatch"
+      match_rule: "statement_id_plus_kind_class_only_for_tag_bound_direction_a"
+      order_policy: "skip_order_mismatch_on_tag_bound_direction_a"
+      token_shape: "amend_REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH_only"
+    success_criteria:
+      - "SC-KIND-CLIENT-PAYLOAD-PARSER-SMOKE-ZERO-TAG-BOUND-VALUE"
+      - "SC-KIND-K1-TAG-BOUND-KIND-MATCH-NO-VALUE-FINDING"
+      - "SC-KIND-K2-TAG-BOUND-KIND-MISMATCH-RELIABILITY"
+      - "SC-KIND-K3-UNTAGGED-STRICT-REGRESSION"
+      - "SC-KIND-K4-TAG-BOUND-SKIP-ORDER"
+    unchanged_behavior:
+      - "Full A+B when structured production_evidence provided"
+      - "REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE helper trace"
+      - "REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS test_only skip B"
+      - "Strict compare for untagged observations"
+  completion_criteria:
+    lint_yaml: "required on amended REQ/ARCH/IMPL"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test -- src/adversarial-inquiry/core.test.ts"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/core.ts compareDirection; docs/adversarial-inquiry-adoption.md; tied-project/requirements/REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH.yaml and ARCH/IMPL siblings"
+    tied_tokens_affected:
+      - "ARCH-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+      - "IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    tied_tokens_new: []
+  program_reqs:
+    - owns: "Tag-bound direction-A kind-class match; amend proof boundary semantics"
+      token: "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-mode-b-fidelity-tag-kind-class"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-28"
+    title: "Mode B tag-bound kind-class match (LEAP amend REQ-A)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      costly_choices:
+        - "LEAP reverses abc test A1 and adoption wording that treated value mismatch as advisory tag_bound_semantic"
+        - "Silent on assertion text vs prose value for tag-bound pairs — sponsors lose automated value-drift signal unless they re-enable a future informational tier"
+      counterexamples:
+        - "Kind taxonomy mis-classifies Assert.* so behavior vs failure alignment is wrong"
+        - "Order skip hides real sequencing bugs on multi-assertion S-nn"
+        - "Prose spec kind wrong but value would have caught drift — now silent"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "core.test.ts K3 still fails on untagged value mismatch with semantic_fidelity"
+        - "PayloadParserTests Mode B: tag_bound_semantic count 0 (except deliberate kind mismatch fixtures)"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-abc/evidence/client-smoke-evidence.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-tag-kind-class/PLAN.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-tag-kind-class/test-strategy.md"
+      falsification_questions:
+        - "Does a deliberate kind mismatch on tag-bound obs still emit reliability?"
+        - "Does untagged evidence still compare value and order strictly?"
+  source_documents:
+    - "clipboard-file-deployment/tied-project/feedback.yaml fb-mx0nem3a-5cwple"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-abc/PLAN.md"

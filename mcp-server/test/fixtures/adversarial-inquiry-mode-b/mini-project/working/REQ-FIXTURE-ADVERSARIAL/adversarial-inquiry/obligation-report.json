@@ -16,22 +16,6 @@
       "message": "Specification statement has no corresponding evidence.",
       "proofBoundary": "semantic_fidelity",
       "statementId": "minitest-7-assert_raises"
-    },
-    {
-      "direction": "B",
-      "id": "9427bd3779233689",
-      "kind": "completeness",
-      "message": "Specification statement has no corresponding evidence.",
-      "proofBoundary": "semantic_fidelity",
-      "statementId": "minitest-7-assert_raises"
-    },
-    {
-      "direction": "B",
-      "id": "f14b25fdb1f777f4",
-      "kind": "completeness",
-      "message": "Specification statement has no corresponding evidence.",
-      "proofBoundary": "semantic_fidelity",
-      "statementId": "minitest-6-assert_equal"
     }
   ],
   "graph": {

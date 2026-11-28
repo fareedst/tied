@@ -338,11 +338,104 @@ and records outcomes in a single [quality improvement ledger](tied-project/worki
 Integrated checklist activation is **optional**; study depth remains **minimal** unless the
 sponsor opts in per PLAN.
 
+#### Statement id binding (`S-nn` tags)
+
+Mode B adapters match evidence to IMPL `adversarial_inquiry.specification`
+entries by **exact** `statementId`. Use either:
+
+1. **Semantic ids with tags (recommended for C# and large spec sets):** Put
+   `S-01`…`S-nn` in the IMPL specification and mark covering tests with
+   `// S-nn` or `# S-nn` comments. Tags on the assertion line override tags on
+   the lines immediately above the test method anchor (`[Fact]`, `func Test*`,
+   `def test_*`, `it(` / `test(`). Comma-separated lists bind one observation
+   per id. Implementation: `mcp-server/src/adversarial-inquiry/statement-tag-binding.ts`.
+2. **Line-local ids (fixtures and Go quick-start):** Leave tests untagged and
+   align IMPL statement ids with adapter-emitted ids such as
+   `gotest-{line}-{construct}` or `csharp-{line}-Assert.Equal`.
+
+Untagged tests keep line-local ids for backward compatibility.
+
+#### Specification id join (pseudo-code fallback)
+
+When IMPL does **not** provide a structured `adversarial_inquiry.specification`
+array, the orchestrator parses implementation essence pseudo-code through
+`parseSpecificationFromPseudocode` (`specification-from-pseudocode.ts`). Lines
+containing `S-\d{2}` tokens become specification rows with those ids; untagged
+lines keep `statement-{n}` ids for backward compatibility.
+
+**Diagnostic (pre-fix smell):** If findings list completeness for every
+`statement-*` row *and* reliability “not represented in the specification” for
+`S-nn` evidence, tags are on tests but pseudo-code / IMPL spec rows lack
+matching `S-nn` ids. Fix by adding `// S-nn` to pseudo-code lines or supplying
+a structured specification array with explicit ids.
+
+**Value alignment (untagged):** After id join, observations **without**
+`evidenceBinding: statement_tag` still require exact `kind` and `value` match on
+both directions.
+
+**Tag-bound kind-class (direction A):** When adapter evidence carries
+`evidenceBinding: statement_tag`, direction-**A** satisfaction is **statement id
++ kind class** (`behavior` vs `failure`, etc.). Matching kinds produce **no**
+value-text or order reliability finding for that pair (multi-assertion tags per
+`S-nn` are expected). Kind mismatch emits **`informational`** findings with
+`proofBoundary: tag_bound_semantic` (listed, not verdict-driving). **Polarity
+contradictions** (success assert on a failure-tagged statement, or throws on a
+behavior-tagged statement) still emit **reliability**. Value drift is intentionally **silent** for
+tag-bound pairs; sponsors who need prose-vs-assertion text checks must use
+untagged evidence or structured specification arrays with explicit per-assertion
+rows.
+
+**Test-only completeness:** When Mode B omits structured production evidence,
+the orchestrator sets `evidence_locus_profile: test_only`, skips direction-**B**
+`compareDirection`, and records `production_completeness:
+not_applicable_test_only` in provenance. Supply `production_evidence` or
+`production_evidence_path` to restore full A+B compare.
+
+**C# helper assertions:** Same-file one-hop `AssertRejected` (v1) inherits
+method `// S-nn` tags on inner supported asserts. Untagged helper call sites
+emit `helper_assertion_unbound` instead of orphan “not in specification”
+reliability for line-local ids.
+
+**C# rejection assertion chain (Option B):** When a test uses
+`var ex = Assert.Throws<…>(…)` tagged with `S-nn` and a following
+`Assert.True(ex.Message…)` (or other member access on `ex`) carries the **same**
+`S-nn`, the adapter suppresses the redundant **behavior** observation. Message
+checks on a **different** tag or without a preceding `var … = Assert.Throws`
+binding remain separate facts.
+
+#### Linked client + C# Mode B (store dist consumption)
+
+Linked clients (for example **clipboard-file-deployment**) run the TIED store
+`mcp-server/dist/index.js` via `.cursor/mcp.json` with `TIED_STORE_ROOT` pointing
+at the methodology store. Adapter behavior ships in **rebuilt dist**, not in
+client `tied-bundle/` YAML alone.
+
+**Operator sequence:**
+
+1. After pulling or building store changes: `cd $TIED_STORE_ROOT/mcp-server && npm run build`.
+2. **Restart** the IDE MCP server for the client window (long-lived stdio processes
+   otherwise keep old JavaScript).
+3. Call **`server_info`** or **`tied_linked_mcp_capability_probe`** on the **core**
+   MCP profile. Expect `extensions["tied.adversarial-inquiry"].mode_b_test_classifiers`
+   to include `csharp` and `stale: false` when disk matches the boot fingerprint.
+4. If the probe reports `STALE_LINKED_MCP:dist_fingerprint_boot_vs_disk`, repeat
+   step 2 before re-running Mode B.
+5. Run **`tied_adversarial_inquiry_run`** with client-relative paths, for example
+   `csharp/tests/ClipboardInstall.Tests/PayloadParserTests.cs` and
+   `csharp/src/ClipboardInstall.Core/Payload.cs`, plus client `impl_token` /
+   `request_token` (see Statement id binding and Specification id join above).
+
+**UNRESOLVED is not always “parser missing”:** When evidence shows `csharp-xunit`
+and `statementId: S-nn` but verdict stays advisory UNRESOLVED, check probe
+freshness first; remaining rows are often semantic_fidelity (`kind`/`value`), not
+missing C# support.
+
 #### Go Mode B operator sequence
 
 1. Ensure `project_root/tied/` holds the REQ/ARCH/IMPL records for the scope.
 2. Declare repository-relative Go paths only (no absolute paths in the request).
-3. Align IMPL `adversarial_inquiry.specification` statement ids with the
+3. Align IMPL `adversarial_inquiry.specification` statement ids with either
+   **`S-nn` tags** in `_test.go` (see Statement id binding) or the
    `gotest-{line}-{construct}` ids emitted by the Go adapter (same line numbers
    as the `_test.go` source).
 4. Provide structured production observations whose `statementId` and `value`

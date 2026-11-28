@@ -17,6 +17,7 @@ import { stableHash } from "../checklist-validator.js";
 import { tryPatchArtifactFile } from "../request-evidence-envelope/hooks.js";
 import type { GatePhase } from "../request-evidence-envelope/types.js";
 import { isValidWorkingRequestToken } from "../working-request-token.js";
+import { resolveMcpPackageVersion } from "../server-version.js";
 
 export type GatePolicy = "advisory" | "strict-candidate" | "strict-approved";
 
@@ -390,7 +391,7 @@ function enrichProvenanceIdentity(input: {
   }
   provenanceBody.run_id = provenanceBody.run_id ?? input.runId ?? (input.phase ? `run-${input.phase}` : "run-unknown");
   provenanceBody.command = provenanceBody.command ?? input.command ?? "tied_adversarial_inquiry_run";
-  provenanceBody.tool_version = provenanceBody.tool_version ?? "1.0.0";
+  provenanceBody.tool_version = provenanceBody.tool_version ?? resolveMcpPackageVersion();
   return {
     schemaVersion: "adversarial-inquiry-provenance.v1",
     provenance: provenanceBody,

@@ -1,0 +1,9 @@
+REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS:
+  category: "Functional"
+  description: "When Mode B omits structured production evidence, skip direction-B compareDirection and record test_only provenance."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    related_to:
+      - "REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+      - "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"

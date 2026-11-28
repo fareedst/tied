@@ -248,6 +248,372 @@ describe("CLASSIFY_FIDELITY REQ-TIED_ADVERSARIAL_INQUIRY", () => {
 
     assert.equal(classifyFidelity(normalized).verdict, "UNRESOLVED");
   });
+
+  // [REQ-TIED_ADVERSARIAL_INQUIRY] mode-b-fidelity-spec-join (fb-mx0jr2s0-7jzzoy): id join after tagged pseudo-code parse.
+  it("K1 joins S-nn spec id to adapter evidence without orphan statement-N gap", () => {
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: "Reject payload when schema version is not supported. // S-05",
+      testEvidence: [
+        {
+          id: "test-s05-throws",
+          direction: "test",
+          statementId: "S-05",
+          kind: "behavior",
+          value: "Throws<FormatException>",
+          order: 5,
+          reliable: true,
+          source: { location: "PayloadParserTests.cs:120" },
+          provenance: "csharp-adapter",
+          blockRevision: "block-rev-1",
+        },
+        {
+          id: "test-s05-assert",
+          direction: "test",
+          statementId: "S-05",
+          kind: "behavior",
+          value: "Assert.True(condition)",
+          order: 5,
+          reliable: true,
+          source: { location: "PayloadParserTests.cs:121" },
+          provenance: "csharp-adapter",
+          blockRevision: "block-rev-1",
+        },
+      ],
+      productionEvidence: [
+        {
+          id: "prod-s05",
+          direction: "production",
+          statementId: "S-05",
+          kind: "behavior",
+          value: "return parsed",
+          order: 5,
+          reliable: true,
+          source: { location: "PayloadParser.cs:80" },
+          provenance: "fixture",
+          blockRevision: "block-rev-1",
+        },
+      ],
+    });
+
+    const result = classifyFidelity(normalized);
+
+    assert.equal(result.verdict, "UNRELIABLE");
+    assert.equal(
+      result.findings.some((finding) => finding.statementId === "statement-1"),
+      false,
+      "tagged pseudo-code must not emit orphan statement-1",
+    );
+    assert.equal(
+      result.findings.some(
+        (finding) =>
+          finding.kind === "reliability"
+          && finding.statementId === "S-05"
+          && finding.message.includes("not represented in the specification"),
+      ),
+      false,
+      "S-05 evidence must join parsed specification id",
+    );
+    assert.ok(
+      result.findings.some(
+        (finding) =>
+          finding.kind === "reliability"
+          && finding.statementId === "S-05"
+          && finding.message.includes("does not match"),
+      ),
+      "strict value equality may still report mismatch after id join",
+    );
+  });
+
+  // [REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS] B1: skip direction B when test_only.
+  it("B1 emits no direction-B completeness under test_only with empty production evidence", () => {
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: statements,
+      testEvidence: evidence("test"),
+      productionEvidence: [],
+    });
+    const result = classifyFidelity(normalized, { evidenceLocusProfile: "test_only" });
+    assert.equal(
+      result.findings.some((finding) => finding.direction === "B"),
+      false,
+    );
+  });
+
+  // [REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH] K1: kind-class match; no value reliability on tag-bound A.
+  it("K1 emits no direction-A reliability when tag-bound kind matches despite value mismatch", () => {
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: statements,
+      testEvidence: [
+        {
+          ...evidence("test")[0]!,
+          value: "different",
+          evidenceBinding: "statement_tag",
+        },
+      ],
+      productionEvidence: evidence("production"),
+    });
+    const mismatch = classifyFidelity(normalized).findings.find(
+      (finding) =>
+        finding.kind === "reliability"
+        && finding.direction === "A"
+        && finding.statementId === "step-1"
+        && finding.message.includes("does not match"),
+    );
+    assert.equal(mismatch, undefined);
+  });
+
+  // [REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH] K2: tag-bound kind mismatch → informational (Option C).
+  it("K2 uses informational tag_bound_semantic for tag-bound direction-A kind mismatch", () => {
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: statements,
+      testEvidence: evidence("test").map((obs) =>
+        obs.statementId === "step-1"
+          ? { ...obs, kind: "failure", evidenceBinding: "statement_tag" as const }
+          : obs,
+      ),
+      productionEvidence: evidence("production"),
+    });
+    const result = classifyFidelity(normalized);
+    const informational = result.findings.find(
+      (finding) =>
+        finding.kind === "informational"
+        && finding.statementId === "step-1",
+    );
+    assert.equal(informational?.proofBoundary, "tag_bound_semantic");
+    assert.equal(
+      result.findings.some((finding) => finding.kind === "reliability" && finding.statementId === "step-1"),
+      false,
+    );
+    assert.equal(result.verdict, "PASS");
+  });
+
+  it("K2-prime informational when failure spec and behavior assert references rejection", () => {
+    const failureSpec: FidelityStatement[] = [
+      { id: "S-06", kind: "failure", value: "reject bad id", order: 6 },
+    ];
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: failureSpec,
+      testEvidence: [
+        {
+          id: "test-s06",
+          direction: "test",
+          statementId: "S-06",
+          kind: "behavior",
+          value: 'Assert.Equal("bad", ex.Message);',
+          order: 6,
+          reliable: true,
+          source: { location: "test.cs:10" },
+          provenance: "test-fixture",
+          blockRevision: "block-rev-1",
+          evidenceBinding: "statement_tag",
+        },
+      ],
+      productionEvidence: [],
+    });
+    const result = classifyFidelity(normalized, { evidenceLocusProfile: "test_only" });
+    assert.ok(result.findings.some((f) => f.kind === "informational" && f.statementId === "S-06"));
+    assert.equal(result.verdict, "PASS");
+  });
+
+  it("K5 reliability when failure spec gets success-path behavior assert", () => {
+    const failureSpec: FidelityStatement[] = [
+      { id: "S-01", kind: "failure", value: "reject", order: 1 },
+    ];
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: failureSpec,
+      testEvidence: [
+        {
+          id: "test-s01",
+          direction: "test",
+          statementId: "S-01",
+          kind: "behavior",
+          value: "Assert.True(parsedOk);",
+          order: 1,
+          reliable: true,
+          source: { location: "test.cs:1" },
+          provenance: "test-fixture",
+          blockRevision: "block-rev-1",
+          evidenceBinding: "statement_tag",
+        },
+      ],
+      productionEvidence: [],
+    });
+    const result = classifyFidelity(normalized, { evidenceLocusProfile: "test_only" });
+    assert.ok(
+      result.findings.some(
+        (f) => f.kind === "reliability" && f.statementId === "S-01" && f.proofBoundary === "tag_bound_semantic",
+      ),
+    );
+    assert.equal(result.verdict, "UNRELIABLE");
+  });
+
+  it("K6 informational when behavior spec gets throws-style failure assert (v1)", () => {
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: [statements[0]!],
+      testEvidence: [
+        {
+          ...evidence("test")[0]!,
+          kind: "failure",
+          value: "Assert.Throws<PayloadException>(() => Parse());",
+          evidenceBinding: "statement_tag",
+        },
+      ],
+      productionEvidence: [],
+    });
+    const result = classifyFidelity(normalized, { evidenceLocusProfile: "test_only" });
+    assert.ok(
+      result.findings.some(
+        (f) => f.kind === "informational" && f.statementId === "step-1",
+      ),
+    );
+    assert.equal(result.verdict, "PASS");
+  });
+
+  it("K7-double-prime no reliability contradiction when spec outcome is any", () => {
+    const anySpec: FidelityStatement[] = [
+      { id: "S-21", kind: "behavior", value: "no write", order: 21, outcome: "any" },
+    ];
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: anySpec,
+      testEvidence: [
+        {
+          id: "test-s21",
+          direction: "test",
+          statementId: "S-21",
+          kind: "failure",
+          value: "Assert.Throws<PayloadException>(() => Parse());",
+          polarity: "reject",
+          order: 21,
+          reliable: true,
+          source: { location: "test.cs:21" },
+          provenance: "test-fixture",
+          blockRevision: "block-rev-1",
+          evidenceBinding: "statement_tag",
+        },
+      ],
+      productionEvidence: [],
+    });
+    const result = classifyFidelity(normalized, { evidenceLocusProfile: "test_only" });
+    assert.ok(result.findings.some((f) => f.kind === "informational" && f.statementId === "S-21"));
+    assert.equal(result.verdict, "PASS");
+  });
+
+  it("K7-prime reliability when accept spec gets throws observation via outcome polarity", () => {
+    const acceptSpec: FidelityStatement[] = [
+      { id: "S-20", kind: "behavior", value: "accept valid payload", order: 20, outcome: "accept" },
+    ];
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: acceptSpec,
+      testEvidence: [
+        {
+          id: "test-s20",
+          direction: "test",
+          statementId: "S-20",
+          kind: "failure",
+          value: "Assert.Throws<PayloadException>(() => Parse());",
+          polarity: "reject",
+          order: 20,
+          reliable: true,
+          source: { location: "test.cs:20" },
+          provenance: "test-fixture",
+          blockRevision: "block-rev-1",
+          evidenceBinding: "statement_tag",
+        },
+      ],
+      productionEvidence: [],
+    });
+    const result = classifyFidelity(normalized, { evidenceLocusProfile: "test_only" });
+    assert.ok(
+      result.findings.some(
+        (f) => f.kind === "reliability" && f.statementId === "S-20" && f.proofBoundary === "tag_bound_semantic",
+      ),
+    );
+    assert.equal(result.verdict, "UNRELIABLE");
+  });
+
+  it("K7 informational when failure spec and Assert.Equal includes rejection-support", () => {
+    const failureSpec: FidelityStatement[] = [
+      { id: "S-06", kind: "failure", value: "reject", order: 6 },
+    ];
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: failureSpec,
+      testEvidence: [
+        {
+          id: "test-s06",
+          direction: "test",
+          statementId: "S-06",
+          kind: "behavior",
+          value: "Assert.Equal(expected, ex.Message);",
+          order: 6,
+          reliable: true,
+          source: { location: "test.cs:6" },
+          provenance: "test-fixture",
+          blockRevision: "block-rev-1",
+          evidenceBinding: "statement_tag",
+        },
+      ],
+      productionEvidence: [],
+    });
+    const result = classifyFidelity(normalized, { evidenceLocusProfile: "test_only" });
+    assert.equal(result.findings.some((f) => f.kind === "reliability"), false);
+    assert.ok(result.findings.some((f) => f.kind === "informational" && f.statementId === "S-06"));
+    assert.equal(result.verdict, "PASS");
+  });
+
+  // [REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH] K3: untagged strict value compare (regression).
+  it("K3 uses semantic_fidelity for untagged direction-A value mismatch", () => {
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: statements,
+      testEvidence: [
+        {
+          ...evidence("test")[0]!,
+          value: "different",
+        },
+      ],
+      productionEvidence: evidence("production"),
+    });
+    const mismatch = classifyFidelity(normalized).findings.find(
+      (finding) =>
+        finding.kind === "reliability"
+        && finding.statementId === "step-1"
+        && finding.message.includes("does not match"),
+    );
+    assert.equal(mismatch?.proofBoundary, "semantic_fidelity");
+  });
+
+  // [REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH] K4: skip order mismatch on tag-bound kind match.
+  it("K4 emits no order reliability for tag-bound direction A when kind matches", () => {
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: statements,
+      testEvidence: [
+        {
+          ...evidence("test")[0]!,
+          order: 99,
+          evidenceBinding: "statement_tag",
+        },
+      ],
+      productionEvidence: evidence("production"),
+    });
+    const orderFinding = classifyFidelity(normalized).findings.find(
+      (finding) =>
+        finding.kind === "reliability"
+        && finding.direction === "A"
+        && finding.statementId === "step-1"
+        && finding.message.includes("order differs"),
+    );
+    assert.equal(orderFinding, undefined);
+  });
 });
 
 describe("PROJECT_READ_ONLY_REPORT REQ-TIED_ADVERSARIAL_INQUIRY", () => {

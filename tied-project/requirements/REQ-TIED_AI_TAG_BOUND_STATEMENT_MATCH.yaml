@@ -1,0 +1,9 @@
+REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH:
+  category: "Functional"
+  description: "Tag-bound test evidence on direction A satisfies when statementId and kind class align; kind mismatch emits informational tag_bound_semantic unless IS_TAG_BOUND_POLARITY_CONTRADICTION. Untagged observations keep strict kind and value compare."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    related_to:
+      - "REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+      - "REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"

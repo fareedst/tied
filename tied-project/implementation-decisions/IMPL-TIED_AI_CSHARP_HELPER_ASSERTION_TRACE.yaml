@@ -1,0 +1,3 @@
+IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE:
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE-pseudocode.md"
+  implementation_approach: "csharp-evidence-adapter.ts helper_assertion_unbound, expandAssertRejectedHelper, collapseRejectionAssertionChain."

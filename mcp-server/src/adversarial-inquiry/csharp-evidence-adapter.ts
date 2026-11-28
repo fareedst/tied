@@ -1,4 +1,22 @@
-import type { EvidenceObservation, SourceLocation } from "./types.js";
+import {
+  defaultCsharpClassNameFromTestPath,
+  findCsharpClassLineRange,
+  lineWithinCsharpClass,
+} from "./csharp-class-scope.js";
+import {
+  lineIsInCsharpTestMethod,
+  observationIdsForStatementIds,
+  orderFromStatementId,
+  resolveStatementIdsForObservation,
+} from "./statement-tag-binding.js";
+import { extractStatementTagIds } from "./statement-tag-binding.js";
+import type { EvidenceObservation, ObservationPolarity, SourceLocation } from "./types.js";
+
+const CSHARP_THROWS_POLARITY = /\bAssert\.Throws(?:Any|Async|Exception)?\b/u;
+
+function csharpObservationPolarity(value: string): ObservationPolarity {
+  return CSHARP_THROWS_POLARITY.test(value) ? "reject" : "neutral";
+}
 
 export type CsharpEvidenceAdapterInput = {
   source: string;
@@ -8,7 +26,7 @@ export type CsharpEvidenceAdapterInput = {
 };
 
 export type CsharpEvidenceDiagnostic = {
-  code: "invalid_source" | "unsupported_adapter" | "ambiguous_assertion";
+  code: "invalid_source" | "unsupported_adapter" | "ambiguous_assertion" | "helper_assertion_unbound";
   message: string;
   source: SourceLocation;
 };
@@ -83,9 +101,61 @@ function detectFramework(source: string): CsharpFramework | "ambiguous" | "unkno
   return "unknown";
 }
 
+function findVoidHelperBodyRange(lines: string[], helperName: string): { start: number; end: number } | undefined {
+  const sig = new RegExp(
+    `\\b(?:private|public|protected|internal)?\\s*(?:static\\s+)?void\\s+${helperName}\\s*\\(`,
+    "u",
+  );
+  for (let i = 0; i < lines.length; i++) {
+    if (!sig.test(lines[i] ?? "")) continue;
+    let open = i;
+    while (open < lines.length && !lines[open]!.includes("{")) open++;
+    if (open >= lines.length) return undefined;
+    let depth = 0;
+    for (let j = open; j < lines.length; j++) {
+      for (const ch of lines[j] ?? "") {
+        if (ch === "{") depth++;
+        if (ch === "}") depth--;
+        if (depth === 0 && j > open) {
+          return { start: open + 1, end: j - 1 };
+        }
+      }
+    }
+    return undefined;
+  }
+  return undefined;
+}
+
+function expandAssertRejectedHelper(
+  lines: string[],
+  input: CsharpEvidenceAdapterInput,
+  framework: CsharpFramework,
+  inheritedTags: string[],
+  observations: EvidenceObservation[],
+  diagnostics: CsharpEvidenceDiagnostic[],
+): void {
+  const body = findVoidHelperBodyRange(lines, "AssertRejected");
+  if (!body || inheritedTags.length === 0) return;
+  for (let lineIndex = body.start; lineIndex <= body.end; lineIndex++) {
+    const line = lines[lineIndex] ?? "";
+    const lineNumber = lineIndex + 1;
+    if (!/\bAssert\b/u.test(line)) continue;
+    const taggedLines = [...lines];
+    taggedLines[lineIndex] = `${line} // ${inheritedTags[0]}`;
+    if (framework === "xunit") {
+      parseXunitLine(line, lineNumber, input, taggedLines, framework, observations, diagnostics);
+    } else if (framework === "nunit") {
+      parseNunitLine(line, lineNumber, input, taggedLines, framework, observations, diagnostics);
+    } else {
+      parseMstestLine(line, lineNumber, input, taggedLines, framework, observations, diagnostics);
+    }
+  }
+}
+
 function pushObservation(
   observations: EvidenceObservation[],
   input: CsharpEvidenceAdapterInput,
+  lines: string[],
   framework: CsharpFramework,
   line: number,
   column: number,
@@ -93,19 +163,89 @@ function pushObservation(
   kind: EvidenceObservation["kind"],
   value: string,
 ): void {
-  const id = observationId(line, construct);
-  observations.push({
-    id,
-    direction: "test",
-    statementId: id,
+  const lineLocalId = observationId(line, construct);
+  const statementIds = resolveStatementIdsForObservation(
+    lineLocalId,
+    lines,
+    line - 1,
+    "csharp",
+  );
+  const observationIds = observationIdsForStatementIds(lineLocalId, statementIds, lineLocalId);
+  const base = {
+    direction: "test" as const,
     kind,
     value,
-    order: observations.length + 1,
+    polarity: csharpObservationPolarity(value),
     reliable: true,
     source: sourceLocation(input.testCaseId, line, column),
     provenance: provenanceFor(framework),
     blockRevision: input.blockRevision ?? input.sourceRevision,
+  };
+  const tagBound = statementIds.some((statementId) => statementId !== lineLocalId);
+  statementIds.forEach((statementId, index) => {
+    const specOrder = orderFromStatementId(statementId);
+    observations.push({
+      id: observationIds[index] ?? lineLocalId,
+      ...base,
+      statementId,
+      order: specOrder ?? observations.length + 1,
+      ...(tagBound ? { evidenceBinding: "statement_tag" as const } : {}),
+    });
   });
+}
+
+function parseAssertRejectedCallLine(
+  line: string,
+  lineNumber: number,
+  lines: string[],
+  input: CsharpEvidenceAdapterInput,
+  framework: CsharpFramework,
+  observations: EvidenceObservation[],
+  diagnostics: CsharpEvidenceDiagnostic[],
+): void {
+  if (!/\bAssertRejected\s*\(/u.test(line)) return;
+  const match = line.match(/\bAssertRejected\b/u);
+  if (!match || match.index === undefined) return;
+  const lineLocalId = observationId(lineNumber, "AssertRejected");
+  const statementIds = resolveStatementIdsForObservation(
+    lineLocalId,
+    lines,
+    lineNumber - 1,
+    "csharp",
+  );
+  const inherited = statementIds.filter((id) => extractStatementTagIds(id).length > 0 || /^S-\d{2}$/u.test(id));
+  const tagBound = inherited.length > 0;
+  if (!tagBound) {
+    diagnostics.push({
+      code: "helper_assertion_unbound",
+      message: "AssertRejected call site has no inheritable // S-nn statement tag.",
+      source: sourceLocation(input.testCaseId, lineNumber, match.index + 1),
+    });
+    return;
+  }
+  const observationIds = observationIdsForStatementIds(lineLocalId, statementIds, lineLocalId);
+  const assertRejectedValue = line.slice(match.index).trim();
+  const base = {
+    direction: "test" as const,
+    kind: "failure" as const,
+    value: assertRejectedValue,
+    polarity: csharpObservationPolarity(assertRejectedValue),
+    reliable: true,
+    source: sourceLocation(input.testCaseId, lineNumber, match.index + 1),
+    provenance: provenanceFor(framework),
+    blockRevision: input.blockRevision ?? input.sourceRevision,
+  };
+  statementIds.forEach((statementId, index) => {
+    const specOrder = orderFromStatementId(statementId);
+    observations.push({
+      id: observationIds[index] ?? lineLocalId,
+      ...base,
+      statementId,
+      order: specOrder ?? observations.length + 1,
+      evidenceBinding: "statement_tag",
+    });
+  });
+  expandAssertRejectedHelper(lines, input, framework, inherited, observations, diagnostics);
 }
 
 function firstAssertIndex(line: string): number | undefined {
@@ -117,6 +257,7 @@ function parseXunitLine(
   line: string,
   lineNumber: number,
   input: CsharpEvidenceAdapterInput,
+  lines: string[],
   framework: CsharpFramework,
   observations: EvidenceObservation[],
   diagnostics: CsharpEvidenceDiagnostic[],
@@ -137,6 +278,7 @@ function parseXunitLine(
     pushObservation(
       observations,
       input,
+      lines,
       framework,
       lineNumber,
       throwsMatch.index + 1,
@@ -160,6 +302,7 @@ function parseXunitLine(
   pushObservation(
     observations,
     input,
+    lines,
     framework,
     lineNumber,
     assertMatch.index + 1,
@@ -173,6 +316,7 @@ function parseNunitLine(
   line: string,
   lineNumber: number,
   input: CsharpEvidenceAdapterInput,
+  lines: string[],
   framework: CsharpFramework,
   observations: EvidenceObservation[],
   diagnostics: CsharpEvidenceDiagnostic[],
@@ -191,6 +335,7 @@ function parseNunitLine(
     pushObservation(
       observations,
       input,
+      lines,
       framework,
       lineNumber,
       failureMatch.index + 1,
@@ -205,6 +350,7 @@ function parseNunitLine(
     pushObservation(
       observations,
       input,
+      lines,
       framework,
       lineNumber,
       thatMatch.index + 1,
@@ -219,6 +365,7 @@ function parseNunitLine(
     pushObservation(
       observations,
       input,
+      lines,
       framework,
       lineNumber,
       simpleMatch.index + 1,
@@ -238,10 +385,71 @@ function parseNunitLine(
   }
 }
 
+const CSHARP_THROWS_VAR =
+  /\bvar\s+(\w+)\s*=\s*Assert\.(Throws(?:Any|Async)?)\s*</u;
+
+function statementIdsForCsharpAssertionLine(
+  lines: string[],
+  lineIndex: number,
+  construct: string,
+): string[] {
+  const lineNumber = lineIndex + 1;
+  const lineLocalId = observationId(lineNumber, construct);
+  return resolveStatementIdsForObservation(lineLocalId, lines, lineIndex, "csharp");
+}
+
+function tagBoundStatementIds(statementIds: string[]): string[] {
+  return statementIds.filter(
+    (id) => extractStatementTagIds(id).length > 0 || /^S-\d{2}$/u.test(id),
+  );
+}
+
+// [IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE] [ARCH-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE] [REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE]
+// How: suppress redundant tag-bound behavior observations chained to Assert.Throws on the same S-nn.
+function collapseRejectionAssertionChain(
+  lines: string[],
+  observations: EvidenceObservation[],
+): EvidenceObservation[] {
+  const bindings: Array<{ fromLine: number; varName: string; statementIds: Set<string> }> = [];
+
+  lines.forEach((line, lineIndex) => {
+    if (!lineIsInCsharpTestMethod(lines, lineIndex)) return;
+    const match = CSHARP_THROWS_VAR.exec(line);
+    if (!match) return;
+    const construct = match[2]!;
+    const tagged = tagBoundStatementIds(
+      statementIdsForCsharpAssertionLine(lines, lineIndex, construct),
+    );
+    if (tagged.length === 0) return;
+    bindings.push({
+      fromLine: lineIndex + 1,
+      varName: match[1]!,
+      statementIds: new Set(tagged),
+    });
+  });
+
+  if (bindings.length === 0) return observations;
+
+  return observations.filter((obs) => {
+    if (obs.kind !== "behavior") return true;
+    if (obs.evidenceBinding !== "statement_tag") return true;
+    const obsLine = obs.source.line ?? 0;
+    const statementId = obs.statementId ?? "";
+    const memberRef = bindings.find(
+      (binding) =>
+        obsLine > binding.fromLine
+        && binding.statementIds.has(statementId)
+        && new RegExp(`\\b${binding.varName}\\.`, "u").test(obs.value),
+    );
+    return memberRef === undefined;
+  });
+}
+
 function parseMstestLine(
   line: string,
   lineNumber: number,
   input: CsharpEvidenceAdapterInput,
+  lines: string[],
   framework: CsharpFramework,
   observations: EvidenceObservation[],
   diagnostics: CsharpEvidenceDiagnostic[],
@@ -260,6 +468,7 @@ function parseMstestLine(
     pushObservation(
       observations,
       input,
+      lines,
       framework,
       lineNumber,
       failureMatch.index + 1,
@@ -274,6 +483,7 @@ function parseMstestLine(
     pushObservation(
       observations,
       input,
+      lines,
       framework,
       lineNumber,
       behaviorMatch.index + 1,
@@ -302,11 +512,27 @@ export function parseCsharpTestEvidence(input: CsharpEvidenceAdapterInput): Csha
   let resolvedFramework: CsharpFramework | undefined;
 
   const lines = input.source.split(/\r?\n/u);
+  const className = defaultCsharpClassNameFromTestPath(input.testCaseId);
+  const classRange = className ? findCsharpClassLineRange(lines, className) : undefined;
+  const scopeToClass = Boolean(classRange);
   lines.forEach((line, index) => {
     const lineNumber = index + 1;
+    if (scopeToClass && !lineWithinCsharpClass(lineNumber, classRange)) return;
+    const inTestMethod = scopeToClass ? lineIsInCsharpTestMethod(lines, index) : true;
+    const hasAssertRejected = /\bAssertRejected\s*\(/u.test(line);
+    if (
+      hasAssertRejected
+      && inTestMethod
+      && frameworkState !== "unknown"
+      && frameworkState !== "ambiguous"
+    ) {
+      parseAssertRejectedCallLine(line, lineNumber, lines, input, frameworkState, observations, diagnostics);
+      resolvedFramework = frameworkState;
+    }
     const hasAssert = /\bAssert\b/u.test(line);
     const hasCollectionAssert = /\b(CollectionAssert|StringAssert)\./u.test(line);
     if (!hasAssert && !hasCollectionAssert) return;
+    if (!inTestMethod) return;
     if (hasCollectionAssert && frameworkState !== "unknown" && frameworkState !== "ambiguous") {
       if (frameworkState === "mstest") {
         const idx = line.search(/\b(CollectionAssert|StringAssert)/u);
@@ -339,16 +565,18 @@ export function parseCsharpTestEvidence(input: CsharpEvidenceAdapterInput): Csha
     }
     resolvedFramework = frameworkState;
     if (frameworkState === "xunit") {
-      parseXunitLine(line, lineNumber, input, frameworkState, observations, diagnostics);
+      parseXunitLine(line, lineNumber, input, lines, frameworkState, observations, diagnostics);
     } else if (frameworkState === "nunit") {
-      parseNunitLine(line, lineNumber, input, frameworkState, observations, diagnostics);
+      parseNunitLine(line, lineNumber, input, lines, frameworkState, observations, diagnostics);
     } else {
-      parseMstestLine(line, lineNumber, input, frameworkState, observations, diagnostics);
+      parseMstestLine(line, lineNumber, input, lines, frameworkState, observations, diagnostics);
     }
   });
 
+  const collapsedObservations = collapseRejectionAssertionChain(lines, observations);
+
   return {
-    observations,
+    observations: collapsedObservations,
     diagnostics,
     framework: resolvedFramework,
     derivation: /\b(?:IMPL|REQ|ARCH)-[A-Z0-9_-]+\b/u.test(input.source)

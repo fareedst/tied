@@ -34,6 +34,19 @@ describe("PARSE_MINITEST_ASSERTIONS REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.equal(result.observations.every((item) => item.blockRevision === "ruby-rev-1"), true);
   });
 
+  it("R1 honors # S-02 before def test_", () => {
+    const result = parseMinitestAssertions({
+      sourceRevision: "ruby-rev-1",
+      source: [
+        "# S-02",
+        "def test_foo",
+        "  assert_equal 1, x",
+        "end",
+      ].join("\n"),
+    });
+    assert.equal(result.observations[0]?.statementId, "S-02");
+  });
+
   it("fails closed for unsupported assertion constructs", () => {
     const result = parseMinitestAssertions({
       sourceRevision: "ruby-rev-1",

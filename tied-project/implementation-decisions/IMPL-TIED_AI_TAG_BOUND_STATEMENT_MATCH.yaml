@@ -1,0 +1,3 @@
+IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH:
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH-pseudocode.md"
+  implementation_approach: "core.compareDirection tag-bound direction-A branch with informational kind mismatches and isTagBoundPolarityContradiction; adapters set evidenceBinding statement_tag."

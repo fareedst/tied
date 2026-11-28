@@ -2106,6 +2106,28 @@ IMPL-TIED_AGENT_LOADER_REFRESH:
   decision: "tools/bootstrap/lib/agent-loader-sync.mjs; wired from layers/db.mjs, bootstrap.mjs, install-layers CLI."
   detail_file: "implementation-decisions/IMPL-TIED_AGENT_LOADER_REFRESH.yaml"
   essence_pseudocode_path: "implementation-decisions/IMPL-TIED_AGENT_LOADER_REFRESH-pseudocode.md"
+IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE:
+  cross_references:
+    - "ARCH-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+    - "REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+  detail_file: "implementation-decisions/IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE.yaml"
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE-pseudocode.md"
+  name: "Implement AssertRejected helper trace"
+  status: "implemented"
+IMPL-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS:
+  cross_references:
+    - "ARCH-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"
+    - "REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"
+  detail_file: "implementation-decisions/IMPL-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS.yaml"
+  name: "Implement test_only classify options"
+  status: "implemented"
+IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH:
+  cross_references:
+    - "ARCH-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    - "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+  detail_file: "implementation-decisions/IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH.yaml"
+  name: "Implement tag_bound_semantic"
+  status: "implemented"
 IMPL-TIED_AS_OPERATED_BASELINE:
   description: "Checklist facet reader, Snapshot-A/B minimum scanner, integration with validateChecklistGate."
   detail_file: "implementation-decisions/IMPL-TIED_AS_OPERATED_BASELINE.yaml"
@@ -3181,6 +3203,10 @@ IMPL-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION:
       - "ARCH-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
     requirements:
       - "REQ-TIED_LEGACY_LAYOUT_DOC_DECOMMISSION"
+IMPL-TIED_LINKED_CLIENT_MCP_CONSUMPTION:
+  detail_file: "implementation-decisions/IMPL-TIED_LINKED_CLIENT_MCP_CONSUMPTION.yaml"
+  name: "Linked MCP capability probe and dist fingerprint"
+  status: "Draft"
 IMPL-TIED_MARKDOWN_CHECKLIST_EMIT:
   cross_references:
     - "ARCH-TIED_MARKDOWN_PROCESS_LAYERS"

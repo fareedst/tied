@@ -3,6 +3,7 @@
  * Pure server_info snapshot builder (MCP-agnostic).
  */
 
+import { execSync } from "node:child_process";
 import crypto from "node:crypto";
 import { isMetricsEnabled } from "../usage-metrics.js";
 import { resolveTiedConfigReport } from "../tied-config-report.js";
@@ -16,6 +17,9 @@ import {
   SUPPORTED_OPERATIONS,
   TOOL_CONTRACT_VERSION,
 } from "./constants.js";
+import { getAdversarialInquiryBootSnapshot } from "../linked-mcp-capability/runtime-snapshot.js";
+import { MODE_B_TEST_CLASSIFIERS } from "../linked-mcp-capability/mode-b-classifiers.js";
+import { ADVERSARIAL_INQUIRY_TOOL_REVISION } from "../server-version.js";
 import { resolveTiedMethodologyVersion } from "../tied-methodology-version.js";
 import { mapConfigurationSummary } from "./configuration.js";
 import { assembleHealthChecks, deriveHealthState } from "./health.js";
@@ -32,11 +36,28 @@ function pickMcpProtocolVersion(
   return supported[supported.length - 1]!;
 }
 
+function tryGitShortCommit(repoRoot: string): string | null {
+  try {
+    const value = execSync("git rev-parse --short HEAD", {
+      cwd: repoRoot,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return value || null;
+  } catch {
+    return null;
+  }
+}
+
 function resolveBuildMetadata(processEnv: NodeJS.ProcessEnv): {
   build_commit: string | null;
   build_time: string | null;
 } {
-  const commit = processEnv.TIED_MCP_BUILD_COMMIT?.trim();
+  const explicitCommit = processEnv.TIED_MCP_BUILD_COMMIT?.trim();
+  const storeRoot = processEnv.TIED_STORE_ROOT?.trim();
+  const commit = explicitCommit
+    || (storeRoot ? tryGitShortCommit(storeRoot) : null)
+    || tryGitShortCommit(process.cwd());
   const time = processEnv.TIED_MCP_BUILD_TIME?.trim();
   return {
     build_commit: commit ? commit : null,
@@ -168,7 +189,19 @@ export async function buildServerInfoSnapshot(
     extensions: {
       ...buildTiedMethodologyExtension(projectRoot),
       ...buildTiedTransportExtension(options),
+      "tied.adversarial-inquiry": buildAdversarialInquiryExtension(),
     },
+  };
+}
+
+function buildAdversarialInquiryExtension(): Record<string, unknown> {
+  const boot = getAdversarialInquiryBootSnapshot();
+  return {
+    tool_revision: ADVERSARIAL_INQUIRY_TOOL_REVISION,
+    mode_b_test_classifiers: [...MODE_B_TEST_CLASSIFIERS],
+    dist_fingerprint: boot?.dist_fingerprint ?? null,
+    dist_fingerprint_captured_at: boot?.captured_at ?? null,
+    dist_fingerprint_error: boot?.dist_fingerprint_error ?? null,
   };
 }
 

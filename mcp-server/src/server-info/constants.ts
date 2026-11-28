@@ -11,7 +11,7 @@ export const MCP_PROTOCOL_2025_11_25 = "2025-11-25";
 export const MCP_PROTOCOL_2026_07_28 = "2026-07-28";
 
 /** Application MCP tool surface semver ([REQ-MCP_SERVER_INFO]). */
-export const TOOL_CONTRACT_VERSION = "1.0.0";
+export const TOOL_CONTRACT_VERSION = "1.0.1";
 
 export const API_SCHEMA_VERSION = "tied-yaml-canonical-v1";
 

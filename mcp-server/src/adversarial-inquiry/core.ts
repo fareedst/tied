@@ -18,7 +18,9 @@ import type {
   ObligationNode,
   NormalizedFidelityEvidence,
   ReadOnlyReport,
+  ClassifyFidelityOptions,
 } from "./types.js";
+import { parseSpecificationFromPseudocode } from "./specification-from-pseudocode.js";
 import { projectScopedStatus, type ScopedStatus, type StrictEligibilityResult } from "./workflow.js";
 
 const TOKEN_RE = /\[(?:REQ|ARCH|IMPL)-[A-Z0-9_-]+\]/gu;
@@ -312,16 +314,7 @@ function normalizeStatement(statement: FidelityStatement, index: number): Fideli
 }
 
 function parseSpecification(specification: string): FidelityStatement[] {
-  return specification
-    .split(/\r?\n/u)
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((value, index) => ({
-      id: `statement-${index + 1}`,
-      kind: "behavior" as const,
-      value: value.replace(/^(?:\d+[.)]|[-*])\s*/u, ""),
-      order: index + 1,
-    }));
+  return parseSpecificationFromPseudocode(specification);
 }
 
 function stableEvidence(observations: EvidenceObservation[]): EvidenceObservation[] {
@@ -361,6 +354,7 @@ function finding(
   message: string,
   source?: EvidenceObservation["source"],
   evidenceRefs?: string[],
+  proofBoundary: FidelityFinding["proofBoundary"] = "semantic_fidelity",
 ): FidelityFinding {
   return {
     id: digest(`${kind}\0${direction}\0${statementId ?? ""}\0${message}\0${source?.location ?? ""}`),
@@ -368,10 +362,52 @@ function finding(
     direction,
     statementId,
     message,
-    proofBoundary: "semantic_fidelity",
+    proofBoundary,
     source,
     evidenceRefs,
   };
+}
+
+function isTagBoundObservation(observation: EvidenceObservation): boolean {
+  return observation.evidenceBinding === "statement_tag";
+}
+
+const TAG_BOUND_SUCCESS_CONTRADICTION_ASSERT = /\bAssert\.(True|False)\s*\(/u;
+const TAG_BOUND_REJECTION_SUPPORT =
+  /\b(Throws|AssertRejected|\.Message|ex\.|Exception|Assert\.Equal|Contains)\b/u;
+const TAG_BOUND_THROWS_ASSERT = /\bAssert\.Throws(?:Any|Async|Exception)?\b/u;
+
+// [REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH] [IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH] [ARCH-TIED_AI_TAG_BOUND_STATEMENT_MATCH]
+// How: derive observation polarity when adapter omitted (Go/Ruby unchanged).
+export function deriveObservationPolarity(observation: EvidenceObservation): "reject" | "neutral" {
+  if (observation.polarity) return observation.polarity;
+  if (TAG_BOUND_THROWS_ASSERT.test(observation.value)) return "reject";
+  return "neutral";
+}
+
+// [REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH] [IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH] [ARCH-TIED_AI_TAG_BOUND_STATEMENT_MATCH]
+// How: IS_TAG_BOUND_POLARITY_CONTRADICTION — verdict-driving kind mismatch on tag-bound direction A only.
+export function isTagBoundPolarityContradiction(
+  statement: FidelityStatement,
+  observation: EvidenceObservation,
+): boolean {
+  if (observation.kind === statement.kind) return false;
+  const obsPolarity = deriveObservationPolarity(observation);
+  if (statement.outcome === "accept" && obsPolarity === "reject") {
+    return true;
+  }
+  if (statement.outcome !== undefined) {
+    return false;
+  }
+  const value = observation.value;
+  if (statement.kind === "failure" && observation.kind === "behavior") {
+    if (!TAG_BOUND_SUCCESS_CONTRADICTION_ASSERT.test(value)) return false;
+    if (TAG_BOUND_REJECTION_SUPPORT.test(value)) return false;
+    // Bare boolean success check (e.g. Assert.True(parsedOk)) on a failure statement.
+    return /\bAssert\.(True|False)\s*\(\s*[A-Za-z_]\w*\s*\)/u.test(value);
+  }
+  // behavior spec + failure obs: informational when outcome absent (AssertRejected / negative paths)
+  return false;
 }
 
 function compareDirection(
@@ -434,7 +470,27 @@ function compareDirection(
           observation.source,
           [observation.id],
         ));
+      } else if (direction === "A" && isTagBoundObservation(observation)) {
+        // [REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH] [IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH]
+        // Tag-bound direction A: S-nn + kind class satisfies the pair; skip value text and order.
+        if (observation.kind !== statement.kind) {
+          const contradiction = isTagBoundPolarityContradiction(statement, observation);
+          const mismatchKind = contradiction ? "reliability" : "informational";
+          const mismatchMessage = contradiction
+            ? "Evidence does not match the specified statement."
+            : "Kind label differs from specification (informational).";
+          findings.push(finding(
+            mismatchKind,
+            direction,
+            statement.id,
+            mismatchMessage,
+            observation.source,
+            [observation.id],
+            "tag_bound_semantic",
+          ));
+        }
       } else if (observation.kind !== statement.kind || observation.value !== statement.value) {
+        const mismatchBoundary = "semantic_fidelity";
         findings.push(finding(
           "reliability",
           direction,
@@ -442,9 +498,13 @@ function compareDirection(
           "Evidence does not match the specified statement.",
           observation.source,
           [observation.id],
+          mismatchBoundary,
         ));
       }
-      if (observation.order !== statement.order) {
+      if (
+        observation.order !== statement.order
+        && !(direction === "A" && isTagBoundObservation(observation) && observation.kind === statement.kind)
+      ) {
         findings.push(finding(
           "reliability",
           direction,
@@ -463,16 +523,23 @@ function compareDirection(
 // How: classify bidirectional evidence so locus presence alone cannot produce PASS.
 export function classifyFidelity(
   input: NormalizedFidelityEvidence,
+  options?: ClassifyFidelityOptions,
 ): FidelityClassification {
+  const testOnly = options?.evidenceLocusProfile === "test_only";
+  const skipDirectionB = testOnly && input.productionEvidence.length === 0;
+  const directionBFindings = skipDirectionB
+    ? []
+  : compareDirection(input.specification, input.productionEvidence, "B", input.blockRevision);
   const findings = [
     ...compareDirection(input.specification, input.testEvidence, "A", input.blockRevision),
-    ...compareDirection(input.specification, input.productionEvidence, "B", input.blockRevision),
+    ...directionBFindings,
   ].sort((left, right) => left.id.localeCompare(right.id));
   const unresolved = [...input.testEvidence, ...input.productionEvidence]
     .some((observation) => Boolean(observation.unresolvedReason));
   const hasReliability = findings.some((item) => item.kind === "reliability");
   const hasCompleteness = findings.some((item) => item.kind === "completeness");
-  const noEvidence = input.testEvidence.length === 0 || input.productionEvidence.length === 0;
+  const noEvidence = input.testEvidence.length === 0
+    || (!testOnly && input.productionEvidence.length === 0);
 
   return {
     verdict: unresolved || noEvidence
@@ -525,6 +592,7 @@ export type AdversarialInquiryInput = {
   fidelity: FidelityNormalizationInput;
   scope: readonly string[];
   eligibility?: StrictEligibilityResult;
+  classifyOptions?: ClassifyFidelityOptions;
 };
 
 export type AdversarialInquiryResult =
@@ -548,7 +616,7 @@ export function runAdversarialInquiry(input: AdversarialInquiryInput): Adversari
     return { ok: false, stage: "graph", diagnostics: graphResult.diagnostics };
   }
   const normalized = normalizeFidelityEvidence(input.fidelity);
-  const fidelity = classifyFidelity(normalized);
+  const fidelity = classifyFidelity(normalized, input.classifyOptions);
   const report = projectReadOnlyReport({
     projectId: input.graph.projectId,
     scope: input.scope,

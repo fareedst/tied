@@ -98,6 +98,20 @@ describe("PARSE_JAVASCRIPT_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.ok(result.diagnostics.some((item) => item.code === "unsupported_adapter"));
   });
 
+  it("J1 honors // S-03 before it(", () => {
+    const result = parseJavascriptTestEvidence({
+      sourceRevision: "js-rev-1",
+      source: [
+        'import { expect, it } from "vitest";',
+        "// S-03",
+        'it("works", () => {',
+        "  expect(x).toBe(1);",
+        "});",
+      ].join("\n"),
+    });
+    assert.ok(result.observations.some((item) => item.statementId === "S-03"));
+  });
+
   it("detects JavaScript test paths by suffix patterns", () => {
     assert.equal(detectJavascriptTestClassifier("src/foo.test.ts"), true);
     assert.equal(detectJavascriptTestClassifier("src/foo.spec.js"), true);

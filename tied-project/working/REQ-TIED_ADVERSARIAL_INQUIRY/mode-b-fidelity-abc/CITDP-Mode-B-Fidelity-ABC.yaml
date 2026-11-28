@@ -1,0 +1,86 @@
+CITDP-Mode-B-Fidelity-ABC:
+  change_definition:
+    current_behavior: "After mode-b-fidelity-spec-join id join, client PayloadParserTests Mode B (fb-mx0lzfzl-0tlhdj) still reports ~40 direction-A reliability value mismatches on tag-bound evidence, 21 direction-B completeness rows (all statements direction B vs empty productionEvidence), and orphan reliability on untagged AssertRejected helper call sites."
+    desired_behavior: "Three store REQs: (A) tag-bound statement match tier with proofBoundary tag_bound_semantic and advisory non-blocking semantics; (B) evidence_locus_profile test_only skips compareDirection B when production observations absent; (C) C# one-hop helper assertion trace inherits // S-nn tags or emits helper_assertion_unbound diagnostic instead of orphan reliability."
+    non_goals:
+      - "Client test edits beyond optional new tags"
+      - "Feedback promotion or store feedback.yaml mirror (close-out)"
+      - "Global value relaxation for untagged evidence"
+      - "Roslyn or multi-file helper tracing"
+    sponsor_decisions:
+      feedback_trace: "fb-mx0lzfzl-0tlhdj"
+      leap_spec_join: "tag_bound_advisory_tier_supersedes_no_value_relaxation_only_for_tag_bound"
+      policy: "a_tag_b_testonly"
+      token_shape: "three_new_req_tokens"
+    success_criteria:
+      - "SC-ABC-A-TAG-BOUND-SEMANTIC"
+      - "SC-ABC-B-NO-DIR-B-COMPLETENESS"
+      - "SC-ABC-C-HELPER-TAGGED"
+      - "SC-ABC-C-HELPER-UNBOUND-DIAGNOSTIC"
+      - "SC-ABC-CLIENT-PAYLOAD-PARSER-SMOKE"
+    unchanged_behavior:
+      - "Full A+B compare when structured production_evidence provided"
+      - "Mode A inquiry"
+      - "specification-from-pseudocode id join"
+      - "Strict value match for untagged observations"
+  completion_criteria:
+    lint_yaml: "required on new tied-project REQ/ARCH/IMPL"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test -- src/adversarial-inquiry/core.test.ts src/adversarial-inquiry/project-orchestrator.test.ts src/adversarial-inquiry/csharp-evidence-adapter.test.ts"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/core.ts; project-orchestrator.ts; csharp-evidence-adapter.ts; docs/adversarial-inquiry-adoption.md; tied-project/vocab/feedback-to-tied.md (evidence ref rules)"
+    tied_tokens_affected:
+      - "ARCH-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    tied_tokens_new:
+      - "REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+      - "REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"
+      - "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+  program_reqs:
+    - owns: "csharp-evidence-adapter helper expansion, helper_assertion_unbound"
+      token: "REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+    - owns: "Match rules, evidenceBinding metadata, tag_bound_semantic proof boundary"
+      token: "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    - owns: "Orchestrator evidence_locus_profile test_only, skip direction B"
+      token: "REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-mode-b-fidelity-abc"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-28"
+    title: "Mode B fidelity A/B/C (three REQs from client witness)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      costly_choices:
+        - "LEAP: mode-b-fidelity-spec-join non_goals value_equality strict amended for tag-bound advisory tier only"
+      counterexamples:
+        - "Helper one-hop over-attributes inner asserts to wrong S-nn"
+        - "tag_bound_semantic masks IMPL value drift sponsors wanted to see as blocking"
+        - "test_only profile hides real production gaps when sponsor intended full A+B"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "PayloadParserTests Mode B: zero direction-B completeness after B ships"
+        - "Tagged Assert.True@S-20 retains advisory tag_bound_semantic only when values differ"
+      evidence_references:
+        - "clipboard-file-deployment/tied-bundle/working/REQ-CSHARP_DEPLOY_APP/adversarial-inquiry/obligation-report.json"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-abc/PLAN.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-abc/test-strategy.md"
+      falsification_questions:
+        - "Does test_only with empty prod still run direction B when production_evidence array is non-empty?"
+        - "Does untagged evidence still use strict semantic_fidelity reliability?"
+  source_documents:
+    - "clipboard-file-deployment/tied-project/feedback.yaml (fb-mx0lzfzl-0tlhdj)"
+    - "mcp-server/src/adversarial-inquiry/core.ts"
+    - "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts"
+    - "mcp-server/src/adversarial-inquiry/project-orchestrator.ts"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-abc/PLAN.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/PLAN.md"

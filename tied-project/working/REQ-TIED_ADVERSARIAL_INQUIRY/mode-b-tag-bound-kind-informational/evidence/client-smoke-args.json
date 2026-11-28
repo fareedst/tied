@@ -1,0 +1,13 @@
+{
+  "mode": "project",
+  "project_root": "/Users/fareed/Documents/persante/repos/clipboard-file-deployment",
+  "tied_base_path": "/Users/fareed/Documents/persante/repos/clipboard-file-deployment/tied-project",
+  "request_token": "REQ-CSHARP_DEPLOY_APP",
+  "impl_token": "IMPL-CSHARP_PAYLOAD_PARSER",
+  "test_path": "csharp/tests/ClipboardInstall.Tests/PayloadParserTests.cs",
+  "production_path": "csharp/src/ClipboardInstall.Core/Payload.cs",
+  "block_scope": ["ParsePayload"],
+  "policy": "advisory",
+  "phase": "close_out",
+  "repository_root": "/Users/fareed/Documents/persante/repos/clipboard-file-deployment"
+}

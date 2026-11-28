@@ -1,0 +1,15 @@
+REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION:
+  description: "Linked TIED clients running store mcp-server/dist must machine-verify adversarial-inquiry Mode B capabilities (including C#) and detect stale MCP processes after dist rebuild."
+  related_requirements:
+    depends_on:
+      - "REQ-MCP_SERVER_INFO"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    related_to:
+      - "REQ-TIED_CLIENT_OPERATOR_TOOLING"
+  satisfaction_criteria:
+    - criterion: "Core MCP profile registers probe read-only tool"
+      metric: "tools/index.ts and tool-profiles core selection"
+    - criterion: "server_info exposes mode_b_test_classifiers including csharp and boot dist_fingerprint"
+      metric: "server-info.test.ts"
+    - criterion: "tied_linked_mcp_capability_probe reports stale when boot fingerprint differs from disk"
+      metric: "probe.test.ts P2"

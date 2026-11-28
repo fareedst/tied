@@ -1,0 +1,9 @@
+ARCH-TIED_LINKED_CLIENT_MCP_CONSUMPTION:
+  architecture_tokens: []
+  decisions:
+    - decision: "Fingerprint at factory startup, not per server_info request"
+      id: "boot-snapshot-seam"
+      rationale: "Detect stale long-lived stdio process after npm run build without false match on every request."
+  description: "Adversarial-inquiry dist fingerprint captured at MCP boot; server_info advertises boot values; probe compares boot to live disk under TIED_STORE_ROOT."
+  requirements:
+    - "REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION"

@@ -1,3 +1,7 @@
+import {
+  observationIdsForStatementIds,
+  resolveStatementIdsForObservation,
+} from "./statement-tag-binding.js";
 import type { EvidenceObservation, SourceLocation } from "./types.js";
 
 export type JavascriptEvidenceAdapterInput = {
@@ -84,6 +88,7 @@ function detectFramework(source: string): JavascriptFramework | "ambiguous" | "u
 function pushObservation(
   observations: EvidenceObservation[],
   input: JavascriptEvidenceAdapterInput,
+  lines: string[],
   framework: JavascriptFramework,
   line: number,
   column: number,
@@ -91,18 +96,30 @@ function pushObservation(
   kind: EvidenceObservation["kind"],
   value: string,
 ): void {
-  const id = observationId(line, construct);
-  observations.push({
-    id,
-    direction: "test",
-    statementId: id,
+  const lineLocalId = observationId(line, construct);
+  const statementIds = resolveStatementIdsForObservation(
+    lineLocalId,
+    lines,
+    line - 1,
+    "javascript",
+  );
+  const observationIds = observationIdsForStatementIds(lineLocalId, statementIds, lineLocalId);
+  const base = {
+    direction: "test" as const,
     kind,
     value,
-    order: observations.length + 1,
     reliable: true,
     source: sourceLocation(input.testCaseId, line, column),
     provenance: provenanceFor(framework),
     blockRevision: input.blockRevision ?? input.sourceRevision,
+  };
+  statementIds.forEach((statementId, index) => {
+    observations.push({
+      id: observationIds[index] ?? lineLocalId,
+      ...base,
+      statementId,
+      order: observations.length + 1,
+    });
   });
 }
 
@@ -120,6 +137,7 @@ function parseExpectLine(
   line: string,
   lineNumber: number,
   input: JavascriptEvidenceAdapterInput,
+  lines: string[],
   framework: JavascriptFramework,
   observations: EvidenceObservation[],
   diagnostics: JavascriptEvidenceDiagnostic[],
@@ -149,6 +167,7 @@ function parseExpectLine(
     pushObservation(
       observations,
       input,
+      lines,
       framework,
       lineNumber,
       rejectsMatch.index + 1,
@@ -163,6 +182,7 @@ function parseExpectLine(
     pushObservation(
       observations,
       input,
+      lines,
       framework,
       lineNumber,
       throwMatch.index + 1,
@@ -177,6 +197,7 @@ function parseExpectLine(
     pushObservation(
       observations,
       input,
+      lines,
       framework,
       lineNumber,
       behaviorMatch.index + 1,
@@ -200,6 +221,7 @@ function parseNodeAssertLine(
   line: string,
   lineNumber: number,
   input: JavascriptEvidenceAdapterInput,
+  lines: string[],
   framework: JavascriptFramework,
   observations: EvidenceObservation[],
   diagnostics: JavascriptEvidenceDiagnostic[],
@@ -209,6 +231,7 @@ function parseNodeAssertLine(
     pushObservation(
       observations,
       input,
+      lines,
       framework,
       lineNumber,
       failureMatch.index + 1,
@@ -223,6 +246,7 @@ function parseNodeAssertLine(
     pushObservation(
       observations,
       input,
+      lines,
       framework,
       lineNumber,
       behaviorMatch.index + 1,
@@ -290,7 +314,7 @@ export function parseJavascriptTestEvidence(
     resolvedFramework = frameworkState;
     if (frameworkState === "node-test") {
       if (hasAssert) {
-        parseNodeAssertLine(line, lineNumber, input, frameworkState, observations, diagnostics);
+        parseNodeAssertLine(line, lineNumber, input, lines, frameworkState, observations, diagnostics);
       } else if (hasExpect) {
         const idx = firstExpectIndex(line) ?? 1;
         diagnostics.push({
@@ -301,7 +325,7 @@ export function parseJavascriptTestEvidence(
       }
     } else {
       if (hasExpect) {
-        parseExpectLine(line, lineNumber, input, frameworkState, observations, diagnostics);
+        parseExpectLine(line, lineNumber, input, lines, frameworkState, observations, diagnostics);
       } else if (hasAssert) {
         const idx = firstAssertIndex(line) ?? 1;
         diagnostics.push({

@@ -1,0 +1,77 @@
+CITDP-REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION:
+  change_definition:
+    current_behavior: "Linked TIED clients (e.g. clipboard-file-deployment) reference the store mcp-server/dist via .cursor/mcp.json and TIED_STORE_ROOT. C# Mode B adapters and spec-id join ship in store source and dist after npm run build, but server_info does not advertise Mode B test classifiers or dist fingerprint. Operators have no read-only probe to detect a stale long-lived MCP process versus rebuilt dist. Client feedback is misread as missing parsers when the running server lags dist or when semantic_fidelity yields advisory UNRESOLVED."
+    desired_behavior: "server_info.extensions.tied.adversarial-inquiry includes tool_revision, mode_b_test_classifiers (including csharp), and dist_fingerprint from the running server. tied_linked_mcp_capability_probe compares live server_info to on-disk store dist fingerprint and emits DIAGNOSTIC STALE_LINKED_MCP when mismatched. Adoption docs describe rebuild, MCP restart, probe, and Mode B replay for clipboard-file-deployment. Cross-repo smoke evidence documents inquiry ok with .cs paths after fresh MCP."
+    non_goals:
+      - "Client-local mcp-server build"
+      - "Mandatory PASS verdict on PayloadParserTests"
+      - "Relax compareDirection value equality"
+      - "Roslyn production parsing"
+    sponsor_decisions:
+      client_reference: "clipboard-file-deployment"
+      dist_fingerprint: "runtime_sha256_adversarial_inquiry_js"
+      feedback_trace: "fb-mx0jr2s0-7jzzoy"
+      new_req_token: true
+      probe_tool: "tied_linked_mcp_capability_probe"
+    success_criteria:
+      - "SC-CLIENT-SMOKE-CS-PATHS-ACCEPTED"
+      - "SC-GO-RUBY-INQUIRY-REGRESSION-GREEN"
+      - "SC-LINKED-MCP-CLASSIFIERS-INCLUDE-CSHARP"
+      - "SC-LINKED-MCP-PROBE-DETECTS-STALE"
+      - "SC-SERVER-INFO-SCHEMA-VALID"
+    unchanged_behavior:
+      - "Client tied-project YAML ownership boundaries"
+      - "Existing Go/Ruby Mode B adapter contracts"
+      - "Mode A adversarial inquiry"
+  completion_criteria:
+    lint_yaml: "required on changed tied-project YAML"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm run build"
+      - "cd mcp-server && npm test -- src/server-info/"
+      - "cd mcp-server && npm test -- src/linked-mcp-capability/"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-MCP_SERVER_INFO"
+      - "IMPL-TIED_LINKED_CLIENT_MCP_CONSUMPTION"
+    modules_or_boundaries: "mcp-server/src/server-info/build.ts; server-version.ts; new linked-mcp-capability module; tools/index.ts; docs/adversarial-inquiry-adoption.md"
+    tied_tokens_affected:
+      - "REQ-MCP_SERVER_INFO"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_CLIENT_OPERATOR_TOOLING"
+    tied_tokens_new:
+      - "ARCH-TIED_LINKED_CLIENT_MCP_CONSUMPTION"
+      - "IMPL-TIED_LINKED_CLIENT_MCP_CONSUMPTION"
+      - "REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION"
+  record_identity:
+    change_request_id: "REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-28"
+    title: "Linked client verification of store MCP dist for C# Mode B adversarial inquiry"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Client smoke blocked by missing ARCH on client (regression)"
+        - "Fingerprint thrashes on every dist touch unrelated to adversarial-inquiry"
+        - "Probe passes on file-only hash while MCP process is stale"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "After MCP restart, probe stale false and Mode B accepts PayloadParserTests.cs"
+        - "server_info lists csharp in mode_b_test_classifiers"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/PLAN.md"
+        - "tied-project/working/REQ-TIED_LINKED_CLIENT_MCP_CONSUMPTION/test-strategy.md"
+      falsification_questions:
+        - "Does integrated gate fail only on expected pending subs?"
+        - "Does probe still pass if server_info is mocked without calling MCP runtime?"
+  source_documents:
+    - "/Users/fareed/Documents/persante/repos/clipboard-file-deployment/.cursor/mcp.json"
+    - "/Users/fareed/Documents/persante/repos/clipboard-file-deployment/tied-project/feedback.yaml"
+    - "mcp-server/src/server-version.ts"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/csharp-mode-b/evidence/client-smoke-evidence.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/PLAN.md"

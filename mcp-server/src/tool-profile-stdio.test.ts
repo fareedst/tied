@@ -66,9 +66,9 @@ function listToolCount(profile: string | undefined): Promise<number> {
 
 describe("tool profile stdio [REQ-MCP_USAGE_METRICS]", () => {
   it("tools/list counts for core, optin, full, unset", async () => {
-    assert.equal(await listToolCount("core"), 105);
+    assert.equal(await listToolCount("core"), 106);
     assert.equal(await listToolCount("optin"), 38);
-    assert.equal(await listToolCount("full"), 143);
-    assert.equal(await listToolCount(undefined), 143);
+    assert.equal(await listToolCount("full"), 144);
+    assert.equal(await listToolCount(undefined), 144);
   });
 });

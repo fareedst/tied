@@ -1,0 +1,2 @@
+ARCH-TIED_AI_TAG_BOUND_STATEMENT_MATCH:
+  decision: "evidenceBinding statement_tag on direction A: kind-class satisfaction when kinds match; kind mismatch informational tag_bound_semantic unless polarity contradiction (reliability); untagged strict semantic_fidelity."

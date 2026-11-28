@@ -1,0 +1,2 @@
+ARCH-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS:
+  decision: "Orchestrator derives evidence_locus_profile test_only when production observations are empty; core classifyFidelity skips direction B."

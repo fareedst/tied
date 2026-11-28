@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import yaml from "js-yaml";
-import { textContent } from "../types.js";
+import { structuredToolResult, textContent } from "../types.js";
 import { prettyCanonicalJson, safeStringifyJson } from "../storage-dump.js";
 import {
   loadIndex,
@@ -77,6 +77,7 @@ import {
 import { applyYamlUpdates, parseYamlUpdateSteps } from "../yaml-updates-apply.js";
 import { formatYamlMetadata } from "../yaml-canonicalizer.js";
 import { handleServerInfoTool } from "../server-info/tool-handler.js";
+import { runLinkedMcpCapabilityProbe } from "../linked-mcp-capability/probe.js";
 import {
   reportStylingEvidence,
   runClientFormatterHook,
@@ -466,6 +467,23 @@ export const allTools = [
       },
     },
     handler: async () => handleServerInfoTool(),
+  },
+  {
+    name: "tied_linked_mcp_capability_probe",
+    config: {
+      description:
+        "Read-only linked-client check: compare boot-time adversarial-inquiry dist fingerprint and Mode B classifiers from server_info against the current store dist under TIED_STORE_ROOT. Emits STALE_LINKED_MCP diagnostics when the MCP process predates npm run build (restart required).",
+      inputSchema: z.object({}),
+      outputSchema: z.looseObject({}),
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+      },
+    },
+    handler: async () => {
+      const payload = await runLinkedMcpCapabilityProbe();
+      return structuredToolResult(payload as Record<string, unknown>);
+    },
   },
   {
     name: "tied_config_get_base_path",

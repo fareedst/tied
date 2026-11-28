@@ -1,0 +1,83 @@
+CITDP-Mode-B-Tag-Bound-Kind-Informational:
+  change_definition:
+    current_behavior: "After kind-class and rejection-chain, tag-bound direction-A kind mismatches still emit reliability findings (tag_bound_semantic). classifyFidelity sets UNRELIABLE. Client PayloadParserTests ParsePayload (fb-mx0p37mi-lzy37z thread) reports 19 tag_bound_semantic reliability rows with completeness 0."
+    desired_behavior: "LEAP amend REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH: tag-bound direction-A kind mismatches emit informational findings (still tag_bound_semantic, listed in report) unless IS_TAG_BOUND_POLARITY_CONTRADICTION returns true. Verdict uses reliability and completeness only — informational does not drive UNRELIABLE."
+    non_goals:
+      - "C# adapter or rejection-chain rollback"
+      - "Client IMPL or test edits"
+      - "Informational value drift"
+      - "New REQ token"
+      - "Option A accepted kind sets on specification rows"
+      - "Store feedback.yaml mirror (close-out)"
+    sponsor_decisions:
+      contradiction_rule: "polarity_value_heuristic_v1"
+      feedback_trace: "fb-mx0p37mi-lzy37z"
+      option: "C_informational_kind_mismatch"
+      rejected:
+        - "blocking_kind_class_mismatch"
+        - "option_a_kind_sets"
+      token_shape: "amend_REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    success_criteria:
+      - "SC-INFO-CLIENT-PAYLOAD-PASS-19-LISTED"
+      - "SC-INFO-K2-INFORMATIONAL-NON-CONTRADICTION"
+      - "SC-INFO-K2-MIGRATE-KIND-CLASS-TEST"
+      - "SC-INFO-K5-FAILURE-SPEC-SUCCESS-ASSERT-RELIABILITY"
+      - "SC-INFO-K6-BEHAVIOR-SPEC-THROWS-RELIABILITY"
+      - "SC-INFO-K7-REJECTION-SUPPORT-INFORMATIONAL"
+    unchanged_behavior:
+      - "REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE rejection chain"
+      - "REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS test_only"
+      - "Tag-bound kind match skips value and order (kind-class)"
+      - "Untagged strict semantic_fidelity"
+  completion_criteria:
+    lint_yaml: "required on amended REQ/ARCH/IMPL"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test -- src/adversarial-inquiry/core.test.ts"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/core.ts, types.ts; docs/adversarial-inquiry-adoption.md; tied-project/vocab/fidelity-research.md; REQ/ARCH/IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    tied_tokens_affected:
+      - "ARCH-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+      - "IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+      - "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    tied_tokens_new: []
+  implementation_status: "shipped 2026-11-28; client smoke PASS 19 informational 0 kind reliability"
+  program_reqs:
+    - owns: "Tag-bound kind informational tier and polarity contradiction guard"
+      token: "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-mode-b-tag-bound-kind-informational"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-28"
+    title: "Mode B tag-bound kind informational (Option C, polarity guard)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      costly_choices:
+        - "Polarity heuristic may misclassify edge asserts — false negative hides contradiction or false positive blocks PASS"
+        - "Verdict no longer flags kind taxonomy drift as UNRELIABLE — sponsors must read informational list"
+      counterexamples:
+        - "Assert.Equal rejection check without ex. token misclassified as contradiction"
+        - "Throws on behavior-tagged negative helper stays informational"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "K5/K6 still emit reliability"
+        - "PayloadParserTests PASS with 19 informational findings listed"
+      evidence_references:
+        - "clipboard-file-deployment/tied-project/feedback.yaml fb-mx0p37mi-lzy37z"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-csharp-rejection-assertion-chain/evidence/client-smoke-evidence.md"
+      falsification_questions:
+        - "Are informational findings visible in report proofBoundaries?"
+        - "Does a deliberate success assert on failure-tagged statement still UNRELIABLE?"
+  source_documents:
+    - "/Users/fareed/.cursor/plans/option_c_kind_informational_59c7260a.plan.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-tag-bound-kind-informational/PLAN.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-tag-bound-kind-informational/pseudo-code-draft.md"

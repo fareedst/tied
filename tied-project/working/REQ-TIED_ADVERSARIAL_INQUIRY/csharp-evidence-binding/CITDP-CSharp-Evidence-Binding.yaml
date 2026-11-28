@@ -1,0 +1,72 @@
+CITDP-CSharp-Evidence-Binding:
+  change_definition:
+    current_behavior: "Mode B evidence adapters set observation statementId from source line and assert construct only (for example csharp-125-Assert.Equal). compareDirection matches specification statement ids by exact string equality. IMPL adversarial_inquiry.specification entries using semantic ids (S-01..S-nn) never match test evidence; clients tagging tests with // S-nn see UNRESOLVED semantic_fidelity findings despite successful adapter dispatch."
+    desired_behavior: "Shared statement-tag-binding module parses S-nn tags from test-source comments with documented precedence. C#, Go, Minitest, and JavaScript adapters set statementId from tags when present, else preserve line-local ids. Multi-tag comments produce one observation per statement id. Core compareDirection unchanged. Adoption docs describe semantic ids with tags vs line-local id alignment."
+    non_goals:
+      - "Changing client IMPL ids to line-local only"
+      - "IMPL YAML evidence_binding map read by core"
+      - "New REQ token"
+      - "Roslyn or tree-sitter parsing"
+    sponsor_decisions:
+      amend_only: true
+      binding: "statement_tag_comments"
+      client_req: "REQ-CSHARP_DEPLOY_APP"
+      defer_impl_binding_map: true
+      feedback_trace: "fb-mwzww6oe-eiwcy3"
+      four_adapters: true
+    success_criteria:
+      - "SC-STMT-TAG-BINDING-UNIT"
+      - "SC-STMT-TAG-CLIENT-SMOKE"
+      - "SC-STMT-TAG-CSharp-CLIPBOARD-SNIPPET"
+      - "SC-STMT-TAG-FIXTURE-S-01"
+      - "SC-STMT-TAG-REGRESSION-UNTAGED"
+    unchanged_behavior:
+      - "C# unsupported_adapter matrix from csharp-mode-b"
+      - "Mode A inquiry"
+      - "Untagged Go/Ruby/JS fixture obligation shapes"
+  completion_criteria:
+    lint_yaml: "required on changed tied-bundle YAML"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/statement-tag-binding.ts (new); csharp-evidence-adapter.ts; go-evidence-adapter.ts; minitest-adapter.ts; javascript-evidence-adapter.ts; docs/adversarial-inquiry-adoption.md; fixtures adversarial-inquiry-csharp-mode-b"
+    tied_tokens_affected:
+      - "ARCH-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    tied_tokens_new: []
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-csharp-evidence-binding"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-28"
+    title: "Mode B statement tag binding (S-nn comments)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Method-scope heuristic misses tags on partial/nested C# types"
+        - "Multi-tag inflation marks statements covered when only one assert ran"
+        - "Shared grammar mis-parses Ruby/C# comment edge cases"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "clipboard PayloadParserTests Mode B shows S-20 completeness satisfied"
+        - "gotest fixture still green without tags"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/csharp-evidence-binding/PLAN.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/csharp-evidence-binding/test-strategy.md"
+      falsification_questions:
+        - "Does a tagged S-20 test still report missing evidence for S-20 after build?"
+        - "Does an untagged Go fixture change finding counts?"
+  source_documents:
+    - "/Users/fareed/Documents/persante/repos/clipboard-file-deployment/tied-project/feedback.yaml (fb-mwzww6oe-eiwcy3)"
+    - "mcp-server/src/adversarial-inquiry/core.ts"
+    - "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/csharp-evidence-binding/PLAN.md"

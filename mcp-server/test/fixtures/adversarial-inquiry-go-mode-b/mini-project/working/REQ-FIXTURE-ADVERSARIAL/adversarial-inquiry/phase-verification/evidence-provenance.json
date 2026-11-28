@@ -6,6 +6,7 @@
       "BUILD_PROJECT_INQUIRY_INPUT"
     ],
     "command": "tied_adversarial_inquiry_run",
+    "evidence_locus_profile": "full",
     "manifest": {
       "ignoreRules": [],
       "languages": [
@@ -41,7 +42,7 @@
       "semanticTokens": "bf20d2bd56262e13",
       "test": "a37811d6eed3ad90"
     },
-    "tool_version": "1.0.0"
+    "tool_version": "1.0.1"
   },
   "schemaVersion": "adversarial-inquiry-provenance.v1"
 }

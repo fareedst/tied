@@ -121,4 +121,172 @@ describe("PARSE_CSHARP_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.equal(detectCsharpTestClassifier("csharp/tests/FooTests.cs"), true);
     assert.equal(detectCsharpTestClassifier("internal/divide/divide_test.go"), false);
   });
+
+  it("C1 binds clipboard-style // S-20 tag above [Fact] to statementId", () => {
+    const result = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      source: [
+        "using Xunit;",
+        "// S-20",
+        "[Fact]",
+        "public void Valid_payload() {",
+        "  Assert.Equal(1, x);",
+        "}",
+      ].join("\n"),
+    });
+    assert.ok(result.observations.some((item) => item.statementId === "S-20"));
+  });
+
+  it("C2 keeps line-local statementId when untagged", () => {
+    const result = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      source: ["using Xunit;", "Assert.True(flag);"].join("\n"),
+    });
+    assert.equal(result.observations[0]?.statementId, "csharp-2-Assert.True");
+  });
+
+  it("C4 binds AssertRejected call sites to method S-nn tags", () => {
+    const result = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      testCaseId: "PayloadParserTests.cs",
+      source: [
+        "using Xunit;",
+        "public class PayloadParserTests {",
+        "  // S-04",
+        "  [Fact]",
+        "  public void Unknown_field() {",
+        "    AssertRejected(json, \"unknown field\");",
+        "  }",
+        "  private static void AssertRejected(string j, string m) {",
+        "    Assert.Throws<Exception>(() => { });",
+        "  }",
+        "}",
+      ].join("\n"),
+    });
+    assert.ok(
+      result.observations.some(
+        (item) => item.statementId === "S-04" && item.value.startsWith("AssertRejected"),
+      ),
+    );
+    assert.ok(
+      result.observations.some(
+        (item) => item.statementId === "S-04" && item.source.line === 9 && item.evidenceBinding === "statement_tag",
+      ),
+      "helper body inner Assert.Throws inherits method S-nn tag",
+    );
+  });
+
+  it("C2 emits helper_assertion_unbound when AssertRejected has no method tag", () => {
+    const result = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      source: [
+        "using Xunit;",
+        "public class T {",
+        "  [Fact]",
+        "  public void Untagged() { AssertRejected(\"x\"); }",
+        "  private static void AssertRejected(string j) { Assert.True(false); }",
+        "}",
+      ].join("\n"),
+    });
+    assert.ok(result.diagnostics.some((item) => item.code === "helper_assertion_unbound"));
+    assert.equal(result.observations.some((item) => item.value.startsWith("AssertRejected")), false);
+  });
+
+  // [IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE] [ARCH-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE] [REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE]
+  // How: COLLAPSE_REJECTION_ASSERTION_CHAIN suppresses redundant message asserts on same S-nn as Assert.Throws.
+  it("R1 suppresses behavior obs for message assert chained to Throws on same S-nn", () => {
+    const result = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      testCaseId: "PayloadParserTests.cs",
+      source: [
+        "using Xunit;",
+        "public class PayloadParserTests {",
+        "  [Fact]",
+        "  public void Bad_payload() {",
+        "    var ex = Assert.Throws<PayloadException>(() => Parse()); // S-06",
+        "    Assert.True(ex.Message.Contains(\"bad\")); // S-06",
+        "  }",
+        "}",
+      ].join("\n"),
+    });
+    const s06 = result.observations.filter((item) => item.statementId === "S-06");
+    assert.equal(s06.length, 1);
+    assert.equal(s06[0]?.kind, "failure");
+  });
+
+  it("R2 keeps two behavior obs when two Assert.True share S-nn without Throws", () => {
+    const result = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      testCaseId: "T.cs",
+      source: [
+        "using Xunit;",
+        "public class T {",
+        "  [Fact]",
+        "  public void Dual() {",
+        "    Assert.True(a); // S-06",
+        "    Assert.True(b); // S-06",
+        "  }",
+        "}",
+      ].join("\n"),
+    });
+    const s06 = result.observations.filter((item) => item.statementId === "S-06");
+    assert.equal(s06.length, 2);
+    assert.ok(s06.every((item) => item.kind === "behavior"));
+  });
+
+  it("R3 keeps both obs when Throws and message assert use different S-nn tags", () => {
+    const result = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      testCaseId: "T.cs",
+      source: [
+        "using Xunit;",
+        "public class T {",
+        "  [Fact]",
+        "  public void Split_tags() {",
+        "    var ex = Assert.Throws<PayloadException>(() => Parse()); // S-06",
+        "    Assert.True(ex.Message.Contains(\"bad\")); // S-07",
+        "  }",
+        "}",
+      ].join("\n"),
+    });
+    const kinds = result.observations.map((item) => item.kind);
+    assert.deepEqual(kinds, ["failure", "behavior"]);
+    assert.equal(result.observations[0]?.statementId, "S-06");
+    assert.equal(result.observations[1]?.statementId, "S-07");
+  });
+
+  it("R4 regression: tagged Throws-only still emits one failure obs", () => {
+    const result = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      testCaseId: "T.cs",
+      source: [
+        "using Xunit;",
+        "public class T {",
+        "  [Fact]",
+        "  public void Throws_only() {",
+        "    Assert.Throws<PayloadException>(() => Parse()); // S-06",
+        "  }",
+        "}",
+      ].join("\n"),
+    });
+    assert.equal(result.observations.length, 1);
+    assert.equal(result.observations[0]?.kind, "failure");
+    assert.equal(result.observations[0]?.statementId, "S-06");
+  });
+
+  it("C3 multi-tag method emits one observation per statement id", () => {
+    const result = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      source: [
+        "using Xunit;",
+        "// S-14, S-16",
+        "[Fact]",
+        "public void Zero_byte() {",
+        "  Assert.Empty(items);",
+        "}",
+      ].join("\n"),
+    });
+    const ids = result.observations.map((item) => item.statementId);
+    assert.deepEqual(ids, ["S-14", "S-16"]);
+  });
 });

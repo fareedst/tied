@@ -57,6 +57,19 @@ describe("PARSE_GO_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.ok(result.diagnostics.some((item) => item.code === "unsupported_adapter"));
   });
 
+  it("G1 honors // S-01 tag before func Test", () => {
+    const result = parseGoTestEvidence({
+      sourceRevision: "go-rev-1",
+      source: [
+        "// S-01",
+        "func TestTagged(t *testing.T) {",
+        `  t.Errorf("want 3")`,
+        "}",
+      ].join("\n"),
+    });
+    assert.equal(result.observations[0]?.statementId, "S-01");
+  });
+
   it("detects Go test paths by _test.go suffix", () => {
     assert.equal(detectGoTestClassifier("internal/divide/divide_test.go"), true);
     assert.equal(detectGoTestClassifier("test/sample_divide_good_test.rb"), false);

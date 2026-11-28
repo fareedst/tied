@@ -1,0 +1,19 @@
+{
+  "run_id": "close-out-kind-class-2026-11-28",
+  "merged_decision": {
+    "allowed": false,
+    "gate_allowed": false,
+    "envelope_ok": false,
+    "blocking": true
+  },
+  "gate_receipt_path": "tied-bundle/working/REQ-TIED_ADVERSARIAL_INQUIRY/gates/close_out-2026-11-28T17-20-29-861Z.json",
+  "envelope_path": "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/request-evidence-envelope.v1.json",
+  "envelope_blocking_gap_count": 11,
+  "gate_diagnostics_sample": [
+    "missing_completion_activation",
+    "pending_required_step:sub-adversarial-inquiry-pass",
+    "missing_required_step:verification-gate",
+    "missing_required_step:traceable-commit",
+    "envelope_blocking_gap:evidence_stale"
+  ]
+}

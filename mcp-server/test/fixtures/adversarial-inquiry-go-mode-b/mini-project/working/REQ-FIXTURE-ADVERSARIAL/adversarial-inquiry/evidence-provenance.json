@@ -8,6 +8,7 @@
       "BUILD_PROJECT_INQUIRY_INPUT"
     ],
     "command": "tied_adversarial_inquiry_run",
+    "evidence_locus_profile": "test_only",
     "manifest": {
       "ignoreRules": [],
       "languages": [
@@ -22,6 +23,7 @@
     },
     "mode": "project",
     "primaryBlock": "BUILD_PROJECT_INQUIRY_INPUT",
+    "production_completeness": "not_applicable_test_only",
     "proofBoundaries": [
       "semantic_fidelity",
       "traceability_structure"
@@ -41,7 +43,7 @@
       "semanticTokens": "bf20d2bd56262e13",
       "test": "5da6fc015ff44445"
     },
-    "tool_version": "1.0.0"
+    "tool_version": "1.0.1"
   },
   "schemaVersion": "adversarial-inquiry-provenance.v1"
 }

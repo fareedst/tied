@@ -1,3 +1,7 @@
+import {
+  observationIdsForStatementIds,
+  resolveStatementIdsForObservation,
+} from "./statement-tag-binding.js";
 import type { EvidenceObservation, SourceLocation } from "./types.js";
 
 export type GoEvidenceAdapterInput = {
@@ -56,24 +60,32 @@ function observationId(line: number, construct: string): string {
 function pushObservation(
   observations: EvidenceObservation[],
   input: GoEvidenceAdapterInput,
+  lines: string[],
   line: number,
   column: number,
   construct: string,
   kind: EvidenceObservation["kind"],
   value: string,
 ): void {
-  const id = observationId(line, construct);
-  observations.push({
-    id,
-    direction: "test",
-    statementId: id,
+  const lineLocalId = observationId(line, construct);
+  const statementIds = resolveStatementIdsForObservation(lineLocalId, lines, line - 1, "go");
+  const observationIds = observationIdsForStatementIds(lineLocalId, statementIds, lineLocalId);
+  const base = {
+    direction: "test" as const,
     kind,
     value,
-    order: observations.length + 1,
     reliable: true,
     source: sourceLocation(input.testCaseId, line, column),
     provenance: "go-test",
     blockRevision: input.blockRevision ?? input.sourceRevision,
+  };
+  statementIds.forEach((statementId, index) => {
+    observations.push({
+      id: observationIds[index] ?? lineLocalId,
+      ...base,
+      statementId,
+      order: observations.length + 1,
+    });
   });
 }
 
@@ -154,6 +166,7 @@ export function parseGoTestEvidence(input: GoEvidenceAdapterInput): GoEvidenceAd
       pushObservation(
         observations,
         input,
+        lines,
         lineNumber,
         parsed.column,
         testifyMatch[0].split("(")[0] ?? "testify",
@@ -173,6 +186,7 @@ export function parseGoTestEvidence(input: GoEvidenceAdapterInput): GoEvidenceAd
     pushObservation(
       observations,
       input,
+      lines,
       lineNumber,
       tMatch.index + 1,
       construct,

@@ -1,0 +1,73 @@
+CITDP-Mode-B-Fidelity-Spec-Join:
+  change_definition:
+    current_behavior: "After statement tag binding, test evidence uses statementId S-nn from test comments. Orchestrator extractSpecification often falls back to implementation pseudocode as a raw string. normalizeFidelityEvidence parseSpecification assigns statement-{lineIndex} ids. compareDirection exact join yields completeness gaps for all spec rows and reliability findings for orphan S-nn evidence. Client PayloadParserTests Mode B remains UNRELIABLE despite 57/57 tests passing."
+    desired_behavior: "Shared specification-from-pseudocode parser extracts S-nn tokens from pseudo-code lines and emits FidelityStatement rows with matching ids; untagged lines keep statement-{n}. Orchestrator and core string normalization use this parser. Structured adversarial_inquiry.specification arrays keep precedence. compareDirection unchanged on value equality. Adoption doc diagnoses statement-* vs S-nn mismatch and documents residual value alignment expectations."
+    non_goals:
+      - "Client test inlining workarounds"
+      - "New REQ token"
+      - "Numeric remap statement-N to S-N"
+      - "Relaxing compareDirection value equality"
+    sponsor_decisions:
+      amend_only: true
+      feedback_trace: "fb-mx0jr2s0-7jzzoy"
+      id_join: "pseudocode_tag_extraction"
+      structured_spec_precedence: true
+      value_equality: "strict"
+    success_criteria:
+      - "SC-SPEC-JOIN-CLIENT-SMOKE"
+      - "SC-SPEC-JOIN-CORE-K1"
+      - "SC-SPEC-JOIN-FIXTURE-S01"
+      - "SC-SPEC-JOIN-PARSER-UNIT"
+      - "SC-SPEC-JOIN-REGRESSION-UNTAGED"
+    unchanged_behavior:
+      - "Mode A inquiry"
+      - "statement-tag-binding adapter behavior"
+      - "Untagged pseudo-code without S-nn tokens"
+      - "Valid IMPL specification arrays"
+  completion_criteria:
+    lint_yaml: "required on changed tied-bundle YAML when LEAP applies"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test -- src/adversarial-inquiry/specification-from-pseudocode.test.ts"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/specification-from-pseudocode.ts (new); project-orchestrator.ts; core.ts; docs/adversarial-inquiry-adoption.md; adversarial-inquiry-csharp-mode-b fixture"
+    tied_tokens_affected:
+      - "ARCH-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    tied_tokens_new: []
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-mode-b-fidelity-spec-join"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-28"
+    title: "Mode B fidelity specification id join (S-nn pseudo-code)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Id join fixes completeness but value mismatch leaves perpetual UNRELIABLE"
+        - "Incidental S-01 text in pseudo-code binds unintended statement id"
+        - "Multi-tag spec line duplicates obligations in graph projection"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "Go untagged fixture spec ids unchanged"
+        - "PayloadParserTests Mode B shows fewer S-nn completeness findings after build"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/PLAN.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/test-strategy.md"
+      falsification_questions:
+        - "Does tagged pseudo-code S-05 still join evidence S-05 without statement-1 orphan gap?"
+        - "Does untagged-only pseudo-code still emit statement-1 only?"
+  source_documents:
+    - "mcp-server/src/adversarial-inquiry/core.ts"
+    - "mcp-server/src/adversarial-inquiry/project-orchestrator.ts"
+    - "tied-project/feedback.yaml (fb-mx0jr2s0-7jzzoy)"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/csharp-evidence-binding/PLAN.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/PLAN.md"
