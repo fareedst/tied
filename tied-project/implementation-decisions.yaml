@@ -2043,6 +2043,7 @@ IMPL-REQUEST_EVIDENCE_ENVELOPE:
   category: "Implementation"
   description: "Schema, read-only builder, validator, and producer hook patch contract for request-evidence-envelope.v1."
   detail_file: "implementation-decisions/IMPL-REQUEST_EVIDENCE_ENVELOPE.yaml"
+  essence_pseudocode_path: "implementation-decisions/IMPL-REQUEST_EVIDENCE_ENVELOPE-pseudocode.md"
   name: "Request evidence envelope implementation"
   priority: "P1"
   status: "Planned"

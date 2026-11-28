@@ -24,12 +24,16 @@ REQ-REQUEST_EVIDENCE_ENVELOPE:
     supersedes: []
   satisfaction_criteria:
     - criterion: "Batch comparable arm emits envelope-gap-report without score field"
+      criterion_id: "SC-REQUEST-EVIDENCE-ENVELOPE-001"
       metric: "IMPL-REQUEST_EVIDENCE_ENVELOPE_BATCH tests assert no maturity or ranking fields"
     - criterion: "No inner artifact schema mutation in v1"
+      criterion_id: "SC-REQUEST-EVIDENCE-ENVELOPE-002"
       metric: "Producer artifacts retain existing schema_version values inside envelope artifacts[]"
     - criterion: "Read-only builder produces valid request-evidence-envelope.v1 from working folder scan"
+      criterion_id: "SC-REQUEST-EVIDENCE-ENVELOPE-003"
       metric: "request_evidence_envelope_build returns ok:true with classified artifacts and gaps[]"
     - criterion: "Schema validation rejects invalid envelope JSON"
+      criterion_id: "SC-REQUEST-EVIDENCE-ENVELOPE-004"
       metric: "request_evidence_envelope_validate returns ok:false for missing required fields"
   status: "Planned"
   traceability:

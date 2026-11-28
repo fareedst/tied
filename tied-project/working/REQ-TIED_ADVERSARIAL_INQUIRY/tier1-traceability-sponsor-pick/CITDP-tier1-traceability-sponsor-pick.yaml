@@ -1,0 +1,79 @@
+CITDP-tier1-traceability-sponsor-pick:
+  change_definition:
+    current_behavior: "Mode B orchestrator rejects four Tier 1 dogfood modules: three with INVALID_CANONICAL_RECORD on REQ-TIED_SETUP satisfaction criteria missing ids; one with MISSING_BLOCK on IMPL-REQUEST_EVIDENCE_ENVELOPE index without essence_pseudocode_path."
+    desired_behavior: "REQ-TIED_SETUP satisfaction criteria carry stable criterion_id values; IMPL-REQUEST_EVIDENCE_ENVELOPE index links the existing pseudo-code sidecar; four Mode B Pass A runs reach advisory UNRESOLVED instead of orchestrator hard errors; ledger TS-AI-105..108 marked sponsor_pick addressed."
+    non_goals:
+      - "Tier 2-3 dogfood backlog rows"
+      - "Orchestrator relaxation without LEAP"
+      - "tied-bundle methodology REQ edits"
+    sponsor_decisions:
+      amend_only: true
+      sponsor_pick_rows:
+        - "TS-AI-105"
+        - "TS-AI-106"
+        - "TS-AI-107"
+        - "TS-AI-108"
+    success_criteria:
+      - "SC-T1-SP-01"
+      - "SC-T1-SP-02"
+      - "SC-T1-SP-03"
+      - "SC-T1-SP-04"
+    unchanged_behavior:
+      - "Advisory gate_policy"
+      - "Pass A without production_evidence"
+      - "Ledger-first policy for un-picked rows"
+  completion_criteria:
+    lint_yaml: "required on changed project YAML"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out commit"
+  evidence:
+    command_seq:
+      - "lint_yaml on changed REQ/IMPL YAML"
+      - "tied-cli.sh tied_adversarial_inquiry_run (4 wave1 inputs)"
+      - "cd mcp-server && npm test"
+      - "tied-cli.sh tied_validate_consistency"
+    proof_boundaries:
+      - "traceability_structure for REQ criterion shape"
+      - "UNRESOLVED Pass A fidelity gaps remain acceptable"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_FILES"
+      - "IMPL-REQUEST_EVIDENCE_ENVELOPE"
+    modules_or_boundaries: "tied-project/requirements/REQ-TIED_SETUP.yaml; tied-project/implementation-decisions.yaml; dogfood ledger"
+    tied_tokens_affected:
+      - "REQ-TIED_SETUP"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-REQUEST_EVIDENCE_ENVELOPE"
+    tied_tokens_new: []
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-tier1-traceability-sponsor-pick"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-27"
+    title: "Tier 1 traceability sponsor_pick (dogfood TS-AI-105..108)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Criterion ids collide or reorder breaks external references"
+        - "Backfill without lint breaks canonical REQ sort order"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Four Mode B runs return ok true after YAML-only fix"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier1-traceability-sponsor-pick/PLAN.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tier1-traceability-sponsor-pick/test-strategy.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/wave1-evidence.md"
+      falsification_questions:
+        - "After criterion_id backfill, does any Tier 1 yaml-loader run still return INVALID_CANONICAL_RECORD?"
+        - "After essence_pseudocode_path, does mod-envelope still return MISSING_BLOCK?"
+      gate_policy: "advisory"
+      rationale: "Sponsor explicitly picked Tier 1 traceability LEAP surfaced by store dogfood."
+      research_profile: "integrated-agent"
+    quality_profiles:
+      - "baseline-functional"
+  source_documents:
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/wave1-evidence.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md"
+    - "docs/adversarial-inquiry-adoption.md"

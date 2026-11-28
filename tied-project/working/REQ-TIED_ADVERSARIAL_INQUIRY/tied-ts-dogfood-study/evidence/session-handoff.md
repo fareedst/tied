@@ -54,7 +54,8 @@
 
 ### Optional
 
-- [ ] `sponsor_pick` — `TS-AI-105`…`108`, `201`…`204`, `301`…`302`, `TS-AI-002`
+- [x] `sponsor_pick` Tier 1 — separate PLAN [../../tier1-traceability-sponsor-pick/PLAN.md](../../tier1-traceability-sponsor-pick/PLAN.md) (`TS-AI-105`…`108`)
+- [ ] `sponsor_pick` remaining — `201`…`204`, `301`…`302`, `TS-AI-002`
 - [x] Inventory amend — `selected_count: 17` matches 17 YAML module rows (2026-11-27 resume)
 - [x] Parent REQ rollup — [../../evidence/session-handoff.md](../../evidence/session-handoff.md)
 

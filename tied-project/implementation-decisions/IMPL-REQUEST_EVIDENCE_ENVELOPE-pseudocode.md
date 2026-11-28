@@ -15,6 +15,8 @@ Contract:
 
 ## BUILD_REQUEST_EVIDENCE_ENVELOPE
 
+procedure BUILD_REQUEST_EVIDENCE_ENVELOPE
+
 - [IMPL-REQUEST_EVIDENCE_ENVELOPE] [ARCH-REQUEST_EVIDENCE_ENVELOPE] [REQ-REQUEST_EVIDENCE_ENVELOPE] Read-only scan of working/{REQ-TOKEN}/ to emit request-evidence-envelope.v1 with classified artifacts and explicit gaps[].
 - Contract:
   - INPUT: build args including request_token, project_root, tied_base_path, optional depth_tier, gate_policy, output_mode
@@ -43,6 +45,8 @@ Contract:
 
 ## VALIDATE_REQUEST_EVIDENCE_ENVELOPE
 
+procedure VALIDATE_REQUEST_EVIDENCE_ENVELOPE
+
 - [IMPL-REQUEST_EVIDENCE_ENVELOPE] [ARCH-REQUEST_EVIDENCE_ENVELOPE] [REQ-REQUEST_EVIDENCE_ENVELOPE] Schema and contract validation for envelope JSON or path without mutating audited project YAML.
 - Contract:
   - INPUT: envelope JSON object or envelope_path under project_root
@@ -66,6 +70,8 @@ Contract:
 - How (sub-block, same token set): Close-out completion requires gate allowed AND envelope zero blocking error gaps unless a waiver registry entry covers each gap code.
 
 ## PATCH_REQUEST_EVIDENCE_ENVELOPE
+
+procedure PATCH_REQUEST_EVIDENCE_ENVELOPE
 
 - [IMPL-REQUEST_EVIDENCE_ENVELOPE] [ARCH-REQUEST_EVIDENCE_ENVELOPE] [REQ-REQUEST_EVIDENCE_ENVELOPE] Append-only producer patch with monotonic revision and merge key (kind, phase, path); deferred hook activation until Slice 2.
 - Contract:

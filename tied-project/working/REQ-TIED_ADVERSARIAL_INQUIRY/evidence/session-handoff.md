@@ -11,7 +11,7 @@
 
 ## Resume prompt
 
-> Continue **REQ-TIED_ADVERSARIAL_INQUIRY**: Mode B adapters (TS/JS, C#) shipped; **`tied-ts-dogfood-study` PLAN complete** (`e8a39d11`). Canonical handoff: `@tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/session-handoff.md`. Optional next language slice **`@refine-plan`** or ledger **`sponsor_pick`**.
+> Continue **REQ-TIED_ADVERSARIAL_INQUIRY**: **`@build-plan`** [tier1-traceability-sponsor-pick](../tier1-traceability-sponsor-pick/evidence/session-handoff.md) (`TS-AI-105`…`108`). Dogfood study complete — [tied-ts-dogfood-study handoff](../tied-ts-dogfood-study/evidence/session-handoff.md). Build entry: [phase-handoff-build-plan.md](../tier1-traceability-sponsor-pick/evidence/phase-handoff-build-plan.md).
 
 ## Completed sub-scope: C# Mode B
 
@@ -50,7 +50,8 @@
 | id | kind | status | blocks_current | evidence_link |
 | --- | --- | --- | --- | --- |
 | tied-ts-dogfood-study | study PLAN | **complete** | no | [../tied-ts-dogfood-study/evidence/session-handoff.md](../tied-ts-dogfood-study/evidence/session-handoff.md) |
-| ledger sponsor_pick | remediation | **open** | no | ledger § Sponsor_pick backlog |
+| tier1-traceability-sponsor-pick | sponsor_pick PLAN | **pre-implementation** | no | [../tier1-traceability-sponsor-pick/evidence/session-handoff.md](../tier1-traceability-sponsor-pick/evidence/session-handoff.md) |
+| ledger sponsor_pick (Tier 2–3) | remediation | **open** | no | ledger § Sponsor_pick backlog |
 | next language adapter | REQ slice | **not started** | no | — |
 
 ## Finished this session (dogfood thread)
@@ -71,9 +72,10 @@
 
 ## Do next
 
-1. Optional **`sponsor_pick`** on dogfood ledger backlog.
-2. Optional **`@refine-plan`** — next adversarial-inquiry language or adapter v2 (new PLAN).
-3. No required build-plan for dogfood sub-scope.
+1. **`@build-plan`** [tier1-traceability-sponsor-pick](../tier1-traceability-sponsor-pick/PLAN.md) (`TS-AI-105`…`108`).
+2. Optional **`sponsor_pick`** on remaining dogfood ledger backlog.
+3. Optional **`@refine-plan`** — next adversarial-inquiry language or adapter v2 (new PLAN).
+4. No required build-plan for dogfood sub-scope.
 
 ## Constraints
 

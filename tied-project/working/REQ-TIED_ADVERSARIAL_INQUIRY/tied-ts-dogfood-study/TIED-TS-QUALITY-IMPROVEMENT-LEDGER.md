@@ -43,9 +43,9 @@ Wave evidence: [store-smoke-evidence.md](evidence/store-smoke-evidence.md), [wav
 
 | disposition | Row count (TS-AI-###) |
 | --- | ---: |
-| addressed | 7 |
+| addressed | 11 |
 | observed | 5 |
-| confirmed (open / sponsor_pick) | 10 |
+| confirmed (open / sponsor_pick) | 6 |
 
 ### Sponsor_pick backlog (confirmed traceability / policy)
 
@@ -76,10 +76,10 @@ Wave 4 closed (`@close-out`); `sponsor_pick` backlog remains for traceability LE
 | TS-AI-102 | 1 | mod-ai-mcp-tool | Pass A fidelity gap; inventory `production_path` phantom file | Correct input JSON → `adversarial-inquiry/core.ts` | Mode B dispatch green; UNRESOLVED | observed | N |
 | TS-AI-103 | 1 | mod-checklist-gate-mcp | Inventory `production_path` pointed at non-existent tool file | Input JSON → `checklist-validator.ts` | Mode B dispatch green; UNRESOLVED | observed | N |
 | TS-AI-104 | 1 | mod-tied-gate-check | Same stale inventory path pattern | Input JSON → `checklist-validator.ts` | Mode B dispatch green; UNRESOLVED | observed | N |
-| TS-AI-105 | 1 | mod-yaml-loader | `traceability_gap`: `REQ-TIED_SETUP` satisfaction criteria missing `criterion_id` | Mode A or REQ criterion_id LEAP (sponsor_pick) | `INVALID_CANONICAL_RECORD` at orchestrator | confirmed | N |
-| TS-AI-106 | 1 | mod-yaml-canonicalizer | Same REQ-TIED_SETUP criterion shape blocker | Same as TS-AI-105 | Orchestrator blocked | confirmed | N |
-| TS-AI-107 | 1 | mod-consistency-validate | Same REQ-TIED_SETUP criterion shape blocker | Same as TS-AI-105 | Orchestrator blocked | confirmed | N |
-| TS-AI-108 | 1 | mod-envelope | `traceability_gap`: IMPL index missing `essence_pseudocode_path` despite sidecar | Link sidecar in IMPL index; align REQ criterion ids | `MISSING_BLOCK` at orchestrator | confirmed | N |
+| TS-AI-105 | 1 | mod-yaml-loader | `traceability_gap`: `REQ-TIED_SETUP` satisfaction criteria missing `criterion_id` | Mode A or REQ criterion_id LEAP (sponsor_pick) | Re-run `ok: true` UNRESOLVED — [tier1 wave1-rerun](../tier1-traceability-sponsor-pick/evidence/wave1-rerun-evidence.md) | addressed | Y |
+| TS-AI-106 | 1 | mod-yaml-canonicalizer | Same REQ-TIED_SETUP criterion shape blocker | Same as TS-AI-105 | Re-run `ok: true` UNRESOLVED | addressed | Y |
+| TS-AI-107 | 1 | mod-consistency-validate | Same REQ-TIED_SETUP criterion shape blocker | Same as TS-AI-105 | Re-run `ok: true` UNRESOLVED | addressed | Y |
+| TS-AI-108 | 1 | mod-envelope | `traceability_gap`: IMPL index missing `essence_pseudocode_path` despite sidecar | Link sidecar in IMPL index; align REQ criterion ids | Re-run `ok: true` UNRESOLVED (sidecar `procedure` headings + REQ-REQUEST_EVIDENCE_ENVELOPE ids) | addressed | Y |
 | TS-AI-201 | 2 | mod-agentstream-preflight | `traceability_gap`: REQ missing `traceability.architecture` for Mode B scope loader | Add ARCH edges in REQ detail or Mode A fallback | `MISSING_RECORD` at scope loader | confirmed | N |
 | TS-AI-202 | 2 | mod-agentstream-resume | `REQ-AGENTSTREAM` not in project `requirements.yaml` (inventory token stale) | Map to `REQ-AGENTSTREAM_CLAUDE_WF_PARITY` or mint REQ | `MISSING_RECORD` absent token | confirmed | N |
 | TS-AI-203 | 2 | mod-checklist-validator | Pass A fidelity gap (126 behavior obs) | Observe; sponsor_pick for Pass B | `ok: true`, UNRESOLVED (`tts-w2-mod-checklist-validator`) | observed | N |

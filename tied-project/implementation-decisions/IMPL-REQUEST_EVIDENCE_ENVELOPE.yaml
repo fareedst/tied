@@ -1,6 +1,7 @@
 IMPL-REQUEST_EVIDENCE_ENVELOPE:
   category: "Implementation"
   description: "Implement request-evidence-envelope package with BUILD, VALIDATE, and PATCH envelope procedures. Slice 1 ships read-only builder and MCP tools; Slice 2 adds producer hooks."
+  essence_pseudocode_path: "implementation-decisions/IMPL-REQUEST_EVIDENCE_ENVELOPE-pseudocode.md"
   implementation_approach:
     details:
       - "Read-only in Slice 1: no producer hooks"
