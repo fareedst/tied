@@ -96,6 +96,16 @@ requires a human-verified live run and audit findings update — see
 [`integrated-activation-enforcement-operator-friction-plan.md`](integrated-activation-enforcement-operator-friction-plan.md)
 §9 rollout.
 
+**H5 status (safe default):** Batch 2 Slice 3 adoption proof is **recorded as
+shipped** for client `1787507684` / `REQ-ROOTJOBS` (2026-08-24) in
+[`working/client-1787507684-activation-audit/findings-report.yaml`](../working/client-1787507684-activation-audit/findings-report.yaml).
+Treat that audit file as the canonical “H5 complete” signal for methodology rollout;
+do not infer completion from `--dry-run` or `--check` alone. Re-run the live replay
+and have a human update the findings report only after gate/collect/persistence
+changes that invalidate the prior pilot, or when claiming a fresh integrated pilot.
+Ordinary **`depth_tier: minimal`** work (including store Mode B dogfood) does **not**
+require H5.
+
 **Operator sequence** (matches client `1787507684` replay; avoids direct YAML bypass):
 
 1. **Write depth** — `citdp_record_write` with `depth_tier: integrated` and

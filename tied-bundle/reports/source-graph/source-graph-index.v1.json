@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-11-19T00:51:05.648Z",
-  "content_hash": "15cba35fcbde3794c2a3c497ec946883e44ee118dbd3799d0f3066da3d8424bb",
+  "built_at": "2026-11-28T02:55:30.368Z",
+  "content_hash": "1fb29c944b71c834fdf442b0492a11a3f8d27ffc71c5ff53df830e9fed1c415e",
   "edges": [
     {
       "from_symbol_id": "mcp-server/packages/agentstream/src/adherence-evidence-resolve.ts#fileContentHash",
@@ -1008,6 +1008,36 @@
       "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#Turn"
     },
     {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.instruction-contract.test.ts#assertInstructionMarkdownEmitterValid",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#assertInstructionMarkdownEmitterValid"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.instruction-contract.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.instruction-contract.test.ts#fileURLToPath",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/node:url.ts#fileURLToPath"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.instruction-contract.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.instruction-contract.test.ts#loadChecklistTurns",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#loadChecklistTurns"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.instruction-contract.test.ts#messagesFromChecklistYaml",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#messagesFromChecklistYaml"
+    },
+    {
       "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#appendFlow",
       "kind": "calls",
       "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#resolveFlowRef"
@@ -1051,11 +1081,31 @@
       "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#appendFlow",
       "kind": "calls",
       "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-placeholders.ts#expandThenStub"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#assertInstructionMarkdownEmitterValid",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/@tied/markdown-process-semantics/validate.ts#validateInstructionMarkdown"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#emitContractBlockForTask",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/@tied/markdown-process-semantics/instruction-contract-emit.ts#emitContractBlockForTask"
     },
     {
       "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#expandThenStub",
       "kind": "imports",
       "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-placeholders.ts#expandThenStub"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#formatMainStep",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/@tied/markdown-process-semantics/instruction-contract-emit.ts#emitContractBlockForTask"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#formatMainStep",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/@tied/markdown-process-semantics/shell-task-heuristic.ts#isShellLikeTask"
     },
     {
       "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#formatMainStep",
@@ -1071,6 +1121,11 @@
       "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#formatMainStep",
       "kind": "calls",
       "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#formatRefRaw"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#formatMainStep",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#stepPrimaryLabel"
     },
     {
       "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#formatMainStep",
@@ -1173,6 +1228,16 @@
       "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-placeholders.ts#hasResidualChecklistPlaceholder"
     },
     {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#isShellLikeTask",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/@tied/markdown-process-semantics/shell-task-heuristic.ts#isShellLikeTask"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#loadChecklistTurns",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#assertInstructionMarkdownEmitterValid"
+    },
+    {
       "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#loadChecklistTurns",
       "kind": "calls",
       "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#buildStubAliasMap"
@@ -1206,6 +1271,11 @@
       "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#loadChecklistTurns",
       "kind": "calls",
       "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#sortedStubKeys"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#loadChecklistTurns",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#stepPrimaryLabel"
     },
     {
       "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#loadChecklistTurns",
@@ -1316,6 +1386,11 @@
       "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#validateGateContract",
       "kind": "calls",
       "to_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#sameStringSet"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#validateInstructionMarkdown",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/@tied/markdown-process-semantics/validate.ts#validateInstructionMarkdown"
     },
     {
       "from_symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#validateStrictResidual",
@@ -2246,6 +2321,21 @@
       "from_symbol_id": "mcp-server/packages/agentstream/src/dispatcher.test.ts#spawnSync",
       "kind": "imports",
       "to_symbol_id": "mcp-server/packages/agentstream/src/node:child_process.ts#spawnSync"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/dry-run-config.instruction-contract.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/dry-run-config.instruction-contract.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/agentstream/src/dry-run-config.instruction-contract.test.ts#parseDryRunConfig",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/agentstream/src/dry-run-config.ts#parseDryRunConfig"
     },
     {
       "from_symbol_id": "mcp-server/packages/agentstream/src/dry-run-config.ts#AgentHarnessProfile",
@@ -9778,6 +9868,211 @@
       "to_symbol_id": "mcp-server/packages/harness-eval/src/store/query.ts#TrialRow"
     },
     {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/emitter-registry.contract.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/emitter-registry.contract.test.ts#EMITTER_REGISTRY",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/emitter-registry.ts#EMITTER_REGISTRY"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/emitter-registry.contract.test.ts#getEmitterById",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/emitter-registry.ts#getEmitterById"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/emitter-registry.contract.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/emitter-registry.ts#EmitterRegistryEntry",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/types.ts#EmitterRegistryEntry"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#defaultSuccessCriteria",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#defaultSuccessCriteria"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#deriveRepeatability",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#deriveRepeatability"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#emitContractBlockForTask",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#formatInstructionContractFence"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#emitContractBlockForTask",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#shellLikeTaskIndex"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#emitContractBlockForTask",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#taskContractId"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#emitContractBlockForTask",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#defaultSuccessCriteria"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#emitContractBlockForTask",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#deriveRepeatability"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#emitContractBlockForTask",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#extractCommandFromTask"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#emitContractBlockForTask",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#inferExecutor"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#extractCommandFromTask",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#extractCommandFromTask"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#inferExecutor",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#inferExecutor"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#isShellLikeTask",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#isShellLikeTask"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#shellLikeTaskIndex",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#isShellLikeTask"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.test.ts#fileURLToPath",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/node:url.ts#fileURLToPath"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.test.ts#validateInstructionMarkdown",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateInstructionMarkdown"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#InstructionDiagnostic",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/types.ts#InstructionDiagnostic"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#parseContracts",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#String"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#pushFatal"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#pushFatal"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#pushFatal"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#pushFatal"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#pushFatal"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#pushFatal"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#pushFatal"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#pushFatal"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#String"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#String"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateInstructionMarkdown",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#findNakedBashFences"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateInstructionMarkdown",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#parseContracts"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateInstructionMarkdown",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#pushFatal"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateInstructionMarkdown",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#ValidateInstructionMarkdownOptions",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/types.ts#ValidateInstructionMarkdownOptions"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#ValidateInstructionMarkdownResult",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/types.ts#ValidateInstructionMarkdownResult"
+    },
+    {
+      "from_symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#ValidatorMode",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/packages/markdown-process-semantics/src/types.ts#ValidatorMode"
+    },
+    {
       "from_symbol_id": "mcp-server/packages/yaml-cli/src/index.ts#main",
       "kind": "calls",
       "to_symbol_id": "mcp-server/packages/yaml-cli/src/index.ts#runCanonicalizer"
@@ -11078,6 +11373,211 @@
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/workflow.ts#StrictEligibilityResult"
     },
     {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.test.ts#detectCsharpTestClassifier",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#detectCsharpTestClassifier"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.test.ts#parseCsharpTestEvidence",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#EvidenceObservation",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/types.ts#EvidenceObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#detectFramework"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#firstAssertIndex"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#firstAssertIndex"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseMstestLine"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseNunitLine"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseXunitLine"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseMstestLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseMstestLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseMstestLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseNunitLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseNunitLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseNunitLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseNunitLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseNunitLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseXunitLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseXunitLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseXunitLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseXunitLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#pushObservation",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#observationId"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#pushObservation",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#provenanceFor"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#pushObservation",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#SourceLocation",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/types.ts#SourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-orchestrator.test.ts#buildProjectInquiryInput",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#buildProjectInquiryInput"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-orchestrator.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-orchestrator.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-orchestrator.test.ts#loadProjectScope",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#loadProjectScope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-orchestrator.test.ts#ModeBInput",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#ModeBInput"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-orchestrator.test.ts#parseProjectTestEvidence",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseProjectTestEvidence"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-orchestrator.test.ts#runProjectInquiry",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#runProjectInquiry"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-scope-loader.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-scope-loader.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-scope-loader.test.ts#loadProjectScope",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#loadProjectScope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-scope-loader.test.ts#resolveModeBManifestProfile",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#resolveModeBManifestProfile"
+    },
+    {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/fixtures.test.ts#ADVERSARIAL_INQUIRY_FIXTURES",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/fixtures.ts#ADVERSARIAL_INQUIRY_FIXTURES"
@@ -11228,6 +11728,226 @@
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#resolveModeBManifestProfile"
     },
     {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.test.ts#detectJavascriptTestClassifier",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#detectJavascriptTestClassifier"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.test.ts#parseJavascriptTestEvidence",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#EvidenceObservation",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/types.ts#EvidenceObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseExpectLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#firstExpectIndex"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseExpectLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseExpectLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseExpectLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseExpectLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseExpectLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseExpectLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#detectFramework"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#firstAssertIndex"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#firstAssertIndex"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#firstAssertIndex"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#firstExpectIndex"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#firstExpectIndex"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#firstExpectIndex"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseExpectLine"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseNodeAssertLine"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseNodeAssertLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#firstAssertIndex"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseNodeAssertLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseNodeAssertLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseNodeAssertLine",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#pushObservation",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#observationId"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#pushObservation",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#provenanceFor"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#pushObservation",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#SourceLocation",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/types.ts#SourceLocation"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-orchestrator.test.ts#buildProjectInquiryInput",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#buildProjectInquiryInput"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-orchestrator.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-orchestrator.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-orchestrator.test.ts#loadProjectScope",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#loadProjectScope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-orchestrator.test.ts#ModeBInput",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#ModeBInput"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-orchestrator.test.ts#parseProjectTestEvidence",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseProjectTestEvidence"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-orchestrator.test.ts#runProjectInquiry",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#runProjectInquiry"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-scope-loader.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-scope-loader.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-scope-loader.test.ts#loadProjectScope",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#loadProjectScope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-scope-loader.test.ts#resolveModeBManifestProfile",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#resolveModeBManifestProfile"
+    },
+    {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.test.ts#describe",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#describe"
@@ -11303,6 +12023,11 @@
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#describe"
     },
     {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.test.ts#discoverSidecarProcedures",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/scope-validation.ts#discoverSidecarProcedures"
+    },
+    {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.test.ts#it",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#it"
@@ -11316,6 +12041,11 @@
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.test.ts#ObligationGraphInput",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/types.ts#ObligationGraphInput"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.test.ts#resolveModeBBlockNames",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/scope-validation.ts#resolveModeBBlockNames"
     },
     {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.test.ts#runProjectInquiry",
@@ -11568,9 +12298,19 @@
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/types.ts#ObligationGraphInput"
     },
     {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseCsharpTestEvidence",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence"
+    },
+    {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseGoTestEvidence",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/go-evidence-adapter.ts#parseGoTestEvidence"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseJavascriptTestEvidence",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence"
     },
     {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseMinitestAssertions",
@@ -11580,7 +12320,17 @@
     {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseProjectTestEvidence",
       "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseProjectTestEvidence",
+      "kind": "calls",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/go-evidence-adapter.ts#parseGoTestEvidence"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseProjectTestEvidence",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence"
     },
     {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseProjectTestEvidence",
@@ -11868,9 +12618,19 @@
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:crypto.ts#createHash"
     },
     {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#detectCsharpTestClassifier",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#detectCsharpTestClassifier"
+    },
+    {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#detectGoTestClassifier",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/go-evidence-adapter.ts#detectGoTestClassifier"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#detectJavascriptTestClassifier",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#detectJavascriptTestClassifier"
     },
     {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#fs",
@@ -12180,7 +12940,17 @@
     {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#resolveModeBManifestProfile",
       "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#detectCsharpTestClassifier"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#resolveModeBManifestProfile",
+      "kind": "calls",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/go-evidence-adapter.ts#detectGoTestClassifier"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#resolveModeBManifestProfile",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#detectJavascriptTestClassifier"
     },
     {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/project-scope-loader.ts#resolveProjectManifest",
@@ -18331,6 +19101,26 @@
       "from_symbol_id": "mcp-server/src/analysis/pseudocode-validator.ts#validateEssencePseudocode",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/analysis/pseudocode-validator.ts#uniqueSorted"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.test.ts#classifyCriterion",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts#classifyCriterion"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.test.ts#lintSatisfactionCriteriaInReqYaml",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts#lintSatisfactionCriteriaInReqYaml"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts#lintSatisfactionCriteriaInReqYaml",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts#classifyCriterion"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts#lintSatisfactionCriteriaUnderDir",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts#lintSatisfactionCriteriaInReqYaml"
     },
     {
       "from_symbol_id": "mcp-server/src/analysis/scoped-analysis-async-preview.test.ts#afterEach",
@@ -25548,6 +26338,231 @@
       "to_symbol_id": "mcp-server/src/yaml-canonicalizer.ts#writeCanonicalYamlAtomic"
     },
     {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.test.ts#buildAgentSummarySections",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#buildAgentSummarySections"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.test.ts#CONSISTENCY_REPORT_V2_SCHEMA",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#CONSISTENCY_REPORT_V2_SCHEMA"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.test.ts#ConsistencyReport",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-validator.ts#ConsistencyReport"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.test.ts#issueParityFromSummaryText",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#issueParityFromSummaryText"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.test.ts#normalizeConsistencyReportProfile",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#normalizeConsistencyReportProfile"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.test.ts#presentConsistencyReport",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#presentConsistencyReport"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.test.ts#prettyCanonicalJson",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/storage-dump.ts#prettyCanonicalJson"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.test.ts#resolveReportOutPathUnderBase",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#resolveReportOutPathUnderBase"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.test.ts#serializeAgentSummaryV2",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#serializeAgentSummaryV2"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#buildAgentSummarySections",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#detailFileHasIssue"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#buildAgentSummarySections",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#pseudocodeHasIssue"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#buildAgentSummarySections",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#summarizeIndexTokens"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#ConsistencyIndexTokenSummary",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-validator.ts#ConsistencyIndexTokenSummary"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#ConsistencyReport",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-validator.ts#ConsistencyReport"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#DetailFileResult",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-validator.ts#DetailFileResult"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#issueIdentitySnapshot",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#detailFileHasIssue"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#issueIdentitySnapshot",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#pseudocodeHasIssue"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#issueParityFromSummaryText",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#issueIdentitySnapshot"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#presentConsistencyReport",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#buildRerunHint"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#presentConsistencyReport",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#normalizeConsistencyReportProfile"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#presentConsistencyReport",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#resolveReportOutPathUnderBase"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#presentConsistencyReport",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#serializeAgentSummaryV2"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#presentConsistencyReport",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#serializeAgentSummaryV2"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#presentConsistencyReport",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#writeFullReportSpill"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#presentConsistencyReport",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/storage-dump.ts#prettyCanonicalJson"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#prettyCanonicalJson",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/storage-dump.ts#prettyCanonicalJson"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#PseudocodeResult",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-validator.ts#PseudocodeResult"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#resolveDetailFileUnderBase",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/detail-file-path.ts#resolveDetailFileUnderBase"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#resolveReportOutPathUnderBase",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/detail-file-path.ts#resolveDetailFileUnderBase"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#serializeAgentSummaryV2",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#buildAgentSummarySections"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#serializeAgentSummaryV2",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#computeIssueCounts"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-report-present.ts#writeFullReportSpill",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/storage-dump.ts#prettyCanonicalJson"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-validate-consistency.binding.test.ts#allTools",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/tools/index.ts#allTools"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-validate-consistency.binding.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-validate-consistency.binding.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-validate-consistency.binding.test.ts#prettyCanonicalJson",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/storage-dump.ts#prettyCanonicalJson"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-validate-consistency.binding.test.ts#validateConsistency",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-validator.ts#validateConsistency"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-validator-agent-report.test.ts#buildAgentSummarySections",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#buildAgentSummarySections"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-validator-agent-report.test.ts#CONSISTENCY_REPORT_V2_SCHEMA",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#CONSISTENCY_REPORT_V2_SCHEMA"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-validator-agent-report.test.ts#ConsistencyReport",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-validator.ts#ConsistencyReport"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-validator-agent-report.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-validator-agent-report.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/consistency-validator-agent-report.test.ts#serializeAgentSummaryV2",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#serializeAgentSummaryV2"
+    },
+    {
       "from_symbol_id": "mcp-server/src/consistency-validator.ts#checkRefs",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/consistency-validator.ts#addRefIssue"
@@ -28408,6 +29423,11 @@
       "to_symbol_id": "mcp-server/src/e2e/prompt-type-skills.test.ts#assertFrontMatterParses"
     },
     {
+      "from_symbol_id": "mcp-server/src/e2e/prompt-type-skills.test.ts#assertSkillQualityContract",
+      "kind": "calls",
+      "to_symbol_id": "tools/bootstrap/lib/skill-quality-lint.mjs.ts#lintSkillQuality"
+    },
+    {
       "from_symbol_id": "mcp-server/src/e2e/prompt-type-skills.test.ts#describe",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/e2e/node:test.ts#describe"
@@ -28421,6 +29441,11 @@
       "from_symbol_id": "mcp-server/src/e2e/prompt-type-skills.test.ts#it",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/e2e/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/e2e/prompt-type-skills.test.ts#lintSkillQuality",
+      "kind": "imports",
+      "to_symbol_id": "tools/bootstrap/lib/skill-quality-lint.mjs.ts#lintSkillQuality"
     },
     {
       "from_symbol_id": "mcp-server/src/e2e/prompt-type-subagent.test.ts#describe",
@@ -39618,6 +40643,11 @@
       "to_symbol_id": "mcp-server/src/node:test.ts#it"
     },
     {
+      "from_symbol_id": "mcp-server/src/mcp-http-server.test.ts#MCP_PROTOCOL_2026_07_28",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#MCP_PROTOCOL_2026_07_28"
+    },
+    {
       "from_symbol_id": "mcp-server/src/mcp-http-server.test.ts#selectToolsForProfile",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/tool-profiles.ts#selectToolsForProfile"
@@ -39663,6 +40693,11 @@
       "to_symbol_id": "mcp-server/src/node:crypto.ts#randomUUID"
     },
     {
+      "from_symbol_id": "mcp-server/src/mcp-http-server.ts#resolveDefaultHttpProtocolRevision",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/protocol-negotiation.ts#resolveDefaultHttpProtocolRevision"
+    },
+    {
       "from_symbol_id": "mcp-server/src/mcp-http-server.ts#resolveMcpHttpListenOptions",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/mcp-http-server.ts#parseAllowedHosts"
@@ -39671,6 +40706,16 @@
       "from_symbol_id": "mcp-server/src/mcp-http-server.ts#resolveMcpHttpListenOptions",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/mcp-http-server.ts#String"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/mcp-http-server.ts#resolveStreamableHttpTransportOptions",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/node:crypto.ts#randomUUID"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/mcp-http-server.ts#selectHttpTransportMode",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/protocol-negotiation.ts#selectHttpTransportMode"
     },
     {
       "from_symbol_id": "mcp-server/src/mcp-http-server.ts#startMcpHttpServer",
@@ -39700,12 +40745,22 @@
     {
       "from_symbol_id": "mcp-server/src/mcp-http-server.ts#startMcpHttpServer",
       "kind": "calls",
-      "to_symbol_id": "mcp-server/src/node:crypto.ts#randomUUID"
+      "to_symbol_id": "mcp-server/src/mcp-http-server.ts#resolveStreamableHttpTransportOptions"
     },
     {
       "from_symbol_id": "mcp-server/src/mcp-http-server.ts#startMcpHttpServer",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/node:http.ts#createServer"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/mcp-http-server.ts#startMcpHttpServer",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/protocol-negotiation.ts#resolveDefaultHttpProtocolRevision"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/mcp-http-server.ts#startMcpHttpServer",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/protocol-negotiation.ts#selectHttpTransportMode"
     },
     {
       "from_symbol_id": "mcp-server/src/mcp-http-server.ts#StreamableHTTPServerTransport",
@@ -43158,6 +44213,11 @@
       "to_symbol_id": "mcp-server/src/yaml-loader.ts#IndexName"
     },
     {
+      "from_symbol_id": "mcp-server/src/project-operations/project-lint.ts#lintSatisfactionCriteriaUnderDir",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts#lintSatisfactionCriteriaUnderDir"
+    },
+    {
       "from_symbol_id": "mcp-server/src/project-operations/project-lint.ts#readSidecarPseudocode",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/yaml-loader.ts#getBasePath"
@@ -43171,6 +44231,11 @@
       "from_symbol_id": "mcp-server/src/project-operations/project-lint.ts#runProjectLint",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/analysis/pseudocode-validator.ts#validateEssencePseudocode"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/project-operations/project-lint.ts#runProjectLint",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts#lintSatisfactionCriteriaUnderDir"
     },
     {
       "from_symbol_id": "mcp-server/src/project-operations/project-lint.ts#runProjectLint",
@@ -44286,6 +45351,91 @@
       "from_symbol_id": "mcp-server/src/project-size/wf-proof-manifest-validate.ts#validateWfProofManifest",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/project-size/wf-proof-manifest-validate.ts#validateProofFacetManifestShape"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.test.ts#buildDiscoverServerSnapshot",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/protocol-negotiation.ts#buildDiscoverServerSnapshot"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.test.ts#MCP_PROTOCOL_2025_11_25",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#MCP_PROTOCOL_2025_11_25"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.test.ts#MCP_PROTOCOL_2026_07_28",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#MCP_PROTOCOL_2026_07_28"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.test.ts#negotiateProtocolVersion",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/protocol-negotiation.ts#negotiateProtocolVersion"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.test.ts#resolveDefaultHttpProtocolRevision",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/protocol-negotiation.ts#resolveDefaultHttpProtocolRevision"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.test.ts#resolveEffectiveSupportedMcpProtocolVersions",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#resolveEffectiveSupportedMcpProtocolVersions"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.test.ts#resolveStreamableHttpTransportOptions",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/mcp-http-server.ts#resolveStreamableHttpTransportOptions"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.test.ts#selectHttpTransportMode",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/protocol-negotiation.ts#selectHttpTransportMode"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.ts#buildDiscoverServerSnapshot",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#resolveEffectiveSupportedMcpProtocolVersions"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.ts#isMcpProtocol2026PreviewEnabled",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#isMcpProtocol2026PreviewEnabled"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.ts#MCP_PROTOCOL_2025_11_25",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#MCP_PROTOCOL_2025_11_25"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.ts#MCP_PROTOCOL_2026_07_28",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#MCP_PROTOCOL_2026_07_28"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.ts#negotiateProtocolVersion",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#resolveEffectiveSupportedMcpProtocolVersions"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.ts#resolveDefaultHttpProtocolRevision",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/protocol-negotiation.ts#negotiateProtocolVersion"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/protocol-negotiation.ts#resolveEffectiveSupportedMcpProtocolVersions",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#resolveEffectiveSupportedMcpProtocolVersions"
     },
     {
       "from_symbol_id": "mcp-server/src/quality-adequacy.test.ts#describe",
@@ -46298,6 +47448,191 @@
       "to_symbol_id": "mcp-server/src/citdp-adversarial-shape.ts#isRecord"
     },
     {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#cpSync",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#cpSync"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#DeploymentContextVarianceRecord",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/types.ts#DeploymentContextVarianceRecord"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#ENVELOPE_SCHEMA_VERSION",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/types.ts#ENVELOPE_SCHEMA_VERSION"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#existsSync",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#existsSync"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#mkdirSync",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#mkdirSync"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#mkdtempSync",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#mkdtempSync"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#patchDeploymentVariance",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#patchDeploymentVariance"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#resolveRepoRoot",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#existsSync"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#resolveRepoRoot",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#existsSync"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#rmSync",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#rmSync"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#seedWorkingRoot",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#cpSync"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#seedWorkingRoot",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#mkdirSync"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#seedWorkingRoot",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#mkdirSync"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#buildRequestEvidenceEnvelope",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/build.ts#buildRequestEvidenceEnvelope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#DeploymentContextVarianceRecord",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/types.ts#DeploymentContextVarianceRecord"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#envelopePathFor",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/working-root.ts#resolveWorkingPath"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#fs",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#promises"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#loadOrBootstrapEnvelope",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/build.ts#buildRequestEvidenceEnvelope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#loadOrBootstrapEnvelope",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#envelopePathFor"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#normalizeEnvelope",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/normalize.ts#normalizeEnvelope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#patchDeploymentVariance",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#envelopePathFor"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#patchDeploymentVariance",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#loadOrBootstrapEnvelope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#patchDeploymentVariance",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#mergeDeploymentVariance"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#patchDeploymentVariance",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#relPath"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#patchDeploymentVariance",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/normalize.ts#normalizeEnvelope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#patchDeploymentVariance",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/normalize.ts#serializeEnvelope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#PatchDeploymentVarianceInput",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/types.ts#PatchDeploymentVarianceInput"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#PatchDeploymentVarianceResult",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/types.ts#PatchDeploymentVarianceResult"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#RequestEvidenceEnvelope",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/types.ts#RequestEvidenceEnvelope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#resolveWorkingPath",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/working-root.ts#resolveWorkingPath"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#serializeEnvelope",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/normalize.ts#serializeEnvelope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#collectDeploymentVarianceAdvisoryGaps",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#hasObservedLocator"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#collectDeploymentVarianceAdvisoryGaps",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#isOutreachVarianceLabel"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#DeploymentContextVarianceRecord",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/types.ts#DeploymentContextVarianceRecord"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#EnvelopeGap",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/types.ts#EnvelopeGap"
+    },
+    {
       "from_symbol_id": "mcp-server/src/request-evidence-envelope/hooks.composition.test.ts#describe",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:test.ts#describe"
@@ -47388,6 +48723,16 @@
       "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#cpSync"
     },
     {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/request-evidence-envelope.test.ts#DEPLOYMENT_VARIANCE_GAP_DRIFT_WITHOUT_LOCATOR",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#DEPLOYMENT_VARIANCE_GAP_DRIFT_WITHOUT_LOCATOR"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/request-evidence-envelope.test.ts#DEPLOYMENT_VARIANCE_GAP_MISSING_OBSERVED_LOCATOR",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#DEPLOYMENT_VARIANCE_GAP_MISSING_OBSERVED_LOCATOR"
+    },
+    {
       "from_symbol_id": "mcp-server/src/request-evidence-envelope/request-evidence-envelope.test.ts#describe",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:test.ts#describe"
@@ -47528,6 +48873,11 @@
       "to_symbol_id": "mcp-server/src/request-evidence-envelope/node:fs.ts#writeFileSync"
     },
     {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/validate.ts#collectDeploymentVarianceAdvisoryGaps",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#collectDeploymentVarianceAdvisoryGaps"
+    },
+    {
       "from_symbol_id": "mcp-server/src/request-evidence-envelope/validate.ts#collectForbiddenFields",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/request-evidence-envelope/validate.ts#collectForbiddenFields"
@@ -47586,6 +48936,11 @@
       "from_symbol_id": "mcp-server/src/request-evidence-envelope/validate.ts#RequestEvidenceEnvelope",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/request-evidence-envelope/types.ts#RequestEvidenceEnvelope"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/request-evidence-envelope/validate.ts#validateRequestEvidenceEnvelope",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#collectDeploymentVarianceAdvisoryGaps"
     },
     {
       "from_symbol_id": "mcp-server/src/request-evidence-envelope/validate.ts#validateRequestEvidenceEnvelope",
@@ -48305,6 +49660,11 @@
     {
       "from_symbol_id": "mcp-server/src/server-info/build.ts#buildServerInfoSnapshot",
       "kind": "calls",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#resolveEffectiveSupportedMcpProtocolVersions"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/server-info/build.ts#buildServerInfoSnapshot",
+      "kind": "calls",
       "to_symbol_id": "mcp-server/src/server-info/health.ts#assembleHealthChecks"
     },
     {
@@ -48368,9 +49728,19 @@
       "to_symbol_id": "mcp-server/src/server-info/configuration.ts#mapConfigurationSummary"
     },
     {
+      "from_symbol_id": "mcp-server/src/server-info/build.ts#pickMcpProtocolVersion",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#resolveEffectiveSupportedMcpProtocolVersions"
+    },
+    {
       "from_symbol_id": "mcp-server/src/server-info/build.ts#PROCESS_STARTED_AT",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/server-info/constants.ts#PROCESS_STARTED_AT"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/server-info/build.ts#resolveEffectiveSupportedMcpProtocolVersions",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#resolveEffectiveSupportedMcpProtocolVersions"
     },
     {
       "from_symbol_id": "mcp-server/src/server-info/build.ts#resolveProjectIdentity",
@@ -48403,11 +49773,6 @@
       "to_symbol_id": "mcp-server/src/server-info/types.ts#ServerInfoSnapshot"
     },
     {
-      "from_symbol_id": "mcp-server/src/server-info/build.ts#SUPPORTED_MCP_PROTOCOL_VERSIONS",
-      "kind": "imports",
-      "to_symbol_id": "mcp-server/src/server-info/constants.ts#SUPPORTED_MCP_PROTOCOL_VERSIONS"
-    },
-    {
       "from_symbol_id": "mcp-server/src/server-info/build.ts#SUPPORTED_OPERATIONS",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/server-info/constants.ts#SUPPORTED_OPERATIONS"
@@ -48421,6 +49786,11 @@
       "from_symbol_id": "mcp-server/src/server-info/configuration.ts#ServerInfoSnapshot",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/server-info/types.ts#ServerInfoSnapshot"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/server-info/constants.ts#resolveEffectiveSupportedMcpProtocolVersions",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#isMcpProtocol2026PreviewEnabled"
     },
     {
       "from_symbol_id": "mcp-server/src/server-info/health.ts#assembleHealthChecks",
@@ -48603,6 +49973,11 @@
       "to_symbol_id": "mcp-server/src/server-info/schema.ts#loadServerInfoOutputSchema"
     },
     {
+      "from_symbol_id": "mcp-server/src/server-info/server-info.test.ts#MCP_PROTOCOL_2026_07_28",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#MCP_PROTOCOL_2026_07_28"
+    },
+    {
       "from_symbol_id": "mcp-server/src/server-info/server-info.test.ts#pathToFileURL",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/server-info/node:url.ts#pathToFileURL"
@@ -48611,6 +49986,11 @@
       "from_symbol_id": "mcp-server/src/server-info/server-info.test.ts#resetServerInfoRuntimeContextForTests",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/server-info/runtime-context.ts#resetServerInfoRuntimeContextForTests"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/server-info/server-info.test.ts#resolveEffectiveSupportedMcpProtocolVersions",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/server-info/constants.ts#resolveEffectiveSupportedMcpProtocolVersions"
     },
     {
       "from_symbol_id": "mcp-server/src/server-info/server-info.test.ts#resolveServerInfoOutputSchemaPath",
@@ -50903,6 +52283,11 @@
       "to_symbol_id": "mcp-server/src/yaml-updates-apply.ts#parseYamlUpdateSteps"
     },
     {
+      "from_symbol_id": "mcp-server/src/tools/index.ts#patchDeploymentVariance",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#patchDeploymentVariance"
+    },
+    {
       "from_symbol_id": "mcp-server/src/tools/index.ts#patchIndependentProof",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/request-evidence-envelope/independent-proofs.ts#patchIndependentProof"
@@ -50916,6 +52301,11 @@
       "from_symbol_id": "mcp-server/src/tools/index.ts#persistGateDecisionReceipt",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/gate-receipt.ts#persistGateDecisionReceipt"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/tools/index.ts#presentConsistencyReport",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/consistency-report-present.ts#presentConsistencyReport"
     },
     {
       "from_symbol_id": "mcp-server/src/tools/index.ts#prettyCanonicalJson",
@@ -55301,6 +56691,66 @@
       "from_symbol_id": "mcp-server/src/yaml-updates-apply.ts#YamlFormatMetadata",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/yaml-canonicalizer.ts#YamlFormatMetadata"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.jest.test.ts#divide",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/src/divide.ts#divide"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.jest.test.ts#expect",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/@jest/globals.ts#expect"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.jest.test.ts#test",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/@jest/globals.ts#test"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.node.test.ts#describe",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/node:test.ts#describe"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.node.test.ts#divide",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/src/divide.ts#divide"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.node.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.test.ts#divide",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/src/divide.ts#divide"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.test.ts#expect",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/vitest.ts#expect"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/vitest.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.unsupported.test.ts#divide",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/src/divide.ts#divide"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.unsupported.test.ts#expect",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/vitest.ts#expect"
+    },
+    {
+      "from_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.unsupported.test.ts#it",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/vitest.ts#it"
     },
     {
       "from_symbol_id": "mcp-server/test/fixtures/project-size/mini-client/src/alpha.test.ts#describe",
@@ -62549,6 +63999,7 @@
     "mcp-server/packages/agentstream/src/apply-resume-from-tracker.test.ts",
     "mcp-server/packages/agentstream/src/apply-resume-from-tracker.ts",
     "mcp-server/packages/agentstream/src/checklist-constants.ts",
+    "mcp-server/packages/agentstream/src/checklist-load-turns.instruction-contract.test.ts",
     "mcp-server/packages/agentstream/src/checklist-load-turns.ts",
     "mcp-server/packages/agentstream/src/checklist-placeholders.ts",
     "mcp-server/packages/agentstream/src/checklist-preview.ts",
@@ -62571,6 +64022,7 @@
     "mcp-server/packages/agentstream/src/dae-gate-preflight.ts",
     "mcp-server/packages/agentstream/src/dispatch-go.ts",
     "mcp-server/packages/agentstream/src/dispatcher.test.ts",
+    "mcp-server/packages/agentstream/src/dry-run-config.instruction-contract.test.ts",
     "mcp-server/packages/agentstream/src/dry-run-config.ts",
     "mcp-server/packages/agentstream/src/executor-dry-run.ts",
     "mcp-server/packages/agentstream/src/executor-run.ts",
@@ -62695,6 +64147,13 @@
     "mcp-server/packages/harness-eval/src/types.ts",
     "mcp-server/packages/harness-eval/src/verify/trial.test.ts",
     "mcp-server/packages/harness-eval/src/verify/trial.ts",
+    "mcp-server/packages/markdown-process-semantics/src/emitter-registry.contract.test.ts",
+    "mcp-server/packages/markdown-process-semantics/src/emitter-registry.ts",
+    "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts",
+    "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts",
+    "mcp-server/packages/markdown-process-semantics/src/types.ts",
+    "mcp-server/packages/markdown-process-semantics/src/validate.test.ts",
+    "mcp-server/packages/markdown-process-semantics/src/validate.ts",
     "mcp-server/packages/yaml-cli/src/index.ts",
     "mcp-server/packages/yaml-cli/src/parity.test.ts",
     "mcp-server/packages/yaml-cli/src/paths.ts",
@@ -62714,12 +64173,20 @@
     "mcp-server/src/adversarial-inquiry/checklist-yaml-md-parity.test.ts",
     "mcp-server/src/adversarial-inquiry/core.test.ts",
     "mcp-server/src/adversarial-inquiry/core.ts",
+    "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.test.ts",
+    "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+    "mcp-server/src/adversarial-inquiry/csharp-project-orchestrator.test.ts",
+    "mcp-server/src/adversarial-inquiry/csharp-project-scope-loader.test.ts",
     "mcp-server/src/adversarial-inquiry/fixtures.test.ts",
     "mcp-server/src/adversarial-inquiry/fixtures.ts",
     "mcp-server/src/adversarial-inquiry/go-evidence-adapter.test.ts",
     "mcp-server/src/adversarial-inquiry/go-evidence-adapter.ts",
     "mcp-server/src/adversarial-inquiry/go-project-orchestrator.test.ts",
     "mcp-server/src/adversarial-inquiry/go-project-scope-loader.test.ts",
+    "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.test.ts",
+    "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+    "mcp-server/src/adversarial-inquiry/javascript-project-orchestrator.test.ts",
+    "mcp-server/src/adversarial-inquiry/javascript-project-scope-loader.test.ts",
     "mcp-server/src/adversarial-inquiry/minitest-adapter.test.ts",
     "mcp-server/src/adversarial-inquiry/minitest-adapter.ts",
     "mcp-server/src/adversarial-inquiry/pilot.test.ts",
@@ -62805,6 +64272,8 @@
     "mcp-server/src/analysis/pseudocode-typed-ir.ts",
     "mcp-server/src/analysis/pseudocode-validator.test.ts",
     "mcp-server/src/analysis/pseudocode-validator.ts",
+    "mcp-server/src/analysis/satisfaction-criteria-metric-lint.test.ts",
+    "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts",
     "mcp-server/src/analysis/scoped-analysis-async-preview.test.ts",
     "mcp-server/src/analysis/scoped-analysis.test.ts",
     "mcp-server/src/analysis/scoped-analysis.ts",
@@ -62895,6 +64364,10 @@
     "mcp-server/src/cli/traceability-gap.ts",
     "mcp-server/src/cli/vocabulary-explorer.ts",
     "mcp-server/src/cli/yaml-canonicalizer.ts",
+    "mcp-server/src/consistency-report-present.test.ts",
+    "mcp-server/src/consistency-report-present.ts",
+    "mcp-server/src/consistency-validate-consistency.binding.test.ts",
+    "mcp-server/src/consistency-validator-agent-report.test.ts",
     "mcp-server/src/consistency-validator.ts",
     "mcp-server/src/context-adaptive/composition.test.ts",
     "mcp-server/src/context-adaptive/constants.ts",
@@ -63266,6 +64739,8 @@
     "mcp-server/src/project-size/wf-proof-manifest-types.ts",
     "mcp-server/src/project-size/wf-proof-manifest-validate.test.ts",
     "mcp-server/src/project-size/wf-proof-manifest-validate.ts",
+    "mcp-server/src/protocol-negotiation.test.ts",
+    "mcp-server/src/protocol-negotiation.ts",
     "mcp-server/src/quality-adequacy.test.ts",
     "mcp-server/src/quality-adequacy.ts",
     "mcp-server/src/quality-command-runner.test.ts",
@@ -63289,6 +64764,9 @@
     "mcp-server/src/request-evidence-envelope/build.ts",
     "mcp-server/src/request-evidence-envelope/checker-backed-envelope-proof.test.ts",
     "mcp-server/src/request-evidence-envelope/citdp-envelope-context.ts",
+    "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts",
+    "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts",
+    "mcp-server/src/request-evidence-envelope/deployment-variance.ts",
     "mcp-server/src/request-evidence-envelope/gap-codes.ts",
     "mcp-server/src/request-evidence-envelope/hooks.composition.test.ts",
     "mcp-server/src/request-evidence-envelope/hooks.ts",
@@ -63425,6 +64903,11 @@
     "mcp-server/src/yaml-style-config.ts",
     "mcp-server/src/yaml-updates-apply.test.ts",
     "mcp-server/src/yaml-updates-apply.ts",
+    "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/src/divide.ts",
+    "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.jest.test.ts",
+    "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.node.test.ts",
+    "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.test.ts",
+    "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/tests/divide.unsupported.test.ts",
     "mcp-server/test/fixtures/project-size/mini-client/src/alpha.test.ts",
     "mcp-server/test/fixtures/project-size/mini-client/src/api.integration.test.ts",
     "mcp-server/test/fixtures/project-size/mini-client/src/beta.test.ts",
@@ -64142,6 +65625,13 @@
       "kind": "function",
       "name": "validateSubsHaveSlugs",
       "symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#validateSubsHaveSlugs"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/packages/agentstream/src/checklist-load-turns.ts",
+      "kind": "function",
+      "name": "assertInstructionMarkdownEmitterValid",
+      "symbol_id": "mcp-server/packages/agentstream/src/checklist-load-turns.ts#assertInstructionMarkdownEmitterValid"
     },
     {
       "exported": true,
@@ -67196,6 +68686,118 @@
       "symbol_id": "mcp-server/packages/harness-eval/src/verify/trial.ts#runTrialVerifiers"
     },
     {
+      "exported": true,
+      "file": "mcp-server/packages/markdown-process-semantics/src/emitter-registry.ts",
+      "kind": "function",
+      "name": "getEmitterById",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/emitter-registry.ts#getEmitterById"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts",
+      "kind": "function",
+      "name": "emitContractBlockForTask",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#emitContractBlockForTask"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts",
+      "kind": "function",
+      "name": "formatInstructionContractFence",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#formatInstructionContractFence"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts",
+      "kind": "function",
+      "name": "shellLikeTaskIndex",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#shellLikeTaskIndex"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts",
+      "kind": "function",
+      "name": "taskContractId",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/instruction-contract-emit.ts#taskContractId"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts",
+      "kind": "function",
+      "name": "defaultSuccessCriteria",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#defaultSuccessCriteria"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts",
+      "kind": "function",
+      "name": "deriveRepeatability",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#deriveRepeatability"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts",
+      "kind": "function",
+      "name": "extractCommandFromTask",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#extractCommandFromTask"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts",
+      "kind": "function",
+      "name": "inferExecutor",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#inferExecutor"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts",
+      "kind": "function",
+      "name": "isShellLikeTask",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/shell-task-heuristic.ts#isShellLikeTask"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/packages/markdown-process-semantics/src/validate.test.ts",
+      "kind": "function",
+      "name": "readFixture",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.test.ts#readFixture"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/packages/markdown-process-semantics/src/validate.ts",
+      "kind": "function",
+      "name": "findNakedBashFences",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#findNakedBashFences"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/packages/markdown-process-semantics/src/validate.ts",
+      "kind": "function",
+      "name": "parseContracts",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#parseContracts"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/packages/markdown-process-semantics/src/validate.ts",
+      "kind": "function",
+      "name": "pushFatal",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#pushFatal"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/packages/markdown-process-semantics/src/validate.ts",
+      "kind": "function",
+      "name": "validateContractFields",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateContractFields"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/packages/markdown-process-semantics/src/validate.ts",
+      "kind": "function",
+      "name": "validateInstructionMarkdown",
+      "symbol_id": "mcp-server/packages/markdown-process-semantics/src/validate.ts#validateInstructionMarkdown"
+    },
+    {
       "exported": false,
       "file": "mcp-server/packages/yaml-cli/src/index.ts",
       "kind": "function",
@@ -67694,6 +69296,90 @@
     },
     {
       "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+      "kind": "function",
+      "name": "detectFramework",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#detectFramework"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+      "kind": "function",
+      "name": "firstAssertIndex",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#firstAssertIndex"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+      "kind": "function",
+      "name": "observationId",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#observationId"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+      "kind": "function",
+      "name": "parseMstestLine",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseMstestLine"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+      "kind": "function",
+      "name": "parseNunitLine",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseNunitLine"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+      "kind": "function",
+      "name": "parseXunitLine",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseXunitLine"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+      "kind": "function",
+      "name": "provenanceFor",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#provenanceFor"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+      "kind": "function",
+      "name": "pushObservation",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+      "kind": "function",
+      "name": "sourceLocation",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+      "kind": "function",
+      "name": "detectCsharpTestClassifier",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#detectCsharpTestClassifier"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts",
+      "kind": "function",
+      "name": "parseCsharpTestEvidence",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts#parseCsharpTestEvidence"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/csharp-project-orchestrator.test.ts",
+      "kind": "function",
+      "name": "fixtureInput",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/csharp-project-orchestrator.test.ts#fixtureInput"
+    },
+    {
+      "exported": false,
       "file": "mcp-server/src/adversarial-inquiry/fixtures.ts",
       "kind": "function",
       "name": "observation",
@@ -67761,6 +69447,90 @@
       "kind": "function",
       "name": "fixtureInput",
       "symbol_id": "mcp-server/src/adversarial-inquiry/go-project-orchestrator.test.ts#fixtureInput"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+      "kind": "function",
+      "name": "detectFramework",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#detectFramework"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+      "kind": "function",
+      "name": "firstAssertIndex",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#firstAssertIndex"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+      "kind": "function",
+      "name": "firstExpectIndex",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#firstExpectIndex"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+      "kind": "function",
+      "name": "observationId",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#observationId"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+      "kind": "function",
+      "name": "parseExpectLine",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseExpectLine"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+      "kind": "function",
+      "name": "parseNodeAssertLine",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseNodeAssertLine"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+      "kind": "function",
+      "name": "provenanceFor",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#provenanceFor"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+      "kind": "function",
+      "name": "pushObservation",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#pushObservation"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+      "kind": "function",
+      "name": "sourceLocation",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#sourceLocation"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+      "kind": "function",
+      "name": "detectJavascriptTestClassifier",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#detectJavascriptTestClassifier"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts",
+      "kind": "function",
+      "name": "parseJavascriptTestEvidence",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-evidence-adapter.ts#parseJavascriptTestEvidence"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/adversarial-inquiry/javascript-project-orchestrator.test.ts",
+      "kind": "function",
+      "name": "fixtureInput",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/javascript-project-orchestrator.test.ts#fixtureInput"
     },
     {
       "exported": false,
@@ -67857,13 +69627,6 @@
       "exported": false,
       "file": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts",
       "kind": "function",
-      "name": "parseProjectTestEvidence",
-      "symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseProjectTestEvidence"
-    },
-    {
-      "exported": false,
-      "file": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts",
-      "kind": "function",
       "name": "productionEvidence",
       "symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#productionEvidence"
     },
@@ -67922,6 +69685,13 @@
       "kind": "function",
       "name": "buildProjectInquiryInput",
       "symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#buildProjectInquiryInput"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts",
+      "kind": "function",
+      "name": "parseProjectTestEvidence",
+      "symbol_id": "mcp-server/src/adversarial-inquiry/project-orchestrator.ts#parseProjectTestEvidence"
     },
     {
       "exported": true,
@@ -70323,6 +72093,27 @@
       "kind": "function",
       "name": "validateEssencePseudocode",
       "symbol_id": "mcp-server/src/analysis/pseudocode-validator.ts#validateEssencePseudocode"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts",
+      "kind": "function",
+      "name": "classifyCriterion",
+      "symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts#classifyCriterion"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts",
+      "kind": "function",
+      "name": "lintSatisfactionCriteriaInReqYaml",
+      "symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts#lintSatisfactionCriteriaInReqYaml"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts",
+      "kind": "function",
+      "name": "lintSatisfactionCriteriaUnderDir",
+      "symbol_id": "mcp-server/src/analysis/satisfaction-criteria-metric-lint.ts#lintSatisfactionCriteriaUnderDir"
     },
     {
       "exported": false,
@@ -72874,6 +74665,104 @@
     },
     {
       "exported": false,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "buildRerunHint",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#buildRerunHint"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "detailFileHasIssue",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#detailFileHasIssue"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "pseudocodeHasIssue",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#pseudocodeHasIssue"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "summarizeIndexTokens",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#summarizeIndexTokens"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "buildAgentSummarySections",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#buildAgentSummarySections"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "computeIssueCounts",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#computeIssueCounts"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "issueIdentitySnapshot",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#issueIdentitySnapshot"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "issueParityFromSummaryText",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#issueParityFromSummaryText"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "normalizeConsistencyReportProfile",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#normalizeConsistencyReportProfile"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "presentConsistencyReport",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#presentConsistencyReport"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "resolveReportOutPathUnderBase",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#resolveReportOutPathUnderBase"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "serializeAgentSummaryV2",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#serializeAgentSummaryV2"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/consistency-report-present.ts",
+      "kind": "function",
+      "name": "writeFullReportSpill",
+      "symbol_id": "mcp-server/src/consistency-report-present.ts#writeFullReportSpill"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/consistency-validate-consistency.binding.test.ts",
+      "kind": "function",
+      "name": "handler",
+      "symbol_id": "mcp-server/src/consistency-validate-consistency.binding.test.ts#handler"
+    },
+    {
+      "exported": false,
       "file": "mcp-server/src/consistency-validator.ts",
       "kind": "function",
       "name": "addRefIssue",
@@ -73823,6 +75712,13 @@
       "kind": "function",
       "name": "assertSkillContract",
       "symbol_id": "mcp-server/src/e2e/prompt-type-skills.test.ts#assertSkillContract"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/e2e/prompt-type-skills.test.ts",
+      "kind": "function",
+      "name": "assertSkillQualityContract",
+      "symbol_id": "mcp-server/src/e2e/prompt-type-skills.test.ts#assertSkillQualityContract"
     },
     {
       "exported": false,
@@ -77937,6 +79833,13 @@
       "exported": true,
       "file": "mcp-server/src/mcp-http-server.ts",
       "kind": "function",
+      "name": "resolveStreamableHttpTransportOptions",
+      "symbol_id": "mcp-server/src/mcp-http-server.ts#resolveStreamableHttpTransportOptions"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/mcp-http-server.ts",
+      "kind": "function",
       "name": "startMcpHttpServer",
       "symbol_id": "mcp-server/src/mcp-http-server.ts#startMcpHttpServer"
     },
@@ -79531,6 +81434,34 @@
     },
     {
       "exported": true,
+      "file": "mcp-server/src/protocol-negotiation.ts",
+      "kind": "function",
+      "name": "buildDiscoverServerSnapshot",
+      "symbol_id": "mcp-server/src/protocol-negotiation.ts#buildDiscoverServerSnapshot"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/protocol-negotiation.ts",
+      "kind": "function",
+      "name": "negotiateProtocolVersion",
+      "symbol_id": "mcp-server/src/protocol-negotiation.ts#negotiateProtocolVersion"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/protocol-negotiation.ts",
+      "kind": "function",
+      "name": "resolveDefaultHttpProtocolRevision",
+      "symbol_id": "mcp-server/src/protocol-negotiation.ts#resolveDefaultHttpProtocolRevision"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/protocol-negotiation.ts",
+      "kind": "function",
+      "name": "selectHttpTransportMode",
+      "symbol_id": "mcp-server/src/protocol-negotiation.ts#selectHttpTransportMode"
+    },
+    {
+      "exported": true,
       "file": "mcp-server/src/quality-adequacy.ts",
       "kind": "function",
       "name": "validateTestAdequacyPlan",
@@ -80165,6 +82096,83 @@
       "kind": "function",
       "name": "resolveDepthTierForBackfill",
       "symbol_id": "mcp-server/src/request-evidence-envelope/citdp-envelope-context.ts#resolveDepthTierForBackfill"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts",
+      "kind": "function",
+      "name": "resolveRepoRoot",
+      "symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#resolveRepoRoot"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts",
+      "kind": "function",
+      "name": "sampleRecord",
+      "symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#sampleRecord"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts",
+      "kind": "function",
+      "name": "seedWorkingRoot",
+      "symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.test.ts#seedWorkingRoot"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts",
+      "kind": "function",
+      "name": "envelopePathFor",
+      "symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#envelopePathFor"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts",
+      "kind": "function",
+      "name": "loadOrBootstrapEnvelope",
+      "symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#loadOrBootstrapEnvelope"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts",
+      "kind": "function",
+      "name": "mergeDeploymentVariance",
+      "symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#mergeDeploymentVariance"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts",
+      "kind": "function",
+      "name": "relPath",
+      "symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#relPath"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts",
+      "kind": "function",
+      "name": "patchDeploymentVariance",
+      "symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance-patch.ts#patchDeploymentVariance"
+    },
+    {
+      "exported": false,
+      "file": "mcp-server/src/request-evidence-envelope/deployment-variance.ts",
+      "kind": "function",
+      "name": "hasObservedLocator",
+      "symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#hasObservedLocator"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/request-evidence-envelope/deployment-variance.ts",
+      "kind": "function",
+      "name": "collectDeploymentVarianceAdvisoryGaps",
+      "symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#collectDeploymentVarianceAdvisoryGaps"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/request-evidence-envelope/deployment-variance.ts",
+      "kind": "function",
+      "name": "isOutreachVarianceLabel",
+      "symbol_id": "mcp-server/src/request-evidence-envelope/deployment-variance.ts#isOutreachVarianceLabel"
     },
     {
       "exported": true,
@@ -80865,6 +82873,20 @@
       "kind": "function",
       "name": "mapConfigurationSummary",
       "symbol_id": "mcp-server/src/server-info/configuration.ts#mapConfigurationSummary"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/server-info/constants.ts",
+      "kind": "function",
+      "name": "isMcpProtocol2026PreviewEnabled",
+      "symbol_id": "mcp-server/src/server-info/constants.ts#isMcpProtocol2026PreviewEnabled"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/src/server-info/constants.ts",
+      "kind": "function",
+      "name": "resolveEffectiveSupportedMcpProtocolVersions",
+      "symbol_id": "mcp-server/src/server-info/constants.ts#resolveEffectiveSupportedMcpProtocolVersions"
     },
     {
       "exported": false,
@@ -83504,6 +85526,13 @@
       "kind": "function",
       "name": "snapshotBatchTargetFiles",
       "symbol_id": "mcp-server/src/yaml-updates-apply.ts#snapshotBatchTargetFiles"
+    },
+    {
+      "exported": true,
+      "file": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/src/divide.ts",
+      "kind": "function",
+      "name": "divide",
+      "symbol_id": "mcp-server/test/fixtures/adversarial-inquiry-javascript-mode-b/mini-project/ts/src/divide.ts#divide"
     },
     {
       "exported": true,

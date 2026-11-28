@@ -262,5 +262,5 @@
     "macOS UI visibility not proven by UI-free gate checks."
   ],
   "schema_version": "regression-manifest.v1",
-  "stdd_revision": "b3aec821b529aae45ce3e30ceb978b6491cec961"
+  "stdd_revision": "ac94017fc8cc9af3caeea0ec8f417bbaede19453"
 }

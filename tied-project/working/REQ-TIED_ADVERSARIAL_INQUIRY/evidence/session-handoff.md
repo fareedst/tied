@@ -5,47 +5,37 @@
 | **handoff_kind** | `session` |
 | **date** | 2026-11-27 |
 | **request_token** | REQ-TIED_ADVERSARIAL_INQUIRY |
-| **plan_phase** | `post-build` (C# + JS store amendments) |
+| **prompt_type** | `@handoff` |
+| **plan_phase** | `post-build` (adapters + dogfood study **complete**) |
 | **gate_policy** | `advisory` |
+
+## Resume prompt
+
+> Continue **REQ-TIED_ADVERSARIAL_INQUIRY**: Mode B adapters (TS/JS, C#) shipped; **`tied-ts-dogfood-study` PLAN complete** (`e8a39d11`). Canonical handoff: `@tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/session-handoff.md`. Optional next language slice **`@refine-plan`** or ledger **`sponsor_pick`**.
 
 ## Completed sub-scope: C# Mode B
 
 | Item | Detail |
 | --- | --- |
 | **Folder** | [`../csharp-mode-b/`](../csharp-mode-b/) |
-| **Commits** | `c43cdea3`, `7c9b4799` |
 | **Handoff** | [`../csharp-mode-b/evidence/session-handoff.md`](../csharp-mode-b/evidence/session-handoff.md) |
-| **Store deliverable** | `csharp-evidence-adapter.ts`, `.cs` profile, fail-closed dispatch, fixtures |
-
-Client smoke: adapter pass on `clipboard-file-deployment`; full client inquiry blocked until client ARCH.
 
 ## Completed sub-scope: TypeScript / JavaScript Mode B
 
 | Item | Detail |
 | --- | --- |
 | **Folder** | [`../typescript-mode-b/`](../typescript-mode-b/) |
-| **Commits** | `22f34e53`, `53f45276` |
-| **Handoff (detail)** | [`../typescript-mode-b/evidence/session-handoff.md`](../typescript-mode-b/evidence/session-handoff.md) |
-| **Store deliverable** | `javascript-evidence-adapter.ts`, approved `.test.ts`/`.spec.ts`/`.js` paths, classifier `javascript`, fixtures `adversarial-inquiry-javascript-mode-b` |
+| **Handoff** | [`../typescript-mode-b/evidence/session-handoff.md`](../typescript-mode-b/evidence/session-handoff.md) |
 
-Store dogfood on `mcp-server/src/**/*.test.ts` — **manual / optional** (not recorded in close-out).
-
-Integrated checklist `close_out` was **not claimed** for either slice; machine verification (tests + consistency) **pass**.
-
-## In progress: TIED TS dogfood study
+## Completed sub-scope: TIED TS dogfood study
 
 | Item | Detail |
 | --- | --- |
 | **Folder** | [`../tied-ts-dogfood-study/`](../tied-ts-dogfood-study/) |
-| **Handoff** | [`../tied-ts-dogfood-study/evidence/session-handoff.md`](../tied-ts-dogfood-study/evidence/session-handoff.md) |
+| **Phase** | `post-wave4-closed` — Waves **0–4 closed** |
+| **Handoff (canonical)** | [`../tied-ts-dogfood-study/evidence/session-handoff.md`](../tied-ts-dogfood-study/evidence/session-handoff.md) |
 | **Ledger** | [`../tied-ts-dogfood-study/TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md`](../tied-ts-dogfood-study/TIED-TS-QUALITY-IMPROVEMENT-LEDGER.md) |
-| **Phase** | `pre-implementation` — **`@build-plan`** next |
-
-## Do next
-
-1. **`@build-plan`** on [tied-ts-dogfood-study PLAN](../tied-ts-dogfood-study/PLAN.md) (Wave 0 smoke + inventory; supersedes ad-hoc typescript-mode-b slice 5).
-2. **Optional:** Next language adapter slice (e.g. Python, Rust test runners) — new sub-folder + `@refine-plan`.
-3. **Client:** `REQ-CSHARP_DEPLOY_APP` — client ARCH + integrated inquiry when ready.
+| **Latest commit** | `e8a39d11` (Wave 4); handoff `ac94017f` |
 
 ## Environment
 
@@ -53,8 +43,44 @@ Integrated checklist `close_out` was **not claimed** for either slice; machine v
 | --- | --- |
 | **workspace_root** | `/Users/fareed/Documents/dev/chatgpt/stdd` |
 | **TIED_BASE_PATH** | `/Users/fareed/Documents/dev/chatgpt/stdd/tied-project` |
+| **execution_site** | store |
 
-## Verification (regression)
+## Related and pending prior requests
+
+| id | kind | status | blocks_current | evidence_link |
+| --- | --- | --- | --- | --- |
+| tied-ts-dogfood-study | study PLAN | **complete** | no | [../tied-ts-dogfood-study/evidence/session-handoff.md](../tied-ts-dogfood-study/evidence/session-handoff.md) |
+| ledger sponsor_pick | remediation | **open** | no | ledger § Sponsor_pick backlog |
+| next language adapter | REQ slice | **not started** | no | — |
+
+## Finished this session (dogfood thread)
+
+| Item | Evidence |
+| --- | --- |
+| Wave 3 build + close-out | `4a38b04c`, `8d9ff820` |
+| Wave 4 build + close-out | `e8a39d11`, `ac94017f` |
+| Parent + sub-scope handoff | this file + dogfood `session-handoff.md` |
+
+## Completion signals
+
+| Signal | Status |
+| --- | --- |
+| **Machine** | Dogfood waves: pass (minimal close_out) |
+| **Process** | Study PLAN complete |
+| **Ledger** | Rollup committed |
+
+## Do next
+
+1. Optional **`sponsor_pick`** on dogfood ledger backlog.
+2. Optional **`@refine-plan`** — next adversarial-inquiry language or adapter v2 (new PLAN).
+3. No required build-plan for dogfood sub-scope.
+
+## Constraints
+
+- Git: paste-only in handoff; no automatic push.
+- Integrated `sub-adversarial-inquiry-pass` not claimed for dogfood.
+
+## Verification
 
 ```bash
 cd mcp-server && npm test && npx tsc -b
