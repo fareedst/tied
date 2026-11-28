@@ -34,4 +34,4 @@ MCP `tied_git_hygiene` plan_close_out, apply: false — see git-hygiene-receipt 
 
 ## Commit SHA
 
-(recorded after commit)
+`5e417fea5913fa7331ffd5652ca60b077f24f070`

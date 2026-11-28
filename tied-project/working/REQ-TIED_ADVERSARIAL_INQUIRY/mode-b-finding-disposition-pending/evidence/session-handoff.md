@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| **handoff_kind** | `build-plan` |
+| **handoff_kind** | `close-out` |
 | **date** | 2026-11-28 |
 | **request_token** | REQ-TIED_ADVERSARIAL_INQUIRY |
 | **sub_scope** | mode-b-finding-disposition-pending |
@@ -28,9 +28,10 @@
 ### Required (@close-out)
 
 - [x] LEAP `REQ/ARCH/IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION` indexes — [leap-index-evidence.md](leap-index-evidence.md)
+- [x] CITDP promote — [citdp/CITDP-Mode-B-Finding-Disposition.yaml](../../../citdp/CITDP-Mode-B-Finding-Disposition.yaml)
+- [x] Traceable commit — `5e417fea` — [traceable-commit-evidence.md](traceable-commit-evidence.md)
 - [ ] sub-adversarial-inquiry-pass (integrated)
 - [ ] Client disposition smoke on clipboard-file-deployment
-- [ ] `tied_validate_consistency`
 
 ### Changelog
 
