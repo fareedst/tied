@@ -1,0 +1,14 @@
+feat(adversarial-inquiry): PowerShell Mode B, per-run paths, typed evidence
+
+Extend adversarial inquiry for PowerShell and clipboard clients: statement_tag
+binding, per-run phase directories, typed checklist step evidence, ledger line
+kinds, scope-loader/orchestrator fixes, and C# adapter parity. Tests and
+fixtures updated; TIED working plans for slices Q and Mode B hardening.
+
+Tokens: REQ-TIED_ADVERSARIAL_INQUIRY, REQ-TIED_CHECKLIST_GATE_ENFORCEMENT,
+IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST (methodology pseudo-code).
+
+Tests: mcp-server npm test green.
+
+Machine close_out: not claimed (integrated slices incomplete). Sponsor @close-out
+commit all work.
