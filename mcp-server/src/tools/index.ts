@@ -1433,6 +1433,12 @@ export const allTools = [
           .enum(["feature_request", "bug_report", "methodology_improvement"])
           .optional(),
         evidence_refs: z.array(z.string()).optional(),
+        upstream_to_store: z
+          .boolean()
+          .optional()
+          .describe(
+            "[REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST] When true, dual-write to store tied-project/client-feedback inbox after local capture (default false).",
+          ),
         base_path: z.string().optional(),
       }),
     },
@@ -1446,6 +1452,7 @@ export const allTools = [
       observation_kind?: string;
       entry_type?: FeedbackType;
       evidence_refs?: string[];
+      upstream_to_store?: boolean;
       base_path?: string;
     }) => {
       const raw: Record<string, unknown> = args.event ?? {
@@ -1457,6 +1464,7 @@ export const allTools = [
         observation_kind: args.observation_kind,
         entry_type: args.entry_type,
         evidence_refs: args.evidence_refs,
+        upstream_to_store: args.upstream_to_store,
       };
       const normalized = normalizeCaptureInput(raw);
       if ("error" in normalized) {
@@ -2170,6 +2178,7 @@ export const allTools = [
               to_lifecycle: z.enum(["accepted", "resolved", "waived"]),
               rationale: z.string().optional(),
               sponsor_ref: z.string().optional(),
+              accepted_risk_expires_at: z.string().optional(),
             }),
           )
           .optional(),

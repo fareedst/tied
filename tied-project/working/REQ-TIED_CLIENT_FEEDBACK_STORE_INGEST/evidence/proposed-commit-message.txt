@@ -1,0 +1,10 @@
+feat(feedback): /feedback opt-in store filesystem ingest [REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST]
+
+When upstream_to_store is set on tied_feedback_capture_observation, dual-write
+witness markdown to tied-project/client-feedback/inbox and a client_originated
+row in store feedback.yaml. Local capture stays first; MCP default remains false.
+
+Tokens: REQ/ARCH/IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST
+Tests: feedback-upstream-store, feedback-capture, feedback-skill, client-feedback-capture-contract
+
+Machine close-out: advisory incomplete at commit time (see working/gates/close_out-*.json). Feature tests and tied_validate_consistency green.

@@ -1,0 +1,116 @@
+CITDP-REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+  change_definition:
+    current_behavior: "tied_feedback_capture_observation appends only to the client tied-project/feedback.yaml. Store operators ingest witness bodies by manual tied_feedback_add proxy rows, client path handoffs, or facilitator readout — witness GF-16 fb-mvnyr5n2-aaeg1j and mirror fb-mx0t6xh6-7hshg3. Kaizen Phase 3 transport remains deferred (local_append_and_export_only)."
+    desired_behavior: "When /feedback sets upstream_to_store on tied_feedback_capture_observation (and skill operational fallbacks), after successful operator_local local capture the MCP dual-writes: (1) full witness markdown under tied-project/client-feedback/inbox/{client_slug}/{store_feedback_id}.md in the store repo, (2) linked index row in store tied-project/feedback.yaml with source_origin client_originated and body_ref. Receipt includes upstream disposition; local capture succeeds even when store leg fails."
+    non_goals:
+      - "Automatic upstream for raw tied_feedback_add without skill flag"
+      - "Backfill historical manual mirrors into client-feedback/inbox/"
+      - "Changing digest/promotion algorithms beyond reading body_ref"
+      - "shareable_hashed privacy tier on upstream leg"
+      - "Webhooks, GitHub issues, notification delivery"
+    success_criteria:
+      - "client-feedback-capture-contract.test.ts store ingest vocabulary"
+      - "Disposable linked client capture produces store inbox file + store fb-* when TIED_STORE_ROOT set"
+      - "feedback-capture.test.ts receipt upstream block"
+      - "feedback-skill.test.ts requires upstream_to_store in procedure"
+      - "feedback-upstream-store.test.ts green (idempotency, skip paths, body file)"
+    unchanged_behavior:
+      - "Facilitator proxy ingest path in record-gf-trial"
+      - "notification_disposition not_configured"
+      - "tied_feedback_add default (no upstream flag) unchanged"
+      - "tied_feedback_export local semantics"
+  evidence: null
+  impact_analysis:
+    files:
+      - "docs/tied-kaizen-feedback-loop-plan.md"
+      - "mcp-server/src/feedback-capture.test.ts"
+      - "mcp-server/src/feedback-capture.ts"
+      - "mcp-server/src/feedback-upstream-store.test.ts"
+      - "mcp-server/src/feedback-upstream-store.ts"
+      - "mcp-server/src/tools/index.ts"
+      - "tied-project/client-feedback/README.md"
+      - "tied-project/vocab/feedback-to-tied.md"
+      - "tools/bundled-feedback-skill/SKILL.md"
+    modules:
+      - "feedback-capture"
+      - "feedback-upstream-store"
+    modules_or_boundaries: "New feedback-upstream-store module; capture hook after local write; store tied-project/ only; no tied-bundle writes."
+    tied_tokens_new:
+      - "ARCH-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+      - "IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+      - "REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+  leap_feedback:
+    record_status: "not_started"
+  record_identity:
+    change_request_id: "REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "not_measured"
+    recorded_at: "2026-11-28"
+    title: "Client feedback filesystem store ingest (/feedback upstream)"
+  risk_analysis:
+    abuse_cases:
+      - "Duplicate store rows on capture retry without idempotency"
+      - "Malicious client_slug path traversal in inbox layout"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "Same idempotency_key creates two store inbox files"
+        - "Store write succeeds but local capture rolled back"
+        - "upstream_to_store true bypasses operator_local privacy gate"
+        - "Writes land under wrong store when TIED_STORE_ROOT mis-set (GF-16 class)"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "Path escape rejected for client_slug"
+        - "skipped_no_store when store root equals client project root"
+        - "Unit tests assert local ok when store leg failed"
+      eligibility_triggers_matched:
+        - "external persistence cross-repo write"
+      gate_policy: "advisory"
+      prior_depth_tier: null
+      rationale: "Behavior-changing persistence and cross-repo filesystem writes; Phase 3 Kaizen hinge reopen with filesystem channel only."
+      research_profile: "integrated-agent"
+      sub_adversarial_inquiry_pass: "deferred_to_build_plan"
+    quality_evidence_matrix:
+      - applicability: "applicable"
+        attribute: "baseline-functional"
+        command_or_test: "mcp-server feedback-upstream-store.test.ts; feedback-capture.test.ts"
+        evidence_method: "RED then GREEN unit tests"
+        limitation: "Does not prove production notification or webhook transport."
+        owner: "agent"
+        rationale: "Filesystem ingest module is testable in temp client+store dirs."
+        result: "pending"
+        risk: "Wrong TIED_STORE_ROOT writes foreign store"
+        threshold: "All SC-* tests green; tied_validate_consistency pass at close-out"
+    residual_risk:
+      expiry: "2027-05-28"
+      owner: "build-plan session"
+      summary: "Operators must still restart linked MCP after store deploy; ingest does not verify dist freshness."
+    risks:
+      - description: "Store feedback.yaml growth without body_ref discipline"
+        id: "RISK-CFSI-002"
+        likelihood: "Low"
+        mitigation: "Short YAML description + body_ref to inbox markdown"
+        severity: "Medium"
+      - description: "TIED_STORE_ROOT misconfiguration writes wrong store or skips silently"
+        id: "RISK-CFSI-001"
+        likelihood: "Medium"
+        mitigation: "Fail closed path checks; skipped_no_store + diagnostic; tied_config_get_base_path in skill"
+        severity: "High"
+  sponsor_decisions:
+    phase_3_hinge_reopen: "filesystem_dual_write"
+    privacy_tier_upstream: "operator_local"
+    recorded_at: "2026-11-28"
+    upstream_flag: "upstream_to_store on capture MCP; default false"
+    upstream_scope: "feedback_skill_only"
+  test_strategy:
+    e2e_justification: "Filesystem ingest validated in temp dirs; full Cursor MCP E2E not required."
+    module_validation:
+      - boundary: "capture receipt merge"
+        module: "feedback-capture"
+        tests: "feedback-capture.test.ts"
+      - boundary: "client local first; store leg optional"
+        module: "feedback-upstream-store"
+        tests: "feedback-upstream-store.test.ts"
+    summary: "Unit tests RED before implementation; composition MCP handler; contract e2e for skill strings; no UI E2E."

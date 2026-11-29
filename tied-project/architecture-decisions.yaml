@@ -2059,6 +2059,10 @@ ARCH-TIED_CLIENT_FEEDBACK_CAPTURE:
   detail_file: "architecture-decisions/ARCH-TIED_CLIENT_FEEDBACK_CAPTURE.yaml"
   name: "Client feedback capture boundary"
   status: "Planned"
+ARCH-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+  detail_file: "architecture-decisions/ARCH-TIED_CLIENT_FEEDBACK_STORE_INGEST.yaml"
+  name: "Client feedback store ingest boundary"
+  status: "Active"
 ARCH-TIED_CLIENT_OPERATOR_TOOLING:
   detail_file: "architecture-decisions/ARCH-TIED_CLIENT_OPERATOR_TOOLING.yaml"
   name: "Client operator tooling plane"

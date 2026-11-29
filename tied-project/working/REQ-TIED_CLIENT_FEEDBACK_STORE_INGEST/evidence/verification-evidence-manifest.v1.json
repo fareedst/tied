@@ -1,0 +1,24 @@
+{
+  "schema_version": "verification-evidence-manifest.v1",
+  "request_token": "REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST",
+  "generated_at": "2026-11-29T00:56:00.000Z",
+  "commands": [
+    {
+      "command": "cd mcp-server && npx tsc -b",
+      "result": "pass"
+    },
+    {
+      "command": "cd mcp-server && npm test -- feedback-upstream-store feedback-capture feedback-skill client-feedback-capture",
+      "result": "pass"
+    }
+  ],
+  "tied_validate_consistency": {
+    "ok": true,
+    "at": "2026-11-29T00:43:22.341Z"
+  },
+  "pseudocode_validate": {
+    "token": "IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST",
+    "ok": true,
+    "gate_mode": true
+  }
+}

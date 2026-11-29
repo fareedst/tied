@@ -2394,6 +2394,10 @@ IMPL-TIED_CLIENT_FEEDBACK_CAPTURE:
   detail_file: "implementation-decisions/IMPL-TIED_CLIENT_FEEDBACK_CAPTURE.yaml"
   name: "Client feedback capture implementation"
   status: "Active"
+IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+  detail_file: "implementation-decisions/IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST.yaml"
+  name: "Client feedback store ingest implementation"
+  status: "Active"
 IMPL-TIED_CLIENT_OPERATOR_TOOLING:
   detail_file: "implementation-decisions/IMPL-TIED_CLIENT_OPERATOR_TOOLING.yaml"
   name: "Client operator tooling implementation"

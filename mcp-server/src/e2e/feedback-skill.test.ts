@@ -37,6 +37,8 @@ describe("feedback skill install [REQ-TIED_FEEDBACK_REPORT_SKILL]", () => {
     const text = fs.readFileSync(skillPath, "utf8");
     assert.match(text, /\/feedback/);
     assert.match(text, /tied_feedback_capture_observation/);
+    assert.match(text, /upstream_to_store:\s*true/);
+    assert.match(text, /upstream/i);
     assert.match(text, /tied_config_get_base_path/);
     assert.match(text, /receipt/i);
     assert.match(text, /receipt.*notification/i);

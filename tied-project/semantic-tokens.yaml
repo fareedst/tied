@@ -1016,6 +1016,9 @@ ARCH-TIED_CLI_OPERATOR_OUTPUT_TEXTURE:
   source_index: "architecture-decisions.yaml"
   status: "Active"
   type: "ARCH"
+ARCH-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+  category: "architecture"
+  description: "Store client-feedback inbox dual-write boundary"
 ARCH-TIED_CLIENT_OPERATOR_TOOLING:
   category: "architecture"
   description: "Client operator tooling plane"
@@ -3108,6 +3111,9 @@ IMPL-TIED_CLI_MCP_JSON_BASE_PATH:
   detail_file: "implementation-decisions/IMPL-TIED_CLI_MCP_JSON_BASE_PATH.yaml"
   metadata:
     last_updated: "2026-10-25"
+IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+  category: "implementation"
+  description: "feedback-upstream-store module and capture hook"
 IMPL-TIED_CLIENT_OPERATOR_TOOLING:
   category: "implementation"
   description: "Client operator tooling implementation"
@@ -5600,6 +5606,9 @@ REQ-TIED_CLIENT_BOOTSTRAP_SKILLS:
   source_index: "requirements.yaml"
   status: "Active"
   type: "REQ"
+REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+  category: "requirements"
+  description: "Client /feedback filesystem store ingest when upstream_to_store is set"
 REQ-TIED_CLIENT_OPERATOR_TOOLING:
   category: "requirement"
   description: "Client operator tooling parity for fresh TIED clients"

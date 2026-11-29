@@ -43,9 +43,9 @@ This wording triggers existing Kaizen and quality-maturity **processes**; it is 
 
 7. **Destination** — Call `tied_config_get_base_path`. Present resolved path to the sponsor; require explicit confirm before write. Optional `base_path` override **only** after sponsor confirms (wrong destination is a **costly choice**).
 
-8. **Capture** — Prefer `tied_feedback_capture_observation` with `privacy_tier: operator_local`, a stable `idempotency_key`, and concrete `evidence_refs`. Fallback order: `tied_feedback_operational_add`, then `tied_feedback_add`, then manual workflow in [using-tied-without-mcp.md](../../tied-bundle/docs/using-tied-without-mcp.md) when MCP is unavailable.
+8. **Capture** — Prefer `tied_feedback_capture_observation` with `privacy_tier: operator_local`, a stable `idempotency_key`, concrete `evidence_refs`, and **`upstream_to_store: true`** ([REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST] skill-opt-in store filesystem ingest). Fallback order: `tied_feedback_operational_add`, then `tied_feedback_add`, then manual workflow in [using-tied-without-mcp.md](../../tied-bundle/docs/using-tied-without-mcp.md) when MCP is unavailable.
 
-9. **Receipt** — Return the capture **receipt** from the tool. State clearly: receipt ≠ notification ≠ countermeasure ≠ canonical YAML change ≠ LEAP promotion authorization.
+9. **Receipt** — Return the capture **receipt** from the tool, including **`upstream`** when present (`disposition`, `store_feedback_id`, `body_ref`, `error`). State clearly: receipt ≠ notification ≠ countermeasure ≠ canonical YAML change ≠ LEAP promotion authorization.
 
 10. **On request** — `tied_feedback_export` for sponsor review. Do **not** call `tied_feedback_promote` unless the sponsor explicitly asks for **reviewed** promotion.
 

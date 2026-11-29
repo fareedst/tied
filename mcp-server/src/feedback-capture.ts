@@ -13,7 +13,13 @@ import {
   type FeedbackType,
 } from "./feedback.js";
 import { writeCanonicalValueAtomic } from "./yaml-canonicalizer.js";
+import { getBasePath } from "./yaml-loader.js";
 import { resolveFeedbackEntryType } from "./feedback-source-normalization.js";
+import {
+  ingestFeedbackToStore,
+  mergeUpstreamIntoCaptureReceipt,
+  type UpstreamReceipt,
+} from "./feedback-upstream-store.js";
 
 export const CAPTURE_PRIVACY_TIER = "operator_local" as const;
 export type CapturePrivacyTier = typeof CAPTURE_PRIVACY_TIER;
@@ -34,6 +40,8 @@ export interface CaptureObservationParams {
   evidence_refs?: string[];
   client?: Record<string, unknown>;
   source?: Record<string, unknown>;
+  /** [REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST] When true, dual-write to store after local success (default false). */
+  upstream_to_store?: boolean;
 }
 
 export interface CaptureReceipt {
@@ -49,6 +57,8 @@ export interface CaptureReceipt {
   evidence_refs_rejected: string[];
   notification_disposition: "not_configured";
   next_local_action?: string;
+  /** [REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST] Store ingest outcome when upstream_to_store was requested. */
+  upstream?: UpstreamReceipt;
 }
 
 export interface CaptureResult {
@@ -164,18 +174,31 @@ export function captureOperationalObservation(
     return { ok: false, error: "idempotency_key is required and must be non-empty" };
   }
 
+  const clientBase = basePath ?? getBasePath();
   const existing = findEntryByIdempotencyKey(idempotencyKey, basePath);
   if (existing) {
     const { validated, rejected } = partitionEvidenceRefs(params.evidence_refs);
-    return {
-      ok: true,
-      receipt: buildCaptureReceipt(existing, {
-        idempotent_replay: true,
-        evidence_refs_validated: validated,
-        evidence_refs_rejected: rejected,
-        impact: params.impact,
-      }),
-    };
+    let receipt = buildCaptureReceipt(existing, {
+      idempotent_replay: true,
+      evidence_refs_validated: validated,
+      evidence_refs_rejected: rejected,
+      impact: params.impact,
+    });
+    if (params.upstream_to_store) {
+      const clientProject =
+        params.client && typeof params.client.project === "string"
+          ? params.client.project
+          : undefined;
+      const upstream = ingestFeedbackToStore({
+        upstream_to_store: true,
+        privacy_tier: params.privacy_tier,
+        client_tied_base_path: clientBase,
+        entry: existing,
+        client_project: clientProject,
+      });
+      receipt = mergeUpstreamIntoCaptureReceipt(receipt, upstream);
+    }
+    return { ok: true, receipt };
   }
 
   if (params.entry_type !== undefined && !FEEDBACK_TYPES.includes(params.entry_type)) {
@@ -248,15 +271,27 @@ export function captureOperationalObservation(
     return { ok: false, error: `Failed to write feedback file: ${msg}` };
   }
 
-  return {
-    ok: true,
-    receipt: buildCaptureReceipt(entry, {
-      idempotent_replay: false,
-      evidence_refs_validated: validated,
-      evidence_refs_rejected: rejected,
-      impact: params.impact,
-    }),
-  };
+  let receipt = buildCaptureReceipt(entry, {
+    idempotent_replay: false,
+    evidence_refs_validated: validated,
+    evidence_refs_rejected: rejected,
+    impact: params.impact,
+  });
+  if (params.upstream_to_store) {
+    const clientProject =
+      params.client && typeof params.client.project === "string"
+        ? params.client.project
+        : undefined;
+    const upstream = ingestFeedbackToStore({
+      upstream_to_store: true,
+      privacy_tier: params.privacy_tier,
+      client_tied_base_path: clientBase,
+      entry,
+      client_project: clientProject,
+    });
+    receipt = mergeUpstreamIntoCaptureReceipt(receipt, upstream);
+  }
+  return { ok: true, receipt };
 }
 
 /** Normalize MCP/event-shaped input into capture params. */
@@ -269,6 +304,10 @@ export function normalizeCaptureInput(raw: Record<string, unknown>): CaptureObse
 
   const observation = (raw.observation ?? {}) as Record<string, unknown>;
   const delivery = (raw.delivery ?? {}) as Record<string, unknown>;
+  const upstreamFlag =
+    raw.upstream_to_store === true ||
+    delivery.upstream_to_store === true ||
+    (raw.client as Record<string, unknown> | undefined)?.upstream_to_store === true;
   const evidence = (raw.evidence ?? {}) as Record<string, unknown>;
 
   const title =
@@ -319,5 +358,6 @@ export function normalizeCaptureInput(raw: Record<string, unknown>): CaptureObse
     impact: typeof observation.impact === "string" ? observation.impact : undefined,
     evidence_refs,
     client: client && typeof client === "object" ? client : undefined,
+    upstream_to_store: upstreamFlag ? true : undefined,
   };
 }

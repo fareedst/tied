@@ -2841,6 +2841,22 @@ REQ-TIED_CLIENT_FEEDBACK_CAPTURE:
   name: "Client upstream feedback capture discipline"
   priority: "P1"
   status: "Implemented"
+REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+  category: "Feature"
+  detail_file: "requirements/REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST.yaml"
+  name: "Client feedback filesystem store ingest"
+  priority: "P1"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+    implementation:
+      - "IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+    tests:
+      - "mcp-server/src/e2e/client-feedback-capture-contract.test.ts"
+      - "mcp-server/src/feedback-capture.test.ts"
+      - "mcp-server/src/feedback-upstream-store.test.ts"
+      - "mcp-server/src/e2e/feedback-skill.test.ts"
 REQ-TIED_CLIENT_OPERATOR_TOOLING:
   category: "Tooling"
   description: "Gate sub_procedures, pseudocode repo-relative paths, semver fallbacks, and client-root close-out runner."

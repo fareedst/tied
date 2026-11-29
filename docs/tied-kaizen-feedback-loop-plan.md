@@ -547,6 +547,7 @@ PRELOAD [`feedback-to-tied.md`](../tied-project/vocab/feedback-to-tied.md) for K
 | Item | State | Notes |
 | --- | --- | --- |
 | Phase 3 outbox / transport | **Deferred** | Hinge reopen on CITDP (recipient + channel); QMM program **W6 waived_at_program_close** (2026-10-10) ≠ Phase 3 implemented — see [`tied-qmm-methodology-learning-plan.md`](tied-qmm-methodology-learning-plan.md) |
+| Phase 3 filesystem ingest (skill-opt-in) | **In progress** (`REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST`) | `/feedback` may set `upstream_to_store` on `tied_feedback_capture_observation` to dual-write witness markdown under store `tied-project/client-feedback/inbox/` plus store `feedback.yaml` index row (`source_origin: client_originated`). No webhooks; default MCP flag **false**. |
 | MCP composition (Phases 4–7) | **Implemented locally** | `77b5ae6`; four tools + 4/4 composition tests |
 | `REQ-KAIZEN-FEEDBACK-MCP-WIRING` close-out | **Closed** | `kaizen-kmcp-close-20261008`; [closeout-run-close-out-gates-final.json](../tied-project/working/REQ-KAIZEN-FEEDBACK-MCP-WIRING/evidence/closeout-run-close-out-gates-final.json) |
 | Publish to remote | **Deferred** | 14 commits on `main` not pushed (sponsor policy) |

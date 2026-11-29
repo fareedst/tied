@@ -1,0 +1,36 @@
+REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+  REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+    description: "When /feedback sets upstream_to_store on tied_feedback_capture_observation, dual-write witness bodies to store tied-project/client-feedback/inbox and store feedback.yaml with client_originated provenance. Local capture succeeds when store leg fails."
+    name: "Client feedback filesystem store ingest"
+    priority: "P1"
+    related_requirements:
+      depends_on:
+        - "REQ-FEEDBACK_TO_TIED"
+        - "REQ-TIED_CLIENT_FEEDBACK_CAPTURE"
+        - "REQ-TIED_FEEDBACK_REPORT_SKILL"
+    satisfaction_criteria:
+      - criterion: "/feedback SKILL requires upstream_to_store true on capture."
+        id: "SC-SKILL-OPT-IN"
+      - criterion: "Local capture ok when store leg fails (upstream.disposition failed)."
+        id: "SC-LOCAL-FIRST"
+      - criterion: "No store writes when client operates on store repo itself."
+        id: "SC-SKIP-SAME-REPO"
+      - criterion: "Store feedback.yaml row links source_feedback_id and body_ref."
+        id: "SC-INDEX-LINK"
+      - criterion: "Store inbox markdown contains full witness description."
+        id: "SC-INBOX-BODY"
+      - criterion: "Store replay does not duplicate inbox or index row."
+        id: "SC-IDEMPOTENT"
+      - criterion: "upstream_to_store defaults false; true only when caller sets it."
+        id: "SC-UPSTREAM-FLAG"
+    status: "Active"
+    traceability:
+      architecture:
+        - "ARCH-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+      implementation:
+        - "IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+      tests:
+        - "mcp-server/src/e2e/client-feedback-capture-contract.test.ts"
+        - "mcp-server/src/e2e/feedback-skill.test.ts"
+        - "mcp-server/src/feedback-capture.test.ts"
+        - "mcp-server/src/feedback-upstream-store.test.ts"

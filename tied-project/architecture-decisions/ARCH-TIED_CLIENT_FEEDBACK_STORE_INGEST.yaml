@@ -1,0 +1,10 @@
+ARCH-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+  ARCH-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+    decision: "Filesystem dual-write under store tied-project/client-feedback/inbox plus feedback.yaml index; skill-opt-in via upstream_to_store only."
+    name: "Client feedback store ingest boundary"
+    related_requirements:
+      - "REQ-FEEDBACK_TO_TIED"
+      - "REQ-TIED_CLIENT_FEEDBACK_CAPTURE"
+      - "REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+    status: "Active"
+    summary: "Separate client local capture from cross-repo store mirror; resolve store via TIED_STORE_ROOT/tied-project; skip when store root equals client project root."

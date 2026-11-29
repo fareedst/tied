@@ -1,0 +1,16 @@
+IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+  IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST:
+    approach_summary: "feedback-upstream-store module; capture post-local hook; MCP upstream_to_store flag; bundled /feedback skill opt-in."
+    essence_pseudocode_path: "tied-project/implementation-decisions/IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST-pseudocode.md"
+    name: "Client feedback store ingest implementation"
+    related_architecture:
+      - "ARCH-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+    related_requirements:
+      - "REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+    status: "Active"
+    traceability:
+      tests:
+        - "mcp-server/src/e2e/client-feedback-capture-contract.test.ts"
+        - "mcp-server/src/e2e/feedback-skill.test.ts"
+        - "mcp-server/src/feedback-capture.test.ts"
+        - "mcp-server/src/feedback-upstream-store.test.ts"

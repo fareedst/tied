@@ -58,6 +58,13 @@ Privacy tier, idempotency key, proof boundary, client cohort, and denominator fi
 | **tied_feedback_pilot_run** | pilot run MCP | MCP tool name (Kaizen Phase 7 feedback pilot) |
 | **waived_at_program_close** | skipped, cancelled (alone) | QMM program exit disposition for an optional wave (e.g. W6) not executed; distinct from backlog **defer** |
 | **deferred** (Kaizen Phase 3) | waived (for Phase 3 alone) | Closed Kaizen program keeps Phase 3 transport **deferred** until a **separate** Kaizen hinge reopen — not the same as QMM W6 **waived_at_program_close** |
+| **client-feedback inbox** | feedback folder (alone) | Store committed tree under `tied-project/client-feedback/inbox/{client_slug}/` holding full witness markdown bodies (token **`REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST`** minted at build-plan) |
+| **body_ref** | body path (alone) | Store `feedback.yaml` context field pointing at inbox markdown relative to project root |
+| **upstream_to_store** | auto sync (alone) | Optional MCP boolean; `/feedback` sets **true**; triggers filesystem store ingest after local capture |
+| **upstream disposition** | sync status (alone) | Receipt enum: `ok`, `failed`, `skipped_not_requested`, `skipped_no_store`, `skipped_privacy`, `idempotent_replay` |
+| **filesystem store ingest** | webhook, GitHub issue | Phase 3 channel (2026-11-28 hinge): dual-write to store inbox + `feedback.yaml` index; not notification delivery |
+
+**Phase 3 status (2026-11-28):** Sponsor reopened hinge for **filesystem store ingest** when **`upstream_to_store`** is set by **`/feedback`** only. Webhooks/issues remain **deferred**. Planning: [`../working/REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST/PLAN.md`](../working/REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST/PLAN.md).
 
 ---
 

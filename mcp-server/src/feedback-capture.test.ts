@@ -13,6 +13,7 @@ import {
   findEntryByIdempotencyKey,
   buildCaptureReceipt,
   classifyEvidenceRef,
+  normalizeCaptureInput,
 } from "./feedback-capture.js";
 
 function tmpBase(): string {
@@ -191,6 +192,53 @@ describe("captureOperationalObservation persistence [REQ-KAIZEN-OBSERVATION-CAPT
       assert.equal(reloaded.entries[0].privacy_tier, "operator_local");
     } finally {
       fs.rmSync(dir, { recursive: true });
+    }
+  });
+});
+
+describe("upstream store ingest on capture [REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST]", () => {
+  it("C1 receipt includes upstream when flag true", () => {
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), "cfsi-cap-"));
+    const clientRoot = path.join(base, "client");
+    const storeRoot = path.join(base, "store");
+    const clientTied = path.join(clientRoot, "tied-project");
+    const storeTied = path.join(storeRoot, "tied-project");
+    fs.mkdirSync(clientTied, { recursive: true });
+    fs.mkdirSync(storeTied, { recursive: true });
+    const prev = process.env.TIED_STORE_ROOT;
+    process.env.TIED_STORE_ROOT = storeRoot;
+    try {
+      const result = capture(
+        {
+          ...baseCapture,
+          idempotency_key: "upstream-cap-1",
+          upstream_to_store: true,
+          client: { project: "fixture-client" },
+        },
+        clientTied,
+      );
+      assert.equal(result.ok, true);
+      assert.ok(result.receipt?.upstream);
+      assert.equal(result.receipt!.upstream!.disposition, "ingested");
+      assert.ok(result.receipt!.upstream!.store_feedback_id);
+    } finally {
+      if (prev === undefined) delete process.env.TIED_STORE_ROOT;
+      else process.env.TIED_STORE_ROOT = prev;
+      fs.rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  it("C2 normalizeCaptureInput reads delivery.upstream_to_store", () => {
+    const normalized = normalizeCaptureInput({
+      privacy_tier: "operator_local",
+      title: "t",
+      description: "d",
+      idempotency_key: "k",
+      delivery: { idempotency_key: "k", upstream_to_store: true },
+    });
+    assert.ok(!("error" in normalized));
+    if (!("error" in normalized)) {
+      assert.equal(normalized.upstream_to_store, true);
     }
   });
 });
