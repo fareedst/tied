@@ -795,6 +795,7 @@ steps:
         - "sub-adversarial-inquiry-pass"
         - "sub-checklist-gate-before-verify-update"
         - "sub-close-out-evidence-sync"
+        - "sub-program-register-reconcile"
         - "sub-vocabulary-sync"
       next: "EXIT"
     goals: "Create a traceable commit with proper format and token references."
@@ -808,6 +809,7 @@ steps:
     tasks:
       - "Advisory diff-scoped change-risk report at traceable-commit when CITDP diff_scoped_crap is true and crap_block is false: warn in commit body if threshold exceeded (same report path convention as verification-gate); do not block commit on change-risk score alone when crap_block is false."
       - "CALL sub-close-out-evidence-sync before close-out gates: never write execution_evidence.completed without matching step dispositions in the same pass (tracker_dual_write is a process gap)."
+      - "When tied-project/working/PROGRAM-TASK-REGISTER.md exists: CALL sub-program-register-reconcile per [PROC-PROGRAM_TASK_REGISTER]; advisory — record N/A when register not adopted."
       - "Do NOT push unless explicitly asked."
       - "IF the driver emits additional turns for sub-yaml-edit-loop, sub-pseudocode-validation-pass, or sub-leap-micro-cycle after this step, those subs were already invoked via CALL during earlier steps—unless you have new mutations, reply with one-line RETURN; do not repeat full procedures."
       - "Include evidence provenance, open (unresolved) finding count, active waivers, and the proof-boundary partition in the commit body or an explicit CITDP cross-reference; this is part of the Touchpoint 3 VALIDATE gate, not optional prose."
@@ -1199,6 +1201,30 @@ steps:
     title: "Gitignore close-out hygiene (advisory)"
     tracking:
       consideration_before_proceeding: "Gitignore hygiene handoff bullet present: patterns proposed/applied (unstaged) or explicit N/A."
+      retry_count: "0"
+      returned_from: []
+      state_history: []
+      status: "pending"
+  - flow:
+      branches: []
+      calls: []
+      return_to: "caller"
+    goals: "Reconcile optional program task register with open working folders before traceable commit."
+    outcomes: "Handoff notes register reconcile performed, N/A (no register file), or deferred with rationale."
+    preconditions:
+      - "Optional tied-project/working/PROGRAM-TASK-REGISTER.md per program-task-register.md"
+    references:
+      - "tied-bundle/docs/program-task-register.md"
+      - "tied-bundle/docs/processes.md § [PROC-PROGRAM_TASK_REGISTER]"
+    slug: "sub-program-register-reconcile"
+    tasks:
+      - "IF PROGRAM-TASK-REGISTER.md missing: record N/A in traceable-commit evidence and RETURN."
+      - "Compare open tied-project/working/REQ-* and non-tied-plans/* folders to per-scope snapshot rows; add missing rows or note in register."
+      - "Archive completed task IDs from pending tables; update Last reviewed and optional git baseline in register header."
+      - "MAY use read-only git log; do not treat register alone as close-out evidence."
+    title: "Program register reconcile (advisory)"
+    tracking:
+      consideration_before_proceeding: "Register reconcile bullet in handoff or explicit N/A when file absent."
       retry_count: "0"
       returned_from: []
       state_history: []

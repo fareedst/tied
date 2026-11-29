@@ -55,6 +55,12 @@ Under `tied-project/working/{REQ-TOKEN}/`:
 
 Prefer summary markdown and manifest JSON over raw `*.stdout.txt`, unless the envelope lists stdout as blocking proof.
 
+### Program-level rollup (optional)
+
+| Artifact | Notes |
+|----------|-------|
+| `working/PROGRAM-TASK-REGISTER.md` | **Optional** committed rollup of pending/planned work across the program ([program-task-register.md](program-task-register.md)); copy from `tied-bundle/templates/program-task-register.v1.template.md`. Sibling to per-REQ folders — does not replace `working/{REQ-TOKEN}/` |
+
 ### Close-out staging
 
 Collecting a manifest or envelope writes to disk only. Regenerable gate JSON stays untracked. Committed close-out JSON must be staged explicitly:

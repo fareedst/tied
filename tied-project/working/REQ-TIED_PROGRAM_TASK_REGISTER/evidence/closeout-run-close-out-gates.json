@@ -1,0 +1,12 @@
+{
+  "run_id": "close-out-ptr-2026-11-29-final3",
+  "request_token": "REQ-TIED_PROGRAM_TASK_REGISTER",
+  "merged_decision": {
+    "allowed": true,
+    "gate_allowed": true,
+    "envelope_ok": true,
+    "blocking": false
+  },
+  "gate_receipt_path": "tied-bundle/working/REQ-TIED_PROGRAM_TASK_REGISTER/gates/close_out-2026-11-29T22-12-17-963Z.json",
+  "envelope_blocking_gap_count": 0
+}

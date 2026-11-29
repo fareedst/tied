@@ -1,0 +1,8 @@
+docs(methodology): add program task register template and PROC
+
+Ship PROGRAM-TASK-REGISTER methodology for multi-REQ client oversight
+(template, guide, checklist sub-program-register-reconcile) from client
+feedback fb-mx2cyc06-sogdw9 (clipboard-file-deployment pilot).
+
+REQ-TIED_PROGRAM_TASK_REGISTER ARCH-TIED_PROGRAM_TASK_REGISTER
+IMPL-TIED_PROGRAM_TASK_REGISTER PROC-PROGRAM_TASK_REGISTER

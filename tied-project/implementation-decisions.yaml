@@ -3422,6 +3422,14 @@ IMPL-TIED_PROCESS_CERTIFICATION_SPEC:
   detail_file: "implementation-decisions/IMPL-TIED_PROCESS_CERTIFICATION_SPEC.yaml"
   name: "EDSE spec loader and validator"
   status: "Active"
+IMPL-TIED_PROGRAM_TASK_REGISTER:
+  category: "Methodology"
+  cross_references:
+    - "ARCH-TIED_PROGRAM_TASK_REGISTER"
+    - "REQ-TIED_PROGRAM_TASK_REGISTER"
+  detail_file: "implementation-decisions/IMPL-TIED_PROGRAM_TASK_REGISTER.yaml"
+  name: "Program task register methodology delivery"
+  status: "Implemented"
 IMPL-TIED_PROJECT_IDENTITY:
   cross_references:
     - "ARCH-TIED_PROJECT_IDENTITY"

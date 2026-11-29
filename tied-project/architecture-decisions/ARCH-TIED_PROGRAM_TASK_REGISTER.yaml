@@ -1,0 +1,21 @@
+ARCH-TIED_PROGRAM_TASK_REGISTER:
+  category: "Methodology"
+  decision: "Clients copy program-task-register.v1.template.md to tied-project/working/PROGRAM-TASK-REGISTER.md as optional committed process evidence."
+  description: "Client committed PROGRAM-TASK-REGISTER.md vs methodology template under tied-bundle/templates."
+  metadata:
+    created:
+      author: "build-plan"
+      date: "2026-11-29"
+  name: "Program task register placement"
+  rationale:
+    context: "Pilot clipboard-file-deployment; feedback fb-mx2cyc06-sogdw9."
+    why: "Separate program rollup from per-REQ PLAN authority."
+  related_requirements:
+    implements:
+      - "REQ-TIED_PROGRAM_TASK_REGISTER"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-TIED_PROGRAM_TASK_REGISTER"
+    requirements:
+      - "REQ-TIED_PROGRAM_TASK_REGISTER"

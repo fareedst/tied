@@ -1,0 +1,20 @@
+IMPL-TIED_PROGRAM_TASK_REGISTER:
+  category: "Methodology"
+  description: "Doc-only: bundle template, operator guide, PROC entry, checklist sub-procedure."
+  metadata:
+    created:
+      author: "build-plan"
+      date: "2026-11-29"
+  name: "Program task register methodology delivery"
+  related_decisions:
+    implements:
+      - "ARCH-TIED_PROGRAM_TASK_REGISTER"
+  related_requirements:
+    implements:
+      - "REQ-TIED_PROGRAM_TASK_REGISTER"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-TIED_PROGRAM_TASK_REGISTER"
+    requirements:
+      - "REQ-TIED_PROGRAM_TASK_REGISTER"

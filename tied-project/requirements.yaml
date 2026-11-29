@@ -4178,6 +4178,12 @@ REQ-TIED_PROCESS_CERTIFICATION_READINESS:
   name: "EDSE process certification readiness"
   priority: "P1"
   status: "Implemented"
+REQ-TIED_PROGRAM_TASK_REGISTER:
+  category: "Methodology"
+  detail_file: "requirements/REQ-TIED_PROGRAM_TASK_REGISTER.yaml"
+  name: "Program task register methodology template"
+  priority: "P2"
+  status: "Implemented"
 REQ-TIED_PROJECT_IDENTITY_MARKER_ROUTING:
   category: "Tooling"
   cross_references:

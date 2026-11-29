@@ -1723,3 +1723,31 @@ Active (optional per project).
 ### Artifacts & Metrics
 - **Artifacts**: Phase assignment in requirements; backlog view output per phase; verify and consistency reports.
 - **Success Metrics**: Work aligned to phases; backlog views focus effort; phase completion trackable.
+
+---
+
+## `[PROC-PROGRAM_TASK_REGISTER]` Program task register maintenance
+
+### Purpose
+Support optional human oversight of **pending** and **planned** work across multi-REQ programs via client-committed `tied-project/working/PROGRAM-TASK-REGISTER.md`, without replacing per-REQ PLAN, tracker, or gate authority. Satisfies [REQ-TIED_PROGRAM_TASK_REGISTER].
+
+### Scope
+TIED client projects that adopt the methodology template from `tied-bundle/templates/program-task-register.v1.template.md`. Advisory at close-out only in v1.
+
+### Token references
+- [REQ-TIED_PROGRAM_TASK_REGISTER]
+- [REQ-TIED_WORKING_ARTIFACT_PLACEMENT]
+- [ARCH-TIED_PROGRAM_TASK_REGISTER]
+- [PROC-AGENT_REQ_CHECKLIST] — `sub-program-register-reconcile` at `traceable-commit`
+
+### Status
+Active
+
+### Core activities
+1. **Bootstrap:** Copy template to `PROGRAM-TASK-REGISTER.md`; maintain P0–P3 rows and per-scope snapshot ([program-task-register.md](program-task-register.md)).
+2. **During work:** Reference stable task IDs in owning `session-handoff.md` changelog when starting or finishing items.
+3. **At close-out:** When register exists, reconcile open `working/{REQ-TOKEN}/` (and `non-tied-plans/`) against snapshot rows; archive completed IDs; update header last-reviewed / git baseline — advisory via checklist sub-procedure.
+
+### Artifacts & Metrics
+- **Artifacts:** `PROGRAM-TASK-REGISTER.md`; links to per-REQ PLAN/handoff paths.
+- **Success Metrics:** Sponsor can answer “what is next” without opening every working folder; no duplicate of gate or envelope evidence.

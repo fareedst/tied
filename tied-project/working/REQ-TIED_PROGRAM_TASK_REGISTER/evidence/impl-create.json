@@ -1,0 +1,31 @@
+{
+  "token": "IMPL-TIED_PROGRAM_TASK_REGISTER",
+  "index_record": {
+    "name": "Program task register methodology delivery",
+    "category": "Methodology",
+    "status": "Planned",
+    "cross_references": [
+      "REQ-TIED_PROGRAM_TASK_REGISTER",
+      "ARCH-TIED_PROGRAM_TASK_REGISTER"
+    ]
+  },
+  "detail_record": {
+    "name": "Program task register methodology delivery",
+    "category": "Methodology",
+    "status": "Planned",
+    "description": "Doc-only: bundle template, operator guide, PROC entry, checklist sub-procedure.",
+    "related_requirements": {
+      "implements": ["REQ-TIED_PROGRAM_TASK_REGISTER"]
+    },
+    "related_decisions": {
+      "implements": ["ARCH-TIED_PROGRAM_TASK_REGISTER"]
+    },
+    "metadata": {
+      "created": { "author": "build-plan", "date": "2026-11-29" }
+    },
+    "traceability": {
+      "requirements": ["REQ-TIED_PROGRAM_TASK_REGISTER"],
+      "architecture": ["ARCH-TIED_PROGRAM_TASK_REGISTER"]
+    }
+  }
+}

@@ -4259,6 +4259,15 @@ PROC-PROCESS_CERTIFICATION_READINESS:
   source_index: "processes.md"
   status: "Active"
   type: "PROC"
+PROC-PROGRAM_TASK_REGISTER:
+  cross_references:
+    - "PROC-AGENT_REQ_CHECKLIST"
+    - "REQ-TIED_PROGRAM_TASK_REGISTER"
+  description: "Advisory maintain PROGRAM-TASK-REGISTER.md rollup; sub-program-register-reconcile at traceable-commit when file exists"
+  name: "Program task register maintenance"
+  source_index: "processes.md"
+  status: "Active"
+  type: "PROC"
 PROC-PROJECT_SURVEY_AND_SETUP:
   cross_references:
     - "ARCH-TIED_STRUCTURE"

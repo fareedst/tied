@@ -1,0 +1,34 @@
+REQ-TIED_PROGRAM_TASK_REGISTER:
+  category: "Methodology"
+  description: "Ship program-task-register template and operator guide in tied-bundle; advisory PROC and checklist reconcile for client PROGRAM-TASK-REGISTER.md rollup."
+  metadata:
+    created:
+      author: "build-plan"
+      date: "2026-11-29"
+  name: "Program task register methodology template"
+  priority: "P2"
+  rationale:
+    benefits:
+      - "Standard P0-P3 bands via tied-install refresh"
+    problems_solved:
+      - "Lost track of postponed or deferred tasks across working folders"
+    why: "Multi-REQ programs need a human oversight rollup without duplicating per-REQ PLAN authority."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+      - "REQ-TIED_WORKING_ARTIFACT_PLACEMENT"
+    related_to:
+      - "REQ-FEEDBACK_TO_TIED"
+  satisfaction_criteria:
+    - criterion: "program-task-register-doc.test.mjs passes"
+      id: "SC-BOOTSTRAP-TEST"
+    - criterion: "program-task-register.md documents proof boundary"
+      id: "SC-GUIDE-DOC"
+    - criterion: "program-task-register.v1.template.md in tied-bundle/templates"
+      id: "SC-TEMPLATE-SHIPS"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-TIED_PROGRAM_TASK_REGISTER"
+    implementation:
+      - "IMPL-TIED_PROGRAM_TASK_REGISTER"

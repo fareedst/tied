@@ -1,0 +1,127 @@
+CITDP-REQ-TIED_PROGRAM_TASK_REGISTER:
+  change_definition:
+    current_behavior: "Multi-REQ TIED clients rely on per-request PLAN.md, checklist trackers, and session handoffs for execution detail. No committed methodology template defines a program-level pending/planned rollup. Sponsors lack a single PRIORITY-ORDERED view; clipboard-file-deployment pilot validated PROGRAM-TASK-REGISTER.md locally (feedback fb-mx2cybzz-mktbjh → store fb-mx2cyc06-sogdw9)."
+    desired_behavior: "After tied-install --refresh, clients receive program-task-register.v1.template.md and program-task-register.md in tied-bundle. Clients may copy to tied-project/working/PROGRAM-TASK-REGISTER.md (committed). Checklist exposes advisory sub-program-register-reconcile at close-out via PROC-PROGRAM_TASK_REGISTER. client-development-index routes multi-REQ oversight scenario."
+    non_goals:
+      - "Mandatory register file in every client repository"
+      - "Blocking close-out on register freshness"
+      - "tied_project_lint register-vs-working-folder checks in v1"
+      - "Auto-generation of register rows from tracker YAML"
+      - "Replacing TIQ local queue (tied-bundle/working/)"
+    success_criteria:
+      - "SC-TEMPLATE-SHIPS"
+      - "SC-GUIDE-DOC"
+      - "SC-PLACEMENT"
+      - "SC-PROC-CHECKLIST"
+      - "SC-INDEX"
+      - "SC-BOOTSTRAP-TEST"
+      - "program-task-register-doc.test.mjs green"
+      - "tied_validate_consistency pass at close-out"
+    unchanged_behavior:
+      - "Per-REQ working/{REQ}/ authority unchanged"
+      - "tied_project_lint default checks unchanged until deferred wave"
+      - "Feedback ingest path for client_originated rows"
+  evidence: null
+  impact_analysis:
+    files:
+      - "tied-bundle/docs/agent-req-implementation-checklist.md"
+      - "tied-bundle/docs/agent-req-implementation-checklist.yaml"
+      - "tied-bundle/docs/client-development-index.md"
+      - "tied-bundle/docs/processes.md"
+      - "tied-bundle/docs/program-task-register.md"
+      - "tied-bundle/docs/working-artifact-placement.md"
+      - "tied-bundle/templates/program-task-register.v1.template.md"
+      - "tied-project/architecture-decisions/ARCH-TIED_PROGRAM_TASK_REGISTER.yaml"
+      - "tied-project/implementation-decisions/IMPL-TIED_PROGRAM_TASK_REGISTER.yaml"
+      - "tied-project/requirements/REQ-TIED_PROGRAM_TASK_REGISTER.yaml"
+      - "tied-project/semantic-tokens.yaml"
+      - "tied-project/vocab/project-operations-mcp.md"
+      - "tools/bootstrap/lib/program-task-register-doc.test.mjs"
+    modules:
+      - "methodology-docs"
+      - "bootstrap-doc-contract"
+    modules_or_boundaries: "tied-bundle/ distributable corpus + store tied-project/ REQ stack; no mcp-server runtime change in v1."
+    tied_tokens_new:
+      - "ARCH-TIED_PROGRAM_TASK_REGISTER"
+      - "IMPL-TIED_PROGRAM_TASK_REGISTER"
+      - "PROC-PROGRAM_TASK_REGISTER"
+      - "REQ-TIED_PROGRAM_TASK_REGISTER"
+  leap_feedback:
+    record_status: "complete"
+  record_identity:
+    change_request_id: "REQ-TIED_PROGRAM_TASK_REGISTER"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-29"
+    title: "Program task register methodology template (client feedback ingest)"
+  risk_analysis:
+    abuse_cases:
+      - "Register duplicates full handoff changelogs and becomes unmaintainable"
+      - "Operators treat register as sole close-out evidence skipping gates"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "Checklist reconcile task blocks close-out when register missing"
+        - "Methodology template committed with client-specific secrets"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Guide and template state advisory-only reconcile"
+        - "Proof boundary section lists anti-patterns from pilot"
+      evidence_references:
+        - "tied-project/client-feedback/inbox/clipboard-file-deployment/fb-mx2cyc06-sogdw9.md"
+        - "tools/bootstrap/lib/program-task-register-doc.test.mjs"
+      falsification_questions:
+        - "Does the guide state register does not replace per-REQ gates?"
+        - "Is sub-program-register-reconcile advisory when register is absent?"
+      eligibility_triggers_matched: []
+      gate_policy: "advisory"
+      prior_depth_tier: null
+      rationale: "Doc-and-process methodology promotion; no auth, persistence, or runtime behavior change in v1."
+      research_profile: "not_measured"
+      sub_adversarial_inquiry_pass: "not_applicable"
+    quality_evidence_matrix:
+      - applicability: "applicable"
+        attribute: "baseline-functional"
+        command_or_test: "node --test tools/bootstrap/lib/program-task-register-doc.test.mjs"
+        evidence_method: "RED then GREEN bootstrap contract"
+        limitation: "Does not prove register content quality in client repos."
+        owner: "build-plan"
+        rationale: "Doc-only deliverables are contract-tested by marker strings."
+        result: "pass"
+        risk: "Checklist yaml merge conflict breaks install refresh"
+        threshold: "SC-* satisfied; bootstrap test green"
+    residual_risk:
+      expiry: "2027-05-29"
+      owner: "sponsor"
+      summary: "Clients may ignore register; oversight benefit is voluntary until team adopts copy step."
+    risks:
+      - description: "Large checklist YAML edit causes merge pain"
+        id: "RISK-PTR-001"
+        likelihood: "Medium"
+        mitigation: "Touch only new sub-procedure + one traceable-commit CALL line"
+        severity: "Low"
+      - description: "Pilot template drifts from shipped bundle copy"
+        id: "RISK-PTR-002"
+        likelihood: "Low"
+        mitigation: "Diff pilot at build; feedback ids in template footer"
+        severity: "Medium"
+  sponsor_decisions:
+    checklist_integration: "sub-program-register-reconcile advisory sub-procedure"
+    lint_wave: "deferred"
+    recorded_at: "2026-11-29"
+    store_dogfood_register: "optional_deferred"
+  test_strategy:
+    e2e_justification: "No UI; bootstrap file contract sufficient."
+    module_validation:
+      - boundary: "bundle doc cross-links"
+        module: "bootstrap-doc-contract"
+        tests: "program-task-register-doc.test.mjs"
+    summary: "RED bootstrap test before docs; GREEN after template+guide+checklist; tied_validate_consistency after YAML."
+  pending_decisions:
+    - description: "Extend tied_project_lint with register staleness vs open working/REQ-* folders"
+      owner: "sponsor"
+      reversibility: "reversible"
+      status: "deferred"
+      token: "REQ-TIED_PROJECT_LINT"

@@ -2770,6 +2770,14 @@ ARCH-TIED_PROCESS_CERTIFICATION_READINESS:
   detail_file: "architecture-decisions/ARCH-TIED_PROCESS_CERTIFICATION_READINESS.yaml"
   name: "Process certification readiness architecture"
   status: "Active"
+ARCH-TIED_PROGRAM_TASK_REGISTER:
+  category: "Methodology"
+  cross_references:
+    - "REQ-TIED_PROGRAM_TASK_REGISTER"
+    - "REQ-TIED_WORKING_ARTIFACT_PLACEMENT"
+  detail_file: "architecture-decisions/ARCH-TIED_PROGRAM_TASK_REGISTER.yaml"
+  name: "Program task register placement"
+  status: "Implemented"
 ARCH-TIED_PROJECT_CONFIG_OWNERSHIP:
   description: "Disjoint project vs install config ownership with single install_defaults overlay."
   detail_file: "architecture-decisions/ARCH-TIED_PROJECT_CONFIG_OWNERSHIP.yaml"
