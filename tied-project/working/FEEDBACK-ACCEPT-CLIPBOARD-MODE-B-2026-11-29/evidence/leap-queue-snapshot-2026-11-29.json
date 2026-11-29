@@ -1,0 +1,31 @@
+{
+  "schema_version": "leap-proposal-queue.v1",
+  "snapshot_note": "Five clipboard Mode B proposals approved 2026-11-29; full queue via tied_leap_proposal_queue_snapshot",
+  "clipboard_batch_approved": [
+    {
+      "feedback_id": "fb-mx2h18yc-c911cx",
+      "proposal_id": "lp-2026-11-29T23-41-48-889Z-0019f1b65e86",
+      "status": "approved"
+    },
+    {
+      "feedback_id": "fb-mx2h19u1-2xe7lo",
+      "proposal_id": "lp-2026-11-29T23-41-49-829Z-825ec67ed05b",
+      "status": "approved"
+    },
+    {
+      "feedback_id": "fb-mx2h1asq-p4d5kx",
+      "proposal_id": "lp-2026-11-29T23-41-50-394Z-fc5ab09f8814",
+      "status": "approved"
+    },
+    {
+      "feedback_id": "fb-mx2h1bus-gzandf",
+      "proposal_id": "lp-2026-11-29T23-41-51-306Z-188952711cdb",
+      "status": "approved"
+    },
+    {
+      "feedback_id": "fb-mx2h1cg7-jar17l",
+      "proposal_id": "lp-2026-11-29T23-41-52-080Z-4cc38009cb26",
+      "status": "approved"
+    }
+  ]
+}

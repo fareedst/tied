@@ -1,0 +1,133 @@
+{
+  "command_results": [
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-1.stderr.txt",
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-1.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "tied_config_get_base_path"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "duration_ms": 145,
+      "exit_code": 127,
+      "id": "citdp-evidence-1",
+      "result": "failed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-2.stderr.txt",
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-2.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "tied_feedback_promote x5 with canonical_write false"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "duration_ms": 104,
+      "exit_code": 127,
+      "id": "citdp-evidence-2",
+      "result": "failed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-3.stderr.txt",
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-3.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "tied_leap_proposal_approve x5"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "duration_ms": 109,
+      "exit_code": 127,
+      "id": "citdp-evidence-3",
+      "result": "failed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-4.stderr.txt",
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-4.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "tied_leap_proposal_queue_snapshot"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "duration_ms": 107,
+      "exit_code": 127,
+      "id": "citdp-evidence-4",
+      "result": "failed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-5.stderr.txt",
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-5.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "tied_validate_consistency"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "duration_ms": 107,
+      "exit_code": 127,
+      "id": "citdp-evidence-5",
+      "result": "failed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-6.stderr.txt",
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB/evidence/quality-manifest/citdp-evidence-6.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "lint_yaml tied-project/feedback.yaml"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "duration_ms": 173,
+      "exit_code": 0,
+      "id": "citdp-evidence-6",
+      "result": "passed"
+    }
+  ],
+  "commit": "0ecaac54be24ceccbc6789af62395cca5f5e431f",
+  "covered_tokens": [
+    "REQ-FEEDBACK_TO_TIED",
+    "REQ-LEAP_PROPOSAL_QUEUE",
+    "REQ-TIED_OPERATIONAL_FEEDBACK_PROMOTION"
+  ],
+  "environment": {
+    "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd"
+  },
+  "execution_runner": {
+    "entry": "/Users/fareed/Documents/dev/chatgpt/stdd/mcp-server/dist/cli/isolated-verification-runner.js",
+    "mode": "isolated_subprocess"
+  },
+  "human_decisions": {
+    "references": [],
+    "stored_separately": true
+  },
+  "proof_boundaries": [
+    "does_not_prove_countermeasure_shipped",
+    "promotion_creates_non_canonical_proposal_only"
+  ],
+  "quality_rows": [
+    {
+      "applicability": "applicable",
+      "attribute": "baseline-functional",
+      "evidence_method": "command",
+      "id": "baseline-functional",
+      "rationale": "CITDP quality profile matrix",
+      "result": "pending"
+    }
+  ],
+  "run_id": "close-out-clipboard-mb-2026-11-29",
+  "schema_version": "verification-evidence-manifest.v1"
+}

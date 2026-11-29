@@ -1,0 +1,117 @@
+CITDP-PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB:
+  change_definition:
+    current_behavior: "Five clipboard-file-deployment Mode B witness entries were captured on the client and filesystem-ingested into the store (inbox markdown + feedback.yaml rows with source_feedback_id) on 2026-11-29. Rows lack promotion_status, sponsor review metadata, and LEAP queue links. Sponsors cannot route themes to refine/build without manual queue work."
+    desired_behavior: "Sponsor acceptance recorded on each store row; five reviewed non-canonical LEAP proposals created via tied_feedback_promote and approved via tied_leap_proposal_approve; promotion_status proposal_created with leap_proposal_id and evidence_links; acceptance register and queue snapshot persisted under working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/evidence/."
+    non_goals:
+      - "Canonical REQ/ARCH/IMPL YAML mint"
+      - "Clipboard client repo mutation"
+      - "mcp-server adversarial-inquiry code changes"
+      - "Single merged REQ spanning all five themes"
+      - "tied_leap_proposal_mark_applied or promotion_status canonical_ready"
+    success_criteria:
+      - "acceptance-register.md lists lp-* ids and client receipt mapping"
+      - "feedback.yaml rows show proposal_created and context.source_feedback_id unchanged"
+      - "Five distinct approved leap proposals reference store feedback ids in leap_hints"
+      - "pre_implementation checklist gate allowed at minimal depth"
+      - "tied_validate_consistency passes after build-plan"
+    unchanged_behavior: "Kaizen /feedback capture path; REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST ingest semantics; explicit-only promotion per bundled feedback skill."
+  evidence:
+    command_seq:
+      - "tied_config_get_base_path"
+      - "tied_feedback_promote x5 with canonical_write false"
+      - "tied_leap_proposal_approve x5"
+      - "tied_leap_proposal_queue_snapshot"
+      - "tied_validate_consistency"
+      - "lint_yaml tied-project/feedback.yaml"
+    proof_boundaries:
+      - "does_not_prove_countermeasure_shipped"
+      - "promotion_creates_non_canonical_proposal_only"
+    witness_client_project: "clipboard-file-deployment"
+    witness_client_receipt_ids:
+      - "fb-mx2h18y6-msqis6"
+      - "fb-mx2h19ty-pbqdpd"
+      - "fb-mx2h1asm-kngvsn"
+      - "fb-mx2h1bup-jpvyjo"
+      - "fb-mx2h1cg4-moaano"
+    witness_store_feedback_ids:
+      - "fb-mx2h18yc-c911cx"
+      - "fb-mx2h19u1-2xe7lo"
+      - "fb-mx2h1asq-p4d5kx"
+      - "fb-mx2h1bus-gzandf"
+      - "fb-mx2h1cg7-jar17l"
+  impact_analysis:
+    impl_inventory_notes: "No IMPL pseudo-code or production code in PLAN-token scope."
+    modules_or_boundaries: "tied-project/feedback.yaml; tied-project/leap-proposals/queue.json; client-feedback inbox (read-only)."
+    tied_tokens_affected:
+      - "REQ-FEEDBACK_TO_TIED"
+      - "REQ-LEAP_PROPOSAL_QUEUE"
+      - "REQ-TIED_OPERATIONAL_FEEDBACK_PROMOTION"
+    tied_tokens_new: []
+  leap_feedback:
+    promotion_targets:
+      - feedback_id: "fb-mx2h18yc-c911cx"
+        proposed_req: "REQ-TIED_ADVERSARIAL_INQUIRY"
+        theme: "minitest statement_tag evidenceBinding parity"
+      - feedback_id: "fb-mx2h19u1-2xe7lo"
+        proposed_req: "REQ-TIED_ADVERSARIAL_INQUIRY"
+        theme: "block_scope vs nested SERVE sections"
+      - feedback_id: "fb-mx2h1asq-p4d5kx"
+        proposed_req: "REQ-TIED_ADVERSARIAL_INQUIRY"
+        theme: "statement-N vs S-nn completeness"
+      - feedback_id: "fb-mx2h1bus-gzandf"
+        proposed_req: "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+        theme: "RELIABLE_INCOMPLETE advisory disposition"
+      - feedback_id: "fb-mx2h1cg7-jar17l"
+        proposed_req: "REQ-TIED_ADVERSARIAL_INQUIRY"
+        theme: "cross-language tag placement guide"
+  record_identity:
+    change_request_id: "PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-29"
+    title: "Sponsor accept clipboard Mode B witness batch (promote + approve LEAP)"
+  risk_analysis:
+    abuse_cases:
+      - "Hand-edited feedback.yaml breaking YAML or losing source_feedback_id"
+      - "Operational promote payload missing evidence_links yields ReviewRequired"
+      - "promotion_status canonical_ready set before mark_applied"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Approving LEAP mistaken as authorization to edit canonical REQ YAML."
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Single combined LEAP proposal hides distinct delivery owners."
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "tied-project/client-feedback/inbox/clipboard-file-deployment/"
+        - "tied-project/feedback.yaml"
+        - "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/PLAN.md"
+      falsification_questions:
+        - "Are client receipt ids preserved in context.source_feedback_id after patches?"
+        - "Does each approve call reference the correct store feedback id in leap_hints?"
+      gate_policy: "advisory"
+      integrated_waiver: null
+      prior_depth_tier: null
+      rationale: "Kaizen queue operations only; no behavior-changing store code."
+      research_profile: "read-only"
+      sub_adversarial_inquiry_pass: "not_applicable"
+    quality_evidence_matrix:
+      - applicability: "applicable"
+        attribute: "baseline-functional"
+        command_or_test: "tied_leap_proposal_queue_snapshot after approve"
+        evidence_method: "MCP tool output saved to evidence/"
+        evidence_ref: "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/evidence/"
+        limitation: "Does not prove implementation of proposed_req slices."
+        owner: "agent"
+        rationale: "Queue snapshot confirms five approved proposals."
+        result: "pass"
+        threshold: "five proposals approved with matching feedback_id hints"
+  test_strategy:
+    approach: "MCP tool verification and YAML lint only; no RED tests."
+    cases:
+      - "Each tied_feedback_promote returns ok with proposal id"
+      - "Each tied_leap_proposal_approve succeeds"
+      - "lint_yaml feedback.yaml passes"
+      - "tied_validate_consistency ok"

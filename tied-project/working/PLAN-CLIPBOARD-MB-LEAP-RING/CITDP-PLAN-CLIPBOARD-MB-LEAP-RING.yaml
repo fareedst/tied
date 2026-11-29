@@ -1,0 +1,22 @@
+CITDP-PLAN-CLIPBOARD-MB-LEAP-RING:
+  change_definition:
+    current_behavior: "Five clipboard Mode B witnesses are accepted with approved LEAP proposals but no ordered orchestration doc for downstream refine/build."
+    desired_behavior: "A ring PLAN sequences P0–P4 refine/build entry points with lp-* and store feedback ids linked to working paths under REQ-TIED_ADVERSARIAL_INQUIRY and REQ-TIED_CHECKLIST_GATE_ENFORCEMENT."
+    non_goals:
+      - "Implementation in this token"
+      - "mark_applied on LEAP proposals"
+    success_criteria:
+      - "PLAN lists five rows with lp-* and proposed working paths"
+      - "P0 minitest-statement-tag-binding named as first refine target"
+    unchanged_behavior: "Approved LEAP queue entries unchanged by orchestration PLAN alone."
+  record_identity:
+    change_request_id: "PLAN-CLIPBOARD-MB-LEAP-RING"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    recorded_at: "2026-11-29"
+    title: "Orchestrate clipboard Mode B LEAP follow-on ring"
+  risk_analysis:
+    adversarial_inquiry:
+      depth_tier: "minimal"
+      gate_policy: "advisory"
+      sub_adversarial_inquiry_pass: "not_applicable"

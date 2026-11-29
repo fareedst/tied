@@ -1,0 +1,3 @@
+Accept clipboard Mode B witness batch: sponsor review, five approved LEAP proposals.
+
+PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB; feedback.yaml promotion_status; leap-proposals queue.

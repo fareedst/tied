@@ -1,0 +1,87 @@
+copy_hygiene: "execution_evidence.request = PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB; Kaizen accept only; no inherited close-out."
+description: "Tracker for sponsor accept clipboard Mode B witness batch (promote + approve LEAP)."
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/checklist-tracker.yaml"
+  completed:
+    - "change-definition"
+    - "impact-discovery"
+    - "risk-assessment"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+  envelope_path: "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/evidence/request-evidence-envelope.v1.json"
+  request: "PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB"
+record_identity:
+  change_request_id: "PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB"
+  citdp_path: "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/CITDP-PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB.yaml"
+  gate_policy: "advisory"
+  profile_depth: "minimal"
+  recorded_at: "2026-11-29"
+  req_token: "PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB"
+  title: "Sponsor accept clipboard Mode B feedback batch"
+risk_snapshot:
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  profile_depth: "minimal"
+steps:
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/client-feedback/inbox/clipboard-file-deployment/"
+      - "tied-project/feedback.yaml"
+    slug: "translate-sponsor-intent"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/evidence/translate-sponsor-intent-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/CITDP-PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB.yaml"
+    slug: "change-definition"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/CITDP-PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB.yaml"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/vocab/feedback-to-tied.md"
+      - "tied-project/vocab/leap-proposal-queue.md"
+    slug: "impact-discovery"
+    tracking:
+      evidence_refs:
+        - "tied-project/vocab/feedback-to-tied.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/CITDP-PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB.yaml"
+    slug: "risk-assessment"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/CITDP-PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB.yaml"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/test-strategy.md"
+    slug: "test-strategy"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/test-strategy.md"
+      status: "completed"
+  - disposition: "not_applicable"
+    evidence_refs:
+      - "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/evidence/not-applicable-receipt.v1.json"
+    policy: "minimal-depth-no-inquiry"
+    rationale: "Kaizen PLAN token; promote/approve only."
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/evidence/not-applicable-receipt.v1.json"
+      status: "not_applicable"
+  - disposition: "not_applicable"
+    policy: "no-impl-pseudocode-change"
+    rationale: "No IMPL or production code in PLAN-token scope."
+    slug: "gate-pseudocode-validation"
+    tracking:
+      status: "not_applicable"

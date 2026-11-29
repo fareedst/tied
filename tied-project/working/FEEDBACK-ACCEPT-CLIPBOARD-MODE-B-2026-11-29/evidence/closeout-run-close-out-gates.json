@@ -1,0 +1,11 @@
+{
+  "run_id": "close-out-clipboard-mb-2026-11-29",
+  "request_token": "PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB",
+  "merged_decision": {
+    "allowed": true,
+    "gate_allowed": true,
+    "envelope_ok": true
+  },
+  "gate_receipt": "tied-project/working/FEEDBACK-ACCEPT-CLIPBOARD-MODE-B-2026-11-29/gates/close_out-2026-11-29T23-46-26-356Z.json",
+  "recorded_at": "2026-11-29T23:46:26.357Z"
+}
