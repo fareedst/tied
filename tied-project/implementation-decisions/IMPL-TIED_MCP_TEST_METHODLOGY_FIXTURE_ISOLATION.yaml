@@ -1,19 +1,18 @@
 IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
-  IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
-    code_locations:
-      files:
-        - description: "parity disk probe"
-          path: "mcp-server/src/bundled-methodology-read.ts"
-        - description: "snapshot/restore store root env"
-          path: "mcp-server/src/test-helpers/client-path-env.ts"
-        - description: "stale-layout safe template paths"
-          path: "tools/bundled-kb-import-curation-skill/SKILL.md"
-        - description: "STORE_ROOT_ENV_KEYS and clearStoreRootEnv"
-          path: "mcp-server/src/tied-path-env.ts"
-    cross_references:
-      - "ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
-      - "REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
-    essence_pseudocode_path: "implementation-decisions/IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION-pseudocode.md"
-    implementation_approach:
-      summary: "clearStoreRootEnv in tied-path-env; test-helpers re-export; compareDiskAndBundledParity clears on disk branch; sentinel/vocabulary/bundled tests isolate in beforeEach; kb-import SKILL.md uses bundled skill template paths."
-    status: "Implemented"
+  code_locations:
+    files:
+      - description: "parity disk probe"
+        path: "mcp-server/src/bundled-methodology-read.ts"
+      - description: "snapshot/restore store root env"
+        path: "mcp-server/src/test-helpers/client-path-env.ts"
+      - description: "stale-layout safe template paths"
+        path: "tools/bundled-kb-import-curation-skill/SKILL.md"
+      - description: "STORE_ROOT_ENV_KEYS and clearStoreRootEnv"
+        path: "mcp-server/src/tied-path-env.ts"
+  cross_references:
+    - "ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+    - "REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION-pseudocode.md"
+  implementation_approach:
+    summary: "clearStoreRootEnv in tied-path-env; test-helpers re-export; compareDiskAndBundledParity clears on disk branch; sentinel/vocabulary/bundled tests isolate in beforeEach; kb-import SKILL.md uses bundled skill template paths."
+  status: "Implemented"

@@ -1,11 +1,10 @@
 IMPL-TIED_MCP_INDEX_READ_INTROSPECTION:
-  IMPL-TIED_MCP_INDEX_READ_INTROSPECTION:
-    approach: "TDD on metadata matrix first, then wire tools and health."
-    description: "Implements RESOLVE_METHODOLOGY_ROOT_METADATA, ENRICH_CONFIG_BASE_PATH, HEALTH_METHODOLOGY_CORPUS_STORE per essence pseudocode sidecar."
-    essence_pseudocode_path: "tied-project/implementation-decisions/IMPL-TIED_MCP_INDEX_READ_INTROSPECTION-pseudocode.md"
-    name: "Methodology root resolution metadata and config enrichment"
-    related_architecture:
-      - "ARCH-TIED_MCP_INDEX_READ_INTROSPECTION"
-    related_requirements:
-      - "REQ-TIED_MCP_INDEX_READ_INTROSPECTION"
-    status: "Planned"
+  approach: "TDD on metadata matrix first, then wire tools and health."
+  description: "Implements RESOLVE_METHODOLOGY_ROOT_METADATA, ENRICH_CONFIG_BASE_PATH, HEALTH_METHODOLOGY_CORPUS_STORE per essence pseudocode sidecar."
+  essence_pseudocode_path: "tied-project/implementation-decisions/IMPL-TIED_MCP_INDEX_READ_INTROSPECTION-pseudocode.md"
+  name: "Methodology root resolution metadata and config enrichment"
+  related_architecture:
+    - "ARCH-TIED_MCP_INDEX_READ_INTROSPECTION"
+  related_requirements:
+    - "REQ-TIED_MCP_INDEX_READ_INTROSPECTION"
+  status: "Planned"

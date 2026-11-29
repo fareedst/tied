@@ -31,6 +31,8 @@ describe("classifyEvidenceRef [IMPL-KAIZEN_OBSERVATION_CAPTURE]", () => {
   it("accepts URI and path refs", () => {
     assert.equal(classifyEvidenceRef("test://run-1"), "valid");
     assert.equal(classifyEvidenceRef("/tmp/log.txt"), "valid");
+    assert.equal(classifyEvidenceRef("tied-project/requirements/REQ-X.yaml"), "valid");
+    assert.equal(classifyEvidenceRef("mcp-server/src/detail-loader.ts"), "valid");
   });
   it("rejects generic prose", () => {
     assert.equal(classifyEvidenceRef("tests passed"), "invalid");
@@ -244,7 +246,23 @@ describe("upstream store ingest on capture [REQ-TIED_CLIENT_FEEDBACK_STORE_INGES
 });
 
 describe("buildCaptureReceipt [IMPL-KAIZEN_OBSERVATION_CAPTURE]", () => {
-  it("echoes observation kind or unknown", () => {
+  it("defaults observation kind to user_report when omitted", () => {
+    const entry = {
+      id: "fb-y",
+      type: "methodology_improvement" as const,
+      title: "t",
+      description: "d",
+      created_at: "2026-10-07T00:00:00.000Z",
+      context: {},
+    };
+    const receipt = buildCaptureReceipt(entry, {
+      idempotent_replay: false,
+      evidence_refs_validated: [],
+      evidence_refs_rejected: [],
+    });
+    assert.equal(receipt.observation_kind, "user_report");
+  });
+  it("echoes observation kind when set", () => {
     const entry = {
       id: "fb-x",
       type: "methodology_improvement" as const,

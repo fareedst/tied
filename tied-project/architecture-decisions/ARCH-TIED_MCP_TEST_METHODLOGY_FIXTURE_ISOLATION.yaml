@@ -1,6 +1,5 @@
 ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
-  ARCH-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION:
-    cross_references:
-      - "REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
-    decision: "STORE_ROOT_ENV_KEYS (TIED_STORE_ROOT, TIED_MCP_TEST_REPO_ROOT) exported from tied-path-env; clearStoreRootEnv for test and parity disk paths; snapshot/restore wrappers in test-helpers; production resolver precedence unchanged."
-    status: "Implemented"
+  cross_references:
+    - "REQ-TIED_MCP_TEST_METHODLOGY_FIXTURE_ISOLATION"
+  decision: "STORE_ROOT_ENV_KEYS (TIED_STORE_ROOT, TIED_MCP_TEST_REPO_ROOT) exported from tied-path-env; clearStoreRootEnv for test and parity disk paths; snapshot/restore wrappers in test-helpers; production resolver precedence unchanged."
+  status: "Implemented"

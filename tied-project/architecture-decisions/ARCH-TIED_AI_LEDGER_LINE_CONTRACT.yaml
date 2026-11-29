@@ -1,0 +1,2 @@
+ARCH-TIED_AI_LEDGER_LINE_CONTRACT:
+  decision: "ledger-line-kinds.ts KNOWN_LEDGER_LINE_KINDS; parseLedgerJsonlLine in append and replay."

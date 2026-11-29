@@ -86,6 +86,7 @@ export function classifyEvidenceRef(ref: unknown): "valid" | "invalid" {
   if (GENERIC_PROSE_REF.test(trimmed)) return "invalid";
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(trimmed)) return "valid";
   if (trimmed.startsWith("/") || trimmed.startsWith("./")) return "valid";
+  if (/^(tied-project|mcp-server|tied-bundle)\//.test(trimmed)) return "valid";
   return "invalid";
 }
 
@@ -128,7 +129,7 @@ export function buildCaptureReceipt(
   const obs = (captureCtx.observation ?? {}) as Record<string, unknown>;
   const kindRaw = obs.kind ?? entry.context?.observation_kind;
   const observation_kind =
-    typeof kindRaw === "string" && kindRaw.trim() ? kindRaw.trim() : "unknown";
+    typeof kindRaw === "string" && kindRaw.trim() ? kindRaw.trim() : "user_report";
   const impact =
     options.impact ??
     (typeof obs.impact === "string" && obs.impact.trim() ? obs.impact.trim() : "unknown");

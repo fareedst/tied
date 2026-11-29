@@ -1,0 +1,6 @@
+REQ-TIED_AI_STRUCTURED_INQUIRY_ERRORS:
+  category: "Functional"
+  description: "AdversarialInquiryError and stable diagnostic codes at ledger parse, C# adapter, and orchestrator boundaries."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"

@@ -1,33 +1,32 @@
 IMPL-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
-  IMPL-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
-    approach: "RED/GREEN aws-mchc compose contract test."
-    code_locations:
-      files:
-        - description: "Harness arena operator checklist"
-          path: "tied-project/working/REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3/harness-arena-operator-checklist.md"
-        - description: "Harness platform taxonomy extension"
-          path: "tied-project/vocab/harness-platform-taxonomy.md"
-        - description: "HMEP vocab MCHC slice"
-          path: "tied-project/vocab/harness-model-eval.md"
-        - description: "MCHC compose guide"
-          path: "tied-bundle/docs/aws-mchc-harness-arena-compose.md"
-      functions: []
-    decision: "Implement PLAN slices A–H; persist CITDP; promote pseudo-code sidecar."
-    essence_pseudocode_path: "tied-project/implementation-decisions/IMPL-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3-pseudocode.md"
-    implementation_approach:
-      details:
-        - "tied-project/citdp/CITDP-REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3.yaml"
-        - "tools/bootstrap/lib/aws-mchc-harness-arena-compose-doc.test.mjs"
-      summary: "Doc-compose per PLAN §3."
-    metadata:
-      last_updated:
-        author: "build-plan"
-        date: "2026-11-18"
-        reason: "Wave 3 compose"
-    traceability:
-      architecture:
-        - "ARCH-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"
-      requirements:
-        - "REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"
-      tests:
-        - "tools/bootstrap/lib/aws-mchc-harness-arena-compose-doc.test.mjs"
+  approach: "RED/GREEN aws-mchc compose contract test."
+  code_locations:
+    files:
+      - description: "Harness arena operator checklist"
+        path: "tied-project/working/REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3/harness-arena-operator-checklist.md"
+      - description: "Harness platform taxonomy extension"
+        path: "tied-project/vocab/harness-platform-taxonomy.md"
+      - description: "HMEP vocab MCHC slice"
+        path: "tied-project/vocab/harness-model-eval.md"
+      - description: "MCHC compose guide"
+        path: "tied-bundle/docs/aws-mchc-harness-arena-compose.md"
+    functions: []
+  decision: "Implement PLAN slices A–H; persist CITDP; promote pseudo-code sidecar."
+  essence_pseudocode_path: "tied-project/implementation-decisions/IMPL-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3-pseudocode.md"
+  implementation_approach:
+    details:
+      - "tied-project/citdp/CITDP-REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3.yaml"
+      - "tools/bootstrap/lib/aws-mchc-harness-arena-compose-doc.test.mjs"
+    summary: "Doc-compose per PLAN §3."
+  metadata:
+    last_updated:
+      author: "build-plan"
+      date: "2026-11-18"
+      reason: "Wave 3 compose"
+  traceability:
+    architecture:
+      - "ARCH-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"
+    requirements:
+      - "REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"
+    tests:
+      - "tools/bootstrap/lib/aws-mchc-harness-arena-compose-doc.test.mjs"

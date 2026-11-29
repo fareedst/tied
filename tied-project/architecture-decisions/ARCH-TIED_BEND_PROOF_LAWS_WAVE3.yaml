@@ -1,25 +1,24 @@
 ARCH-TIED_BEND_PROOF_LAWS_WAVE3:
-  ARCH-TIED_BEND_PROOF_LAWS_WAVE3:
-    decision: "Extend tied-bundle/docs/tests-vs-checker-backed-claims.md with Bend-owned sections; law-file checklist under working folder; bend compose contract test; parent tests-checker regression; no MCM row; no Bend install in tied-install."
-    implementation_approach:
-      details:
-        - "Bend-reported metrics labeled not_measured"
-        - "No separate bend-only compose guide"
-        - "Shared guide dual REQ header; H1 title unchanged"
-      summary: "Docs and bootstrap contract tests only."
-    rationale:
-      benefits:
-        - "Bend-reported vs TIED-existing labeling"
-        - "Compose-don't-replace with TESTS_CHECKER_CLAIM_COMPOSE"
-      problems_solved:
-        - "Conflating bend PROOF.bend with tied_verify"
-        - "Law files without token mirror"
-      why: "Per Bend × TIED analysis and refine-plan costly-choice acceptance on shared guide."
-    related_decisions:
-      see_also:
-        - "ARCH-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
-    traceability:
-      implementation:
-        - "IMPL-TIED_BEND_PROOF_LAWS_WAVE3"
-      requirements:
-        - "REQ-TIED_BEND_PROOF_LAWS_WAVE3"
+  decision: "Extend tied-bundle/docs/tests-vs-checker-backed-claims.md with Bend-owned sections; law-file checklist under working folder; bend compose contract test; parent tests-checker regression; no MCM row; no Bend install in tied-install."
+  implementation_approach:
+    details:
+      - "Bend-reported metrics labeled not_measured"
+      - "No separate bend-only compose guide"
+      - "Shared guide dual REQ header; H1 title unchanged"
+    summary: "Docs and bootstrap contract tests only."
+  rationale:
+    benefits:
+      - "Bend-reported vs TIED-existing labeling"
+      - "Compose-don't-replace with TESTS_CHECKER_CLAIM_COMPOSE"
+    problems_solved:
+      - "Conflating bend PROOF.bend with tied_verify"
+      - "Law files without token mirror"
+    why: "Per Bend × TIED analysis and refine-plan costly-choice acceptance on shared guide."
+  related_decisions:
+    see_also:
+      - "ARCH-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+  traceability:
+    implementation:
+      - "IMPL-TIED_BEND_PROOF_LAWS_WAVE3"
+    requirements:
+      - "REQ-TIED_BEND_PROOF_LAWS_WAVE3"

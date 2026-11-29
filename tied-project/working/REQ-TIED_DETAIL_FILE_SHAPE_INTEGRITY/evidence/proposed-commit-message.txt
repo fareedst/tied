@@ -1,0 +1,13 @@
+feat(detail-shape): detect, fail-closed writes, repair store corpus
+
+Countermeasure for double-wrapped REQ/ARCH/IMPL detail YAML: shared
+detail-shape module, consistency shape_issues, tied_detail_shape_repair,
+and flatten of 229 store detail files. Kaizen outcomes recorded for four
+hl7receiver witness rows.
+
+REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY / ARCH-TIED_DETAIL_SHAPE_VALIDATION /
+IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR
+
+Machine close-out: allowed (minimal). Envelope: 0 blocking gaps.
+Feedback: fb-mx1dkpme-q5uehl, fb-mx1dkpz4-nle3mq, fb-mx1dkqbm-dyoxa6,
+fb-mx1dkqny-42esbh (outcome improved).

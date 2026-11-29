@@ -11,6 +11,7 @@ import { validateEssencePseudocode } from "../analysis/pseudocode-validator.js";
 import { getBasePath, validateIndex, type IndexName } from "../yaml-loader.js";
 import { getDetailPath } from "../detail-loader.js";
 import { lintSatisfactionCriteriaUnderDir } from "../analysis/satisfaction-criteria-metric-lint.js";
+import { scanDoubleWrappedDetailFiles } from "../detail-shape.js";
 
 const INDEX_NAMES: IndexName[] = [
   "requirements",
@@ -76,16 +77,25 @@ export function runProjectLint(input: ProjectLintInput = {}): ProjectLintResult 
   }
 
   const consistencyReport = validateConsistency();
+  const shapeHits = scanDoubleWrappedDetailFiles(basePath);
   const consistencyOk = consistencyReport.ok;
   if (!consistencyOk) {
     ok = false;
     diagnostics.push("consistency:failed");
   }
+  if (shapeHits.length > 0) {
+    ok = false;
+    for (const hit of shapeHits) {
+      diagnostics.push(`DIAGNOSTIC: DETAIL_DOUBLE_WRAP ${hit.relative_path}`);
+    }
+  }
   const consistency: ProjectLintSection = {
-    ok: consistencyOk,
+    ok: consistencyOk && shapeHits.length === 0,
     detail: {
       token_reference_issues: consistencyReport.token_references.length,
       traceability_issues: consistencyReport.traceability.length,
+      shape_issues: consistencyReport.shape_issues.length,
+      double_wrapped_scan_count: shapeHits.length,
     },
   };
 

@@ -1,0 +1,8 @@
+REQ-TIED_AI_NON_BEHAVIORAL_EVIDENCE:
+  category: "Functional"
+  description: "Observations with evidenceClass non_behavioral exempt their statementId from direction-A completeness findings in compareDirection."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    related_to:
+      - "REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS"

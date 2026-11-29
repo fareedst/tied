@@ -13,6 +13,7 @@ import { getBasePath } from "../yaml-loader.js";
 import { runProjectLint } from "../project-operations/project-lint.js";
 import { runGitHygiene } from "../project-operations/git-hygiene.js";
 import { extractSponsorQuestions } from "../project-operations/sponsor-questions.js";
+import { runDetailShapeRepair } from "../detail-shape-repair.js";
 
 function resolveProjectRoot(projectRoot?: string): string {
   return projectRoot ? path.resolve(projectRoot) : path.resolve(getBasePath(), "..");
@@ -125,6 +126,36 @@ export const projectOperationsMcpTools = [
         citdp: args.citdp,
         phase: args.phase,
         pending_decisions: args.pending_decisions,
+      });
+      return textContent(prettyCanonicalJson(result));
+    },
+  },
+  {
+    name: "tied_detail_shape_repair",
+    config: {
+      description:
+        "[REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY] Scan and repair double-wrapped REQ/ARCH/IMPL detail YAML under TIED_BASE_PATH. Defaults to dry_run true; set apply true to rewrite files atomically.",
+      inputSchema: z.object({
+        apply: z
+          .boolean()
+          .optional()
+          .default(false)
+          .describe("When true, rewrite double-wrapped files; when false, report only (dry run)."),
+        tokens: z
+          .array(z.string())
+          .optional()
+          .describe("Optional token allow-list; omit to scan all project detail YAML."),
+        base_path: z
+          .string()
+          .optional()
+          .describe("Override TIED project base; default is TIED_BASE_PATH."),
+      }),
+    },
+    handler: async (args: { apply?: boolean; tokens?: string[]; base_path?: string }) => {
+      const result = runDetailShapeRepair({
+        dry_run: !(args.apply ?? false),
+        tokens: args.tokens,
+        base_path: args.base_path,
       });
       return textContent(prettyCanonicalJson(result));
     },

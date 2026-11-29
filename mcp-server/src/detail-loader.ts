@@ -22,6 +22,11 @@ import { assertBindingForWrite } from "./project-identity-write-binding.js";
 import { writeAtomicText, type YamlFormatMetadata } from "./yaml-canonicalizer.js";
 import { getDefaultTiedBasePath, resolveYamlStyle } from "./yaml-style-config.js";
 import { isUsableDetailFilePath } from "./detail-file-path.js";
+import {
+  DETAIL_DOUBLE_WRAP_DIAGNOSTIC,
+  detectDoubleWrapInYamlText,
+  peelDetailRecord,
+} from "./detail-shape.js";
 
 export type DetailType = "requirement" | "architecture" | "implementation";
 
@@ -185,14 +190,15 @@ export function loadDetail(token: string): Record<string, unknown> | null {
     }
     const record = yamlRecordForToken(raw, token);
     if (!record) return null;
+    const peeled = peelDetailRecord(record, token);
     if (token.startsWith("IMPL-") && filePath.endsWith(".yaml")) {
       const side = getImplPseudocodeSidecarPath(filePath, token);
       if (fs.existsSync(side)) {
         const body = fs.readFileSync(side, "utf8");
-        record.essence_pseudocode = body;
+        peeled.essence_pseudocode = body;
       }
     }
-    return record;
+    return peeled;
   } catch {
     return null;
   }
@@ -288,6 +294,16 @@ export function updateDetail(
   const methodologyBase = getMethodologyBasePath();
   if (methodologyBase && filePath.startsWith(methodologyBase)) {
     return { ok: false, error: `Token ${token} is methodology-owned (read-only); cannot update. Edit in TIED repo or add project override.` };
+  }
+  if (fs.existsSync(filePath) && filePath.endsWith(".yaml")) {
+    try {
+      const raw = fs.readFileSync(filePath, "utf8");
+      if (detectDoubleWrapInYamlText(raw, token)) {
+        return { ok: false, error: DETAIL_DOUBLE_WRAP_DIAGNOSTIC };
+      }
+    } catch {
+      // loadDetail path will surface parse errors
+    }
   }
   const existing = loadDetail(token);
   if (!existing) return { ok: false, error: `No detail file found for token: ${token}` };

@@ -2148,6 +2148,15 @@ ARCH-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3:
   detail_file: "architecture-decisions/ARCH-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3.yaml"
   name: "DeFragment provenance labels compose architecture"
   status: "Draft"
+ARCH-TIED_DETAIL_SHAPE_VALIDATION:
+  cross_references:
+    implementation:
+      - "IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR"
+    requirements:
+      - "REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY"
+  detail_file: "architecture-decisions/ARCH-TIED_DETAIL_SHAPE_VALIDATION.yaml"
+  name: "Detail shape validation boundary"
+  status: "Draft"
 ARCH-TIED_DURABLE_CHECKLIST_CONTROLLER:
   detail_file: "architecture-decisions/ARCH-TIED_DURABLE_CHECKLIST_CONTROLLER.yaml"
   metadata:

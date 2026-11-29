@@ -2854,9 +2854,9 @@ REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST:
       - "IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST"
     tests:
       - "mcp-server/src/e2e/client-feedback-capture-contract.test.ts"
+      - "mcp-server/src/e2e/feedback-skill.test.ts"
       - "mcp-server/src/feedback-capture.test.ts"
       - "mcp-server/src/feedback-upstream-store.test.ts"
-      - "mcp-server/src/e2e/feedback-skill.test.ts"
 REQ-TIED_CLIENT_OPERATOR_TOOLING:
   category: "Tooling"
   description: "Gate sub_procedures, pseudocode repo-relative paths, semver fallbacks, and client-root close-out runner."
@@ -3031,6 +3031,16 @@ REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3:
   detail_file: "requirements/REQ-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3.yaml"
   name: "DeFragment provenance labels Wave 3"
   status: "Implemented"
+REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY:
+  category: "Functional"
+  cross_references:
+    architecture:
+      - "ARCH-TIED_DETAIL_SHAPE_VALIDATION"
+    implementation:
+      - "IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR"
+  detail_file: "requirements/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY.yaml"
+  name: "Detail YAML shape integrity"
+  status: "Draft"
 REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION:
   detail_file: "requirements/REQ-TIED_DOCUMENTATION_PRINCIPLES_FOUNDATION.yaml"
   rationale:

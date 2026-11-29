@@ -1,0 +1,21 @@
+ARCH-TIED_DETAIL_SHAPE_VALIDATION:
+  cross_references:
+    implementation:
+      - "IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR"
+    requirements:
+      - "REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY"
+  decision: "Shared detail-shape module detects nested token keys; mutate paths fail-closed; read-only consumers peel."
+  related_decisions:
+    depends_on: []
+    see_also:
+      - "ARCH-TIED_YAML_STYLE_RESOLUTION"
+    supersedes: []
+  status: "Draft"
+  traceability:
+    code_annotations: []
+    implementation:
+      - "IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR"
+    requirements:
+      - "REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY"
+    tests:
+      - "detail-shape.test.ts"

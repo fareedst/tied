@@ -17,6 +17,7 @@ import {
   type IndexName,
 } from "./yaml-loader.js";
 import { loadDetail, getDetailPath, listDetailTokens, DETAIL_FORMAT } from "./detail-loader.js";
+import { detectDoubleWrapInYamlText } from "./detail-shape.js";
 import { isUsableDetailFilePath, resolveDetailFileUnderBase } from "./detail-file-path.js";
 import { runOntologyRules, type OntologyIssue } from "./ontology-rules.js";
 
@@ -134,6 +135,12 @@ export interface TraceabilityIssue {
   index: string;
 }
 
+export interface DetailShapeIssue {
+  kind: "double_wrapped_token";
+  token: string;
+  path?: string;
+}
+
 export interface DetailFileResult {
   token: string;
   has_file: boolean;
@@ -159,6 +166,7 @@ export interface ConsistencyReport {
   token_references: TokenReferenceIssue[];
   traceability: TraceabilityIssue[];
   detail_files: Record<string, DetailFileResult>;
+  shape_issues: DetailShapeIssue[];
   pseudocode: Record<string, PseudocodeResult>;
   ontology_issues?: OntologyIssue[];
   ok: boolean;
@@ -204,6 +212,7 @@ export function validateConsistency(
     token_references: [],
     traceability: [],
     detail_files: {},
+    shape_issues: [],
     pseudocode: {},
     ok: true,
   };
@@ -386,7 +395,6 @@ export function validateConsistency(
     for (const type of ["requirement", "architecture", "implementation"] as const) {
       const tokens = listDetailTokens(type);
       for (const token of tokens) {
-        const detail = loadDetail(token);
         const pathResult = getDetailPath(token);
         const hasFile = !!pathResult && fs.existsSync(pathResult);
         const result: DetailFileResult = {
@@ -394,13 +402,37 @@ export function validateConsistency(
           has_file: hasFile,
           ref_issues: [],
         };
+        let doubleWrapped = false;
+        if (hasFile && pathResult && pathResult.endsWith(".yaml")) {
+          const methodologyBase = getMethodologyBasePath();
+          const projectOwned =
+            !methodologyBase || !pathResult.startsWith(path.resolve(methodologyBase));
+          if (projectOwned) {
+            try {
+              const raw = fs.readFileSync(pathResult, "utf8");
+              doubleWrapped = detectDoubleWrapInYamlText(raw, token);
+              if (doubleWrapped) {
+                report.shape_issues.push({
+                  kind: "double_wrapped_token",
+                  token,
+                  path: path.relative(getBasePath(), pathResult),
+                });
+                result.top_level_key_ok = false;
+                report.ok = false;
+              }
+            } catch {
+              // parse errors handled below
+            }
+          }
+        }
+        const detail = loadDetail(token);
         if (detail) {
           if (detail[DETAIL_FORMAT] === "markdown") {
             result.format = "markdown";
             // Skip ref validation for markdown
           } else {
             result.format = "yaml";
-            result.top_level_key_ok = true; // loadDetail already enforces token as top key
+            result.top_level_key_ok = doubleWrapped ? false : true;
             const refs = collectTokenRefsFromRecord(
               detail,
               type === "requirement" ? "REQ" : type === "architecture" ? "ARCH" : "IMPL"

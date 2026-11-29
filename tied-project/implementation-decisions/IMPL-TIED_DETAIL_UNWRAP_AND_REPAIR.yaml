@@ -1,0 +1,31 @@
+IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR:
+  cross_references:
+    architecture:
+      - "ARCH-TIED_DETAIL_SHAPE_VALIDATION"
+    requirements:
+      - "REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY"
+  implementation_approach:
+    details:
+      - "Wave 1 repairs store tied-project only"
+    summary: "detail-shape.ts, loader gates, consistency shape_issues, tied_detail_shape_repair"
+  metadata:
+    created:
+      author: "agent"
+      date: "2026-11-29"
+  name: "Detail unwrap and repair"
+  rationale:
+    why: "Centralize detect/peel; fail-closed mutate; MCP repair for fleet corpus"
+  related_decisions:
+    depends_on: []
+    see_also: []
+    supersedes: []
+  status: "Draft"
+  traceability:
+    architecture:
+      - "ARCH-TIED_DETAIL_SHAPE_VALIDATION"
+    code_annotations: []
+    requirements:
+      - "REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY"
+    tests:
+      - "detail-shape-repair.test.ts"
+      - "detail-shape.test.ts"

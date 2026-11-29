@@ -1,0 +1,2 @@
+ARCH-TIED_AI_CANONICAL_STATEMENT_TAG_BINDING:
+  decision: "Trailing-only S-nn binding in statement-tag-binding; placement diagnostics via statement-tag-validator wired through C# preflight and parse."

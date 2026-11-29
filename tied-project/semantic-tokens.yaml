@@ -1084,6 +1084,9 @@ ARCH-TIED_DAE_VERIFICATION_CHARTER:
   source_index: "architecture-decisions.yaml"
   status: "Proposed"
   type: "ARCH"
+ARCH-TIED_DETAIL_SHAPE_VALIDATION:
+  kind: "architecture"
+  status: "Draft"
 ARCH-TIED_DURABLE_CHECKLIST_CONTROLLER:
   description: "Shared resume plan between MCP and agentstream."
   name: "Checklist resume architecture"
@@ -3216,6 +3219,9 @@ IMPL-TIED_DAE_VERIFICATION_CHARTER:
   source_index: "implementation-decisions.yaml"
   status: "Planned"
   type: "IMPL"
+IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR:
+  kind: "implementation"
+  status: "Draft"
 IMPL-TIED_DURABLE_CHECKLIST_CONTROLLER:
   description: "deriveChecklistResumePlan and agentstream/MCP surfaces."
   name: "Checklist controller resume implementation"
@@ -5679,6 +5685,9 @@ REQ-TIED_DAE_VERIFICATION_CHARTER:
   source_index: "requirements.yaml"
   status: "Planned"
   type: "REQ"
+REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY:
+  kind: "requirement"
+  status: "Draft"
 REQ-TIED_DURABLE_CHECKLIST_CONTROLLER:
   description: "REQ-CTRL-007: resume checklist execution from Authoritative Tracker."
   name: "Durable checklist controller resume"

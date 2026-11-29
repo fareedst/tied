@@ -1,0 +1,3 @@
+IMPL-TIED_AI_NON_BEHAVIORAL_EVIDENCE:
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_AI_NON_BEHAVIORAL_EVIDENCE-pseudocode.md"
+  implementation_approach: "types.ts evidenceClass; core.ts compareDirection skips completeness when all observations for statement are non_behavioral."

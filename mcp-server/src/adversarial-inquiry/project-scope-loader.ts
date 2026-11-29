@@ -8,6 +8,8 @@ import { resolveTiedLayout } from "../tied-layout.js";
 import { detectCsharpTestClassifier } from "./csharp-evidence-adapter.js";
 import { detectJavascriptTestClassifier } from "./javascript-evidence-adapter.js";
 import { detectGoTestClassifier } from "./go-evidence-adapter.js";
+import { detectPowershellTestClassifier } from "./powershell-evidence-adapter.js";
+import { peelDetailRecord } from "../detail-shape.js";
 
 type JsonObject = Record<string, unknown>;
 
@@ -93,8 +95,7 @@ function isObject(value: unknown): value is JsonObject {
 
 function unwrapRecord(value: unknown, token: string): JsonObject | undefined {
   if (!isObject(value)) return undefined;
-  const nested = value[token];
-  return isObject(nested) ? nested : value;
+  return peelDetailRecord(value, token);
 }
 
 function isWithin(root: string, candidate: string): boolean {
@@ -187,15 +188,33 @@ async function readYamlRecord(
   return { ok: true, record, detail, detailBytes: detailRead.text };
 }
 
+function pseudocodeSidecarRoot(
+  projectRoot: string,
+  tiedBasePath: string,
+  configuredPath: string,
+): string {
+  if (
+    configuredPath.startsWith("tied-project/")
+    || configuredPath.startsWith("tied/")
+    || configuredPath.startsWith("./tied-project/")
+    || configuredPath.startsWith("./tied/")
+  ) {
+    return projectRoot;
+  }
+  return tiedBasePath;
+}
+
 async function readPseudocode(
+  projectRoot: string,
   tiedBasePath: string,
   implToken: string,
   implementation: JsonObject,
 ): Promise<{ ok: true; text: string; bytes: string } | { ok: false; error: ProjectScopeError }> {
   const configuredPath = typeof implementation.essence_pseudocode_path === "string"
     ? implementation.essence_pseudocode_path
-    : `implementation-decisions/${implToken}-pseudocode.md`;
-  const sidecar = await resolveDeclaredFile(tiedBasePath, configuredPath);
+  : `implementation-decisions/${implToken}-pseudocode.md`;
+  const sidecarRoot = pseudocodeSidecarRoot(projectRoot, tiedBasePath, configuredPath);
+  const sidecar = await resolveDeclaredFile(sidecarRoot, configuredPath);
   if (sidecar.ok) {
     const read = await readFileText(sidecar.filePath, configuredPath);
     if (!read.ok) return read;
@@ -227,13 +246,16 @@ export function resolveModeBManifestProfile(testPath: string): {
   if (detectJavascriptTestClassifier(testPath)) {
     return { languages: ["javascript"], testClassifiers: ["javascript"] };
   }
+  if (detectPowershellTestClassifier(testPath)) {
+    return { languages: ["powershell"], testClassifiers: ["powershell"] };
+  }
   if (testPath.endsWith(".rb")) {
     return { languages: ["ruby"], testClassifiers: ["minitest"] };
   }
   return {
     code: "INVALID_INPUT",
     message:
-      "Mode B test_path must be a supported Ruby Minitest (.rb), Go (_test.go), C# (.cs), or JavaScript/TypeScript test file (.test.ts, .spec.ts, .test.js, .spec.js, or __tests__/*.ts|js).",
+      "Mode B test_path must be a supported Ruby Minitest (.rb), Go (_test.go), C# (.cs), JavaScript/TypeScript test file (.test.ts, .spec.ts, .test.js, .spec.js, or __tests__/*.ts|js), or PowerShell (.ps1).",
     path: testPath,
   };
 }
@@ -326,11 +348,14 @@ export async function loadProjectScope(input: ProjectScopeLoaderInput): Promise<
     requirementIndex.text,
   );
   if (!requirementResult.ok) return requirementResult;
-  const architectureToken = (
-    isObject(requirementResult.detail.traceability)
-      ? requirementResult.detail.traceability.architecture
-      : undefined
-  );
+  const detailTraceability = isObject(requirementResult.detail.traceability)
+    ? requirementResult.detail.traceability
+    : isObject(requirementResult.record.traceability)
+      ? requirementResult.record.traceability
+      : undefined;
+  const architectureToken = isObject(detailTraceability)
+    ? detailTraceability.architecture
+    : undefined;
   const architectureTokens = Array.isArray(architectureToken)
     ? architectureToken.filter((token): token is string => typeof token === "string")
     : [];
@@ -353,6 +378,7 @@ export async function loadProjectScope(input: ProjectScopeLoaderInput): Promise<
   );
   if (!implementationResult.ok) return implementationResult;
   const pseudocode = await readPseudocode(
+    realProjectRoot,
     tiedBasePath,
     input.implToken,
     implementationResult.detail,

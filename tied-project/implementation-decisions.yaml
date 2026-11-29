@@ -2538,6 +2538,15 @@ IMPL-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3:
   detail_file: "implementation-decisions/IMPL-TIED_DEFRAGMENT_PROVENANCE_LABELS_WAVE3.yaml"
   name: "DeFragment provenance labels doc maintenance"
   status: "Draft"
+IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR:
+  cross_references:
+    architecture:
+      - "ARCH-TIED_DETAIL_SHAPE_VALIDATION"
+    requirements:
+      - "REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY"
+  detail_file: "implementation-decisions/IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR.yaml"
+  name: "Detail unwrap and repair"
+  status: "Draft"
 IMPL-TIED_DURABLE_CHECKLIST_CONTROLLER:
   detail_file: "implementation-decisions/IMPL-TIED_DURABLE_CHECKLIST_CONTROLLER.yaml"
   metadata:

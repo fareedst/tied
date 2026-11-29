@@ -1,31 +1,30 @@
 IMPL-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3:
-  IMPL-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3:
-    approach: "RED/GREEN plannotator compose contract test."
-    code_locations:
-      files:
-        - description: "Harness platform taxonomy extension"
-          path: "tied-project/vocab/harness-platform-taxonomy.md"
-        - description: "Plannotator compose guide"
-          path: "tied-bundle/docs/plannotator-sponsor-review-plane-compose.md"
-        - description: "Sponsor review plane operator checklist"
-          path: "tied-project/working/REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3/sponsor-review-plane-operator-checklist.md"
-      functions: []
-    decision: "Implement PLAN slices A–G; persist CITDP; promote pseudo-code sidecar."
-    essence_pseudocode_path: "tied-project/implementation-decisions/IMPL-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3-pseudocode.md"
-    implementation_approach:
-      details:
-        - "tied-project/citdp/CITDP-REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3.yaml"
-        - "tools/bootstrap/lib/plannotator-sponsor-review-plane-compose-doc.test.mjs"
-      summary: "Doc-compose per PLAN §3."
-    metadata:
-      last_updated:
-        author: "build-plan"
-        date: "2026-11-18"
-        reason: "Wave 3 compose"
-    traceability:
-      architecture:
-        - "ARCH-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
-      requirements:
-        - "REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
-      tests:
-        - "tools/bootstrap/lib/plannotator-sponsor-review-plane-compose-doc.test.mjs"
+  approach: "RED/GREEN plannotator compose contract test."
+  code_locations:
+    files:
+      - description: "Harness platform taxonomy extension"
+        path: "tied-project/vocab/harness-platform-taxonomy.md"
+      - description: "Plannotator compose guide"
+        path: "tied-bundle/docs/plannotator-sponsor-review-plane-compose.md"
+      - description: "Sponsor review plane operator checklist"
+        path: "tied-project/working/REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3/sponsor-review-plane-operator-checklist.md"
+    functions: []
+  decision: "Implement PLAN slices A–G; persist CITDP; promote pseudo-code sidecar."
+  essence_pseudocode_path: "tied-project/implementation-decisions/IMPL-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3-pseudocode.md"
+  implementation_approach:
+    details:
+      - "tied-project/citdp/CITDP-REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3.yaml"
+      - "tools/bootstrap/lib/plannotator-sponsor-review-plane-compose-doc.test.mjs"
+    summary: "Doc-compose per PLAN §3."
+  metadata:
+    last_updated:
+      author: "build-plan"
+      date: "2026-11-18"
+      reason: "Wave 3 compose"
+  traceability:
+    architecture:
+      - "ARCH-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
+    requirements:
+      - "REQ-TIED_PLANNOTATOR_REVIEW_INBOX_WAVE3"
+    tests:
+      - "tools/bootstrap/lib/plannotator-sponsor-review-plane-compose-doc.test.mjs"

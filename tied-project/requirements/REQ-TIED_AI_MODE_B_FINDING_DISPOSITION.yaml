@@ -1,6 +1,6 @@
 REQ-TIED_AI_MODE_B_FINDING_DISPOSITION:
   category: "Functional"
-  description: "Provide tied_adversarial_inquiry_finding_disposition_apply so sponsors append disposition JSONL on phase finding-ledger.jsonl with run_id and scope_hash binding, refresh ledger artifact hash for activation pairing, and clear finding_unresolved after Mode B PASS without hand-editing ledgers."
+  description: "Disposition apply with sponsor_ref on non-bulk accept, optional accepted_risk_expires_at per finding, bulk gate_snapshot_id; validateFindingDisposition emits advisory accepted_risk_expired when expiry elapsed."
   related_requirements:
     depends_on:
       - "REQ-TIED_ADVERSARIAL_INQUIRY"
@@ -10,6 +10,8 @@ REQ-TIED_AI_MODE_B_FINDING_DISPOSITION:
   satisfaction_criteria:
     - criterion: "SC-DISP-CLIENT-PAYLOAD-DISPOSITION-CLEARS-GATE"
       metric: "client verification after bulk informational_observed"
+    - criterion: "SC-DISP-E-EXPIRY-ADVISORY"
+      metric: "accepted_risk_expired advisory only; SPONSOR_REF_REQUIRED on accept"
     - criterion: "SC-DISP-T1-REPLAY-CLEARS-ADVISORY"
       metric: "validateFindingDisposition ok after disposition append"
     - criterion: "SC-DISP-T2-RELIABILITY-STILL-UNRESOLVED"

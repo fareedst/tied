@@ -1,13 +1,11 @@
 REQ-TIED_STORE_README_CERTIFIABLE_ONBOARDING:
-  REQ-TIED_STORE_README_CERTIFIABLE_ONBOARDING:
-    category: "Documentation"
-    name: "Store README certifiable operator onboarding"
-    priority: "P2"
-    rationale:
-      benefits:
-        - "Operators see build path and hub doorway before long install prose."
-      problems_solved:
-        - "Legacy README buries toolchain setup and omits PCR operator guidance."
-      why: "Sponsor-directed IA for certifiable workflows onboarding; LEAP for experience hub."
-    status: "Implemented"
+  category: "Documentation"
+  name: "Store README certifiable operator onboarding"
+  priority: "P2"
+  rationale:
+    benefits:
+      - "Operators see build path and hub doorway before long install prose."
+    problems_solved:
+      - "Legacy README buries toolchain setup and omits PCR operator guidance."
+    why: "Sponsor-directed IA for certifiable workflows onboarding; LEAP for experience hub."
   status: "Implemented"

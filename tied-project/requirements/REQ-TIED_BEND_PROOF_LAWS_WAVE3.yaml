@@ -1,45 +1,44 @@
 REQ-TIED_BEND_PROOF_LAWS_WAVE3:
-  REQ-TIED_BEND_PROOF_LAWS_WAVE3:
-    rationale:
-      benefits:
-        - "Bend pair-read without separate compose doc"
-        - "Client AGENTS.md compose literacy"
-        - "Law-file proof-class literacy on shared tests-checker guide"
-      problems_solved:
-        - "bend PROOF.bend mistaken for tied_verify"
-        - "Wave 3 Phase 1 Defer on Bend comparison"
-      why: "Bend proof-laws × TIED Wave 3 doc-compose on tests-vs-checker-backed-claims.md per PLAN."
-    related_requirements:
-      depends_on:
-        - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
-        - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
-        - "REQ-TIED_TESTS_CHECKER_CLAIM_COMPOSE"
-      related_to:
-        - "REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
-    satisfaction_criteria:
-      - criterion: "Bend H2 sections + dual REQ header + claim-class row"
-        id: "SC-BPL-GUIDE"
-        metric: "bend-proof-laws-compose-slice.test.mjs"
-      - criterion: "Bend Wave 2 Phase 1 Implemented + REQ back-link"
-        id: "SC-BPL-COMPARE"
-        metric: "Link grep in compose test"
-      - criterion: "citdp-policy law-file literacy pointer"
-        id: "SC-BPL-CITDP"
-        metric: "Marker in compose test"
-      - criterion: "Client development index Quick reads"
-        id: "SC-BPL-INDEX"
-        metric: "Contract test link"
-      - criterion: "Law-file proof-class operator checklist"
-        id: "SC-BPL-CHECKLIST"
-        metric: "File + link audit in compose test"
-      - criterion: "Parent tests-checker compose test still green"
-        id: "SC-BPL-PARENT-REGRESSION"
-        metric: "tests-checker-claim-compose-doc.test.mjs"
-      - criterion: "tied_validate_consistency after implement"
-        id: "SC-BPL-TRACE"
-        metric: "tied_validate_consistency"
-    traceability:
-      architecture:
-        - "ARCH-TIED_BEND_PROOF_LAWS_WAVE3"
-      implementation:
-        - "IMPL-TIED_BEND_PROOF_LAWS_WAVE3"
+  rationale:
+    benefits:
+      - "Bend pair-read without separate compose doc"
+      - "Client AGENTS.md compose literacy"
+      - "Law-file proof-class literacy on shared tests-checker guide"
+    problems_solved:
+      - "bend PROOF.bend mistaken for tied_verify"
+      - "Wave 3 Phase 1 Defer on Bend comparison"
+    why: "Bend proof-laws × TIED Wave 3 doc-compose on tests-vs-checker-backed-claims.md per PLAN."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_EXTERNAL_SERVICE_COMPARISON"
+      - "REQ-TIED_PRE_HANDOFF_VERIFICATION_CHARTER"
+      - "REQ-TIED_TESTS_CHECKER_CLAIM_COMPOSE"
+    related_to:
+      - "REQ-TIED_FARLEY_EXECUTABLE_SPEC_WAVE3"
+  satisfaction_criteria:
+    - criterion: "Bend H2 sections + dual REQ header + claim-class row"
+      id: "SC-BPL-GUIDE"
+      metric: "bend-proof-laws-compose-slice.test.mjs"
+    - criterion: "Bend Wave 2 Phase 1 Implemented + REQ back-link"
+      id: "SC-BPL-COMPARE"
+      metric: "Link grep in compose test"
+    - criterion: "citdp-policy law-file literacy pointer"
+      id: "SC-BPL-CITDP"
+      metric: "Marker in compose test"
+    - criterion: "Client development index Quick reads"
+      id: "SC-BPL-INDEX"
+      metric: "Contract test link"
+    - criterion: "Law-file proof-class operator checklist"
+      id: "SC-BPL-CHECKLIST"
+      metric: "File + link audit in compose test"
+    - criterion: "Parent tests-checker compose test still green"
+      id: "SC-BPL-PARENT-REGRESSION"
+      metric: "tests-checker-claim-compose-doc.test.mjs"
+    - criterion: "tied_validate_consistency after implement"
+      id: "SC-BPL-TRACE"
+      metric: "tied_validate_consistency"
+  traceability:
+    architecture:
+      - "ARCH-TIED_BEND_PROOF_LAWS_WAVE3"
+    implementation:
+      - "IMPL-TIED_BEND_PROOF_LAWS_WAVE3"

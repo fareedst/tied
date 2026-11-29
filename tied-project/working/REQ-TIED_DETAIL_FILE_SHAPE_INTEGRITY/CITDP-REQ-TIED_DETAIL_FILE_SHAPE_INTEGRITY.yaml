@@ -1,0 +1,69 @@
+CITDP-REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY:
+  change_definition:
+    current_behavior: "Detail loader returns nested token bodies as records without shape errors; yaml_detail_update can corrupt double-wrapped files; tied_validate_consistency does not report double-wrap; no store-owned repair; Kaizen capture rejects many repo-relative evidence refs and defaults missing observation_kind to unknown."
+    desired_behavior: "Shared detect/peel module; fail-closed DETAIL_DOUBLE_WRAP on mutate paths; consistency report shape_issues double_wrapped_token; tied_detail_shape_repair dry-run/apply; tied_project_lint surfaces shape defects; classifyEvidenceRef accepts tied-project/ and mcp-server/ paths; feedback skill documents observation_kind and impact; store tied-project corpus repaired in wave 1 (operator clients in phase 2)."
+    non_goals:
+      - "Changing methodology tied-bundle/ detail files in place (report only unless inherit refresh)"
+      - "hl7receiver bulk repair in wave 1 commit"
+      - "Kaizen notification transport"
+      - "Rewriting existing feedback.yaml witness rows"
+    success_criteria:
+      - "feedback-capture tests cover repo-relative evidence refs and user_report default"
+      - "RED tests R0.1–R0.4 pass with documented witness confirmation"
+      - "Store post-repair: tied_validate_consistency ok with shape_issues empty for project tree"
+      - "tied_detail_shape_repair --apply flattens store ARCH-TIED_AGENT_LOADER_REFRESH.yaml golden case"
+      - "tied_validate_consistency flags shape on fixture and store sample"
+      - "yaml_detail_update refuses double-wrapped fixture without corrupting disk"
+    success_criteria_evidence:
+      ledger: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/witness-ledger.md"
+      plan: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/PLAN.md"
+      witness:
+        - "tied-project/client-feedback/inbox/hl7receiver/fb-mx1dkpme-q5uehl.md"
+        - "tied-project/client-feedback/inbox/hl7receiver/fb-mx1dkpz4-nle3mq.md"
+        - "tied-project/client-feedback/inbox/hl7receiver/fb-mx1dkqbm-dyoxa6.md"
+        - "tied-project/client-feedback/inbox/hl7receiver/fb-mx1dkqny-42esbh.md"
+    unchanged_behavior: "IMPL pseudo-code sidecars remain plain-text direct edit; markdown detail files unchanged; notification_disposition not_configured."
+  completion_criteria:
+    checklist_gate:
+      fail_closed: false
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  impact_analysis:
+    modules_or_boundaries: "mcp-server/src/detail-loader.ts; mcp-server/src/consistency-validator.ts; mcp-server/src/feedback-capture.ts; mcp-server/src/adversarial-inquiry/project-scope-loader.ts; mcp-server/src/project-operations/project-lint.ts; tools/bundled-feedback-skill/SKILL.md"
+    tied_tokens_affected:
+      - "REQ-TIED_BOOTSTRAP_DETAIL_INTEGRITY"
+      - "REQ-TIED_FEEDBACK_REPORT_SKILL"
+      - "REQ-TIED_PROJECT_LINT"
+      - "REQ-TIED_YAML_CANONICALIZATION"
+    tied_tokens_new:
+      - "ARCH-TIED_DETAIL_SHAPE_VALIDATION"
+      - "IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR"
+      - "REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY"
+  record_identity:
+    change_request_id: "REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY"
+    recorded_at: "2026-11-29"
+    title: "Detail YAML shape integrity: detect, fail-closed writes, consistency, repair"
+  request_token: "REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Fail-closed read blocks legitimate multi-doc YAML files"
+        - "Repair apply truncates fields when peel heuristic is wrong"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "RED R0.1 fails to reproduce corruption on double-wrapped fixture"
+        - "Store tied-project scan returns zero nested-token detail files"
+      evidence_references:
+        - "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/witness-ledger.md"
+        - "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/test-strategy.md"
+      falsification_questions:
+        - "Does a unit test fail if repair drops cross_references keys present in golden fixture?"
+        - "Does detect distinguish double-wrap from a legitimate string field named like token?"
+      gate_policy: "advisory"
+  test_strategy:
+    summary: "R0–R5 per test-strategy.md; composition MCP tools; no E2E UI."

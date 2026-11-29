@@ -1,0 +1,8 @@
+REQ-TIED_AI_CANONICAL_STATEMENT_TAG_BINDING:
+  category: "Functional"
+  description: "Mode B statement ids bind only from trailing S-nn on assertion lines; preamble tags emit tag_binding_deprecated_preamble; validateStatementTagPlacement emits anchor diagnostics."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    related_to:
+      - "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"

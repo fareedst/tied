@@ -1,0 +1,3 @@
+IMPL-TIED_AI_CANONICAL_STATEMENT_TAG_BINDING:
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_AI_CANONICAL_STATEMENT_TAG_BINDING-pseudocode.md"
+  implementation_approach: "statement-tag-binding.ts resolveStatementIdsForObservation trailing-only; statement-tag-validator.ts validateStatementTagPlacement; csharp-evidence-adapter preflight + parse wiring."

@@ -1,0 +1,2 @@
+ARCH-TIED_AI_CSHARP_ASSERT_PREFLIGHT:
+  decision: "preflightCsharpAssertions in csharp-evidence-adapter; orchestrator CSHARP_ASSERT_PREFLIGHT_FAILED."

@@ -1,24 +1,23 @@
 ARCH-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
-  ARCH-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3:
-    decision: "Publish aws-mchc-harness-arena-compose.md; extend harness-platform-taxonomy and harness-model-eval; operator checklist; contract test—no MCHC in tied-install; no gate waiver."
-    implementation_approach:
-      details:
-        - "External arena between Layer 1 and Layer 3"
-        - "Strands vs tied_verify literacy"
-      summary: "Docs + vocab + bootstrap contract test only."
-    rationale:
-      benefits:
-        - "Compose with Traefik seam and HMEP proof boundary"
-      problems_solved:
-        - "Arena export confused with YAML truth"
-        - "Strands as implement-complete"
-      why: "Per MCHC × TIED analysis."
-    related_decisions:
-      see_also:
-        - "ARCH-TIED_HARNESS_MODEL_EVAL_PLATFORM"
-        - "ARCH-TIED_HARNESS_PLATFORM_SEAM"
-    traceability:
-      implementation:
-        - "IMPL-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"
-      requirements:
-        - "REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"
+  decision: "Publish aws-mchc-harness-arena-compose.md; extend harness-platform-taxonomy and harness-model-eval; operator checklist; contract test—no MCHC in tied-install; no gate waiver."
+  implementation_approach:
+    details:
+      - "External arena between Layer 1 and Layer 3"
+      - "Strands vs tied_verify literacy"
+    summary: "Docs + vocab + bootstrap contract test only."
+  rationale:
+    benefits:
+      - "Compose with Traefik seam and HMEP proof boundary"
+    problems_solved:
+      - "Arena export confused with YAML truth"
+      - "Strands as implement-complete"
+    why: "Per MCHC × TIED analysis."
+  related_decisions:
+    see_also:
+      - "ARCH-TIED_HARNESS_MODEL_EVAL_PLATFORM"
+      - "ARCH-TIED_HARNESS_PLATFORM_SEAM"
+  traceability:
+    implementation:
+      - "IMPL-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"
+    requirements:
+      - "REQ-TIED_AWS_MCHC_HARNESS_ARENA_WAVE3"

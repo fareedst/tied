@@ -168,6 +168,26 @@ procedure PARSE_CSHARP_TEST_EVIDENCE(): # [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-
 4. Emit unsupported_adapter for CollectionAssert, StringAssert, FluentAssertions, Assert.Single, Assert.Contains overloads, and other unlisted constructs.
 5. RETURN normalized evidence and diagnostics.
 
+## PARSE_POWERSHELL_TEST_EVIDENCE
+- [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY] How: convert the supported Pester Should subset and clipboard harness Test-Refusal / Write-CaseResult call sites into normalized evidence; suppress observations inside function helper bodies.
+
+Contract:
+  INPUT: PowerShell test source, source revision, optional test case path
+  PRE: source is UTF-8 text from a declared .ps1 test locus
+  OUTPUT: normalized assertion evidence with provenance powershell-pester or powershell-harness; or unsupported_adapter diagnostics
+  POST: harness call sites and approved Pester Should constructs are represented with locations; helper function bodies and Should -Invoke do not claim coverage
+  FAILURE_MODES: invalid_source; unsupported_adapter; ambiguous_assertion
+  EFFECTS: pure
+  TERMINATION: total
+
+procedure PARSE_POWERSHELL_TEST_EVIDENCE(): # [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY]
+1. Detect pester vs harness flavor from module imports and Describe/It patterns.
+2. Skip lines inside function keyword bodies except Pester Should on It lines when not a named helper.
+3. Emit failure observations for Test-Refusal call sites and matching Write-CaseResult exit expectations.
+4. Emit behavior or failure for bounded Pester Should matchers; unsupported_adapter for Should -Invoke and mocks.
+5. Bind # S-nn statement tags on observation lines through PARSE_STATEMENT_TAG; when statementId resolves to S-nn, set evidenceBinding statement_tag and order from spec id (REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH consumer).
+6. RETURN normalized evidence and diagnostics.
+
 ## VALIDATE_STRICT_ELIGIBILITY
 - [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY] How: permit strict blocking only for a deterministic supported subset with negative controls, explicit proof boundaries, scoped evidence, and owned waivers.
 
@@ -265,7 +285,7 @@ procedure RUN_ADVERSARIAL_INQUIRY(): # [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIE
 
 Contract:
   INPUT: Mode B project root, optional matching TIED base path, REQ/IMPL tokens, criterion scope, repository-relative test and production paths, optional structured production evidence, gate policy, artifact context
-  PRE: mode is project; required fields are not mixed with Mode A fields; project root and TIED base path are absolute and resolve to projectRoot/tied; declared paths are repository-relative regular files contained by the project root; test_path suffix selects ruby/minitest, go/go-test, or csharp/csharp manifest profile; the request token and artifact root are valid for bounded working artifacts
+  PRE: mode is project; required fields are not mixed with Mode A fields; project root and TIED base path are absolute and resolve to projectRoot/tied; declared paths are repository-relative regular files contained by the project root; test_path suffix selects ruby/minitest, go/go-test, csharp/csharp, javascript/javascript, or powershell/powershell manifest profile; the request token and artifact root are valid for bounded working artifacts
   OUTPUT: ChecklistInquiryInput containing a resolved project manifest, canonical obligation graph, normalized test observations from the selected adapter, explicit structured production observations, and scoped provenance
   POST: the normalized input is deterministic for the same file snapshot and request; production source contributes loci only; canonical TIED YAML and process environment remain unchanged; unsupported or insufficient evidence remains unresolved; unknown testClassifiers fail closed without Minitest fallback
   FAILURE_MODES: invalid_input; wrong_tied_base_path; unsafe_path; missing_file; invalid_yaml; missing_record; invalid_production_evidence; unsupported_adapter; stale_revision; unresolved_obligation
@@ -276,12 +296,12 @@ Contract:
 - [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY] How: reject mixed contracts and path escapes before reading, preserve explicit source revisions, and pass structured diagnostics instead of guessing behavior.
 procedure BUILD_PROJECT_INQUIRY_INPUT(): # [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY]
 1. Validate that the Mode B discriminator is `project` and reject Mode A `graph`, `fidelity`, or `scope` fields when present.
-2. Resolve the manifest from test_path suffix: Ruby `.rb` -> `{ languages: ["ruby"], testClassifiers: ["minitest"] }`; Go `_test.go` -> `{ languages: ["go"], testClassifiers: ["go-test"] }`; C# `.cs` -> `{ languages: ["csharp"], testClassifiers: ["csharp"] }`; reject other extensions before any project read.
+2. Resolve the manifest from test_path suffix: Ruby `.rb` -> `{ languages: ["ruby"], testClassifiers: ["minitest"] }`; Go `_test.go` -> `{ languages: ["go"], testClassifiers: ["go-test"] }`; C# `.cs` -> `{ languages: ["csharp"], testClassifiers: ["csharp"] }`; PowerShell `.ps1` -> `{ languages: ["powershell"], testClassifiers: ["powershell"] }`; reject other extensions before any project read.
 3. Resolve each declared repository-relative path, read its real path, and reject absolute paths, traversal, symlink escape, missing files, and non-file targets.
 4. Read only the selected REQ, ARCH, and IMPL index/detail records plus the IMPL pseudo-code sidecar from the explicit TIED base path; compute source revisions from bytes.
 5. Discover sidecar procedures with shared scanProcedureBlocks; prefer explicit block_name, optional block_scope list, else all procedures; reject stale block_name with available-procedure diagnostics.
 6. Resolve explicit criterion and block identities, validate scope entries against live procedures and resolveBlockIdentity output, map criteria through architecture constraints to owning IMPL blocks, and construct the graph with scoped evidence loci.
-7. Dispatch the test adapter from manifest.testClassifiers: minitest -> PARSE_MINITEST_ASSERTIONS; go-test -> PARSE_GO_TEST_EVIDENCE; csharp -> PARSE_CSHARP_TEST_EVIDENCE; reject unknown classifiers without Minitest fallback; preserve unsupported and ambiguous adapter diagnostics as unresolved evidence.
+7. Dispatch the test adapter from manifest.testClassifiers: minitest -> PARSE_MINITEST_ASSERTIONS; go-test -> PARSE_GO_TEST_EVIDENCE; csharp -> PARSE_CSHARP_TEST_EVIDENCE; javascript -> PARSE_JAVASCRIPT_TEST_EVIDENCE; powershell -> PARSE_POWERSHELL_TEST_EVIDENCE; reject unknown classifiers without Minitest fallback; preserve unsupported and ambiguous adapter diagnostics as unresolved evidence.
 8. Parse only the declared structured production evidence; attach production source as a locus and never infer runtime behavior from production source text.
 9. Return the normalized checklist input with criterion-scoped report scope, stage diagnostics, and provenance, or return a stable structured error without invoking the core or artifact writer.
 

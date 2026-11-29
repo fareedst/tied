@@ -1,0 +1,6 @@
+REQ-TIED_AI_CSHARP_ASSERT_PREFLIGHT:
+  category: "Functional"
+  description: "preflightCsharpAssertions lists unsupported constructs with line numbers before Mode B run."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"

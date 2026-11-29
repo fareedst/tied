@@ -1,0 +1,166 @@
+citdp:
+  deferred: false
+  persisted: true
+  path: "tied-project/citdp/CITDP-REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY.yaml"
+depth_tier: "minimal"
+gate_policy: "advisory"
+profile_depth: "minimal"
+request: "REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY"
+execution_evidence:
+  close_out_evidence:
+    date: "2026-11-29"
+    deferred: []
+    envelope: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/request-evidence-envelope.v1.json"
+    gates:
+      close_out: "tied-bundle/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/gates/close_out-latest.json"
+    master_checklist: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/checklist-tracker.yaml"
+  completed:
+    - "author-architecture"
+    - "author-requirement"
+    - "change-definition"
+    - "gate-pseudocode-validation"
+    - "impact-discovery"
+    - "persist-citdp-record"
+    - "persist-implementation-records"
+    - "risk-assessment"
+    - "sub-adversarial-inquiry-pass"
+    - "sub-close-out-evidence-sync"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+    - "unit-test-green"
+    - "unit-test-red"
+    - "verification-gate"
+  envelope_path: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/request-evidence-envelope.v1.json"
+  minted_in_index: true
+  request: "REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY"
+steps:
+  - slug: "translate-sponsor-intent"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/translate-sponsor-intent-evidence.md"
+    tracking:
+      status: "completed"
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/translate-sponsor-intent-evidence.md"
+  - slug: "change-definition"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/citdp/CITDP-REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY.yaml"
+    tracking:
+      status: "completed"
+      evidence_refs:
+        - "tied-project/citdp/CITDP-REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY.yaml"
+  - slug: "impact-discovery"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/PLAN.md"
+    tracking:
+      status: "completed"
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/PLAN.md"
+  - slug: "risk-assessment"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/risk-assessment-evidence.md"
+    tracking:
+      status: "completed"
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/risk-assessment-evidence.md"
+  - slug: "test-strategy"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/test-strategy.md"
+    tracking:
+      status: "completed"
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/test-strategy.md"
+  - slug: "sub-adversarial-inquiry-pass"
+    disposition: "not_applicable"
+    policy: "minimal-depth-tooling-req"
+    rationale: "Minimal depth; MCP loader/repair slice without integrated adversarial activation."
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/not-applicable-receipt.v1.json"
+    tracking:
+      status: "not_applicable"
+      policy: "minimal-depth-tooling-req"
+      rationale: "depth_tier minimal"
+  - slug: "author-requirement"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/requirements/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY.yaml"
+    tracking:
+      status: "completed"
+  - slug: "author-architecture"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/architecture-decisions/ARCH-TIED_DETAIL_SHAPE_VALIDATION.yaml"
+    tracking:
+      status: "completed"
+  - slug: "gate-pseudocode-validation"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/implementation-decisions/IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR-pseudocode.md"
+    tracking:
+      status: "completed"
+  - slug: "persist-implementation-records"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/implementation-decisions/IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR.yaml"
+    tracking:
+      status: "completed"
+  - slug: "persist-citdp-record"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/citdp/CITDP-REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY.yaml"
+    tracking:
+      status: "completed"
+  - slug: "unit-test-red"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "mcp-server/src/detail-shape.test.ts"
+    tracking:
+      status: "completed"
+  - slug: "unit-test-green"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/verification-evidence-manifest.v1.json"
+    tracking:
+      status: "completed"
+  - slug: "composition-integration"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "mcp-server/src/detail-shape-repair.test.ts"
+    tracking:
+      status: "completed"
+  - slug: "verification-gate"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/verification-evidence-manifest.v1.json"
+    tracking:
+      status: "completed"
+  - slug: "sub-close-out-evidence-sync"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/evidence/request-evidence-envelope.v1.json"
+    tracking:
+      status: "completed"
+  - slug: "traceable-commit"
+    disposition: "pending"
+    tracking:
+      status: "pending"

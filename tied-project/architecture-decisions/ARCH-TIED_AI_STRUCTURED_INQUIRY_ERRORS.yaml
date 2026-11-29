@@ -1,0 +1,2 @@
+ARCH-TIED_AI_STRUCTURED_INQUIRY_ERRORS:
+  decision: "structured-errors.ts AdversarialInquiryError; MCP diagnostics with code and optional line."

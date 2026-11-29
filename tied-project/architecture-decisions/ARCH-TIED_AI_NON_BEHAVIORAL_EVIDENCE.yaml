@@ -1,0 +1,2 @@
+ARCH-TIED_AI_NON_BEHAVIORAL_EVIDENCE:
+  decision: "EvidenceObservation.evidenceClass non_behavioral skips compareDirection completeness for that statementId."

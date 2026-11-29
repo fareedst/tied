@@ -1,0 +1,3 @@
+IMPL-TIED_AI_STRUCTURED_INQUIRY_ERRORS:
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_AI_STRUCTURED_INQUIRY_ERRORS-pseudocode.md"
+  implementation_approach: "mcp-server/src/adversarial-inquiry/structured-errors.ts"

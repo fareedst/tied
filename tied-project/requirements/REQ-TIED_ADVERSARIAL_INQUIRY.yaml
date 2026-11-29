@@ -15,6 +15,7 @@ REQ-TIED_ADVERSARIAL_INQUIRY:
       - "Observed-only findings remain review-gated and do not trigger LEAP; confirmed findings route to existing checklist owners."
       - "Strict blocking requires complete eligibility evidence plus explicit human CITDP approval covering reviewer, exact scope, thresholds, waiver owner and expiry, rollback criteria, and approval revision."
       - "The existing research, assurance, and gate dimensions remain separate: integrated-agent or human-research profile; baseline-functional or specialized assurance profile; advisory, strict-candidate, or strict-approved gate policy."
+      - "When run_id and phase are bound, authoritative paths are phase-{phase}/run-{run_id}/ (Slice Q); collectors and disposition tools resolve the same nested directory."
   metadata:
     created:
       author: "AI Agent"
@@ -73,6 +74,9 @@ REQ-TIED_ADVERSARIAL_INQUIRY:
     - criterion: "The first language adapter analyzes one Ruby Minitest module and reports unsupported constructs as UNRESOLVED."
       criterion_id: "minitest-adapter"
       metric: "Minitest adapter tests cover assert, assert_equal, assert_empty, assert_raises, refute, and unsupported_adapter."
+    - criterion: "When activation.phase and run_id are both bound, each distinct run_id persists the four artifacts under phase-{phase}/run-{run_id}/ without overwriting a prior run in the same phase."
+      criterion_id: "per-run-artifact-isolation"
+      metric: "checklist-integration.test.ts Slice Q cases; witness fb-mx16xpys-g208y4."
   status: "Implemented"
   traceability:
     architecture:

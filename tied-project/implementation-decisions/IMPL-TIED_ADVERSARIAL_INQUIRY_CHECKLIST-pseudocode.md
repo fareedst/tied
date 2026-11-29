@@ -91,19 +91,24 @@ procedure ROUTE_UNRESOLVED_CRITICAL_FINDINGS(): # [IMPL-TIED_ADVERSARIAL_INQUIRY
 # [IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY] How: write deterministic snapshots and append-only findings below working/{REQ-TOKEN}/adversarial-inquiry without touching canonical TIED YAML.
 Contract:
   INPUT: request token, repository root, optional activation phase, report, gate result, ledger delta, provenance
-  PRE: request token is a valid REQ token; resolved artifact directory is inside repository working root and, when phase is present, under working/{REQ-TOKEN}/adversarial-inquiry/phase-{phase}/
-  OUTPUT: four artifact references for the authoritative directory (phase directory when phase is present)
-  POST: report, gate, and provenance snapshots are deterministic; finding ledger is append-only; sibling phase directories are untouched; optional root projection copies latest snapshots only and never satisfies another phase pairing; canonical TIED bytes are unchanged
+  PRE: request token is a valid REQ token; resolved artifact directory is inside repository working root and, when phase is present, under working/{REQ-TOKEN}/adversarial-inquiry/phase-{phase}/ or phase-{phase}/run-{sanitized_run_id}/ when run_id is bound; run_id segments reject traversal
+  OUTPUT: four artifact references for the authoritative directory (phase directory when phase is present; per-run subdirectory when phase and run_id are both present)
+  POST: report, gate, and provenance snapshots are deterministic; finding ledger is append-only within the resolved run directory; sibling phase and run directories are untouched; optional root projection copies latest snapshots only and never satisfies another phase pairing; canonical TIED bytes are unchanged
   FAILURE_MODES: invalid_scope; unsafe_artifact_path; artifact_write_failure
   EFFECTS: IO
   TERMINATION: total
+procedure SANITIZE_RUN_ID(): # [IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST] [REQ-TIED_ADVERSARIAL_INQUIRY] How: Slice Q — safe run folder segment under phase directory.
+1. Trim run_id; reject empty, path separators, parent segments, and excessive length.
+2. Return segment for run-{segment}/ directory name.
+
 procedure PERSIST_WORKING_ARTIFACTS(): # [IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY]
-1. When activation.phase is present, resolve working/{REQ-TOKEN}/adversarial-inquiry/phase-{phase}/ as the authoritative directory; otherwise resolve working/{REQ-TOKEN}/adversarial-inquiry/.
-2. Reject traversal and artifact roots outside the request adversarial-inquiry tree.
-3. Atomically write obligation-report.json, gate-result.json, and evidence-provenance.json to the authoritative directory.
-4. Append new finding records and duplicate links to finding-ledger.jsonl in the authoritative directory.
-5. When phase is present, optionally project-copy the four files to the adversarial-inquiry root as a latest/close-out convenience view only.
-6. Return artifact references for the authoritative directory; activation receipts reference only those paths.
+1. When activation.phase and run_id are present, resolve working/{REQ-TOKEN}/adversarial-inquiry/phase-{phase}/run-{SANITIZE_RUN_ID(run_id)}/ as the authoritative directory.
+2. When only activation.phase is present, resolve phase-{phase}/; otherwise resolve working/{REQ-TOKEN}/adversarial-inquiry/.
+3. Reject traversal and artifact roots outside the request adversarial-inquiry tree; honor bounded artifact_root override when supplied.
+4. Atomically write obligation-report.json, gate-result.json, and evidence-provenance.json to the authoritative directory.
+5. Append new finding records and duplicate links to finding-ledger.jsonl in the authoritative directory only (isolated per run directory when run_id bound).
+6. When phase is present without run_id, optionally project-copy the four files to the adversarial-inquiry root as a latest/close-out convenience view only.
+7. Return artifact references for the authoritative directory; activation receipts reference only those paths.
 
 ## BUILD_MODE_A_FROM_TIED
 # [IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST] [IMPL-TIED_FILES] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_SETUP]

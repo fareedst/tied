@@ -134,6 +134,7 @@ describe("presentConsistencyReport", () => {
       ok: true,
       token_references: [],
       detail_files: {},
+      shape_issues: [],
       pseudocode: {},
     };
     const presented = presentConsistencyReport(healthy, { basePath: "/tmp" });

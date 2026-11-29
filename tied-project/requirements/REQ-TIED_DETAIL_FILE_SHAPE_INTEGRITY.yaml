@@ -1,0 +1,33 @@
+REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY:
+  category: "Functional"
+  cross_references:
+    architecture:
+      - "ARCH-TIED_DETAIL_SHAPE_VALIDATION"
+    implementation:
+      - "IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR"
+  description: "Detect double-wrapped REQ/ARCH/IMPL detail YAML; fail-closed mutates; repair and lint."
+  name: "Detail YAML shape integrity"
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_BOOTSTRAP_DETAIL_INTEGRITY"
+      - "REQ-TIED_PROJECT_LINT"
+      - "REQ-TIED_YAML_CANONICALIZATION"
+    related_to:
+      - "REQ-TIED_FEEDBACK_REPORT_SKILL"
+  satisfaction_criteria:
+    - criterion: "tied_detail_shape_repair apply flattens legacy double-wrap envelopes"
+      criterion_id: "repair-command"
+    - criterion: "tied_validate_consistency reports shape_issues double_wrapped_token for project-owned detail files"
+      criterion_id: "shape-consistency"
+    - criterion: "yaml_detail_update returns DIAGNOSTIC DETAIL_DOUBLE_WRAP without corrupting disk on double-wrapped fixtures"
+      criterion_id: "fail-closed-update"
+  status: "Draft"
+  traceability:
+    architecture:
+      - "ARCH-TIED_DETAIL_SHAPE_VALIDATION"
+    code_annotations: []
+    implementation:
+      - "IMPL-TIED_DETAIL_UNWRAP_AND_REPAIR"
+    tests:
+      - "detail-shape-repair.test.ts"
+      - "detail-shape.test.ts"

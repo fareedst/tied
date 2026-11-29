@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Detail YAML shape integrity ([REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY])** — `detail-shape.ts` detect/peel; fail-closed `updateDetail` (`DIAGNOSTIC: DETAIL_DOUBLE_WRAP`); `shape_issues` in `tied_validate_consistency`; MCP `tied_detail_shape_repair`; Kaizen `classifyEvidenceRef` for `tied-project/` paths; witness outcomes `fb-mx1dkpme-q5uehl` … `fb-mx1dkqny-42esbh`. Store `tied-project/` corpus flattened (229 double-wrap repair). Plan: [REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY](tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/PLAN.md).
+
+### Fixed
+
+- **PowerShell Mode B statement_tag binding ([REQ-TIED_ADVERSARIAL_INQUIRY], [REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH] consumer)** — `powershell-evidence-adapter` `pushObservation` sets `evidenceBinding: statement_tag` and spec `order` when `# S-nn` resolves (C# parity); tests PS-T1..PS-T5. Unblocks client `REQ-LARGE_PAYLOAD_FETCH` tag-bound compare. Feedback `fb-mx19715g-topukx` / client `fb-mx19715b-249k03`. Plan: [powershell-statement-tag-binding](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/powershell-statement-tag-binding/PLAN.md). Parent REQ envelope blocking gaps — **traceable commit deferred** (see `proposed-commit-message.txt`).
+
+### Added
+
+- **PowerShell Mode B adversarial inquiry ([REQ-TIED_ADVERSARIAL_INQUIRY])** — Mode B accepts repository-relative `.ps1` test paths with manifest classifier `powershell`; `powershell-evidence-adapter.ts` (Pester subset + clipboard `Test-Refusal` / `Write-CaseResult` harness) with `powershell-pester` / `powershell-harness` provenance; `statement-tag-binding` language `powershell` for `# S-nn`; fixtures `adversarial-inquiry-powershell-mode-b`; LEAP pseudo-code `PARSE_POWERSHELL_TEST_EVIDENCE`. Client adapter smoke: 15 observations on `clipboard-file-deployment` `test-fetch-installer.ps1` (tags/specs deferred). Feedback `fb-mx18czds-5rcq0q` / client `fb-mx18czdl-emetjv`. Plan: [powershell-mode-b](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/powershell-mode-b/PLAN.md). Integrated machine `close_out` **not claimed**; **commit deferred** (gate blocked).
+
+- **Per-run adversarial inquiry artifact isolation (Slice Q, [REQ-TIED_ADVERSARIAL_INQUIRY], witness fb-mx16xpys-g208y4)** — When `phase` and `run_id` are both set, `tied_adversarial_inquiry_run` persists under `phase-{phase}/run-{run_id}/`; collector, disposition, and optional `artifact_root` aligned. Criterion `per-run-artifact-isolation`. Plan: [per-run-artifact-isolation](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/PLAN.md). Integrated machine `close_out` **not claimed** (tracker/envelope gaps).
+
+- **Adversarial step typed evidence ([REQ-TIED_CHECKLIST_GATE_ENFORCEMENT], witness fb-mx15i32b-ysqknd)** — `validateTypedStepEvidence` and `typed-step-evidence.ts`; bulk `informational_observed` rejects non-informational observed findings (`BULK_NON_INFORMATIONAL_OBSERVED`). Docs: [adversarial-inquiry-client-checklist.md](docs/adversarial-inquiry-client-checklist.md) §E2. Plan: [adversarial-step-typed-evidence](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/PLAN.md). Integrated machine `close_out` **not claimed** (activation/envelope gaps).
+
+- **Clipboard client Mode B hardening waves AB+CD+E ([REQ-TIED_ADVERSARIAL_INQUIRY])** — Structured ledger/errors and C# preflight (AB); trailing-only `S-nn` binding with `statement-tag-validator`, `non_behavioral` completeness skip, rejection-chain suppress (CD); disposition `sponsor_ref`, `accepted_risk_expires_at`, and advisory `accepted_risk_expired` (E). LEAP: `REQ-TIED_AI_{STRUCTURED_INQUIRY_ERRORS,LEDGER_LINE_CONTRACT,CSHARP_ASSERT_PREFLIGHT,CANONICAL_STATEMENT_TAG_BINDING,NON_BEHAVIORAL_EVIDENCE}`; amended `REQ-TIED_AI_MODE_B_FINDING_DISPOSITION`. Plan: [clipboard-client-mode-b-hardening](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/clipboard-client-mode-b-hardening/PLAN.md). Integrated machine `close_out` **not claimed** (activation/envelope gaps); sponsor-requested traceable commit when gates allow.
+
 ### Fixed
 
 - **appendLedger disposition round-trip ([REQ-TIED_ADVERSARIAL_INQUIRY])** — `checklist-integration.ts` `ingestExistingLedgerLine` skips `kind: disposition` when scanning existing JSONL and fails closed on unknown kinds (`unknown_ledger_line_kind:*`), so a ledger written by `tied_adversarial_inquiry_finding_disposition_apply` survives a later `tied_adversarial_inquiry_run` append. Tests T-APPEND-D1/D2/D3 in `checklist-integration.test.ts`. Plan: [append-ledger-disposition-roundtrip](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/append-ledger-disposition-roundtrip/PLAN.md). Integrated machine `close_out` **not claimed**; sponsor-requested traceable commit.

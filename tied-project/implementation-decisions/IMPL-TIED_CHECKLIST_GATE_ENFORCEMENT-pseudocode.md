@@ -822,3 +822,15 @@ procedure VALIDATE_ENVELOPE_BLOCKING_CROSS_READ(phase, envelope_gaps, envelope_b
   IF NOT envelope_blocking OR phase not verification or close_out: RETURN success
   FOR each gap with severity error: EMIT envelope_blocking_gap diagnostic
   RETURN success when no error gaps
+
+procedure VALIDATE_TYPED_STEP_EVIDENCE(depth, tracker, disposition, gate_policy):
+  # [IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT] [REQ-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_CHECKLIST_GATE_ENFORCEMENT] — How: witness fb-mx15i32b-ysqknd; per-slug typed evidence at integrated+ depth (mcp-server/src/typed-step-evidence.ts).
+  Contract:
+  INPUT: depth_tier, tracker, disposition resolver, gate_policy
+  PRE: depth in {integrated, strict_candidate}
+  OUTPUT: blocking and advisory diagnostics
+  POST: missing_typed_evidence:* advisory when gate_policy advisory; blocking when strict
+  FAILURE_MODES: missing_typed_evidence, invalid_derivation_record
+  EFFECTS: pure
+  TERMINATION: total
+  FOR each completed slug in SLUG_TYPED_EVIDENCE_CONTRACTS: REQUIRE matching typed evidence_refs

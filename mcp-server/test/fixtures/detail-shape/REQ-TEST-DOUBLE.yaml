@@ -1,0 +1,13 @@
+REQ-TEST-DOUBLE:
+  REQ-TEST-DOUBLE:
+    name: "Double-wrap fixture"
+    status: "Draft"
+    cross_references: []
+    traceability:
+      requirements: []
+      architecture: []
+      implementation: []
+    rationale:
+      why: "R0 witness"
+    implementation_approach:
+      summary: "fixture"

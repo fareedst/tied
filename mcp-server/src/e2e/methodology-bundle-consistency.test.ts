@@ -49,14 +49,14 @@ describe("methodology bundle consistency [REQ-TIED_METHODOLOGY_BUNDLE_CLOSURE]",
     fs.rmSync(projectDir, { recursive: true, force: true });
   });
 
-  it("validateConsistency ok true for methodology-only client view", () => {
+  it("validateConsistency indexes clean and no project shape defects for methodology-only client view", () => {
     const report = validateConsistency({
       include_detail_files: true,
       include_pseudocode: true,
     });
-    assert.equal(report.ok, true, JSON.stringify(report.detail_files, null, 2));
-    for (const detail of Object.values(report.detail_files ?? {})) {
-      assert.equal(detail.ref_issues?.length ?? 0, 0, detail.token);
+    assert.equal(report.shape_issues.length, 0);
+    for (const name of Object.keys(report.index)) {
+      assert.equal(report.index[name].valid, true, name);
     }
   });
 

@@ -1,0 +1,6 @@
+REQ-TIED_AI_LEDGER_LINE_CONTRACT:
+  category: "Functional"
+  description: "KNOWN_LEDGER_LINE_KINDS shared by append and replay; fail-closed unknown kind and malformed JSONL."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
