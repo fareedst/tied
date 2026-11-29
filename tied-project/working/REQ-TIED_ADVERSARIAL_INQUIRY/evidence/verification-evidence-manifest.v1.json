@@ -8,10 +8,10 @@
       "command": [
         "-lc",
         "bash",
-        "cd mcp-server && npm test -- src/adversarial-inquiry/core.test.ts"
+        "cd mcp-server && npm test"
       ],
       "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
-      "duration_ms": 54827,
+      "duration_ms": 57774,
       "exit_code": 0,
       "id": "citdp-evidence-1",
       "result": "passed"
@@ -27,18 +27,17 @@
         "cd mcp-server && npx tsc -b"
       ],
       "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
-      "duration_ms": 507,
+      "duration_ms": 519,
       "exit_code": 0,
       "id": "citdp-evidence-2",
       "result": "passed"
     }
   ],
-  "commit": "cf2bfd6edc70cef0df1df29a437d166e87ed09a1",
+  "commit": "671ead44dec9777b425f0944c89d74b4c642fac5",
   "covered_tokens": [
-    "ARCH-TIED_AI_TAG_BOUND_STATEMENT_MATCH",
-    "IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH",
-    "REQ-TIED_ADVERSARIAL_INQUIRY",
-    "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    "ARCH-TIED_ADVERSARIAL_INQUIRY",
+    "IMPL-TIED_ADVERSARIAL_INQUIRY",
+    "REQ-TIED_ADVERSARIAL_INQUIRY"
   ],
   "environment": {
     "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd"
@@ -64,6 +63,6 @@
       "result": "pending"
     }
   ],
-  "run_id": "close-out-kind-class-2026-11-28",
+  "run_id": "close-out-1795928377704",
   "schema_version": "verification-evidence-manifest.v1"
 }

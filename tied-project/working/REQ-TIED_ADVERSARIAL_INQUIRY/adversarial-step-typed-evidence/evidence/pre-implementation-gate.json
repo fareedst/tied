@@ -1,0 +1,18 @@
+{
+  "allowed": false,
+  "blocking": true,
+  "depth": "integrated",
+  "diagnostics": [
+    "activation_pairing_incomplete",
+    "integrated_depth_requires_pairing",
+    "parent_child_inconsistent",
+    "pending_required_step:gate-pseudocode-validation",
+    "pending_required_step:sub-adversarial-inquiry-pass",
+    "sub_stub_pending",
+    "sub_stub_pending_while_parent_completed"
+  ],
+  "ok": false,
+  "phase": "pre_implementation",
+  "recorded_at": "2026-11-29T01:30:00.000Z",
+  "note": "Expected RED in plan mode; build steps pending."
+}

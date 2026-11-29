@@ -1,6 +1,8 @@
 import { stableJsonForHash } from "./storage-dump.js";
 import { createHash } from "node:crypto";
 
+import { validateTypedStepEvidence } from "./typed-step-evidence.js";
+
 import { REPORT_SCHEMA_VERSION } from "./analysis/pseudocode-ir.js";
 import { validateDisjointVerifier } from "./disjoint-verifier.js";
 import {
@@ -21,7 +23,10 @@ import {
 } from "./as-operated-baseline/facet.js";
 import { validateEasarEngagementFacet } from "./easar-receipts/engagement-facet.js";
 import { auditMidLaneSponsorDeferral } from "./relationship/sponsor-decision-lane.js";
-import { hasUnresolvedObservedLifecycles } from "./adversarial-inquiry/ledger-replay.js";
+import {
+  hasExpiredAcceptedRiskDispositions,
+  hasUnresolvedObservedLifecycles,
+} from "./adversarial-inquiry/ledger-replay.js";
 
 export type GatePhase = "pre_implementation" | "verification" | "close_out";
 export type AdversarialDepth = "minimal" | "integrated" | "strict_candidate";
@@ -811,7 +816,11 @@ export function validateProvenanceComplete(provenance: unknown): ValidationResul
   return { ok: true, diagnostics: [] };
 }
 
-const ADVISORY_FINDING_DIAGNOSTICS = new Set(["finding_unresolved", "warn_not_success"]);
+const ADVISORY_FINDING_DIAGNOSTICS = new Set([
+  "finding_unresolved",
+  "warn_not_success",
+  "accepted_risk_expired",
+]);
 
 // [IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT] [ARCH-TIED_CHECKLIST_GATE_ENFORCEMENT] [REQ-TIED_CHECKLIST_GATE_ENFORCEMENT] — How: unresolved or warn findings block under strict policy; advisory policy keeps them visible but non-blocking.
 export function validateFindingDisposition(input: {
@@ -829,6 +838,9 @@ export function validateFindingDisposition(input: {
   if (typeof input.findingLedger === "string") {
     if (hasUnresolvedObservedLifecycles(input.findingLedger)) {
       diagnostics.push("finding_unresolved");
+    }
+    if (hasExpiredAcceptedRiskDispositions(input.findingLedger)) {
+      diagnostics.push("accepted_risk_expired");
     }
   }
   const uniqueDiagnostics = [...new Set(diagnostics)];
@@ -1467,6 +1479,36 @@ export function validateChecklistGate(input: {
       findingAdvisoryDiagnostics = findingResult.advisoryDiagnostics;
     }
   }
+
+  const typedEvidence = validateTypedStepEvidence({
+    tracker: input.tracker,
+    depth,
+    disposition,
+  });
+  if (gatePolicy === "strict_candidate" || gatePolicy === "strict-approved") {
+    diagnostics.push(...typedEvidence.advisoryDiagnostics);
+    diagnostics.push(...typedEvidence.diagnostics);
+  } else {
+    findingAdvisoryDiagnostics = [
+      ...findingAdvisoryDiagnostics,
+      ...typedEvidence.advisoryDiagnostics,
+      ...typedEvidence.diagnostics,
+    ];
+  }
+
+  if (
+    depth === "strict_candidate"
+    && identityValue(section?.gate_policy) === "advisory"
+    && input.evidence?.gateResult !== undefined
+  ) {
+    const gateVerdict = isRecord(input.evidence.gateResult)
+      ? identityValue(input.evidence.gateResult.verdict)
+      : undefined;
+    if (gateVerdict === "PASS") {
+      findingAdvisoryDiagnostics.push("advisory_inquiry_not_strict_eligible");
+    }
+  }
+
   if (input.evidence?.commandEvidence !== undefined) {
     diagnostics.push(...validateCommandEvidence(input.evidence.commandEvidence).diagnostics);
   }

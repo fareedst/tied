@@ -9,36 +9,41 @@ import {
 } from "./statement-tag-binding.js";
 
 describe("statement tag binding REQ-TIED_ADVERSARIAL_INQUIRY", () => {
-  it("B1 resolves // S-20 on line above assertion", () => {
+  it("T-BIND-01: preamble // S-06 does not bind; trailing tags bind", () => {
     const lines = [
       "using Xunit;",
-      "  // S-20",
+      "  // S-06",
       "  [Fact]",
       "  public void Sample() {",
       "    Assert.Equal(1, x);",
       "  }",
     ];
-    const ids = resolveStatementIdsForObservation("csharp-5-Assert.Equal", lines, 4, "csharp");
-    assert.deepEqual(ids, ["S-20"]);
+    const preambleOnly = resolveStatementIdsForObservation("csharp-5-Assert.Equal", lines, 4, "csharp");
+    assert.deepEqual(preambleOnly, ["csharp-5-Assert.Equal"]);
+    const linesTrailing = [
+      "  [Fact]",
+      "  public void Sample() {",
+      "    Assert.Equal(1, x); // S-06",
+      "  }",
+    ];
+    const trailing = resolveStatementIdsForObservation("csharp-3-Assert.Equal", linesTrailing, 2, "csharp");
+    assert.deepEqual(trailing, ["S-06"]);
   });
 
-  it("B2 expands comma-separated method tags", () => {
-    const tags = parseStatementTagsFromLine("// S-14, S-16, S-17, S-18");
+  it("B2 expands comma-separated trailing tags on assertion line", () => {
+    const tags = parseStatementTagsFromLine("Assert.Empty(items); // S-14, S-16, S-17, S-18");
     assert.deepEqual(tags, ["S-14", "S-16", "S-17", "S-18"]);
     const lines = [
-      "// S-14, S-16, S-17, S-18",
       "[Fact]",
       "public void Zero_byte() {",
-      "  Assert.Empty(items);",
+      "  Assert.Empty(items); // S-14, S-16, S-17, S-18",
       "}",
     ];
-    const inherited = inheritedMethodStatementTags(lines, 3, "csharp");
-    assert.deepEqual(inherited, ["S-14", "S-16", "S-17", "S-18"]);
-    const ids = resolveStatementIdsForObservation("csharp-4-Assert.Empty", lines, 3, "csharp");
+    const ids = resolveStatementIdsForObservation("csharp-3-Assert.Empty", lines, 2, "csharp");
     assert.deepEqual(ids, ["S-14", "S-16", "S-17", "S-18"]);
   });
 
-  it("B3 line trailing tag overrides inherited method tags", () => {
+  it("B3 line trailing tag is authoritative", () => {
     const lines = [
       "  // S-20",
       "  Assert.Equal(1, x); // S-05",
@@ -67,7 +72,7 @@ describe("statement tag binding REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.deepEqual(ids, ["csharp-6-Assert.Throws"]);
   });
 
-  it("B5 class-level tag is not inherited into method", () => {
+  it("B5 preamble method tags are not inherited after canonical binding", () => {
     const lines = [
       "// S-99",
       "public class PayloadParserTests {",
@@ -77,18 +82,17 @@ describe("statement tag binding REQ-TIED_ADVERSARIAL_INQUIRY", () => {
       "    Assert.Equal(1, x);",
       "  }",
     ];
-    const inherited = inheritedMethodStatementTags(lines, 6, "csharp");
-    assert.deepEqual(inherited, ["S-20"]);
+    const ids = resolveStatementIdsForObservation("csharp-7-Assert.Equal", lines, 6, "csharp");
+    assert.deepEqual(ids, ["csharp-7-Assert.Equal"]);
   });
 
-  it("B6 Ruby # S-03 before def test_", () => {
+  it("B6 Ruby trailing # S-03 on assertion line", () => {
     const lines = [
-      "# S-03",
       "def test_foo",
-      "  assert_equal 1, x",
+      "  assert_equal 1, x # S-03",
       "end",
     ];
-    const ids = resolveStatementIdsForObservation("minitest-3-assert_equal", lines, 2, "ruby");
+    const ids = resolveStatementIdsForObservation("minitest-2-assert_equal", lines, 1, "ruby");
     assert.deepEqual(ids, ["S-03"]);
   });
 
@@ -99,5 +103,13 @@ describe("statement tag binding REQ-TIED_ADVERSARIAL_INQUIRY", () => {
   it("isCommentOnlyLine", () => {
     assert.equal(isCommentOnlyLine("  // S-20"), true);
     assert.equal(isCommentOnlyLine("Assert.Equal(1, x); // S-05"), false);
+  });
+
+  it("T1 PowerShell trailing # S-02 on Test-Refusal line", () => {
+    const lines = [
+      "Test-Refusal 'F01' 't' $x @() 1 'msg' # S-02",
+    ];
+    const ids = resolveStatementIdsForObservation("powershell-1-Test-Refusal", lines, 0, "powershell");
+    assert.deepEqual(ids, ["S-02"]);
   });
 });

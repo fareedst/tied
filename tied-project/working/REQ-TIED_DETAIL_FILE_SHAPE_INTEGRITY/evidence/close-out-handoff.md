@@ -17,4 +17,6 @@
 
 ### Commit
 
-See `proposed-commit-message.txt`. SHA recorded after `git commit`.
+**SHA:** `ce935b65` — see `proposed-commit-message.txt`.
+
+**Scope note:** Directory `git add tied-project/{requirements,architecture-decisions,implementation-decisions}` also picked up previously untracked `REQ-TIED_AI_*` token files in the same commit; review before push. Adversarial-inquiry source edits remain unstaged (separate slices).

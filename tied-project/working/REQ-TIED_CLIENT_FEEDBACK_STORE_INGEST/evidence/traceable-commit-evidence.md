@@ -1,7 +1,7 @@
 # Traceable commit — REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST
 
 **date:** 2026-11-28  
-**commit:** *(recorded below after traceable commit)*
+**commit:** `671ead44` — feat(feedback): /feedback opt-in store filesystem ingest [REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST]
 
 ## VALIDATE (vocab)
 

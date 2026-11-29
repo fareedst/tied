@@ -1,0 +1,7 @@
+Clipboard Mode B hardening (waves AB+CD+E) for adversarial inquiry.
+
+Trailing-only S-nn binding, structured ledger/errors, C# preflight, non_behavioral completeness skip, disposition expiry fields, and LEAP REQ/ARCH/IMPL tokens for clipboard-file-deployment witness gaps.
+
+Plan: tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/clipboard-client-mode-b-hardening/
+
+Integrated machine close_out not claimed; commit is sponsor-scoped to hygiene receipt paths only.

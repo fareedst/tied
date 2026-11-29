@@ -1,0 +1,17 @@
+{
+  "phase": "pre_implementation",
+  "allowed": false,
+  "blocking": true,
+  "depth": "integrated",
+  "note": "Expected RED in plan mode; build-plan addresses pseudocode validation and adversarial pairing.",
+  "diagnostics": [
+    "activation_pairing_incomplete",
+    "integrated_depth_requires_pairing",
+    "invalid_slug",
+    "invalid_slug:refine-plan",
+    "missing_required_step:gate-pseudocode-validation",
+    "missing_required_step:sub-adversarial-inquiry-pass",
+    "tracker_sparse"
+  ],
+  "recorded_at": "2026-11-28"
+}

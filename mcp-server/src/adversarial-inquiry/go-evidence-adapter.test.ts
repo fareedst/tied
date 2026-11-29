@@ -57,13 +57,12 @@ describe("PARSE_GO_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.ok(result.diagnostics.some((item) => item.code === "unsupported_adapter"));
   });
 
-  it("G1 honors // S-01 tag before func Test", () => {
+  it("G1 honors trailing // S-01 on assertion line", () => {
     const result = parseGoTestEvidence({
       sourceRevision: "go-rev-1",
       source: [
-        "// S-01",
         "func TestTagged(t *testing.T) {",
-        `  t.Errorf("want 3")`,
+        `  t.Errorf("want 3") // S-01`,
         "}",
       ].join("\n"),
     });

@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  collectObservedInformationalFindingIds,
+  hasObservedNonInformationalFindings,
   hasUnresolvedObservedLifecycles,
   replayEffectiveFindingLifecycles,
 } from "./ledger-replay.js";
@@ -48,5 +50,49 @@ describe("ledger-replay [REQ-TIED_AI_MODE_B_FINDING_DISPOSITION]", () => {
   it("legacy line with nested finding only", () => {
     const ledger = `${JSON.stringify({ finding: { id: "legacy", lifecycle: "observed" } })}\n`;
     assert.equal(hasUnresolvedObservedLifecycles(ledger), true);
+  });
+
+  it("T-INFO-01: collects only informational observed ids", () => {
+    const info = `${JSON.stringify({
+      schemaVersion: "adversarial-inquiry-finding.v1",
+      kind: "finding",
+      finding: {
+        id: "i1",
+        kind: "informational",
+        lifecycle: "observed",
+        message: "m",
+        obligationId: "O",
+        blockRevision: "r",
+        dimension: "semantic_fidelity",
+        evidenceRefs: [],
+        proofBoundary: "tag_bound_semantic",
+      },
+    })}\n`;
+    const rel = `${JSON.stringify({
+      schemaVersion: "adversarial-inquiry-finding.v1",
+      kind: "finding",
+      finding: {
+        id: "r1",
+        kind: "reliability",
+        lifecycle: "observed",
+        message: "m",
+        obligationId: "O",
+        blockRevision: "r",
+        dimension: "semantic_fidelity",
+        evidenceRefs: [],
+        proofBoundary: "semantic_fidelity",
+      },
+    })}\n`;
+    const ledger = `${info}${rel}`;
+    assert.deepEqual(collectObservedInformationalFindingIds(ledger), ["i1"]);
+    assert.equal(hasObservedNonInformationalFindings(ledger), true);
+  });
+
+  it("T-LEDGER-02: unknown kind fails closed on replay", () => {
+    const ledger = `${JSON.stringify({ schemaVersion: "adversarial-inquiry-finding.v1", kind: "future_kind" })}\n`;
+    assert.throws(
+      () => replayEffectiveFindingLifecycles(ledger),
+      /unknown_ledger_line_kind:future_kind/u,
+    );
   });
 });

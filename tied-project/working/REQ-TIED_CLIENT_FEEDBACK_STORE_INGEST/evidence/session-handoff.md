@@ -42,9 +42,9 @@
 
 ### Close-out (resume)
 
-- [ ] close-out-build-mcp-dist — `npm run build` in `mcp-server`; restart TIED MCP if in-editor
-- [ ] close-out-gate-runner — `run-close-out-gates.mjs` with `--envelope-blocking --sync-dispositions --reconcile`
-- [ ] close-out-traceable-commit — when `close_out` allows; message in [`proposed-commit-message.txt`](proposed-commit-message.txt)
+- [x] close-out-build-mcp-dist — `npm run build` in `mcp-server`; restart TIED MCP if in-editor
+- [x] close-out-gate-runner — `run-close-out-gates.mjs` with `--envelope-blocking --sync-dispositions --reconcile`
+- [x] close-out-traceable-commit — `671ead44` via [`proposed-commit-message.txt`](proposed-commit-message.txt)
 
 ### Required
 
@@ -56,7 +56,7 @@
 - [x] wave-4-client-feedback-readme — `tied-project/client-feedback/README.md`
 - [x] wave-5-compile-and-test — `npx tsc -b`; feedback test targets green
 - [x] wave-6-verify-gate — `tied_validate_consistency` ok; verification gate receipt persisted (advisory — integrated pairing incomplete)
-- [x] wave-7-close-out — CITDP persisted; traceable commit **skipped** (gate blocked)
+- [x] wave-7-close-out — CITDP persisted; traceable commit `671ead44`
 
 ### Optional
 
@@ -144,7 +144,7 @@
 
 | Signal | Result |
 | --- | --- |
-| Machine close-out | **fail** — `close_out` not allowed (see latest receipt in Authoritative refs) |
+| Machine close-out | **pass** — `close_out` allowed; commit `671ead44` |
 | Process contract | **partial** — implementation verified; tracker steps / pairing pending |
 | Adherence ledger | **not_run** — reconcile aborted or incomplete on last runner |
 | Workspace cleanliness | **partial** — hygiene preview; **29 commits ahead** on `main` with mixed unrelated WIP — commit CFSI scope only |

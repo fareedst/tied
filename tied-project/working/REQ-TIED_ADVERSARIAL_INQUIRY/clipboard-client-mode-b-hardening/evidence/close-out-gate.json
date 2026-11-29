@@ -1,0 +1,22 @@
+{
+  "phase": "close_out",
+  "allowed": false,
+  "blocking": true,
+  "depth": "integrated",
+  "recorded_at": "2026-11-28",
+  "note": "Product waves AB+CD+E and LEAP slice tokens shipped; unified close_out blocked on integrated activation pairing, tracker sparseness, envelope blocking gaps, and missing verification-gate / adversarial-inquiry pass evidence.",
+  "gate_receipt": "tied-bundle/working/REQ-TIED_ADVERSARIAL_INQUIRY/gates/close_out-2026-11-29T00-00-20-215Z.json",
+  "diagnostics": [
+    "activation_pairing_incomplete",
+    "envelope_blocking_gap:artifact_path_root_projection_rejected",
+    "envelope_blocking_gap:evidence_stale",
+    "envelope_blocking_gap:expected_artifact_missing",
+    "envelope_blocking_gap:provenance_incomplete",
+    "missing_completion_activation",
+    "missing_required_step:sub-adversarial-inquiry-pass",
+    "missing_required_step:verification-gate",
+    "missing_required_step:traceable-commit",
+    "pseudocode_analysis_incomplete",
+    "tracker_sparse"
+  ]
+}

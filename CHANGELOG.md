@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Adversarial inquiry batch (2026-11-29)** — PowerShell Mode B adapter, per-run artifact isolation collector paths, typed step evidence, ledger line kinds, C# statement-tag and scope-loader hardening; checklist activation + validator updates. Parent [REQ-TIED_ADVERSARIAL_INQUIRY] slices + client feedback inbox captures. `npm test` green in mcp-server. Machine integrated `close_out` **not claimed**; sponsor @close-out commit all work.
+
 - **Detail YAML shape integrity ([REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY])** — `detail-shape.ts` detect/peel; fail-closed `updateDetail` (`DIAGNOSTIC: DETAIL_DOUBLE_WRAP`); `shape_issues` in `tied_validate_consistency`; MCP `tied_detail_shape_repair`; Kaizen `classifyEvidenceRef` for `tied-project/` paths; witness outcomes `fb-mx1dkpme-q5uehl` … `fb-mx1dkqny-42esbh`. Store `tied-project/` corpus flattened (229 double-wrap repair). Plan: [REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY](tied-project/working/REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY/PLAN.md).
 
 ### Fixed

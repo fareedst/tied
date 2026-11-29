@@ -58,6 +58,24 @@ describe("BUILD_PROJECT_INQUIRY_INPUT project scope loader REQ-TIED_ADVERSARIAL_
     if (!result.ok) assert.equal(result.error.code, "UNSAFE_PATH");
   });
 
+  it("loads REQ scope when detail YAML uses double-wrapped token nesting", async () => {
+    const storeRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
+    const reqDetail = path.join(
+      storeRoot,
+      "tied-project/requirements/REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST.yaml",
+    );
+    if (!fs.existsSync(reqDetail)) return;
+    const result = await loadProjectScope({
+      projectRoot: storeRoot,
+      tiedBasePath: path.join(storeRoot, "tied-project"),
+      requestToken: "REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST",
+      implToken: "IMPL-TIED_CLIENT_FEEDBACK_STORE_INGEST",
+      testPath: "mcp-server/src/feedback-upstream-store.test.ts",
+      productionPath: "mcp-server/src/feedback-upstream-store.ts",
+    });
+    assert.equal(result.ok, true, JSON.stringify(!result.ok ? result.error : {}));
+  });
+
   it("rejects absolute source paths", async () => {
     const result = await loadProjectScope({
       ...baseInput,

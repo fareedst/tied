@@ -1,0 +1,64 @@
+copy_hygiene: "Plan-mode tracker for REQ-TIED_ADVERSARIAL_INQUIRY minitest-test-location-path. Pre-implementation."
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: ""
+  completed:
+    - "change-definition"
+    - "impact-discovery"
+    - "refine-plan"
+    - "risk-assessment"
+    - "session-bootstrap"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+  envelope_path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-test-location-path/evidence/request-evidence-envelope.v1.json"
+  request: "REQ-TIED_ADVERSARIAL_INQUIRY"
+profile:
+  change_class: "minitest_source_location_parity"
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  plan_phase: "post-build"
+  sub_scope: "minitest-test-location-path"
+references:
+  citdp: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-test-location-path/CITDP-Minitest-Location-Path.yaml"
+  plan: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-test-location-path/PLAN.md"
+  test_strategy: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-test-location-path/test-strategy.md"
+request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+steps:
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-test-location-path/evidence/translate-sponsor-intent-evidence.md"
+    slug: "translate-sponsor-intent"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-test-location-path/evidence/session-bootstrap-evidence.md"
+    slug: "session-bootstrap"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-test-location-path/evidence/change-definition-evidence.md"
+    slug: "change-definition"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-test-location-path/CITDP-Minitest-Location-Path.yaml"
+    slug: "impact-discovery"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-test-location-path/test-strategy.md"
+    slug: "test-strategy"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-test-location-path/CITDP-Minitest-Location-Path.yaml"
+    slug: "risk-assessment"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-test-location-path/evidence/session-handoff.md"
+    slug: "refine-plan"

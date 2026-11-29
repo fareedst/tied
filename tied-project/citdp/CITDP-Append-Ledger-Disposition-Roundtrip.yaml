@@ -3,13 +3,13 @@ CITDP-Append-Ledger-Disposition-Roundtrip:
     current_behavior: "tied_adversarial_inquiry_finding_disposition_apply appends kind disposition lines to finding-ledger.jsonl. A subsequent tied_adversarial_inquiry_run calls appendLedger, which treats every non-finding line as duplicate_link and invokes parsed.link.join — crashing when disposition lines are present. Client verification cannot complete a second inquiry pass on the same phase after disposition."
     desired_behavior: "appendLedger skips disposition lines when building existing link keys and finding id sets; unknown kind values throw a clear, catchable error with kind in the message. Ledgers containing disposition lines accept later finding/duplicate_link appends idempotently."
     non_goals:
+      - "Changing ledger-replay semantics"
       - "Client-side ledger filtering"
       - "Merging disposition logic into finding-disposition.ts writer"
-      - "Changing ledger-replay semantics"
     sponsor_decisions:
       approach: "store_append_ledger_kind_parity"
-      predecessor: "mode-b-finding-disposition-pending"
       ownership: "mcp-server store only"
+      predecessor: "mode-b-finding-disposition-pending"
     success_criteria:
       - "SC-APPEND-D1-DISPOSITION-SKIP-NO-CRASH"
       - "SC-APPEND-D2-UNKNOWN-KIND-FAIL-CLOSED"
@@ -55,8 +55,8 @@ CITDP-Append-Ledger-Disposition-Roundtrip:
         - "Unknown kind skipped like disposition — must not happen"
       depth_tier: "integrated"
       disconfirming_observations:
-        - "Second inquiry run still crashes after fix"
         - "Disposition lines duplicated or reordered by appendLedger"
+        - "Second inquiry run still crashes after fix"
       falsification_questions:
         - "Does appendLedger preserve disposition line bytes on disk?"
         - "Does duplicate_link dedup still work with disposition lines interleaved?"

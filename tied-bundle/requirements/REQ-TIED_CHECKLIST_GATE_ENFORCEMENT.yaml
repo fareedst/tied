@@ -9,8 +9,8 @@ REQ-TIED_CHECKLIST_GATE_ENFORCEMENT:
   metadata:
     last_updated:
       author: "AI Agent"
-      date: "2026-08-24"
-      reason: "Add criterion_id fields for Mode B integrated inquiry dogfood (A8 blocker fix)"
+      date: "2026-11-29"
+      reason: "Add typed-step-evidence-contracts criterion (adversarial-step-typed-evidence S1)"
   name: "Machine-enforced checklist evidence gates"
   priority: "P1"
   rationale:
@@ -32,6 +32,8 @@ REQ-TIED_CHECKLIST_GATE_ENFORCEMENT:
   satisfaction_criteria:
     - criterion: "A governed workflow cannot pass pre-implementation, verification, or close-out with pending required Tracker steps."
       criterion_id: "pending-tracker-steps-blocked"
+    - criterion: "At integrated or strict_candidate depth, completed checklist steps must satisfy per-slug typed evidence contracts (derivation_record, negative_control_record, reviewer_disposition, tightened command_evidence); generic file_path-only refs fail contract validation with missing_typed_evidence diagnostics; advisory gate policy may warn while strict policy blocks."
+      criterion_id: "typed-step-evidence-contracts"
     - criterion: "Completed, not-applicable, and waived dispositions each require their prescribed evidence or approval fields; generic skip is rejected."
       criterion_id: "disposition-evidence-contracts"
     - criterion: "Integrated adversarial depth requires a matching inquiry execution receipt and valid obligation-report.json, finding-ledger.jsonl, gate-result.json, and evidence-provenance.json artifacts."
@@ -53,6 +55,7 @@ REQ-TIED_CHECKLIST_GATE_ENFORCEMENT:
       - "feature-orchestration/commands.test.ts"
       - "tools/agentstream/checklist/checklist_test.go"
       - "tools/checklist-gate-mcp.test.ts"
+      - "typed-step-evidence.test.ts"
       - "verify.test.ts"
   validation_criteria:
     - coverage: "Prompt skill and agentstream tests prove the four workflow contracts contain and enforce the shared gate."

@@ -1,0 +1,149 @@
+copy_hygiene: "Plan-mode tracker for REQ-TIED_ADVERSARIAL_INQUIRY per-run-artifact-isolation (fb-mx16xpys-g208y4). Build-phase dispositions pending."
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: ""
+  completed:
+    - "change-definition"
+    - "gate-pseudocode-validation"
+    - "impact-discovery"
+    - "resolve-pseudocode"
+    - "risk-assessment"
+    - "session-bootstrap"
+    - "sub-adversarial-inquiry-pass"
+    - "sync-tied-stack"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+    - "unit-test-red"
+  envelope_path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/request-evidence-envelope.v1.json"
+  request: "REQ-TIED_ADVERSARIAL_INQUIRY"
+profile:
+  change_class: "adversarial_inquiry_slice_q_per_run_artifacts"
+  depth_tier: "integrated"
+  gate_policy: "advisory"
+  plan_phase: "post-build"
+  sub_scope: "per-run-artifact-isolation"
+references:
+  citdp: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/CITDP-REQ-TIED_ADVERSARIAL_INQUIRY-sliceQ.yaml"
+  plan: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/PLAN.md"
+  test_strategy: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/test-strategy.md"
+request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+steps:
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/translate-sponsor-intent-evidence.md"
+    slug: "translate-sponsor-intent"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/translate-sponsor-intent-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/session-bootstrap-evidence.md"
+    slug: "session-bootstrap"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/session-bootstrap-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/change-definition-evidence.md"
+    slug: "change-definition"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/change-definition-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/impact-discovery-evidence.md"
+    slug: "impact-discovery"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/impact-discovery-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/risk-assessment-evidence.md"
+    slug: "risk-assessment"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/risk-assessment-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/test-strategy.md"
+    slug: "test-strategy"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/test-strategy.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/sub-adversarial-inquiry-activation.json"
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/sub-adversarial-inquiry-pass-evidence.md"
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/sub-adversarial-inquiry-pass-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/pseudo-code-draft.md"
+    slug: "resolve-pseudocode"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/pseudo-code-draft.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/pseudo-code-draft.md"
+    slug: "gate-pseudocode-validation"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/pseudo-code-draft.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/build-plan-evidence.md"
+    slug: "unit-test-red"
+    tracking:
+      evidence_refs:
+        - claimed_success: true
+          exit_code: 0
+          kind: "command_evidence"
+          manifest_ref: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/evidence/build-plan-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST-pseudocode.md"
+      - kind: "file_path"
+        path: "tied-project/requirements/REQ-TIED_ADVERSARIAL_INQUIRY.yaml"
+    slug: "sync-tied-stack"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/requirements/REQ-TIED_ADVERSARIAL_INQUIRY.yaml"
+      status: "completed"

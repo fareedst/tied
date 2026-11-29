@@ -4,7 +4,8 @@ import path from "node:path";
 
 import { resolveArtifactPaths, type InquiryActivation } from "./checklist-integration.js";
 import {
-  collectObservedFindingIds,
+  collectObservedInformationalFindingIds,
+  hasObservedNonInformationalFindings,
   replayEffectiveFindingLifecycles,
 } from "./ledger-replay.js";
 
@@ -23,6 +24,7 @@ export type FindingDispositionInput = {
     to_lifecycle: DispositionToLifecycle;
     rationale?: string;
     sponsor_ref?: string;
+    accepted_risk_expires_at?: string;
   }>;
   bulk?: {
     mode: "informational_observed";
@@ -68,6 +70,7 @@ export async function applyFindingDisposition(
       repositoryRoot: input.repository_root,
       requestToken: input.request_token,
       phase: input.phase,
+      runId: input.run_id,
     });
   } catch (error) {
     const msg = error instanceof Error ? error.message : String(error);
@@ -84,16 +87,23 @@ export async function applyFindingDisposition(
   const ledgerHashBefore = contentHash(ledgerText);
   const knownIds = new Set(replayEffectiveFindingLifecycles(ledgerText).keys());
 
-  let targets: Array<{ finding_id: string; to_lifecycle: DispositionToLifecycle; rationale?: string; sponsor_ref?: string }> =
-    input.dispositions ?? [];
+  let targets: Array<{
+    finding_id: string;
+    to_lifecycle: DispositionToLifecycle;
+    rationale?: string;
+    sponsor_ref?: string;
+    accepted_risk_expires_at?: string;
+  }> = input.dispositions ?? [];
+  let bulkGateSnapshotId: string | undefined;
 
   if (input.bulk?.mode === "informational_observed") {
     if (input.bulk.gate_verdict !== "PASS") {
       return { ok: false, error: "bulk requires gate_verdict PASS", code: "BULK_GATE_MISMATCH" };
     }
     let gateVerdict: string | undefined;
+    let gateRaw = "";
     try {
-      const gateRaw = await fs.readFile(paths.gateResult, "utf8");
+      gateRaw = await fs.readFile(paths.gateResult, "utf8");
       const gate = JSON.parse(gateRaw) as Record<string, unknown>;
       gateVerdict = typeof gate.verdict === "string" ? gate.verdict : undefined;
     } catch {
@@ -102,7 +112,15 @@ export async function applyFindingDisposition(
     if (gateVerdict !== "PASS") {
       return { ok: false, error: "gate verdict is not PASS", code: "BULK_GATE_MISMATCH" };
     }
-    targets = collectObservedFindingIds(ledgerText).map((finding_id) => ({
+    bulkGateSnapshotId = contentHash(gateRaw);
+    if (hasObservedNonInformationalFindings(ledgerText)) {
+      return {
+        ok: false,
+        error: "bulk informational_observed cannot target non-informational observed findings",
+        code: "BULK_NON_INFORMATIONAL_OBSERVED",
+      };
+    }
+    targets = collectObservedInformationalFindingIds(ledgerText).map((finding_id) => ({
       finding_id,
       to_lifecycle: "accepted" as const,
     }));
@@ -115,6 +133,16 @@ export async function applyFindingDisposition(
   const additions: string[] = [];
   const disposedAt = new Date().toISOString();
   for (const item of targets) {
+    if (!input.bulk && item.to_lifecycle === "accepted" && !item.sponsor_ref?.trim()) {
+      return { ok: false, error: "sponsor_ref is required for accepted dispositions", code: "SPONSOR_REF_REQUIRED" };
+    }
+    if (item.accepted_risk_expires_at && !Number.isFinite(Date.parse(item.accepted_risk_expires_at))) {
+      return {
+        ok: false,
+        error: "accepted_risk_expires_at must be ISO-8601",
+        code: "INVALID_ACCEPTED_RISK_EXPIRY",
+      };
+    }
     if (!knownIds.has(item.finding_id)) {
       return { ok: false, error: `unknown finding_id ${item.finding_id}`, code: "UNKNOWN_FINDING_ID" };
     }
@@ -135,6 +163,8 @@ export async function applyFindingDisposition(
         ledger_hash_before: ledgerHashBefore,
         ...(item.rationale ? { rationale: item.rationale } : {}),
         ...(item.sponsor_ref ? { sponsor_ref: item.sponsor_ref } : {}),
+        ...(item.accepted_risk_expires_at ? { accepted_risk_expires_at: item.accepted_risk_expires_at } : {}),
+        ...(bulkGateSnapshotId ? { gate_snapshot_id: bulkGateSnapshotId } : {}),
       }),
     );
   }

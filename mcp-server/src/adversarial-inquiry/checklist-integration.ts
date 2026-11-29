@@ -18,6 +18,7 @@ import { tryPatchArtifactFile } from "../request-evidence-envelope/hooks.js";
 import type { GatePhase } from "../request-evidence-envelope/types.js";
 import { isValidWorkingRequestToken } from "../working-request-token.js";
 import { resolveMcpPackageVersion } from "../server-version.js";
+import { assertKnownLedgerLineKind, parseLedgerJsonlLine } from "./ledger-line-kinds.js";
 
 export type GatePolicy = "advisory" | "strict-candidate" | "strict-approved";
 
@@ -57,6 +58,7 @@ export type PersistWorkingArtifactsInput = {
   requestToken: string;
   phase?: InquiryActivation["phase"];
   runId?: string;
+  artifactRoot?: string;
   command?: string;
   report: ReadOnlyReport;
   ledger: FindingLedger;
@@ -106,6 +108,7 @@ export type ChecklistInquiryInput = AdversarialInquiryInput & {
   humanApproval?: HumanStrictApproval;
   repositoryRoot?: string;
   requestToken?: string;
+  artifactRoot?: string;
   provenance?: unknown;
   redact?: readonly string[];
   ledger?: FindingLedger;
@@ -244,11 +247,29 @@ export function evaluateScopedGate(input: {
   };
 }
 
+const MAX_RUN_ID_SEGMENT_LENGTH = 128;
+
+// [IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY] How: filesystem-safe run directory segment under phase-{phase}/run-{segment}/.
+export function sanitizeRunIdSegment(runId: string): string {
+  const trimmed = typeof runId === "string" ? runId.trim() : "";
+  if (!trimmed) {
+    throw new Error("INVALID_SCOPE: empty run_id");
+  }
+  if (trimmed.length > MAX_RUN_ID_SEGMENT_LENGTH) {
+    throw new Error("INVALID_SCOPE: run_id too long");
+  }
+  if (trimmed.includes("..") || trimmed.includes("/") || trimmed.includes("\\")) {
+    throw new Error("INVALID_SCOPE: unsafe run_id");
+  }
+  return trimmed;
+}
+
 // [IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY] How: write deterministic snapshots and append-only findings below working/{REQ-TOKEN}/adversarial-inquiry without touching canonical TIED YAML.
 export function resolveArtifactPaths(input: {
   repositoryRoot: string;
   requestToken: string;
   phase?: InquiryActivation["phase"];
+  runId?: string;
   artifactRoot?: string;
 }): ArtifactPaths {
   const requestToken =
@@ -258,10 +279,18 @@ export function resolveArtifactPaths(input: {
   }
   const repositoryRoot = path.resolve(input.repositoryRoot);
   const inquiryRoot = resolveWorkingPath(repositoryRoot, requestToken, "adversarial-inquiry");
-  const directory = path.resolve(
-    input.artifactRoot
-      ?? (input.phase ? path.join(inquiryRoot, `phase-${input.phase}`) : inquiryRoot),
-  );
+  let directory: string;
+  if (input.artifactRoot) {
+    directory = path.resolve(input.artifactRoot);
+  } else if (input.phase && input.runId) {
+    const segment = sanitizeRunIdSegment(input.runId);
+    directory = path.join(inquiryRoot, `phase-${input.phase}`, `run-${segment}`);
+  } else if (input.phase) {
+    directory = path.join(inquiryRoot, `phase-${input.phase}`);
+  } else {
+    directory = inquiryRoot;
+  }
+  directory = path.resolve(directory);
   const localBase = resolveRequestWorkingBase(repositoryRoot, requestToken, "local");
   const committedBase = resolveRequestWorkingBase(repositoryRoot, requestToken, "committed");
   const withinRequest =
@@ -338,7 +367,9 @@ function ingestExistingLedgerLine(
   parsed: Record<string, unknown>,
   findingIds: Set<string>,
   links: Set<string>,
+  ledgerLine: number,
 ): void {
+  assertKnownLedgerLineKind(parsed, ledgerLine);
   const kind = parsed.kind;
   if (kind === "finding") {
     const finding = parsed.finding;
@@ -357,6 +388,13 @@ function ingestExistingLedgerLine(
   if (kind === "disposition") {
     return;
   }
+  if (kind === undefined) {
+    const finding = isRecord(parsed.finding) ? parsed.finding : parsed;
+    if (isRecord(finding) && typeof finding.id === "string") {
+      findingIds.add(finding.id);
+    }
+    return;
+  }
   throw new Error(`unknown_ledger_line_kind:${String(kind)}`);
 }
 
@@ -369,9 +407,10 @@ async function appendLedger(filePath: string, ledger: FindingLedger): Promise<vo
   }
   const findingIds = new Set<string>();
   const links = new Set<string>();
-  for (const line of existing.split("\n").filter(Boolean)) {
-    const parsed = JSON.parse(line) as Record<string, unknown>;
-    ingestExistingLedgerLine(parsed, findingIds, links);
+  const existingLines = existing.split("\n").filter(Boolean);
+  for (const [index, line] of existingLines.entries()) {
+    const parsed = parseLedgerJsonlLine(line, index + 1);
+    ingestExistingLedgerLine(parsed, findingIds, links, index + 1);
   }
   const additions: string[] = [];
   for (const finding of [...ledger.findings].sort((left, right) => left.id.localeCompare(right.id))) {
@@ -479,7 +518,13 @@ async function patchInquiryEnvelopeArtifacts(
 export async function persistWorkingArtifacts(
   input: PersistWorkingArtifactsInput,
 ): Promise<PersistedArtifactReferences> {
-  const paths = resolveArtifactPaths(input);
+  const paths = resolveArtifactPaths({
+    repositoryRoot: input.repositoryRoot,
+    requestToken: input.requestToken,
+    phase: input.phase,
+    runId: input.runId,
+    artifactRoot: input.artifactRoot,
+  });
   await fs.mkdir(paths.directory, { recursive: true, mode: 0o700 });
   const secrets = input.redact ?? [];
   const provenanceDocument = enrichProvenanceIdentity({
@@ -556,6 +601,7 @@ export async function runChecklistInquiry(input: ChecklistInquiryInput): Promise
     requestToken: input.requestToken,
     phase: input.activation?.phase,
     runId: input.activation?.runId,
+    artifactRoot: input.artifactRoot,
     command: "tied_adversarial_inquiry_run",
     report: result.report,
     ledger,

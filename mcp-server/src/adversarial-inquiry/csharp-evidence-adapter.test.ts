@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   detectCsharpTestClassifier,
   parseCsharpTestEvidence,
+  preflightCsharpAssertions,
 } from "./csharp-evidence-adapter.js";
 
 describe("PARSE_CSHARP_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
@@ -36,6 +37,28 @@ describe("PARSE_CSHARP_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     });
     assert.equal(result.observations.length, 1);
     assert.equal(result.observations[0]?.kind, "failure");
+  });
+
+  it("T-PRE-01: preflight lists Assert.DoesNotContain with line number", () => {
+    const unsupported = preflightCsharpAssertions({
+      testCaseId: "PayloadParserTests.cs",
+      source: [
+        "using Xunit;",
+        "[Fact]",
+        "public void Test_x() {",
+        '  Assert.DoesNotContain("x", list);',
+        "}",
+      ].join("\n"),
+    });
+    assert.ok(unsupported.some((item) => item.message.includes("DoesNotContain")));
+    assert.equal(unsupported[0]?.source.line, 4);
+  });
+
+  it("T-PRE-02: preflight is empty when only supported xUnit asserts appear", () => {
+    const unsupported = preflightCsharpAssertions({
+      source: "using Xunit;\nAssert.True(1 == 1);",
+    });
+    assert.equal(unsupported.length, 0);
   });
 
   it("X3 emits unsupported_adapter for Assert.Single", () => {
@@ -122,8 +145,8 @@ describe("PARSE_CSHARP_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.equal(detectCsharpTestClassifier("internal/divide/divide_test.go"), false);
   });
 
-  it("C1 binds clipboard-style // S-20 tag above [Fact] to statementId", () => {
-    const result = parseCsharpTestEvidence({
+  it("C1 trailing // S-20 binds; preamble emits deprecated_preamble only", () => {
+    const preamble = parseCsharpTestEvidence({
       sourceRevision: "cs-rev-1",
       source: [
         "using Xunit;",
@@ -134,7 +157,19 @@ describe("PARSE_CSHARP_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
         "}",
       ].join("\n"),
     });
-    assert.ok(result.observations.some((item) => item.statementId === "S-20"));
+    assert.ok(preamble.diagnostics.some((d) => d.code === "tag_binding_deprecated_preamble"));
+    assert.equal(preamble.observations[0]?.statementId, "csharp-5-Assert.Equal");
+    const trailing = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      source: [
+        "using Xunit;",
+        "[Fact]",
+        "public void Valid_payload() {",
+        "  Assert.Equal(1, x); // S-20",
+        "}",
+      ].join("\n"),
+    });
+    assert.ok(trailing.observations.some((item) => item.statementId === "S-20"));
   });
 
   it("C2 keeps line-local statementId when untagged", () => {
@@ -145,17 +180,16 @@ describe("PARSE_CSHARP_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.equal(result.observations[0]?.statementId, "csharp-2-Assert.True");
   });
 
-  it("C4 binds AssertRejected call sites to method S-nn tags", () => {
+  it("C4 binds AssertRejected call sites to trailing S-nn tags", () => {
     const result = parseCsharpTestEvidence({
       sourceRevision: "cs-rev-1",
       testCaseId: "PayloadParserTests.cs",
       source: [
         "using Xunit;",
         "public class PayloadParserTests {",
-        "  // S-04",
         "  [Fact]",
         "  public void Unknown_field() {",
-        "    AssertRejected(json, \"unknown field\");",
+        '    AssertRejected(json, "unknown field"); // S-04',
         "  }",
         "  private static void AssertRejected(string j, string m) {",
         "    Assert.Throws<Exception>(() => { });",
@@ -170,7 +204,7 @@ describe("PARSE_CSHARP_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     );
     assert.ok(
       result.observations.some(
-        (item) => item.statementId === "S-04" && item.source.line === 9 && item.evidenceBinding === "statement_tag",
+        (item) => item.statementId === "S-04" && item.source.line === 8 && item.evidenceBinding === "statement_tag",
       ),
       "helper body inner Assert.Throws inherits method S-nn tag",
     );
@@ -274,19 +308,67 @@ describe("PARSE_CSHARP_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.equal(result.observations[0]?.statementId, "S-06");
   });
 
-  it("C3 multi-tag method emits one observation per statement id", () => {
+  it("C3 multi-tag trailing line emits one observation per statement id", () => {
     const result = parseCsharpTestEvidence({
       sourceRevision: "cs-rev-1",
       source: [
         "using Xunit;",
-        "// S-14, S-16",
         "[Fact]",
         "public void Zero_byte() {",
-        "  Assert.Empty(items);",
+        "  Assert.Empty(items); // S-14, S-16",
         "}",
       ].join("\n"),
     });
     const ids = result.observations.map((item) => item.statementId);
     assert.deepEqual(ids, ["S-14", "S-16"]);
+  });
+
+  it("T-REJ-02: suppresses Assert.True(ex.Message…) chained to Throws on same S-nn", () => {
+    const result = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      testCaseId: "PayloadParserTests.cs",
+      source: [
+        "using Xunit;",
+        "public class PayloadParserTests {",
+        "  [Fact]",
+        "  public void Bad_payload() {",
+        "    var ex = Assert.Throws<PayloadException>(() => Parse()); // S-06",
+        "    Assert.True(ex.Message.StartsWith(\"bad\")); // S-06",
+        "  }",
+        "}",
+      ].join("\n"),
+    });
+    const s06 = result.observations.filter((item) => item.statementId === "S-06");
+    assert.equal(s06.length, 1);
+    assert.equal(s06[0]?.kind, "failure");
+  });
+
+  it("T-REJ-03: rejection chain yields no behavior obs for same S-nn at core", async () => {
+    const { classifyFidelity, normalizeFidelityEvidence } = await import("./core.js");
+    const parsed = parseCsharpTestEvidence({
+      sourceRevision: "cs-rev-1",
+      testCaseId: "PayloadParserTests.cs",
+      source: [
+        "using Xunit;",
+        "public class PayloadParserTests {",
+        "  [Fact]",
+        "  public void Bad_payload() {",
+        "    var ex = Assert.Throws<PayloadException>(() => Parse()); // S-06",
+        "    Assert.True(ex.Message.Contains(\"bad\")); // S-06",
+        "  }",
+        "}",
+      ].join("\n"),
+    });
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: [{ id: "S-06", kind: "failure", value: "reject bad payload", order: 6 }],
+      testEvidence: parsed.observations,
+      productionEvidence: [],
+    });
+    const result = classifyFidelity(normalized, { evidenceLocusProfile: "test_only" });
+    assert.equal(
+      result.findings.some((f) => f.kind === "informational" && f.proofBoundary === "tag_bound_semantic"),
+      false,
+    );
   });
 });

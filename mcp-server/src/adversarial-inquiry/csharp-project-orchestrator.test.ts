@@ -53,12 +53,19 @@ describe("BUILD_PROJECT_INQUIRY_INPUT C# project orchestrator REQ-TIED_ADVERSARI
     }
   });
 
-  it("returns UNRESOLVED with unsupported_adapter for unsupported C# constructs", async () => {
+  it("T-PRE-03: fails orchestrator before inquiry when preflight finds unsupported C# asserts", async () => {
+    const built = await buildProjectInquiryInput(fixtureInput("case-unsupported-assertion"));
+    assert.equal(built.ok, false);
+    if (!built.ok) {
+      assert.equal(built.stage, "project-orchestrator");
+      assert.equal(built.error.code, "CSHARP_ASSERT_PREFLIGHT_FAILED");
+      assert.ok((built.error.diagnostics?.length ?? 0) > 0);
+    }
+
     const result = await runProjectInquiry(fixtureInput("case-unsupported-assertion"));
-    assert.equal(result.ok, true);
-    if (result.ok) {
-      assert.equal(result.verdict, "UNRESOLVED");
-      assert.ok(result.diagnostics?.includes("unsupported_adapter"));
+    assert.equal(result.ok, false);
+    if (!result.ok && "error" in result) {
+      assert.equal(result.error.code, "CSHARP_ASSERT_PREFLIGHT_FAILED");
     }
   });
 

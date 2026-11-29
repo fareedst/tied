@@ -10,6 +10,7 @@ import {
   resolveStatementIdsForObservation,
 } from "./statement-tag-binding.js";
 import { extractStatementTagIds } from "./statement-tag-binding.js";
+import { validateStatementTagPlacement } from "./statement-tag-validator.js";
 import type { EvidenceObservation, ObservationPolarity, SourceLocation } from "./types.js";
 
 const CSHARP_THROWS_POLARITY = /\bAssert\.Throws(?:Any|Async|Exception)?\b/u;
@@ -26,7 +27,13 @@ export type CsharpEvidenceAdapterInput = {
 };
 
 export type CsharpEvidenceDiagnostic = {
-  code: "invalid_source" | "unsupported_adapter" | "ambiguous_assertion" | "helper_assertion_unbound";
+  code:
+    | "invalid_source"
+    | "unsupported_adapter"
+    | "ambiguous_assertion"
+    | "helper_assertion_unbound"
+    | "tag_binding_deprecated_preamble"
+    | "tag_binding_anchor_mismatch";
   message: string;
   source: SourceLocation;
 };
@@ -495,6 +502,30 @@ function parseMstestLine(
 }
 
 // [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY]
+// How: PREFLIGHT_CSHARP_ASSERTIONS — list unsupported adapter constructs with line numbers before full parse.
+function tagPlacementDiagnostics(source: string, testCaseId?: string): CsharpEvidenceDiagnostic[] {
+  return validateStatementTagPlacement(source, "csharp").map((item) => ({
+    code: item.code,
+    message: item.message,
+    source: sourceLocation(testCaseId, item.line, item.column),
+  }));
+}
+
+export function preflightCsharpAssertions(input: {
+  source: string;
+  testCaseId?: string;
+}): CsharpEvidenceDiagnostic[] {
+  const tagDiagnostics = tagPlacementDiagnostics(input.source, input.testCaseId);
+  const parsed = parseCsharpTestEvidence({
+    source: input.source,
+    sourceRevision: "preflight-scan",
+    testCaseId: input.testCaseId,
+  });
+  const unsupported = parsed.diagnostics.filter((item) => item.code === "unsupported_adapter");
+  return [...tagDiagnostics, ...unsupported];
+}
+
+// [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY]
 // How: extract the approved C# test-framework assertion subset and emit unresolved diagnostics for unsupported adapters.
 export function parseCsharpTestEvidence(input: CsharpEvidenceAdapterInput): CsharpEvidenceAdapterResult {
   const diagnostics: CsharpEvidenceDiagnostic[] = [];
@@ -512,6 +543,9 @@ export function parseCsharpTestEvidence(input: CsharpEvidenceAdapterInput): Csha
   let resolvedFramework: CsharpFramework | undefined;
 
   const lines = input.source.split(/\r?\n/u);
+  for (const tagDiagnostic of tagPlacementDiagnostics(input.source, input.testCaseId)) {
+    diagnostics.push(tagDiagnostic);
+  }
   const className = defaultCsharpClassNameFromTestPath(input.testCaseId);
   const classRange = className ? findCsharpClassLineRange(lines, className) : undefined;
   const scopeToClass = Boolean(classRange);

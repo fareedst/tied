@@ -2078,7 +2078,7 @@ export const allTools = [
           .string()
           .optional()
           .describe(
-            "Repository-relative Ruby Minitest (.rb), Go (_test.go), C# (.cs), or JavaScript/TypeScript test path (.test.ts, .spec.ts, .test.js, .spec.js, or __tests__/*.ts|js) for Mode B.",
+            "Repository-relative Ruby Minitest (.rb), Go (_test.go), C# (.cs), JavaScript/TypeScript test path (.test.ts, .spec.ts, .test.js, .spec.js, or __tests__/*.ts|js), or PowerShell (.ps1) for Mode B.",
           ),
         production_path: z.string().optional().describe("Repository-relative production source path for Mode B."),
         production_evidence_path: z.string().optional().describe("Relative production evidence JSON path for Mode B."),
@@ -2095,6 +2095,10 @@ export const allTools = [
         request_token: z.string().optional().describe("REQ token selecting working/{REQ-TOKEN}/adversarial-inquiry."),
         run_id: z.string().optional().describe("Identity-bound inquiry run identifier for activation pairing."),
         phase: z.enum(["pre_implementation", "verification", "close_out", "post_test"]).optional().describe("Checklist gate phase or mid-TDD post_test for activation pairing."),
+        artifact_root: z
+          .string()
+          .optional()
+          .describe("Optional bounded output directory under working/{REQ}/adversarial-inquiry/ (overrides default phase/run layout)."),
         provenance: z.unknown().optional().describe("Evidence provenance to persist outside canonical TIED YAML."),
         redact: z.array(z.string()).optional().describe("Sensitive values to redact from generated artifacts."),
       }),
@@ -2120,6 +2124,7 @@ export const allTools = [
       request_token?: string;
       run_id?: string;
       phase?: InquiryActivation["phase"];
+      artifact_root?: string;
       provenance?: unknown;
       redact?: string[];
     }) => {
@@ -2128,6 +2133,7 @@ export const allTools = [
           const projectArgs = args as ModeBInput & {
             run_id?: string;
             phase?: InquiryActivation["phase"];
+            artifact_root?: string;
           };
           const activation = projectArgs.activation
             ?? normalizeInquiryActivation(projectArgs.run_id, projectArgs.phase);
@@ -2149,6 +2155,7 @@ export const allTools = [
           humanApproval: args.human_approval as unknown as HumanStrictApproval | undefined,
           repositoryRoot: args.repository_root,
           requestToken: args.request_token,
+          artifactRoot: args.artifact_root,
           activation: normalizeInquiryActivation(args.run_id, args.phase),
           provenance: args.provenance,
           redact: args.redact,

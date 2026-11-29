@@ -148,6 +148,8 @@ export type FidelityStatement = {
 
 export type EvidenceDirection = "test" | "production";
 
+export type EvidenceClass = "behavioral" | "non_behavioral";
+
 export type EvidenceObservation = {
   id: string;
   direction: EvidenceDirection;
@@ -161,6 +163,8 @@ export type EvidenceObservation = {
   blockRevision: string;
   unresolvedReason?: string;
   evidenceBinding?: EvidenceBinding;
+  /** When non_behavioral, completeness checks skip this statement id. [REQ-TIED_AI_NON_BEHAVIORAL_EVIDENCE] */
+  evidenceClass?: EvidenceClass;
   /** Adapter signal: reject only for Assert.Throws* witnesses; neutral otherwise. */
   polarity?: ObservationPolarity;
 };

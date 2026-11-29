@@ -449,6 +449,48 @@ describe("VALIDATE_ACTIVATION_PAIRING REQ-TIED_CHECKLIST_GATE_ENFORCEMENT", () =
     assert.equal(rootProjection.ok, false);
     assert.ok(rootProjection.diagnostics.some((item) => item.startsWith("artifact_path_root_projection_rejected:")));
   });
+
+  it("accepts nested per-run artifact paths under phase directory [Slice Q]", () => {
+    const base = {
+      request_token: "REQ-TIED_ADVERSARIAL_INQUIRY",
+      project_id: "stdd",
+      run_id: "sliceQ-nested",
+      phase: "verification" as const,
+      scope: ["IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST#PERSIST#x"],
+      scope_hash: stableHash(["IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST#PERSIST#x"]),
+    };
+    const nestedPrefix =
+      `working/${base.request_token}/adversarial-inquiry/phase-verification/run-sliceQ-nested/`;
+    const artifacts = Object.fromEntries(
+      [
+        "obligation-report.json",
+        "finding-ledger.jsonl",
+        "gate-result.json",
+        "evidence-provenance.json",
+      ].map((name) => [name, {
+        valid: true,
+        request_token: base.request_token,
+        project_id: base.project_id,
+        run_id: base.run_id,
+        phase: base.phase,
+        scope_hash: base.scope_hash,
+        hash: `${name}-hash`,
+        path: `${nestedPrefix}${name}`,
+      }]),
+    );
+    const receipt = {
+      ...base,
+      success: true,
+      tool: "tied_adversarial_inquiry_run",
+      scope: base.scope,
+      artifact_hashes: Object.fromEntries(
+        ["obligation-report.json", "finding-ledger.jsonl", "gate-result.json", "evidence-provenance.json"]
+          .map((name) => [name, `${name}-hash`]),
+      ),
+    };
+    const result = validateActivationPairing({ receipt, artifacts, expected: base });
+    assert.equal(result.ok, true);
+  });
 });
 
 // [IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT] [ARCH-TIED_CHECKLIST_GATE_ENFORCEMENT] [REQ-TIED_CHECKLIST_GATE_ENFORCEMENT] — How: auto-enforce integrated depth slug sets, pairing, downgrade, and phase-bound receipts.

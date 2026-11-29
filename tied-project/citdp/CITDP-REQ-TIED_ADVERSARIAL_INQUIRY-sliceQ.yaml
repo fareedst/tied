@@ -1,0 +1,85 @@
+CITDP-REQ-TIED_ADVERSARIAL_INQUIRY-sliceQ:
+  change_definition:
+    current_behavior: "resolveArtifactPaths maps activation.phase to working/{REQ}/adversarial-inquiry/phase-{phase}/ only. run_id affects provenance and pairing identity but not directory layout. Second tied_adversarial_inquiry_run in the same phase overwrites obligation-report.json, gate-result.json, and evidence-provenance.json and appends findings into one finding-ledger.jsonl."
+    desired_behavior: "When phase and run_id are both present, authoritative artifacts persist under working/{REQ}/adversarial-inquiry/phase-{phase}/run-{sanitized_run_id}/ with an isolated ledger per run directory. tied_checklist_activation_collect and finding disposition resolve the same nested path. validateActivationPairing accepts artifact paths under phase-{expected.phase}/run-*/. Optional artifact_root remains bounded under the inquiry tree."
+    non_goals:
+      - "Auto-generated run_id when caller omits it"
+      - "Automatic migration of legacy phase-only directories"
+      - "Flat run-{run_id}/ at adversarial-inquiry root"
+      - "Retroactive ledger un-mixing in client repos"
+    sponsor_decisions:
+      artifact_layout: "phase_then_run"
+      client_feedback: "fb-mx16xpys-g208y4"
+      feedback_trace: "fb-mx16ykdi-oog2pw"
+      token_shape: "amend_REQ-TIED_ADVERSARIAL_INQUIRY_and_REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    success_criteria:
+      - "SC-RUN-Q1-TWO-RUNS-SAME-PHASE"
+      - "SC-RUN-Q2-COLLECT-NESTED-PATH"
+      - "SC-RUN-Q3-PAIRING-NESTED-PATH"
+      - "SC-RUN-Q4-UNSAFE-RUN-ID-REJECT"
+      - "SC-RUN-Q5-LEGACY-NO-RUN-ID-UNCHANGED"
+    unchanged_behavior:
+      - "Advisory gate_policy non-blocking after valid evidence"
+      - "Persistence without phase continues to use inquiry root"
+      - "Phase-only persistence without run_id keeps overwrite+append semantics (documented deprecated for re-runs)"
+      - "Slice P cross-phase isolation (distinct phase-* directories)"
+  completion_criteria:
+    lint_yaml: "required on amended REQ/ARCH/IMPL"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm run build"
+      - "cd mcp-server && node scripts/run-mcp-tests.mjs src/adversarial-inquiry/checklist-integration.test.ts src/checklist-activation-collect.test.ts src/checklist-validator.test.ts src/adversarial-inquiry/finding-disposition.test.ts"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST"
+      - "IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION"
+      - "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/checklist-integration.ts; mcp-server/src/checklist-activation-collect.ts; mcp-server/src/checklist-validator.ts; mcp-server/src/adversarial-inquiry/finding-disposition.ts; mcp-server/src/tools/index.ts; docs/adversarial-inquiry-adoption.md"
+    tied_tokens_affected:
+      - "ARCH-TIED_ADVERSARIAL_INQUIRY"
+      - "ARCH-TIED_CHECKLIST_GATE_ENFORCEMENT"
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST"
+      - "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    tied_tokens_new: []
+  implementation_status: "built 2026-11-29 — nested phase/run artifact paths; tests green"
+  program_reqs:
+    - owns: "Activation collect and artifact path pairing for nested run dirs"
+      token: "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    - owns: "Per-run artifact isolation under phase directories"
+      token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-sliceQ"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-29"
+    title: "Slice Q — per-run artifact isolation (fb-mx16xpys-g208y4)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      costly_choices:
+        - "Changing default path without collector update would yield missing_phase_directory at gates"
+        - "Requiring run_id always would break brownfield scripts that omit it"
+      counterexamples:
+        - "Collector reads phase dir while artifacts only under run-* child (must fail SC-RUN-Q2)"
+        - "Pairing rejects valid nested path (must fail SC-RUN-Q3)"
+        - "Second run overwrites first run gate-result in same phase (must fail SC-RUN-Q1)"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "collectChecklistActivation with run_id finds artifacts only under run-* path"
+        - "Two runs same phase leave both gate-result.json files with distinct contents"
+      evidence_references:
+        - "mcp-server/src/adversarial-inquiry/checklist-integration.ts"
+        - "mcp-server/src/checklist-activation-collect.test.ts"
+        - "tied-project/client-feedback/inbox/clipboard-file-deployment/fb-mx16ykdi-oog2pw.md"
+      falsification_questions:
+        - "Does integrated activation still pass when artifact paths include run-* segment?"
+        - "Does omission of run_id preserve Slice P phase-only paths?"
+  source_documents:
+    - "docs/adversarial-inquiry-adoption.md"
+    - "tied-project/citdp/CITDP-REQ-TIED_ADVERSARIAL_INQUIRY-sliceP.yaml"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/per-run-artifact-isolation/PLAN.md"

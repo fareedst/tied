@@ -1,0 +1,54 @@
+CITDP-Minitest-Location-Path:
+  change_definition:
+    current_behavior: "parseMinitestAssertions formats observation source.location as `${testCaseId ?? \"minitest\"}.rb:line`. Mode B passes testCaseId as the full manifest test_path (already ending in .rb), producing doubled suffixes such as tests/test-fetch-server.rb.rb:line in tied_adversarial_inquiry_run output."
+    desired_behavior: "Minitest adapter uses the same location contract as javascript/go/csharp evidence adapters: full test path as-is when provided; default minitest.rb when testCaseId is absent; optional single .rb suffix only for short ids without extension."
+    non_goals:
+      - "Changing Mode B manifest schema"
+      - "New REQ token for display-only regression"
+    sponsor_decisions:
+      approach: "minitest_source_location_parity"
+      ownership: "mcp-server store only"
+      trigger: "/debug sponsor report on tests/test-fetch-server.rb.rb"
+    success_criteria:
+      - "SC-MINITEST-LOC-1-FULL-PATH-NO-DOUBLE-SUFFIX"
+      - "SC-MINITEST-LOC-2-DEFAULT-MINITEST-RB"
+    unchanged_behavior:
+      - "Assertion parsing and statement-id binding"
+      - "Other language adapters"
+  completion_criteria:
+    lint_yaml: "not_required"
+    pre_implementation_gate: "advisory"
+    tied_validate_consistency: "optional before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test -- src/adversarial-inquiry/minitest-adapter.test.ts"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/minitest-adapter.ts; minitest-adapter.test.ts"
+    tied_tokens_affected:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    tied_tokens_new: []
+  implementation_status: "built 2026-11-29; minitest sourceLocation parity with JS/Go/C# adapters"
+  program_reqs:
+    - owns: "Mode B minitest evidence normalization"
+      token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-minitest-test-location-path"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-29"
+    title: "Minitest adapter source.location without double .rb"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      costly_choices: []
+      counterexamples:
+        - "Stripping .rb from paths that legitimately contain .rb in directory names — use endsWith check only"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Default minitest.rb:line breaks when testCaseId omitted"
+      falsification_questions:
+        - "Do any consumers parse location by assuming the old minitest.rb suffix rule for full paths?"

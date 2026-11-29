@@ -1,0 +1,85 @@
+copy_hygiene: "Plan-mode tracker for REQ-TIED_ADVERSARIAL_INQUIRY clipboard-client-mode-b-hardening."
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: ""
+  completed:
+    - "change-definition"
+    - "impact-discovery"
+    - "refine-plan"
+    - "risk-assessment"
+    - "session-bootstrap"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+  envelope_path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/clipboard-client-mode-b-hardening/evidence/request-evidence-envelope.v1.json"
+  request: "REQ-TIED_ADVERSARIAL_INQUIRY"
+profile:
+  change_class: "clipboard_client_mode_b_hardening"
+  depth_tier: "integrated"
+  gate_policy: "advisory"
+  plan_phase: "pre-implementation"
+  sub_scope: "clipboard-client-mode-b-hardening"
+references:
+  citdp: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/clipboard-client-mode-b-hardening/CITDP-Clipboard-Client-Mode-B-Hardening.yaml"
+  plan: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/clipboard-client-mode-b-hardening/PLAN.md"
+  test_strategy: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/clipboard-client-mode-b-hardening/test-strategy.md"
+request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+steps:
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/translate-sponsor-intent-evidence.md"
+    slug: "translate-sponsor-intent"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/translate-sponsor-intent-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/session-bootstrap-evidence.md"
+    slug: "session-bootstrap"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/session-bootstrap-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/change-definition-evidence.md"
+    slug: "change-definition"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/change-definition-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/impact-discovery-evidence.md"
+    slug: "impact-discovery"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/impact-discovery-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/test-strategy-evidence.md"
+    slug: "test-strategy"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/test-strategy-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/risk-assessment-evidence.md"
+    slug: "risk-assessment"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/risk-assessment-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/refine-plan-evidence.md"
+    slug: "refine-plan"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/refine-plan-evidence.md"
+      status: "completed"

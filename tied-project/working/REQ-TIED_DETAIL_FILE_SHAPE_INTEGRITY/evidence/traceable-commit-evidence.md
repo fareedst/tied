@@ -22,7 +22,9 @@
 | fb-mx1dkqbm-dyoxa6 | oo-mx1et1n2-flcxx8 |
 | fb-mx1dkqny-42esbh | oo-mx1et28s-wwytes |
 
-`countermeasure_ref` in feedback.yaml is `REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY`; append `@{short-sha}` post-commit if sponsor wants hash-bound refs.
+**Commit:** `ce935b65`
+
+`countermeasure_ref` in feedback.yaml is `REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY`; optional append `@ce935b65` on follow-up outcome patch.
 
 ## Excluded unrelated drift
 

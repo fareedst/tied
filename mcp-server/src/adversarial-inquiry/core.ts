@@ -448,6 +448,9 @@ function compareDirection(
 
   for (const statement of specification) {
     const matches = observationsById.get(statement.id) ?? [];
+    if (matches.length > 0 && matches.every((item) => item.evidenceClass === "non_behavioral")) {
+      continue;
+    }
     if (matches.length === 0) {
       findings.push(finding(
         "completeness",

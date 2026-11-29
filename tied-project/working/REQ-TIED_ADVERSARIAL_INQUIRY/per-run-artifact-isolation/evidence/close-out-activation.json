@@ -1,0 +1,77 @@
+{
+  "inquiryOk": true,
+  "collect": {
+    "ok": true,
+    "receipt": {
+      "success": true,
+      "tool": "tied_adversarial_inquiry_run",
+      "request_token": "REQ-TIED_ADVERSARIAL_INQUIRY",
+      "project_id": "stdd",
+      "run_id": "sliceQ-close-out-2026-11-29",
+      "phase": "close_out",
+      "scope": [
+        "IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST#PERSIST_WORKING_ARTIFACTS#sliceQ"
+      ],
+      "scope_hash": "59f1ef26bca604dd14b0b7f9d438899c512db8e7d2d66f2b314a08860ebc6341",
+      "artifact_hashes": {
+        "obligation-report.json": "693a764f16ff13294f358a6309ab9e3a0e4138662fa15f68a7812f36981e220c",
+        "finding-ledger.jsonl": "2d6e2d70bb08d3782d68de788b00b74dde3ce5efd4e27776b192a3d09b14b62d",
+        "gate-result.json": "698adea89e410c4fa65a665a68aacc07e2ba6ef8f91b971bb3300787f47b95a6",
+        "evidence-provenance.json": "f17ea46936a143d1c48e55062d9c88c0d0e0c6f7a5277f941276d7c4f1a3d722"
+      }
+    },
+    "artifacts": {
+      "obligation-report.json": {
+        "valid": true,
+        "request_token": "REQ-TIED_ADVERSARIAL_INQUIRY",
+        "project_id": "stdd",
+        "run_id": "sliceQ-close-out-2026-11-29",
+        "phase": "close_out",
+        "scope_hash": "59f1ef26bca604dd14b0b7f9d438899c512db8e7d2d66f2b314a08860ebc6341",
+        "hash": "693a764f16ff13294f358a6309ab9e3a0e4138662fa15f68a7812f36981e220c",
+        "path": "tied-bundle/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-inquiry/phase-close_out/run-sliceQ-close-out-2026-11-29/obligation-report.json"
+      },
+      "finding-ledger.jsonl": {
+        "valid": true,
+        "request_token": "REQ-TIED_ADVERSARIAL_INQUIRY",
+        "project_id": "stdd",
+        "run_id": "sliceQ-close-out-2026-11-29",
+        "phase": "close_out",
+        "scope_hash": "59f1ef26bca604dd14b0b7f9d438899c512db8e7d2d66f2b314a08860ebc6341",
+        "hash": "2d6e2d70bb08d3782d68de788b00b74dde3ce5efd4e27776b192a3d09b14b62d",
+        "path": "tied-bundle/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-inquiry/phase-close_out/run-sliceQ-close-out-2026-11-29/finding-ledger.jsonl"
+      },
+      "gate-result.json": {
+        "valid": true,
+        "request_token": "REQ-TIED_ADVERSARIAL_INQUIRY",
+        "project_id": "stdd",
+        "run_id": "sliceQ-close-out-2026-11-29",
+        "phase": "close_out",
+        "scope_hash": "59f1ef26bca604dd14b0b7f9d438899c512db8e7d2d66f2b314a08860ebc6341",
+        "hash": "698adea89e410c4fa65a665a68aacc07e2ba6ef8f91b971bb3300787f47b95a6",
+        "path": "tied-bundle/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-inquiry/phase-close_out/run-sliceQ-close-out-2026-11-29/gate-result.json"
+      },
+      "evidence-provenance.json": {
+        "valid": true,
+        "request_token": "REQ-TIED_ADVERSARIAL_INQUIRY",
+        "project_id": "stdd",
+        "run_id": "sliceQ-close-out-2026-11-29",
+        "phase": "close_out",
+        "scope_hash": "59f1ef26bca604dd14b0b7f9d438899c512db8e7d2d66f2b314a08860ebc6341",
+        "hash": "f17ea46936a143d1c48e55062d9c88c0d0e0c6f7a5277f941276d7c4f1a3d722",
+        "path": "tied-bundle/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-inquiry/phase-close_out/run-sliceQ-close-out-2026-11-29/evidence-provenance.json"
+      }
+    },
+    "expected": {
+      "request_token": "REQ-TIED_ADVERSARIAL_INQUIRY",
+      "project_id": "stdd",
+      "run_id": "sliceQ-close-out-2026-11-29",
+      "phase": "close_out",
+      "scope": [
+        "IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST#PERSIST_WORKING_ARTIFACTS#sliceQ"
+      ],
+      "scope_hash": "59f1ef26bca604dd14b0b7f9d438899c512db8e7d2d66f2b314a08860ebc6341"
+    },
+    "diagnostics": []
+  }
+}

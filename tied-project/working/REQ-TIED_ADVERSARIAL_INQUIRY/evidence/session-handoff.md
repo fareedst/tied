@@ -49,6 +49,7 @@
 
 | id | kind | status | blocks_current | evidence_link |
 | --- | --- | --- | --- | --- |
+| clipboard-client-mode-b-hardening | PLAN | **pre-implementation** | no | [../clipboard-client-mode-b-hardening/evidence/session-handoff.md](../clipboard-client-mode-b-hardening/evidence/session-handoff.md) |
 | tied-ts-dogfood-study | study PLAN | **complete** | no | [../tied-ts-dogfood-study/evidence/session-handoff.md](../tied-ts-dogfood-study/evidence/session-handoff.md) |
 | tier1-traceability-sponsor-pick | sponsor_pick PLAN | **complete** | no | [../tier1-traceability-sponsor-pick/evidence/wave1-rerun-evidence.md](../tier1-traceability-sponsor-pick/evidence/wave1-rerun-evidence.md) |
 | tier2-traceability-sponsor-pick | sponsor_pick PLAN | **complete** (`c19c7c66`) | no | [../tier2-traceability-sponsor-pick/evidence/wave2-rerun-evidence.md](../tier2-traceability-sponsor-pick/evidence/wave2-rerun-evidence.md) |
@@ -74,11 +75,12 @@
 
 ## Do next
 
-1. **`@refine-plan`** [mode-b-fidelity-spec-join](../mode-b-fidelity-spec-join/evidence/session-handoff.md) — store feedback `fb-mx0jr2s0-7jzzoy` (spec `statement-N` vs evidence `S-nn`).
-2. Tier 3 sponsor_pick (`TS-AI-301`…`302`) or separate PLAN when sponsored.
-2. Optional **`sponsor_pick`** on remaining dogfood ledger backlog.
-3. Optional **`@refine-plan`** — next adversarial-inquiry language or adapter v2 (new PLAN).
-4. No required build-plan for dogfood sub-scope.
+1. **`@build-plan`** [clipboard-client-mode-b-hardening](../clipboard-client-mode-b-hardening/evidence/phase-handoff-build-plan.md) — wave **CD** (wave AB built).
+2. **`@refine-plan`** [mode-b-fidelity-spec-join](../mode-b-fidelity-spec-join/evidence/session-handoff.md) — store feedback `fb-mx0jr2s0-7jzzoy` (spec `statement-N` vs evidence `S-nn`).
+3. Tier 3 sponsor_pick (`TS-AI-301`…`302`) or separate PLAN when sponsored.
+4. Optional **`sponsor_pick`** on remaining dogfood ledger backlog.
+5. Optional **`@refine-plan`** — next adversarial-inquiry language or adapter v2 (new PLAN).
+6. No required build-plan for dogfood sub-scope.
 
 ## Constraints
 

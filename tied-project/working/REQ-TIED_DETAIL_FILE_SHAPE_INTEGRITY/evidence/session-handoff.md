@@ -2,8 +2,8 @@
 
 **handoff_kind:** session  
 **request_token:** REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY  
-**prompt_type:** handoff → build-plan  
-**plan_phase:** pre-implementation  
+**prompt_type:** close-out  
+**plan_phase:** close_out  
 **date:** 2026-11-29  
 **execution_site:** TIED store (`stdd`)  
 **workspace_root:** `/Users/fareed/Documents/dev/chatgpt/stdd`
@@ -41,7 +41,8 @@
 | --- | --- |
 | TIED_BASE_PATH | `/Users/fareed/Documents/dev/chatgpt/stdd/tied-project` |
 | TIED store root | `/Users/fareed/Documents/dev/chatgpt/stdd` |
-| Minted in index | **false** (draft working folder only) |
+| Minted in index | **true** |
+| Traceable commit | `ce935b65` |
 
 ---
 
@@ -68,12 +69,11 @@
 
 ## Finished this session
 
-- Refine-plan pass 1: working folder, PLAN, CITDP draft, test-strategy, tracker
-- Store scan: **229 / 944** double-wrapped detail YAMLs
-- Advisory `pre_implementation` gate green (second run)
-- Sponsor ingest metadata noted: unknown kind/impact; empty validated evidence refs
+- Build-plan waves b-shape-0..4; `tied_validate_consistency` ok after store repair
+- Kaizen `tied_feedback_outcome_record` ×4
+- Close-out gates green; traceable commit `ce935b65`
 
-**Not done:** RED tests, TIED index mint, product code, store repair
+**Phase 2 (operator):** hl7receiver client `tied_detail_shape_repair --apply`
 
 ---
 
@@ -81,15 +81,15 @@
 
 | Signal | Status |
 | --- | --- |
-| Machine close-out | not_run |
-| Process contract | partial — plan artifacts on disk |
-| Adherence ledger | not_run |
+| Machine close-out | pass — close_out allowed; envelope 0 blocking gaps |
+| Process contract | partial — minimal depth; manifest present |
+| Adherence ledger | pass — reconcile band B (advisory evidence_stale) |
 
 ---
 
 ## Do next
 
-**`@build-plan`** — see [handoff-build-plan-start.md](handoff-build-plan-start.md) for invocation, attachments, and locked decisions.
+**Operator:** hl7receiver refresh + `tied_detail_shape_repair` dry-run/apply. **Optional:** patch feedback `countermeasure_ref` with `@ce935b65`.
 
 ---
 
@@ -131,3 +131,4 @@
 | --- | --- | --- |
 | 2026-11-29 | refine-plan | Working folder; refine locks; 229/944 store scan; witness ledger |
 | 2026-11-29 | handoff | handoff-build-plan-start.md; full session-handoff sections; resume prompt |
+| 2026-11-29 | close-out | commit ce935b65; gates + envelope; close-out-handoff.md |

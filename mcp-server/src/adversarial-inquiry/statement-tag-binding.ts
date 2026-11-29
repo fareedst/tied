@@ -1,4 +1,4 @@
-export type StatementTagLanguage = "csharp" | "go" | "ruby" | "javascript";
+export type StatementTagLanguage = "csharp" | "go" | "ruby" | "javascript" | "powershell";
 
 const TAG_TOKEN = /\bS-\d{2}\b/gu;
 
@@ -40,6 +40,12 @@ function isMethodAnchorLine(line: string, language: StatementTagLanguage): boole
   if (language === "ruby") {
     return /\bdef\s+(?:test_|test)\w*/u.test(line);
   }
+  if (language === "powershell") {
+    return /^\s*It\s+'/u.test(line)
+      || /^\s*Describe\s'/u.test(line)
+      || /^\s*Test-Refusal\s/u.test(line)
+      || /^\s*Write-CaseResult\s/u.test(line);
+  }
   return /\b(?:it|test)\s*\(/u.test(line);
 }
 
@@ -58,6 +64,9 @@ function isScopeBoundaryLine(line: string, language: StatementTagLanguage): bool
   }
   if (language === "ruby") {
     return /\bclass\b/u.test(t) || /\bmodule\b/u.test(t);
+  }
+  if (language === "powershell") {
+    return /^\s*function\s+\w+/u.test(t) || /^\s*Describe\s'/u.test(t);
   }
   return /\bdescribe\s*\(/u.test(t) || /\bexport\s+(?:default\s+)?(?:function|class)\b/u.test(t);
 }
@@ -140,16 +149,16 @@ export function orderFromStatementId(statementId: string): number | undefined {
   return Number.parseInt(match[1]!, 10);
 }
 
+// [IMPL-TIED_AI_CANONICAL_STATEMENT_TAG_BINDING] [ARCH-TIED_AI_CANONICAL_STATEMENT_TAG_BINDING] [REQ-TIED_AI_CANONICAL_STATEMENT_TAG_BINDING]
+// How: trailing // S-nn on assertion line only; no preamble inheritance (diagnostics via validateStatementTagPlacement).
 export function resolveStatementIdsForObservation(
   lineLocalId: string,
   lines: string[],
   lineIndex: number,
-  language: StatementTagLanguage,
+  _language: StatementTagLanguage,
 ): string[] {
   const lineTags = parseStatementTagsFromLine(lines[lineIndex] ?? "");
   if (lineTags.length > 0) return lineTags;
-  const inherited = inheritedMethodStatementTags(lines, lineIndex, language);
-  if (inherited.length > 0) return inherited;
   return [lineLocalId];
 }
 

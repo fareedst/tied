@@ -312,6 +312,15 @@ Reference fixture:
 evidence:
 `tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/evidence/store-smoke-evidence.md`.
 
+#### PowerShell Mode B operator sequence
+
+1. Use a repository-relative `.ps1` `test_path` and matching `production_path` (e.g. installer script).
+2. Tag covering harness call lines or Pester `Should` lines with `# S-nn` aligned to IMPL `adversarial_inquiry.specification`.
+3. v1 adapter extracts **call-site** `Test-Refusal` and `Write-CaseResult` lines (not helper function bodies) and a bounded Pester `Should` subset; tag-resolved observations set `evidenceBinding: statement_tag` (same tag-bound direction-A rules as C#).
+4. Dispatch Mode B with `mode: project` and distinct `impl_token` / `block_scope` when one test file covers multiple IMPL blocks.
+
+Reference fixture: `mcp-server/test/fixtures/adversarial-inquiry-powershell-mode-b/`.
+
 #### Store TypeScript dogfood study (Waves 0–4)
 
 The store program **`tied-ts-dogfood-study`** ([PLAN](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/tied-ts-dogfood-study/PLAN.md))
@@ -347,10 +356,14 @@ entries by **exact** `statementId`. Use either:
 
 1. **Semantic ids with tags (recommended for C# and large spec sets):** Put
    `S-01`…`S-nn` in the IMPL specification and mark covering tests with
-   `// S-nn` or `# S-nn` comments. Tags on the assertion line override tags on
-   the lines immediately above the test method anchor (`[Fact]`, `func Test*`,
-   `def test_*`, `it(` / `test(`). Comma-separated lists bind one observation
-   per id. Implementation: `mcp-server/src/adversarial-inquiry/statement-tag-binding.ts`.
+   **trailing** `// S-nn` or `# S-nn` on the **assertion line** (after the
+   `Assert.*` or helper call). Preamble-only tags (comment lines above
+   `[Fact]` / `func Test*` / `def test_*`) are **deprecated**: the store emits
+   `tag_binding_deprecated_preamble` and does **not** bind those tags.
+   Comma-separated trailing lists bind one observation per id. Tags outside a
+   recognized test method anchor emit `tag_binding_anchor_mismatch`.
+   Implementation: `statement-tag-binding.ts`, `statement-tag-validator.ts`
+   (`validateStatementTagPlacement` wired through C# preflight and parse).
 2. **Line-local ids (fixtures and Go quick-start):** Leave tests untagged and
    align IMPL statement ids with adapter-emitted ids such as
    `gotest-{line}-{construct}` or `csharp-{line}-Assert.Equal`.
@@ -511,8 +524,17 @@ When `activation.phase` is present on `tied_adversarial_inquiry_run`, the
 
 where `{phase}` is one of `pre_implementation`, `verification`, or
 `close_out`. Each inquiry phase gets its own directory; later phases do not
-overwrite earlier ones. Receipts and `activation.artifacts` paths reference
-only that phase directory.
+overwrite earlier ones. When **`run_id`** is also supplied, each distinct run
+persists under:
+
+`working/{REQ-TOKEN}/adversarial-inquiry/phase-{phase}/run-{run_id}/`
+
+Use a **unique `run_id`** per Mode B iteration you may need to compare; a second
+run in the same phase without a new `run_id` continues to overwrite the
+phase-only directory (legacy). Receipts and `activation.artifacts` paths
+reference the resolved directory (phase-only or nested run). Optional
+`artifact_root` on the tool call overrides the default layout when bounded
+under the inquiry tree.
 
 When `activation.phase` is supplied, **do not write** root-level copies of the
 four inquiry artifacts. Authoritative paths are only under

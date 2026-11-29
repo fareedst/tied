@@ -59,6 +59,7 @@
       "actual_allowed": false,
       "actual_diagnostics": [
         "evidence_stale",
+        "missing_typed_evidence:traceable-commit:reviewer_disposition",
         "receipt_identity_mismatch:phase",
         "tracker_not_authoritative"
       ],
@@ -71,6 +72,7 @@
       "actual_allowed": false,
       "actual_diagnostics": [
         "evidence_stale",
+        "missing_typed_evidence:traceable-commit:reviewer_disposition",
         "receipt_identity_mismatch:phase",
         "tracker_not_authoritative"
       ],
@@ -194,6 +196,7 @@
         "activation_pairing_incomplete",
         "hinge_field_incomplete:risk_analysis.adversarial_inquiry.close_out_inquiry_waiver",
         "integrated_depth_requires_pairing",
+        "missing_typed_evidence:traceable-commit:reviewer_disposition",
         "tracker_not_authoritative",
         "waiver_invalid"
       ],
@@ -262,5 +265,5 @@
     "macOS UI visibility not proven by UI-free gate checks."
   ],
   "schema_version": "regression-manifest.v1",
-  "stdd_revision": "ac94017fc8cc9af3caeea0ec8f417bbaede19453"
+  "stdd_revision": "ce935b65abd12df07900f93144155b538b8d8ea7"
 }

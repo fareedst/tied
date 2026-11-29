@@ -1,0 +1,88 @@
+CITDP-Adversarial-Step-Typed-Evidence:
+  change_definition:
+    current_behavior: "tied_checklist_gate_validate treats any non-empty evidence_refs as satisfying completed steps. file_path markdown satisfies unit-test-red, composition-integration, and verification-gate without independent oracle derivation records, mutation command_evidence rows, negative_control_record entries, or per-finding reviewer_disposition. tied_adversarial_inquiry_finding_disposition_apply bulk informational_observed accepts all observed finding ids. Advisory inquiry receipts can satisfy gates intended for strict eligibility."
+    desired_behavior: "Per-slug typed evidence contracts enforced in validateTracker for depth_tier integrated and strict_candidate. New evidence kinds derivation_record, negative_control_record, and reviewer_disposition validated with required fields. file_path rejected when contract demands typed kinds. Bulk disposition limited to informational observed findings. strict_candidate gates require strict_eligibility_record before blocking on inquiry artifacts."
+    non_goals:
+      - "MCP tool to run independent oracle session in v1"
+      - "Removing file_path kind globally"
+      - "Replacing tied_checklist_gate_validate authority with Jev"
+      - "Retroactive client tracker rewrite"
+    sponsor_decisions:
+      approach: "S1_typed_slug_contracts_plus_bulk_filter"
+      client_feedback: "fb-mx15i328-x8o9j8"
+      feedback_trace: "fb-mx15i32b-ysqknd"
+      strict_rollout: "warn_only_v1_blocking_via_waiver_later"
+      superseded_witness: "fb-mx15fjbo-todsva"
+      token_shape: "amend_REQ-TIED_ADVERSARIAL_INQUIRY_and_REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    success_criteria:
+      - "SC-TYPED-T1-FILE-PATH-INSUFFICIENT"
+      - "SC-TYPED-T2-DERIVATION-RECORD-VALID"
+      - "SC-TYPED-T3-NEGATIVE-CONTROL-VALID"
+      - "SC-TYPED-T4-BULK-NON-INFO-REJECTED"
+      - "SC-TYPED-T5-STRICT-ELIGIBILITY-ADVISORY-BLOCK"
+    unchanged_behavior:
+      - "Integrated activation four-artifact pairing unchanged"
+      - "minimal depth_tier disposition rules unchanged"
+      - "Option C informational verdict semantics in inquiry core"
+  completion_criteria:
+    lint_yaml: "required on amended REQ/ARCH/IMPL"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test -- src/checklist-validator.test.ts"
+      - "cd mcp-server && npm test -- tools/checklist-gate-mcp.test.ts"
+      - "cd mcp-server && npm test -- src/adversarial-inquiry/finding-disposition.test.ts"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST"
+      - "IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION"
+      - "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    modules_or_boundaries: "mcp-server/src/checklist-validator.ts; mcp-server/src/adversarial-inquiry/finding-disposition.ts; mcp-server/src/adversarial-inquiry/ledger-replay.ts; tied-bundle/docs/agent-req-implementation-checklist.yaml; docs/adversarial-inquiry-client-checklist.md"
+    tied_tokens_affected:
+      - "ARCH-TIED_ADVERSARIAL_INQUIRY"
+      - "ARCH-TIED_CHECKLIST_GATE_ENFORCEMENT"
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST"
+      - "IMPL-TIED_CHECKLIST_GATE_ENFORCEMENT"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+    tied_tokens_new: []
+  implementation_status: "built 2026-11-29 — validator + bulk filter; LEAP REQ criterion applied; machine close_out incomplete (activation/envelope)"
+  program_reqs:
+    - owns: "Adversarial checklist step evidence contracts"
+      token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+    - owns: "validateTracker typed evidence enforcement"
+      token: "REQ-TIED_CHECKLIST_GATE_ENFORCEMENT"
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-adversarial-step-typed-evidence"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-29"
+    title: "Adversarial step typed evidence (witness checklist gap)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      costly_choices:
+        - "Immediate strict_candidate blocking without warn-only pilot could block all in-flight integrated clients"
+        - "Over-tight command_evidence on unit-test-red could false-fail brownfield trackers"
+      counterexamples:
+        - "Bulk still accepts reliability observed rows (must fail T4)"
+        - "file_path-only tracker still passes verification after change (must fail T1)"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "B2 disposition single-finding path regresses"
+        - "Minimal depth trackers fail new integrated-only rules"
+      evidence_references:
+        - "/Users/fareed/Documents/persante/repos/clipboard-file-deployment/tied-bundle/working/REQ-CSHARP_DEPLOY_APP/adversarial-inquiry/phase-verification/finding-ledger.jsonl"
+        - "/Users/fareed/Documents/persante/repos/clipboard-file-deployment/tied-project/working/REQ-CSHARP_DEPLOY_APP/checklist-tracker.yaml"
+        - "/Users/fareed/Documents/persante/repos/clipboard-file-deployment/tied-project/working/REQ-CSHARP_DEPLOY_APP/evidence/checklist-revision-draft.md"
+        - "tied-project/client-feedback/inbox/clipboard-file-deployment/fb-mx15i32b-ysqknd.md"
+      falsification_questions:
+        - "Does bulk reject when any observed row is reliability or completeness?"
+        - "Does derivation_record with same session id as implementer fail?"
+        - "Does integrated depth fail when only markdown file_path refs exist?"
+  source_documents:
+    - "docs/tied-adversarial-inquiry-plan.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/PLAN.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-finding-disposition-pending/PLAN.md"

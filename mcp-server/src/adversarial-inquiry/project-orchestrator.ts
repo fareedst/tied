@@ -5,16 +5,19 @@ import {
   resolveCriterionIdentity,
 } from "./core.js";
 import {
+  normalizeInquiryActivation,
   runChecklistInquiry,
   type ChecklistInquiryInput,
   type ChecklistInquiryResult,
   type GatePolicy,
   type HumanStrictApproval,
 } from "./checklist-integration.js";
-import { parseCsharpTestEvidence } from "./csharp-evidence-adapter.js";
+import { parseCsharpTestEvidence, preflightCsharpAssertions } from "./csharp-evidence-adapter.js";
+import type { AdversarialInquiryDiagnostic } from "./structured-errors.js";
 import { parseJavascriptTestEvidence } from "./javascript-evidence-adapter.js";
 import { parseGoTestEvidence } from "./go-evidence-adapter.js";
 import { parseMinitestAssertions } from "./minitest-adapter.js";
+import { parsePowershellTestEvidence } from "./powershell-evidence-adapter.js";
 import { parseSpecificationFromPseudocode } from "./specification-from-pseudocode.js";
 import type {
   ArchitectureConstraint,
@@ -69,12 +72,14 @@ export type ProjectOrchestratorErrorCode =
   | "INVALID_SCOPE"
   | "INVALID_PRODUCTION_EVIDENCE"
   | "INVALID_CANONICAL_RECORD"
-  | "GRAPH_INPUT_INVALID";
+  | "GRAPH_INPUT_INVALID"
+  | "CSHARP_ASSERT_PREFLIGHT_FAILED";
 
 export type ProjectOrchestratorError = {
   code: ProjectOrchestratorErrorCode;
   message: string;
   path?: string;
+  diagnostics?: AdversarialInquiryDiagnostic[];
 };
 
 export type BuiltProjectInquiry = {
@@ -111,12 +116,13 @@ function failure(
   code: ProjectOrchestratorErrorCode,
   message: string,
   filePath?: string,
+  diagnostics?: AdversarialInquiryDiagnostic[],
 ): ProjectOrchestratorFailure {
   return {
     ok: false,
     mode: "project",
     stage,
-    error: { code, message, path: filePath },
+    error: { code, message, path: filePath, ...(diagnostics ? { diagnostics } : {}) },
   };
 }
 
@@ -424,6 +430,19 @@ export function parseProjectTestEvidence(
       adapter: "javascript",
     };
   }
+  if (classifier === "powershell") {
+    const parsed = parsePowershellTestEvidence({
+      source: scope.testSource,
+      sourceRevision: scope.revisions.test,
+      blockRevision,
+      testCaseId: testPath,
+    });
+    return {
+      observations: parsed.observations,
+      diagnostics: parsed.diagnostics.map((diagnostic) => diagnostic.code),
+      adapter: "powershell",
+    };
+  }
   if (classifier === "minitest") {
     const parsed = parseMinitestAssertions({
       source: scope.testSource,
@@ -603,6 +622,28 @@ export async function buildProjectInquiryInput(input: ModeBInput): Promise<Build
       error: normalized,
     };
   }
+  const classifier = loaded.scope.manifest.testClassifiers[0];
+  if (classifier === "csharp") {
+    const unsupported = preflightCsharpAssertions({
+      source: loaded.scope.testSource,
+      testCaseId: input.test_path,
+    });
+    if (unsupported.length > 0) {
+      const diagnostics: AdversarialInquiryDiagnostic[] = unsupported.map((item) => ({
+        code: item.code,
+        message: item.message,
+        file: input.test_path,
+        line: item.source.line,
+      }));
+      return failure(
+        "project-orchestrator",
+        "CSHARP_ASSERT_PREFLIGHT_FAILED",
+        `C# assertion preflight failed (${unsupported.length} unsupported call(s)).`,
+        input.test_path,
+        diagnostics,
+      );
+    }
+  }
   const parsed = parseProjectTestEvidence(
     loaded.scope,
     input.test_path,
@@ -640,9 +681,21 @@ export async function buildProjectInquiryInput(input: ModeBInput): Promise<Build
 export async function runProjectInquiry(input: ModeBInput): Promise<ProjectInquiryResult> {
   const built = await buildProjectInquiryInput(input);
   if (!built.ok) return built;
+  const runId = typeof input.run_id === "string" ? input.run_id : undefined;
+  const phase =
+    input.phase === "pre_implementation"
+    || input.phase === "verification"
+    || input.phase === "close_out"
+    || input.phase === "post_test"
+      ? input.phase
+      : undefined;
+  const activation =
+    input.activation ?? normalizeInquiryActivation(runId, phase);
+  const artifactRoot = typeof input.artifact_root === "string" ? input.artifact_root.trim() : undefined;
   const result = await runChecklistInquiry({
     ...built.input,
-    activation: input.activation,
+    activation,
+    artifactRoot: artifactRoot || undefined,
   });
   if (result.ok) {
     return {

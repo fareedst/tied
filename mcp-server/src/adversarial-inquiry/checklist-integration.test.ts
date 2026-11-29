@@ -11,6 +11,7 @@ import {
   normalizeInquiryActivation,
   persistWorkingArtifacts,
   resolveArtifactPaths,
+  sanitizeRunIdSegment,
   type HumanStrictApproval,
 } from "./checklist-integration.js";
 import { appendFinding, validateStrictEligibility, type FindingLedger } from "./workflow.js";
@@ -296,6 +297,72 @@ describe("CHECKLIST_INQUIRY_INTEGRATION [REQ-TIED_ADVERSARIAL_INQUIRY]", () => {
 
     const rootGate = path.join(root, "tied-bundle", "working", TOKENS.req, "adversarial-inquiry", "gate-result.json");
     assert.equal(fs.existsSync(rootGate), false, "phase-scoped persistence must not write root projections [REQ-TIED_ADVERSARIAL_INQUIRY]");
+  });
+
+  it("isolates same-phase runs under phase-{phase}/run-{run_id}/ [Slice Q]", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "adversarial-inquiry-run-"));
+    const baseInput = {
+      repositoryRoot: root,
+      requestToken: TOKENS.req,
+      phase: "verification" as const,
+      report: {
+        schemaVersion: "adversarial-inquiry-report.v1" as const,
+        projectId: "project-1",
+        scope: ["obligation-1"],
+        graph: { projectId: "project-1", nodes: [], edges: [] },
+        findings: [],
+        proofBoundaries: ["semantic_fidelity" as const],
+        readOnly: true as const,
+        canonicalMutation: false as const,
+      },
+      ledger: { findings: [], duplicateLinks: [] } as FindingLedger,
+      provenance: { schemaVersion: "adversarial-inquiry-provenance.v1" },
+    };
+    const gatePass = evaluateScopedGate({
+      policy: "advisory",
+      scope: ["obligation-1"],
+      verdict: "PASS",
+      eligibility: eligible(),
+    });
+    const gateUnresolved = evaluateScopedGate({
+      policy: "advisory",
+      scope: ["obligation-1"],
+      verdict: "UNRESOLVED",
+      eligibility: eligible(),
+    });
+    const runA = await persistWorkingArtifacts({
+      ...baseInput,
+      runId: "sliceQ-run-a",
+      gate: gateUnresolved,
+    });
+    const runB = await persistWorkingArtifacts({
+      ...baseInput,
+      runId: "sliceQ-run-b",
+      gate: gatePass,
+    });
+    assert.notEqual(runA.directory, runB.directory);
+    assert.match(runA.directory, /phase-verification\/run-sliceQ-run-a$/);
+    assert.match(runB.directory, /phase-verification\/run-sliceQ-run-b$/);
+    assert.match(fs.readFileSync(runA.gateResult, "utf8"), /UNRESOLVED/);
+    assert.match(fs.readFileSync(runB.gateResult, "utf8"), /PASS/);
+  });
+
+  it("rejects unsafe run_id segments [Slice Q]", () => {
+    assert.throws(() => sanitizeRunIdSegment("../evil"), /unsafe run_id/);
+    assert.throws(() => sanitizeRunIdSegment("a/b"), /unsafe run_id/);
+  });
+
+  it("keeps phase-only path when run_id omitted [Slice Q regression]", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "adversarial-inquiry-phase-only-"));
+    const paths = resolveArtifactPaths({
+      repositoryRoot: root,
+      requestToken: TOKENS.req,
+      phase: "verification",
+    });
+    assert.equal(
+      paths.directory,
+      path.join(root, "tied-bundle", "working", TOKENS.req, "adversarial-inquiry", "phase-verification"),
+    );
   });
 });
 

@@ -34,17 +34,47 @@ describe("PARSE_MINITEST_ASSERTIONS REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.equal(result.observations.every((item) => item.blockRevision === "ruby-rev-1"), true);
   });
 
-  it("R1 honors # S-02 before def test_", () => {
+  it("R1 honors trailing # S-02 on assertion line", () => {
     const result = parseMinitestAssertions({
       sourceRevision: "ruby-rev-1",
       source: [
-        "# S-02",
         "def test_foo",
-        "  assert_equal 1, x",
+        "  assert_equal 1, x # S-02",
         "end",
       ].join("\n"),
     });
     assert.equal(result.observations[0]?.statementId, "S-02");
+  });
+
+  it("T-MINITEST-LOC-1 uses full testCaseId path without double .rb suffix", () => {
+    const result = parseMinitestAssertions({
+      sourceRevision: "ruby-rev-1",
+      testCaseId: "tests/test-fetch-server.rb",
+      source: "line one\n  assert value\n",
+    });
+    assert.equal(result.observations[0]?.source.location, "tests/test-fetch-server.rb:2");
+    assert.doesNotMatch(
+      result.observations[0]?.source.location ?? "",
+      /\.rb\.rb:/u,
+      "Mode B test_path must not produce doubled .rb extension",
+    );
+  });
+
+  it("T-MINITEST-LOC-2 defaults location prefix to minitest.rb when testCaseId omitted", () => {
+    const result = parseMinitestAssertions({
+      sourceRevision: "ruby-rev-1",
+      source: "assert value\n",
+    });
+    assert.equal(result.observations[0]?.source.location, "minitest.rb:1");
+  });
+
+  it("T-MINITEST-LOC-3 appends .rb once for short testCaseId without extension", () => {
+    const result = parseMinitestAssertions({
+      sourceRevision: "ruby-rev-1",
+      testCaseId: "ValidatorTest",
+      source: "assert value\n",
+    });
+    assert.equal(result.observations[0]?.source.location, "ValidatorTest.rb:1");
   });
 
   it("fails closed for unsupported assertion constructs", () => {

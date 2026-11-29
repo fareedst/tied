@@ -1,0 +1,127 @@
+copy_hygiene: "Plan-mode tracker for REQ-TIED_ADVERSARIAL_INQUIRY adversarial-step-typed-evidence (fb-mx15i32b-ysqknd). Build-phase dispositions pending."
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: ""
+  completed:
+    - "change-definition"
+    - "gate-pseudocode-validation"
+    - "impact-discovery"
+    - "resolve-pseudocode"
+    - "risk-assessment"
+    - "session-bootstrap"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+    - "unit-test-red"
+  envelope_path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/request-evidence-envelope.v1.json"
+  request: "REQ-TIED_ADVERSARIAL_INQUIRY"
+profile:
+  change_class: "adversarial_step_typed_evidence_s1"
+  depth_tier: "integrated"
+  gate_policy: "advisory"
+  plan_phase: "post-build"
+  sub_scope: "adversarial-step-typed-evidence"
+references:
+  citdp: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/CITDP-Adversarial-Step-Typed-Evidence.yaml"
+  plan: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/PLAN.md"
+  test_strategy: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/test-strategy.md"
+request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+steps:
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/translate-sponsor-intent-evidence.md"
+    slug: "translate-sponsor-intent"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/translate-sponsor-intent-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/session-bootstrap-evidence.md"
+    slug: "session-bootstrap"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/session-bootstrap-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/change-definition-evidence.md"
+    slug: "change-definition"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/change-definition-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/impact-discovery-evidence.md"
+    slug: "impact-discovery"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/impact-discovery-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/risk-assessment-evidence.md"
+    slug: "risk-assessment"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/risk-assessment-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/test-strategy.md"
+    slug: "test-strategy"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/test-strategy.md"
+      status: "completed"
+  - disposition: "pending"
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      status: "pending"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/pseudo-code-draft.md"
+    slug: "resolve-pseudocode"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/pseudo-code-draft.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/build-plan-evidence.md"
+    slug: "unit-test-red"
+    tracking:
+      evidence_refs:
+        - claimed_success: true
+          exit_code: 0
+          kind: "command_evidence"
+          manifest_ref: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/evidence/build-plan-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/pseudo-code-draft.md"
+    slug: "gate-pseudocode-validation"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/pseudo-code-draft.md"
+      status: "completed"

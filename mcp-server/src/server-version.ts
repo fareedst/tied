@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Bumped when Mode B adversarial-inquiry behavior changes in the store (client smoke signal). */
-export const ADVERSARIAL_INQUIRY_TOOL_REVISION = "1.0.2-linked-mcp-capability-probe";
+export const ADVERSARIAL_INQUIRY_TOOL_REVISION = "1.0.3-clipboard-mode-b-hardening";
 
 const packageJsonPath = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "package.json");
 

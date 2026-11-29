@@ -56,6 +56,7 @@ Clients **configure and invoke**; they do **not** ship inquiry parsers in `tied-
 | **Go** | `*_test.go` | `go-test` | `# S-nn` |
 | **Ruby** | `*.rb` (Minitest) | `minitest` | `# S-nn` |
 | **JavaScript / TypeScript** | `.test.ts`, `.spec.ts`, `.test.js`, `.spec.js`, or `__tests__/*` | `javascript` | Per [adoption § JS](adversarial-inquiry-adoption.md) |
+| **PowerShell** | Path ends with `.ps1` | `powershell` | `# S-nn` on assertion or harness call line (`Test-Refusal`, `Write-CaseResult`, Pester `Should`) |
 
 Anything else returns **`INVALID_INPUT`** from the store (not a client bug).
 
@@ -104,12 +105,27 @@ Minimum JSON shape (paths and tokens are examples — use your repo):
 
 ---
 
+## E2. Typed step evidence (integrated+ depth, advisory v1)
+
+When `depth_tier` is `integrated` or `strict_candidate`, the checklist gate emits **advisory** `missing_typed_evidence:{slug}:{kind}` diagnostics (blocking under strict gate policy) for these slugs:
+
+| Slug | Required evidence kind |
+| --- | --- |
+| `unit-test-red` / `composition-integration` | `command_evidence` (or `no_mutation_rationale` on the record) |
+| `independent-oracle` | `derivation_record` with `sidecar_not_read`, disjoint `deriving_session_id`, `req_ids`, `arch_ids`, `derived_cases` |
+| `negative-control` | `negative_control_record` |
+| `sync-tied-stack` / `traceable-commit` | `reviewer_disposition` per gated finding |
+
+`file_path` alone does not satisfy contracted slugs. Bulk `informational_observed` disposition rejects ledgers with observed **non-informational** findings (`BULK_NON_INFORMATIONAL_OBSERVED`).
+
+Witness: store feedback `fb-mx15i32b-ysqknd`; working plan `tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/adversarial-step-typed-evidence/`.
+
 ## F. Integrated activation (optional)
 
 Only when the sponsor sets **`depth_tier: integrated`** on the change:
 
 - [ ] Run inquiry for each required **`phase`** (`pre_implementation`, `verification`, `close_out`) with distinct `run_id`.
-- [ ] Four artifacts under `working/{REQ}/adversarial-inquiry/phase-{phase}/` (or collector-equivalent).
+- [ ] Four artifacts under `working/{REQ}/adversarial-inquiry/phase-{phase}/` or `phase-{phase}/run-{run_id}/` when re-running the same phase (unique `run_id` per iteration).
 - [ ] `tied_checklist_activation_collect` then `tied_checklist_gate_validate` with matching tracker/CITDP.
 - [ ] Follow [adversarial-inquiry-adoption.md § Activation](adversarial-inquiry-adoption.md) — do not claim integrated activation from a single smoke run alone.
 
@@ -144,3 +160,5 @@ Only when the sponsor sets **`depth_tier: integrated`** on the change:
 | Date | Note |
 | --- | --- |
 | 2026-11-28 | Initial generic client checklist for linked store Mode B (C#, Go, Ruby, JS/TS). |
+| 2026-11-29 | PowerShell `.ps1` row (Pester + harness `# S-nn`). |
+| 2026-11-29 | §E2 typed step evidence + bulk informational-only disposition (build-plan adversarial-step-typed-evidence). |

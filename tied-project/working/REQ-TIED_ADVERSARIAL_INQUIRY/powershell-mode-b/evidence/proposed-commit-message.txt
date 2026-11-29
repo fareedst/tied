@@ -1,0 +1,27 @@
+feat(adversarial-inquiry): PowerShell Mode B adapter (.ps1 harness)
+
+Amend [REQ-TIED_ADVERSARIAL_INQUIRY] so Mode B accepts .ps1 test paths:
+powershell-evidence-adapter (Pester subset + Test-Refusal/Write-CaseResult),
+statement-tag-binding powershell # S-nn, orchestrator dispatch, fixture and docs.
+LEAP: PARSE_POWERSHELL_TEST_EVIDENCE in tied-bundle and tied-project pseudo-code.
+
+Machine: mcp-server npm test green; tied_validate_consistency ok.
+Process: integrated close_out not claimed (activation pairing incomplete).
+Feedback: fb-mx18czds-5rcq0q / client fb-mx18czdl-emetjv.
+
+Staging map (powers shell slice only):
+CHANGELOG.md (powershell bullet)
+docs/adversarial-inquiry-adoption.md
+docs/adversarial-inquiry-client-checklist.md
+mcp-server/src/adversarial-inquiry/powershell-*
+mcp-server/src/adversarial-inquiry/project-scope-loader.ts
+mcp-server/src/adversarial-inquiry/project-orchestrator.ts
+mcp-server/src/adversarial-inquiry/statement-tag-binding.ts
+mcp-server/src/adversarial-inquiry/statement-tag-binding.test.ts
+mcp-server/src/tools/index.ts
+mcp-server/test/fixtures/adversarial-inquiry-powershell-mode-b/
+tied-bundle/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY-pseudocode.md
+tied-project/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY-pseudocode.md
+tied-project/vocab/fidelity-research.md
+tied-project/citdp/CITDP-PowerShell-Mode-B.yaml
+tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/powershell-mode-b/

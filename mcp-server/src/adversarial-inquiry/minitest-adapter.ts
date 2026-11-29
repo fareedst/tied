@@ -74,6 +74,24 @@ function parseAssertion(line: string, start: number): AssertionMatch | undefined
   return undefined;
 }
 
+function locationBase(testCaseId: string | undefined): string {
+  if (!testCaseId) return "minitest.rb";
+  if (/\.rb$/iu.test(testCaseId)) return testCaseId;
+  return `${testCaseId}.rb`;
+}
+
+function sourceLocation(
+  testCaseId: string | undefined,
+  line: number,
+  column: number,
+): SourceLocation {
+  return {
+    location: `${locationBase(testCaseId)}:${line}`,
+    line,
+    column,
+  };
+}
+
 function unsupportedAssertion(line: string): string | undefined {
   const match = line.match(/\b(assert_[a-z]\w*|expect|must_[a-z]\w*)\b/iu);
   if (!match) return undefined;
@@ -99,17 +117,15 @@ export function parseMinitestAssertions(input: MinitestAdapterInput): MinitestAd
 
   const lines = input.source.split(/\r?\n/u);
   lines.forEach((line, index) => {
-    const sourceLocation = (column: number): SourceLocation => ({
-      location: `${input.testCaseId ?? "minitest"}.rb:${index + 1}`,
-      line: index + 1,
-      column,
-    });
+    const lineNumber = index + 1;
+    const locate = (column: number): SourceLocation =>
+      sourceLocation(input.testCaseId, lineNumber, column);
     const unsupported = unsupportedAssertion(line);
     if (unsupported) {
       diagnostics.push({
         code: "unsupported_adapter",
         message: `Unsupported Minitest assertion construct: ${unsupported}.`,
-        source: sourceLocation(line.indexOf(unsupported) + 1),
+        source: locate(line.indexOf(unsupported) + 1),
       });
       return;
     }
@@ -120,11 +136,10 @@ export function parseMinitestAssertions(input: MinitestAdapterInput): MinitestAd
       diagnostics.push({
         code: "ambiguous_assertion",
         message: `Could not normalize assertion at line ${index + 1}.`,
-        source: sourceLocation(match.index + 1),
+        source: locate(match.index + 1),
       });
       return;
     }
-    const lineNumber = index + 1;
     const lineLocalId = `minitest-${lineNumber}-${match[1]}`;
     const statementIds = resolveStatementIdsForObservation(lineLocalId, lines, index, "ruby");
     const observationIds = observationIdsForStatementIds(lineLocalId, statementIds, lineLocalId);
@@ -133,7 +148,7 @@ export function parseMinitestAssertions(input: MinitestAdapterInput): MinitestAd
       kind: assertion.kind,
       value: assertion.value,
       reliable: true,
-      source: sourceLocation(assertion.column),
+      source: locate(assertion.column),
       provenance: "ruby-minitest",
       blockRevision: input.blockRevision ?? input.sourceRevision,
     };

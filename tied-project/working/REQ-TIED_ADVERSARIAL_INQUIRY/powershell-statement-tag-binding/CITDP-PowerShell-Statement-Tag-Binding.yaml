@@ -1,0 +1,71 @@
+CITDP-PowerShell-Statement-Tag-Binding:
+  change_definition:
+    current_behavior: "parsePowershellTestEvidence resolves # S-nn tags to observation.statementId via statement-tag-binding powershell but pushObservation never sets evidenceBinding or spec-aligned order. compareDirection direction A uses strict kind+value+order compare for all PowerShell observations. Client REQ-LARGE_PAYLOAD_FETCH Mode B runs emit reliability semantic_fidelity and order findings despite correct @S-nn evidenceRefs."
+    desired_behavior: "When statementIds include a resolved S-nn tag (statementId differs from line-local id), observations carry evidenceBinding statement_tag and order from orderFromStatementId, matching csharp-evidence-adapter pushObservation. REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH tag-bound direction A branch applies without core changes."
+    non_goals:
+      - "Client adversarial_inquiry.specification LEAP"
+      - "compareDirection or isTagBoundPolarityContradiction changes"
+      - "New REQ token"
+      - "PowerShell helper-body tag inheritance changes"
+    sponsor_decisions:
+      amend_only: true
+      consumer_req: "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+      csharp_parity: true
+      feedback_trace: "fb-mx19715g-topukx"
+      single_module: true
+    success_criteria:
+      - "SC-PS-REGRESSION-GREEN"
+      - "SC-PS-T1-EVIDENCE-BINDING"
+      - "SC-PS-T2-UNTAGGED-STRICT"
+      - "SC-PS-T3-SPEC-ORDER"
+    unchanged_behavior:
+      - "C#, Go, Ruby, JS adapter behavior"
+      - "Mode A inquiry paths"
+      - "Untagged harness/Pester observations (no evidenceBinding)"
+  completion_criteria:
+    lint_yaml: "required on changed tied-project YAML"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    cross_reference:
+      - "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/powershell-evidence-adapter.ts; powershell-evidence-adapter.test.ts; optional powershell-project-orchestrator.test.ts; tied-project/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY-pseudocode.md; docs/adversarial-inquiry-adoption.md"
+    tied_tokens_affected:
+      - "ARCH-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    tied_tokens_new: []
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-powershell-statement-tag-binding"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-29"
+    title: "PowerShell evidence adapter statement_tag binding (Mode B tag-bound parity)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "orderFromStatementId undefined for malformed ids falls back safely"
+        - "Setting evidenceBinding on line-local statementId regressions"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Full mcp-server npm test green"
+        - "PS-T1 passes on harness fixture with # S-01"
+      evidence_references:
+        - "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts pushObservation"
+        - "tied-project/client-feedback/inbox/clipboard-file-deployment/fb-mx19715g-topukx.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/powershell-statement-tag-binding/PLAN.md"
+      falsification_questions:
+        - "Do untagged Test-Refusal lines incorrectly gain evidenceBinding?"
+        - "Does tagged PowerShell evidence still produce strict semantic_fidelity after build?"
+  source_documents:
+    - "mcp-server/src/adversarial-inquiry/powershell-evidence-adapter.ts"
+    - "tied-project/client-feedback/inbox/clipboard-file-deployment/fb-mx19715g-topukx.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/powershell-statement-tag-binding/PLAN.md"

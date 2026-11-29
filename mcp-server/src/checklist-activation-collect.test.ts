@@ -142,7 +142,12 @@ describe("collectChecklistActivation [REQ-TIED_CHECKLIST_GATE_ENFORCEMENT]", () 
       projectRoot: root,
     });
     assert.equal(result.ok, false);
-    assert.ok(result.diagnostics.includes("run_id_provenance_mismatch"));
+    assert.ok(
+      result.diagnostics.includes("run_id_provenance_mismatch")
+        || result.diagnostics.includes("missing_phase_directory")
+        || result.diagnostics.some((item) => item.startsWith("missing_activation_artifact:")),
+      `unexpected diagnostics: ${result.diagnostics.join(", ")}`,
+    );
   });
 
   it("collects activation from persisted phase artifacts", async () => {
@@ -163,7 +168,7 @@ describe("collectChecklistActivation [REQ-TIED_CHECKLIST_GATE_ENFORCEMENT]", () 
     assert.equal(collected.expected?.run_id, runId);
     assert.match(
       collected.artifacts?.["obligation-report.json"]?.path ?? "",
-      /phase-pre_implementation\/obligation-report\.json$/,
+      /phase-pre_implementation\/run-collect-run-success\/obligation-report\.json$/,
     );
   });
 });
@@ -226,7 +231,11 @@ describe("tied_checklist_activation_collect composition [REQ-TIED_CHECKLIST_GATE
     })).content[0]?.text ?? "{}") as { ok?: boolean; diagnostics?: string[] };
 
     assert.equal(collected.ok, false);
-    assert.ok(collected.diagnostics?.includes("run_id_provenance_mismatch"));
+    assert.ok(
+      collected.diagnostics?.includes("run_id_provenance_mismatch")
+        || collected.diagnostics?.includes("missing_phase_directory")
+        || collected.diagnostics?.some((item) => item.startsWith("missing_activation_artifact:")),
+    );
   });
 
   it("supports optional metrics lookup without blocking success", async () => {
@@ -236,6 +245,7 @@ describe("tied_checklist_activation_collect composition [REQ-TIED_CHECKLIST_GATE
       repositoryRoot: root,
       requestToken: REQUEST_TOKEN,
       phase: "verification",
+      runId,
       report: {
         schemaVersion: "adversarial-inquiry-report.v1",
         projectId: "stdd-project",

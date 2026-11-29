@@ -98,14 +98,13 @@ describe("PARSE_JAVASCRIPT_TEST_EVIDENCE REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.ok(result.diagnostics.some((item) => item.code === "unsupported_adapter"));
   });
 
-  it("J1 honors // S-03 before it(", () => {
+  it("J1 honors trailing // S-03 on assertion line", () => {
     const result = parseJavascriptTestEvidence({
       sourceRevision: "js-rev-1",
       source: [
         'import { expect, it } from "vitest";',
-        "// S-03",
         'it("works", () => {',
-        "  expect(x).toBe(1);",
+        "  expect(x).toBe(1); // S-03",
         "});",
       ].join("\n"),
     });

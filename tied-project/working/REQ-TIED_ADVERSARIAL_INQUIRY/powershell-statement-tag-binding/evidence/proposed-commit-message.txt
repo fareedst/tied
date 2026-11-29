@@ -1,0 +1,18 @@
+fix(adversarial-inquiry): PowerShell statement_tag evidence binding
+
+Amend PARSE_POWERSHELL_TEST_EVIDENCE pushObservation: evidenceBinding
+statement_tag + orderFromStatementId when # S-nn resolves (C# parity).
+Consumer REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH compareDirection unchanged.
+
+Tests PS-T1..PS-T5. Feedback fb-mx19715g-topukx / client fb-mx19715b-249k03.
+
+Staging map (powershell-statement-tag-binding slice only):
+CHANGELOG.md (binding bullet only — edit manually if shared Unreleased section)
+docs/adversarial-inquiry-adoption.md (PowerShell § evidenceBinding line)
+mcp-server/src/adversarial-inquiry/powershell-evidence-adapter.ts
+mcp-server/src/adversarial-inquiry/powershell-evidence-adapter.test.ts
+mcp-server/src/adversarial-inquiry/powershell-project-orchestrator.test.ts
+tied-project/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY-pseudocode.md
+tied-project/vocab/fidelity-research.md
+tied-project/citdp/CITDP-PowerShell-Statement-Tag-Binding.yaml
+tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/powershell-statement-tag-binding/

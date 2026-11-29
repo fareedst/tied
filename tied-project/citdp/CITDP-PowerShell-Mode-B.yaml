@@ -1,0 +1,73 @@
+CITDP-PowerShell-Mode-B:
+  change_definition:
+    current_behavior: "Mode B tied_adversarial_inquiry_run accepts Ruby (.rb), Go (_test.go), C# (.cs), and approved JS/TS test_path patterns only. resolveModeBManifestProfile returns INVALID_INPUT for .ps1. statement-tag-binding has no powershell language. Client clipboard-file-deployment REQ-LARGE_PAYLOAD_FETCH cannot run Mode B for Install-ClipboardFiles.ps1 + tests/test-fetch-installer.ps1."
+    desired_behavior: "Mode B accepts repository-relative .ps1 test paths with manifest languages powershell and classifier powershell. parseProjectTestEvidence dispatches to powershell-evidence-adapter (Pester subset + Test-Refusal/Write-CaseResult harness call sites). # S-nn tags bind observations via statement-tag-binding powershell. Production .ps1 paths remain unconstrained text reads."
+    non_goals:
+      - "Atomic triple observations inside Test-Refusal helper body"
+      - "New REQ token (amend REQ-TIED_ADVERSARIAL_INQUIRY only)"
+      - "pwsh execution or Pester Invoke-Pester in MCP"
+      - "Ruby wrapper as evidence"
+    sponsor_decisions:
+      amend_only: true
+      client_req: "REQ-LARGE_PAYLOAD_FETCH"
+      fail_closed_dispatch: true
+      feedback_trace: "fb-mx18czds-5rcq0q"
+      harness_first: true
+      pester_secondary: true
+    success_criteria:
+      - "SC-GO-CSHARP-JS-RUBY-REGRESSION-GREEN"
+      - "SC-POWERSHELL-HARNESS-F01-OBSERVATION"
+      - "SC-POWERSHELL-MODEB-ACCEPT-PS1"
+      - "SC-POWERSHELL-ORCHESTRATOR-DISPATCH"
+      - "SC-POWERSHELL-TAG-BINDING-SN"
+    unchanged_behavior:
+      - "Existing language adapter outcomes on fixtures"
+      - "Fail-closed unknown classifier (no Minitest fall-through)"
+      - "Mode A inquiry paths"
+  completion_criteria:
+    lint_yaml: "required on changed tied-bundle YAML"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/project-scope-loader.ts; project-orchestrator.ts; statement-tag-binding.ts; powershell-evidence-adapter.ts (new); docs/adversarial-inquiry-client-checklist.md; docs/adversarial-inquiry-adoption.md; fixtures adversarial-inquiry-powershell-mode-b"
+    tied_tokens_affected:
+      - "ARCH-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    tied_tokens_new: []
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-powershell-mode-b"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-29"
+    title: "PowerShell Mode B adversarial inquiry adapter (Pester + clipboard harness)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Client runs without # S-nn tags → completeness 0 despite adapter dispatch"
+        - "F05-F12 tagged only on call site while spec statements cover FAILURE_MODES not mirrored in value text"
+        - "Harness regex mis-classifies Write-CaseResult kind when boolean omits explicit exit comparison"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "Client test-fetch-installer.ps1 returns non-empty testEvidence after build"
+        - "Ruby/Go/C#/JS composition tests unchanged"
+      evidence_references:
+        - "/Users/fareed/Documents/persante/repos/clipboard-file-deployment/tests/test-fetch-installer.ps1"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/powershell-mode-b/PLAN.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/powershell-mode-b/test-strategy.md"
+      falsification_questions:
+        - "Does .ps1 still return INVALID_INPUT after build?"
+        - "Does Test-Refusal body line emit helper_assertion_unbound noise?"
+  source_documents:
+    - "mcp-server/src/adversarial-inquiry/project-orchestrator.ts"
+    - "mcp-server/src/adversarial-inquiry/project-scope-loader.ts"
+    - "tied-project/client-feedback/inbox/clipboard-file-deployment/fb-mx18czds-5rcq0q.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/powershell-mode-b/PLAN.md"

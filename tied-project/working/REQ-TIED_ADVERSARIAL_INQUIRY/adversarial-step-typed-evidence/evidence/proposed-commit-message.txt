@@ -1,0 +1,5 @@
+Enforce typed checklist step evidence contracts at integrated depth.
+
+Adds validateTypedStepEvidence, bulk informational_observed guard, and
+REQ-TIED_CHECKLIST_GATE_ENFORCEMENT criterion typed-step-evidence-contracts.
+Witness fb-mx15i32b-ysqknd. Machine close_out not claimed.

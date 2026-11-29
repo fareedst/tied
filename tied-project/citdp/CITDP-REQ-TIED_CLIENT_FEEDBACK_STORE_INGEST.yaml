@@ -53,7 +53,7 @@ CITDP-REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST:
       - "REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST"
   leap_feedback:
     divergences_from_analysis: []
-    record_status: "implemented_pending_close_out_gate"
+    record_status: "closed"
     tied_stack_updates_required: false
   record_identity:
     change_request_id: "REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST"

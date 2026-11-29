@@ -1,0 +1,11 @@
+{
+  "mode": "project",
+  "project_root": "__PROJECT_ROOT__",
+  "request_token": "REQ-FIXTURE-ADVERSARIAL",
+  "impl_token": "IMPL-FIXTURE-ADVERSARIAL",
+  "test_path": "tests/harness.ps1",
+  "production_path": "src/Install.ps1",
+  "production_evidence_path": "production-evidence/sample-divide-good.json",
+  "policy": "advisory",
+  "repository_root": "__PROJECT_ROOT__"
+}

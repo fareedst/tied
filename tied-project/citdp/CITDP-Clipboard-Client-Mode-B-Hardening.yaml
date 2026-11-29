@@ -1,0 +1,77 @@
+CITDP-Clipboard-Client-Mode-B-Hardening:
+  change_definition:
+    current_behavior: "Mode B on clipboard-file-deployment exposes binding heuristic drift (preamble vs trailing tags), ledger-replay tolerance of unknown kinds, late unsupported_adapter discovery, meta-tests as completeness gaps, informational tag_bound_semantic on rejection pairs, thin disposition metadata, and unstructured errors during ledger parse."
+    desired_behavior: "Store enforces trailing-only S-nn binding with placement validator; shared ledger line contract on append and replay; C# assertion preflight before fidelity join; non_behavioral evidence class; extended rejection-chain suppress; per-finding disposition sponsor_ref and optional expiry; structured inquiry errors end-to-end."
+    non_goals:
+      - "Adding Assert.DoesNotContain to behavior allowlist without sponsor pick"
+      - "Auto-revert accepted findings on expiry"
+      - "Client repo automatic tag edits"
+      - "Standalone MCP preflight tool unless checklist requires it"
+    sponsor_decisions:
+      binding: "trailing_only"
+      does_not_contain: "preflight_list_unsupported_v1"
+      multi_assert: "adapter_suppress"
+    success_criteria:
+      - "SC-HARDEN-AB-CSHARP-PREFLIGHT-LINES"
+      - "SC-HARDEN-AB-LEDGER-REPLAY-FAIL-CLOSED"
+      - "SC-HARDEN-AB-STRUCTURED-ERROR-SHAPE"
+      - "SC-HARDEN-CD-NON-BEHAVIORAL-SKIP"
+      - "SC-HARDEN-CD-REJECTION-NO-INFORMATIONAL-KIND"
+      - "SC-HARDEN-CD-TRAILING-BIND-VALIDATOR"
+      - "SC-HARDEN-E-DISPOSITION-EXPIRY-FIELDS"
+    unchanged_behavior:
+      - "appendLedger disposition skip (shipped)"
+      - "Bulk informational_observed disposition when gate PASS"
+      - "Option C informational for non-rejection kind label drift"
+  completion_criteria:
+    lint_yaml: "required when REQ/ARCH/IMPL detail amended"
+    pre_implementation_gate: "advisory"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test -- src/adversarial-inquiry/"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+      - "IMPL-TIED_AI_MODE_B_FINDING_DISPOSITION"
+      - "IMPL-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/{checklist-integration,ledger-replay,ledger-line-kinds,statement-tag-binding,statement-tag-validator,structured-errors,core,csharp-evidence-adapter,project-orchestrator,finding-disposition,checklist-validator}.ts; docs/adversarial-inquiry-adoption.md; docs/adversarial-inquiry-client-checklist.md"
+    tied_tokens_affected:
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_AI_CSHARP_HELPER_ASSERTION_TRACE"
+      - "REQ-TIED_AI_MODE_B_FINDING_DISPOSITION"
+    tied_tokens_new:
+      - "REQ-TIED_AI_CANONICAL_STATEMENT_TAG_BINDING"
+      - "REQ-TIED_AI_CSHARP_ASSERT_PREFLIGHT"
+      - "REQ-TIED_AI_LEDGER_LINE_CONTRACT"
+      - "REQ-TIED_AI_NON_BEHAVIORAL_EVIDENCE"
+      - "REQ-TIED_AI_STRUCTURED_INQUIRY_ERRORS"
+  implementation_status: "waves AB+CD+E built 2026-11-28; LEAP slice tokens 2026-11-28; close_out blocked (integrated activation/envelope)"
+  program_reqs:
+    - owns: "Adversarial inquiry Mode B store behavior"
+      token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-clipboard-client-mode-b-hardening"
+    depth_tier: "integrated"
+    gate_policy: "advisory"
+    profile_depth: "integrated"
+    recorded_at: "2026-11-28"
+    title: "Clipboard client Mode B hardening (seven-item backlog)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      costly_choices:
+        - "ledger-replay fail-closed may reject hand-edited ledgers that tolerated unknown kinds"
+        - "Trailing-only binding breaks clients that rely on preamble-only tags without migration"
+      counterexamples:
+        - "Expanding xUnit allowlist without tests for new assertion semantics"
+        - "Silently keeping preamble inheritance while claiming trailing-only canon"
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "ParsePayload still emits informational kind rows on rejection tests after wave CD"
+        - "Second inquiry run crashes after disposition despite append fix"
+      falsification_questions:
+        - "Does preflight list Assert.DoesNotContain with line before any compareDirection?"
+        - "Does tag placement validator fire when S-nn is only on line above [Fact]?"

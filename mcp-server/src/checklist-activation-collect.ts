@@ -126,7 +126,7 @@ export async function collectChecklistActivation(
 
   let paths;
   try {
-    paths = resolveArtifactPaths({ repositoryRoot, requestToken, phase });
+    paths = resolveArtifactPaths({ repositoryRoot, requestToken, phase, runId });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     return { ok: false, diagnostics: [message.includes("UNSAFE") ? "unsafe_artifact_path" : "invalid_scope"] };

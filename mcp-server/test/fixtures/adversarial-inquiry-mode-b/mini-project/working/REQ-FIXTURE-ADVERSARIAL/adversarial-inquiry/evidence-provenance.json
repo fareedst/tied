@@ -43,7 +43,7 @@
       "semanticTokens": "84b8e8b1413d12b1",
       "test": "f309eba736b767a2"
     },
-    "tool_version": "1.0.1"
+    "tool_version": "1.0.2"
   },
   "schemaVersion": "adversarial-inquiry-provenance.v1"
 }

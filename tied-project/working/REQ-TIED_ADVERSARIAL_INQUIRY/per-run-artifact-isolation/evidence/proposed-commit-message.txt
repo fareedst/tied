@@ -1,0 +1,4 @@
+feat(adversarial-inquiry): per-run artifact dirs (Slice Q, fb-mx16xpys-g208y4)
+
+When phase and run_id are both bound, persist under phase-{phase}/run-{run_id}/ so
+same-phase Mode B re-runs do not overwrite snapshots or mix ledgers.

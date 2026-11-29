@@ -181,6 +181,42 @@ describe("CLASSIFY_FIDELITY REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     assert.deepEqual(result.findings, []);
   });
 
+  it("T-META-01: non_behavioral observation skips completeness for statement id", () => {
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: [{ id: "S-01", kind: "behavior", value: "meta helper", order: 1 }],
+      testEvidence: [
+        {
+          id: "meta-1",
+          direction: "test",
+          statementId: "S-01",
+          kind: "behavior",
+          value: "Assert.True(metaOk);",
+          order: 1,
+          reliable: true,
+          source: { location: "test.cs:1" },
+          provenance: "test-fixture",
+          blockRevision: "block-rev-1",
+          evidenceClass: "non_behavioral",
+        },
+      ],
+      productionEvidence: [],
+    });
+    const result = classifyFidelity(normalized, { evidenceLocusProfile: "test_only" });
+    assert.equal(result.findings.some((f) => f.kind === "completeness"), false);
+  });
+
+  it("T-META-02: behavioral observation still emits completeness when spec missing", () => {
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification: [{ id: "S-01", kind: "behavior", value: "expected", order: 1 }],
+      testEvidence: [],
+      productionEvidence: [],
+    });
+    const result = classifyFidelity(normalized, { evidenceLocusProfile: "test_only" });
+    assert.ok(result.findings.some((f) => f.kind === "completeness" && f.statementId === "S-01"));
+  });
+
   it("does not turn loci into PASS when behavior is missing", () => {
     const normalized = normalizeFidelityEvidence({
       blockRevision: "block-rev-1",
