@@ -58,6 +58,7 @@
 - 2026-11-29 add-feature: linked plan from client feedback ingest.
 - 2026-11-29 refine-plan pass 1: PLAN, CITDP, tracker, test-strategy, session-handoff; checklist sub-procedure name `sub-program-register-reconcile`.
 - 2026-11-29 build-plan: methodology shipped; bootstrap test green; CITDP copied to `tied-project/citdp/`; close-out deferred.
+- 2026-11-29 close-out: `close-out-ptr-2026-11-29-final3`; commit `a0739738`.
 
 ---
 

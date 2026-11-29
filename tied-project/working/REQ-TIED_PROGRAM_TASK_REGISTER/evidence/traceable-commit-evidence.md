@@ -1,6 +1,7 @@
 # Traceable commit — REQ-TIED_PROGRAM_TASK_REGISTER
 
 **Date:** 2026-11-29  
+**Commit:** `a0739738`  
 **run_id:** close-out-ptr-2026-11-29-final3
 
 ## Machine close-out
