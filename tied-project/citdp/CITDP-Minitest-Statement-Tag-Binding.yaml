@@ -1,0 +1,72 @@
+CITDP-Minitest-Statement-Tag-Binding:
+  change_definition:
+    current_behavior: "parseMinitestAssertions resolves trailing # S-nn tags to observation.statementId via statement-tag-binding ruby but never sets evidenceBinding or spec-aligned order. compareDirection direction A uses strict kind+value+order compare for all Minitest observations. Client REQ-LARGE_PAYLOAD_FETCH Mode B runs on tests/test-fetch-publisher.rb and tests/test-fetch-server.rb emit reliability semantic_fidelity and order findings despite correct @S-nn evidenceRefs."
+    desired_behavior: "When statementIds include a resolved S-nn tag (statementId differs from line-local minitest-{line}-{construct} id), observations carry evidenceBinding statement_tag and order from orderFromStatementId, matching csharp-evidence-adapter and powershell-evidence-adapter pushObservation. REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH tag-bound direction A branch applies without core changes."
+    non_goals:
+      - "Client adversarial_inquiry.specification LEAP"
+      - "compareDirection or isTagBoundPolarityContradiction changes"
+      - "New REQ token"
+      - "Go adapter statement_tag in same slice (audit only)"
+    sponsor_decisions:
+      amend_only: true
+      consumer_req: "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+      csharp_parity: true
+      feedback_trace: "fb-mx2h18yc-c911cx"
+      leap_proposal_id: "lp-2026-11-29T23-41-48-889Z-0019f1b65e86"
+      single_module: true
+    success_criteria:
+      - "SC-MT-REGRESSION-GREEN"
+      - "SC-MT-T1-EVIDENCE-BINDING"
+      - "SC-MT-T2-UNTAGGED-STRICT"
+      - "SC-MT-T3-SPEC-ORDER"
+    unchanged_behavior:
+      - "C#, PowerShell, Go, JS adapter behavior (Go still lacks binding until future slice)"
+      - "Mode A inquiry paths"
+      - "Untagged Minitest assertions (no evidenceBinding)"
+  completion_criteria:
+    lint_yaml: "required on changed tied-project YAML"
+    pre_implementation_gate: "advisory tied_checklist_gate_validate"
+    tied_validate_consistency: "required before close-out"
+  evidence:
+    command_seq:
+      - "cd mcp-server && npm test"
+      - "cd mcp-server && npx tsc -b"
+  impact_analysis:
+    cross_reference:
+      - "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"
+    impl_inventory:
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+    modules_or_boundaries: "mcp-server/src/adversarial-inquiry/minitest-adapter.ts; minitest-adapter.test.ts; tied-project/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY-pseudocode.md; docs/adversarial-inquiry-adoption.md"
+    tied_tokens_affected:
+      - "ARCH-TIED_ADVERSARIAL_INQUIRY"
+      - "IMPL-TIED_ADVERSARIAL_INQUIRY"
+      - "REQ-TIED_ADVERSARIAL_INQUIRY"
+    tied_tokens_new: []
+  record_identity:
+    change_request_id: "REQ-TIED_ADVERSARIAL_INQUIRY-minitest-statement-tag-binding"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "minimal"
+    recorded_at: "2026-11-29"
+    title: "Minitest adapter statement_tag binding (Mode B tag-bound parity)"
+  risk_analysis:
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "orderFromStatementId undefined for malformed ids falls back safely"
+        - "Setting evidenceBinding on line-local statementId regressions"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "Full mcp-server npm test green"
+        - "MT-T1 passes on assert_equal line with # S-02"
+      evidence_references:
+        - "mcp-server/src/adversarial-inquiry/csharp-evidence-adapter.ts pushObservation"
+        - "tied-project/client-feedback/inbox/clipboard-file-deployment/fb-mx2h18yc-c911cx.md"
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/PLAN.md"
+      falsification_questions:
+        - "Do untagged assert lines incorrectly gain evidenceBinding?"
+        - "Does tagged Minitest evidence still produce strict semantic_fidelity after build?"
+  source_documents:
+    - "mcp-server/src/adversarial-inquiry/minitest-adapter.ts"
+    - "tied-project/client-feedback/inbox/clipboard-file-deployment/fb-mx2h18yc-c911cx.md"
+    - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/PLAN.md"

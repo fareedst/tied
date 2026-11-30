@@ -1,5 +1,6 @@
 import {
   observationIdsForStatementIds,
+  orderFromStatementId,
   resolveStatementIdsForObservation,
 } from "./statement-tag-binding.js";
 import type { EvidenceObservation, SourceLocation } from "./types.js";
@@ -152,12 +153,15 @@ export function parseMinitestAssertions(input: MinitestAdapterInput): MinitestAd
       provenance: "ruby-minitest",
       blockRevision: input.blockRevision ?? input.sourceRevision,
     };
+    const tagBound = statementIds.some((statementId) => statementId !== lineLocalId);
     statementIds.forEach((statementId, obsIndex) => {
+      const specOrder = orderFromStatementId(statementId);
       observations.push({
         id: observationIds[obsIndex] ?? lineLocalId,
         ...base,
         statementId,
-        order: observations.length + 1,
+        order: specOrder ?? observations.length + 1,
+        ...(tagBound ? { evidenceBinding: "statement_tag" as const } : {}),
       });
     });
   });

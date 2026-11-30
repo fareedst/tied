@@ -148,7 +148,8 @@ procedure PARSE_MINITEST_ASSERTIONS(): # [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-T
 2. Extract assertion kind, target, expected value, failure type, and location.
 3. Preserve test-case identity and derivation source.
 4. Emit unsupported_adapter for other assertion or control constructs that affect proof.
-5. RETURN normalized evidence.
+5. Bind trailing # S-nn statement tags on assertion lines through PARSE_STATEMENT_TAG; when statementId resolves to S-nn, set evidenceBinding statement_tag and order from spec id (REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH consumer).
+6. RETURN normalized evidence.
 
 ## PARSE_CSHARP_TEST_EVIDENCE
 - [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY] How: convert the supported xUnit, NUnit, and MSTest assertion subset into normalized evidence with framework-specific provenance and fail closed for unsupported constructs.

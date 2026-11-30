@@ -45,11 +45,11 @@
       "source": {
         "type": "manual"
       },
-      "status": "approved",
+      "status": "applied",
       "suggested_leap_order": "req",
       "summary": "Sponsor witness: minitest adapter lacks statement_tag evidenceBinding parity with C#/PowerShell adapters.",
       "title": "Reviewed feedback: Mode B minitest adapter: missing evidenceBinding statement_tag (Ruby parity with C#/PowerShell)",
-      "updated_at": "2026-11-29T23:41:58.994Z"
+      "updated_at": "2026-11-29T23:53:16.556Z"
     },
     {
       "approval_note": "PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB; store fb-mx2h19u1-2xe7lo; client fb-mx2h19ty-pbqdpd",

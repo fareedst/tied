@@ -252,6 +252,10 @@ fixtures and does not promote strict status.
 - `assert_raises`
 - `refute`
 
+Trailing `# S-nn` tags on assertion lines resolve `statementId` and set
+`evidenceBinding: statement_tag` with spec-aligned `order` (same tag-bound
+direction-A rules as C# and PowerShell).
+
 Unsupported assertions are `UNRESOLVED` with an `unsupported_adapter`
 diagnostic. Do not convert an unresolved result into a waiver without recording
 an owner, expiry, proof boundary, rationale, and residual risk.

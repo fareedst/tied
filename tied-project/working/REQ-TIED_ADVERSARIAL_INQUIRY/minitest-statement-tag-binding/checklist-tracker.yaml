@@ -1,0 +1,181 @@
+copy_hygiene: "Tracker for REQ-TIED_ADVERSARIAL_INQUIRY Minitest statement_tag binding (fb-mx2h18yc-c911cx). Build complete; close-out pending."
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: ""
+  completed:
+    - "change-definition"
+    - "impact-discovery"
+    - "risk-assessment"
+    - "session-bootstrap"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+    - "unit-test-red"
+    - "unit-test-green"
+    - "sync-tied-stack"
+    - "verification-gate"
+  envelope_path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/request-evidence-envelope.v1.json"
+  request: "REQ-TIED_ADVERSARIAL_INQUIRY"
+gate_pre_implementation:
+  advisory:
+    allowed: false
+    diagnostics_ref: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/pre-implementation-gate-evidence.md"
+    recorded_at: null
+metadata:
+  gate_policy: "advisory"
+  profile_depth: "minimal"
+profile:
+  change_class: "mode_b_adapter_metadata"
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  plan_phase: "close-out-incomplete"
+  sub_scope: "minitest-statement-tag-binding"
+references:
+  citdp: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/CITDP-Minitest-Statement-Tag-Binding.yaml"
+  leap_proposal_id: "lp-2026-11-29T23-41-48-889Z-0019f1b65e86"
+  plan: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/PLAN.md"
+  test_strategy: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/test-strategy.md"
+request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
+steps:
+  - disposition: "not_applicable"
+    policy: "minimal-depth-no-inquiry"
+    rationale: "Minimal depth; adapter metadata only."
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/sub-adversarial-inquiry-pass-na.md"
+      policy: "minimal-depth-no-inquiry"
+      status: "not_applicable"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/translate-sponsor-intent-evidence.md"
+    slug: "translate-sponsor-intent"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/translate-sponsor-intent-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/session-bootstrap-evidence.md"
+    slug: "session-bootstrap"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/session-bootstrap-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/change-definition-evidence.md"
+    slug: "change-definition"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/change-definition-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/impact-discovery-evidence.md"
+    slug: "impact-discovery"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/impact-discovery-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/risk-assessment-evidence.md"
+    slug: "risk-assessment"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/risk-assessment-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/test-strategy-evidence.md"
+    slug: "test-strategy"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/test-strategy-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/build-plan-evidence.md"
+    slug: "resolve-pseudocode"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY-pseudocode.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/build-plan-evidence.md"
+    slug: "unit-test-red"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/build-plan-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/build-plan-evidence.md"
+    slug: "unit-test-green"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/build-plan-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/build-plan-evidence.md"
+    slug: "sync-tied-stack"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/build-plan-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/build-plan-evidence.md"
+    slug: "verification-gate"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/build-plan-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/close-out-gate-evidence.md"
+    slug: "close-out-gate"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/close-out-gate-evidence.md"
+      status: "completed"
+  - disposition: "deferred"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/traceable-commit-evidence.md"
+    rationale: "Parent REQ envelope blocking; unified merged_decision.allowed false"
+    slug: "traceable-commit"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/evidence/traceable-commit-evidence.md"
+      status: "deferred"

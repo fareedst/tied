@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Minitest Mode B statement_tag binding ([REQ-TIED_ADVERSARIAL_INQUIRY], [REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH] consumer)** — `parseMinitestAssertions` sets `evidenceBinding: statement_tag` and spec `order` when trailing `# S-nn` resolves (C#/PowerShell parity); tests MT-T1..MT-T4. Unblocks Ruby Mode B tag-bound compare for client fetch tests. Feedback `fb-mx2h18yc-c911cx` / LEAP `lp-2026-11-29T23-41-48-889Z-0019f1b65e86` **applied**. Plan: [minitest-statement-tag-binding](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/PLAN.md). **Traceable commit deferred** (see `proposed-commit-message.txt`).
+
 - **PowerShell Mode B statement_tag binding ([REQ-TIED_ADVERSARIAL_INQUIRY], [REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH] consumer)** — `powershell-evidence-adapter` `pushObservation` sets `evidenceBinding: statement_tag` and spec `order` when `# S-nn` resolves (C# parity); tests PS-T1..PS-T5. Unblocks client `REQ-LARGE_PAYLOAD_FETCH` tag-bound compare. Feedback `fb-mx19715g-topukx` / client `fb-mx19715b-249k03`. Plan: [powershell-statement-tag-binding](tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/powershell-statement-tag-binding/PLAN.md). Parent REQ envelope blocking gaps — **traceable commit deferred** (see `proposed-commit-message.txt`).
 
 ### Added

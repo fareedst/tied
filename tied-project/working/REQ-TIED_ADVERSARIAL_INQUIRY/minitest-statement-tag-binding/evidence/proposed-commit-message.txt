@@ -1,0 +1,11 @@
+fix(adversarial-inquiry): Minitest statement_tag evidence binding
+
+PARSE_MINITEST_ASSERTIONS emits evidenceBinding statement_tag and
+orderFromStatementId when trailing # S-nn resolves (C#/PowerShell parity).
+Tests MT-T1..MT-T4. Unblocks Ruby Mode B tag-bound compare.
+
+[REQ-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH]
+Feedback fb-mx2h18yc-c911cx / client fb-mx2h18y6-msqis6.
+LEAP lp-2026-11-29T23-41-48-889Z-0019f1b65e86 applied.
+
+Completion signals: sub-scope close_out gate allowed; parent envelope blocked (11 gaps).

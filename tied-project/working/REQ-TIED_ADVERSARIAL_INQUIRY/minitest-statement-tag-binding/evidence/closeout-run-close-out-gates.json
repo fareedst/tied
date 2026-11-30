@@ -1,0 +1,14 @@
+{
+  "run_id": "close-out-minitest-stmt-tag-2026-11-29",
+  "request_token": "REQ-TIED_ADVERSARIAL_INQUIRY",
+  "sub_scope": "minitest-statement-tag-binding",
+  "merged_decision": {
+    "allowed": false,
+    "gate_allowed": true,
+    "envelope_ok": false,
+    "blocking_gap_count": 11
+  },
+  "gate_receipt": "tied-bundle/working/REQ-TIED_ADVERSARIAL_INQUIRY/gates/close_out-2026-11-29T23-57-09-053Z.json",
+  "envelope_path": "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/evidence/request-evidence-envelope.v1.json",
+  "recorded_at": "2026-11-29T23:57:09.053Z"
+}
