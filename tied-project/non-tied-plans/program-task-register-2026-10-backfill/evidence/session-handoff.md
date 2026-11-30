@@ -1,9 +1,9 @@
 # Session handoff — program-task-register-2026-10-backfill
 
-**handoff_kind:** session  
+**handoff_kind:** close_out_snapshot  
 **Date:** 2026-11-29  
-**prompt_type:** non-tied-build  
-**plan_phase:** post-build  
+**prompt_type:** non-tied-close  
+**plan_phase:** closed  
 
 ---
 
@@ -12,35 +12,15 @@
 | Item | Path |
 | --- | --- |
 | PLAN | [`../PLAN.md`](../PLAN.md) |
-| Build evidence | [`build-plan-evidence.md`](build-plan-evidence.md) |
-| Oct inventory | [`register-inventory-2026-10.v1.md`](register-inventory-2026-10.v1.md) |
-| Target register | [`../../working/PROGRAM-TASK-REGISTER.md`](../../working/PROGRAM-TASK-REGISTER.md) |
+| Close evidence | [`traceable-commit-evidence.md`](traceable-commit-evidence.md) |
+| Register | [`../../working/PROGRAM-TASK-REGISTER.md`](../../working/PROGRAM-TASK-REGISTER.md) |
 
 ---
 
 ## Finished this session
 
-- Waves w0–w2 complete; manual test strategy pass.
-
----
-
-## Plan execution steps
-
-**Last updated:** 2026-11-29 · **prompt_type:** non-tied-build
-
-### non-tied-build (required)
-
-- [x] **wave-0-oct-inventory** — `evidence/register-inventory-2026-10.v1.md`
-- [x] **wave-1-register-edits** — dual §4 + archive + header + §6 + §8
-- [x] **wave-2-cross-links** — Nov dogfood inventory pointer
-
-### Changelog
-
-| Date | Skill | Summary |
-| --- | --- | --- |
-| 2026-11-29 | non-tied-plan | Initial PLAN |
-| 2026-11-29 | non-tied-refine pass 1 | Dedup map + budgets |
-| 2026-11-29 | non-tied-build | Register Oct complement |
+- non-tied-build waves w0–w2.
+- **Traceable commit** `1189ebd6` (Oct §4 complement + inventories + non-tied plan artifacts).
 
 ---
 
@@ -48,17 +28,26 @@
 
 | Signal | Status |
 | --- | --- |
-| Process (test strategy) | **Pass** — manual T1–T8 |
-| Product | **Pass** — register updated |
+| Process (test strategy) | **Pass** |
+| Git (scoped commit) | **Pass** — `1189ebd6` |
+
+---
+
+## Plan execution steps
+
+- [x] wave-0-oct-inventory
+- [x] wave-1-register-edits
+- [x] wave-2-cross-links
+- [x] non-tied-close — `1189ebd6`
 
 ---
 
 ## Do next
 
-**`@non-tied-close`** for traceable commit (update header git baseline to close SHA).
+Maintain register when new handoffs land; optional reconcile per [PROC-PROGRAM_TASK_REGISTER](../../tied-bundle/docs/processes.md).
 
 ---
 
 ## Constraints
 
-- No TIED YAML mutations.
+- No push unless sponsor asks.

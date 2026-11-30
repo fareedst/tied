@@ -10,7 +10,7 @@
 
 **Last reviewed:** 2026-11-29  
 **Curation:** November 2026 **primary** pending snapshot + October 2026 **complement** (see §4).  
-**Git baseline:** `c72d6523` (`main`) — Nov dogfood `c72d6523`; Oct backfill pending commit ([non-tied-plan](../non-tied-plans/program-task-register-2026-10-backfill/PLAN.md))
+**Git baseline:** `1189ebd6` (`main`) — Nov dogfood `c72d6523` + Oct complement `1189ebd6` ([non-tied close](../non-tied-plans/program-task-register-2026-10-backfill/evidence/traceable-commit-evidence.md))
 
 ---
 
