@@ -6,6 +6,8 @@
 
 **Counts:** ~351 `PLAN.md` under `tied-project/working/`; **28** scopes in §4 snapshot (curated).
 
+**October complement (2026-11-29):** [register-inventory-2026-10.v1.md](../../../../non-tied-plans/program-task-register-2026-10-backfill/evidence/register-inventory-2026-10.v1.md) — **14** §4 rows; **58** handoffs scanned.
+
 ---
 
 ## P-row reconcile (promoted to register §3)

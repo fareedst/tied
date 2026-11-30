@@ -9,7 +9,8 @@
 **Program context:** TIED store — methodology, MCP, agentstream, WF trials, adversarial inquiry dogfood. Core index: [client-development-index.md](../tied-bundle/docs/client-development-index.md).
 
 **Last reviewed:** 2026-11-29  
-**Git baseline:** `c9325478` (`main`) — register bootstrap [PLAN-STDD-PROGRAM-REGISTER-DOGFOOD](REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/PLAN.md)
+**Curation:** November 2026 **primary** pending snapshot + October 2026 **complement** (see §4).  
+**Git baseline:** `c72d6523` (`main`) — Nov dogfood `c72d6523`; Oct backfill pending commit ([non-tied-plan](../non-tied-plans/program-task-register-2026-10-backfill/PLAN.md))
 
 ---
 
@@ -91,7 +92,9 @@ Work top to bottom unless the sponsor reorders. **Sponsor** = human decision or 
 
 ## Per-scope status snapshot
 
-Curated **Nov 2026** activity (~351 `PLAN.md` exist; not all listed). Nested adversarial slices roll up under parent where noted.
+Curated activity (~351 `PLAN.md` exist; not all listed). Nested adversarial slices roll up under parent where noted.
+
+### November 2026 (primary)
 
 | Scope | Plan phase | Build | Close-out / status | Next single action |
 | --- | --- | --- | --- | --- |
@@ -113,6 +116,27 @@ Curated **Nov 2026** activity (~351 `PLAN.md` exist; not all listed). Nested adv
 | REQ-MCP_PROTOCOL_2026_07_28 | (Nov) | — | — | See handoff |
 | REQ-TIED_HARNESS_PLATFORM_TAXONOMY | (Nov) | — | — | See handoff |
 
+### October 2026 (complement)
+
+| Scope | Plan phase | Build | Close-out / status | Next single action |
+| --- | --- | --- | --- | --- |
+| PLAN-TIED-LG-P1…P4 (rollup) | P1 built → P4 closed | LangGraph pilot + acceptance | P4 commit 2026-10-31 | Nov **P3-2** for P5–P7 |
+| REQ-TIED_HARNESS_TRACE_OBSERVATION_LOOP | closed | HTOL guide + skill | 2026-10-21 close-out | Optional Kaizen capture |
+| REQ-TIED_CLIENT_FEEDBACK_CAPTURE | pre-implementation | — | Refine only | `@build-plan` when sponsored |
+| PLAN-HANDOFF-CLEAR-WORKSPACE-SKILLS | closed | handoff + clear-workspace skills | 2026-10-18 close_out pass | Sponsor commit if unpushed |
+| REQ-PROMPT_TYPE_PLAN_CLOSE_OUT_COMMIT | closed | close_out contract | `cf2c43b4` | — |
+| REQ-TIED_TOOL_INPUT_COMPATIBILITY | closed | MCP input QC | 2026-10-20 + Kaizen | — |
+| PLAN-LANGCHAIN-HARNESS-COMPARISON | closed | doc comparison | verification 2026-10-21 | — |
+| REQ-TIED_BROWNFIELD_INTENT_ELEVATION | closed | intent matrix MCP | `a2be105e` | Phase 2 → source graph REQ |
+| REQ-TIED_INCIDENT_REVERT_EVAL_CORPUS | closed | corpus doc | 2026-10-17 | — |
+| DOC-STDD-TIED-PROJECT-BROWNFIELD | sprint closed | gap sprint + EDPC | 2026-10-31 `c74a4d96` | — |
+| REQ-TIED_PROCESS_CERTIFICATION_READINESS | closed | PCR MCP layer | `75f41a15` | External appraisal optional |
+| REQ-TIED_CONTEXT_ADAPTIVE_ENGINEERING | closed | CASE slices 0–5 | `11f68054` | Opt-in MCP |
+| PLAN-TIED-QMM-METHODOLOGY-LEARNING | closed | W0–W5 | W6 waived 2026-10-10 | Kaizen Phase 3 deferred |
+| REQ-TIED_EDPC_COMPREHENSION | slice D closed | Workflow D | 2026-10-19 gates | Further slices when sponsored |
+
+Evidence: [register-inventory-2026-10.v1.md](../non-tied-plans/program-task-register-2026-10-backfill/evidence/register-inventory-2026-10.v1.md).
+
 ---
 
 ## Planned (not yet authorized)
@@ -129,7 +153,8 @@ Curated **Nov 2026** activity (~351 `PLAN.md` exist; not all listed). Nested adv
 | Item | Status | Action |
 | --- | --- | --- |
 | Adversarial parent **envelope** vs sub-scope close-outs | Drift (11 gaps cited on sub close-outs) | Reconcile before **P0-2** / **P0-3** |
-| Register vs open folders | First bootstrap | Advisory `sub-program-register-reconcile` at next store close-out |
+| Register vs open folders | Nov bootstrap + Oct backfill | Advisory `sub-program-register-reconcile` at next store close-out |
+| Oct 2026 scan | **58** handoffs matched `2026-10`; **14** in §4 complement | **44** omitted (dedup / low priority); see Oct inventory |
 | ~323 working folders without Nov snapshot row | Expected | Add rows when handoff updates or sponsor promotes priority |
 
 ---
@@ -149,6 +174,13 @@ Curated **Nov 2026** activity (~351 `PLAN.md` exist; not all listed). Nested adv
 | 2026-11-29 | — | `REQ-TIED_PROGRAM_TASK_REGISTER` methodology close-out |
 | 2026-11-29 | — | `REQ-TIED_DETAIL_FILE_SHAPE_INTEGRITY` store close-out (`ce935b65`) |
 | 2026-11-29 | — | Clipboard Mode B accept batch + LEAP ring PLAN |
+| 2026-10-31 | — | DOC-STDD brownfield gap sprint + LG P4 acceptance push (`c74a4d96` / `58c1fa9b`) |
+| 2026-10-21 | — | HTOL (`REQ-TIED_HARNESS_TRACE_OBSERVATION_LOOP`) + LangChain harness comparison doc |
+| 2026-10-20 | — | Plan-close-out REQ (`cf2c43b4`) + tool input compatibility + Kaizen |
+| 2026-10-18 | — | handoff/clear-workspace skills, CASE (`11f68054`), PCR (`75f41a15`) |
+| 2026-10-17 | — | Incident revert eval corpus close-out |
+| 2026-10-13 | — | Brownfield intent elevation (`a2be105e`) |
+| 2026-10-10 | — | QMM methodology learning program closed (W6 waived) |
 
 ---
 
@@ -158,7 +190,8 @@ Curated **Nov 2026** activity (~351 `PLAN.md` exist; not all listed). Nested adv
 | --- | --- |
 | This register | `tied-project/working/PROGRAM-TASK-REGISTER.md` |
 | Operator guide | `tied-bundle/docs/program-task-register.md` |
-| Inventory evidence | `REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/evidence/register-inventory.v1.md` |
+| Inventory (Nov dogfood) | `REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/evidence/register-inventory.v1.md` |
+| Inventory (Oct complement) | `non-tied-plans/program-task-register-2026-10-backfill/evidence/register-inventory-2026-10.v1.md` |
 | Adversarial parent | `REQ-TIED_ADVERSARIAL_INQUIRY/PLAN.md`, `evidence/session-handoff.md` |
 | LEAP ring | `PLAN-CLIPBOARD-MB-LEAP-RING/PLAN.md` |
 | Client development index | `tied-bundle/docs/client-development-index.md` |
