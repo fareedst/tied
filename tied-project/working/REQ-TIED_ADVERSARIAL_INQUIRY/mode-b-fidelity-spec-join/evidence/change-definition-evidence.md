@@ -1,9 +1,8 @@
-# change-definition — mode-b-fidelity-spec-join
+# change-definition — pass 2 (ring P1)
 
 | | |
 | --- | --- |
-| **Current** | Spec ids from `parseSpecification` (`statement-N`); evidence `S-nn` → no join |
-| **Desired** | Pseudo-code / string spec emits `S-nn` rows; structured IMPL array unchanged |
-| **Non-goals** | Value relaxation; client mass inlining |
-
-**CITDP:** [CITDP-Mode-B-Fidelity-Spec-Join.yaml](../CITDP-Mode-B-Fidelity-Spec-Join.yaml)
+| **Current** | Tagged + untagged lines in one sidecar emit both `S-nn` and `statement-{n}` rows → completeness gaps on `statement-*` after evidence covers all `S-nn`. |
+| **Desired** | **Tagged sidecar mode:** if body has ≥1 `S-nn`, only tagged rows become specification statements; untagged lines skipped. **Legacy mode:** no `S-nn` → `statement-{n}` per J6. |
+| **Non-goals** | Numeric `statement-N` → `S-N` remap; value relaxation; new REQ. |
+| **Tokens** | Amend REQ/ARCH/IMPL-TIED_ADVERSARIAL_INQUIRY; consumer compare unchanged. |

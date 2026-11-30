@@ -1,0 +1,7 @@
+fix(adversarial-inquiry): tagged sidecar spec parse (ring P1)
+
+When pseudo-code contains any S-nn, omit parallel statement-{n} rows so Mode B
+does not double-bind tagged clients (clipboard pointer r3 witness). [REQ-TIED_ADVERSARIAL_INQUIRY] [IMPL-TIED_ADVERSARIAL_INQUIRY]
+
+Feedback: fb-mx2h1asq-p4d5kx · LEAP: lp-2026-11-29T23-41-50-394Z-fc5ab09f8814
+Machine close_out: fail (parent envelope); scoped store commit.

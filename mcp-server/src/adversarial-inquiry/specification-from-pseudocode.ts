@@ -7,6 +7,7 @@ const LIST_MARKER = /^(?:\d+[.)]|[-*])\s*/u;
 
 export function parseSpecificationFromPseudocode(specification: string): FidelityStatement[] {
   const statements: FidelityStatement[] = [];
+  const taggedSidecarMode = extractStatementTagIds(specification).length > 0;
   let untaggedIndex = 0;
   let order = 0;
 
@@ -25,6 +26,9 @@ export function parseSpecificationFromPseudocode(specification: string): Fidelit
           order,
         });
       }
+      continue;
+    }
+    if (taggedSidecarMode) {
       continue;
     }
     untaggedIndex += 1;

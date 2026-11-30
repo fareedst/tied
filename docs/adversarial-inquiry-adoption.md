@@ -379,14 +379,25 @@ Untagged tests keep line-local ids for backward compatibility.
 When IMPL does **not** provide a structured `adversarial_inquiry.specification`
 array, the orchestrator parses implementation essence pseudo-code through
 `parseSpecificationFromPseudocode` (`specification-from-pseudocode.ts`). Lines
-containing `S-\d{2}` tokens become specification rows with those ids; untagged
-lines keep `statement-{n}` ids for backward compatibility.
+containing `S-\d{2}` tokens become specification rows with those ids.
+
+**Tagged sidecar completeness:** When the pseudo-code body contains **any**
+`S-\d{2}` token, the parser enters **tagged sidecar mode**. Untagged lines
+(prose, structure, pointer scaffolding) **do not** emit `statement-{n}` rows.
+Completeness obligations apply only to the `S-nn` ids present in the sidecar.
+Use this mode when tests are tagged with `S-01`…`S-nn` and the sidecar mixes
+tagged behaviors with untagged narrative.
+
+When **no** `S-\d{2}` appears anywhere in the body, untagged lines keep
+`statement-{n}` ids for backward compatibility (legacy / fixture quick-start).
 
 **Diagnostic (pre-fix smell):** If findings list completeness for every
 `statement-*` row *and* reliability “not represented in the specification” for
-`S-nn` evidence, tags are on tests but pseudo-code / IMPL spec rows lack
-matching `S-nn` ids. Fix by adding `// S-nn` to pseudo-code lines or supplying
-a structured specification array with explicit ids.
+`S-nn` evidence, you may be on a pre–pass-2 parser that emitted **both**
+namespaces in one sidecar, or tags are on tests but pseudo-code lacks matching
+`S-nn` ids. Fix by upgrading to tagged sidecar mode behavior, adding `// S-nn`
+to pseudo-code lines, or supplying a structured specification array with
+explicit ids.
 
 **Value alignment (untagged):** After id join, observations **without**
 `evidenceBinding: statement_tag` still require exact `kind` and `value` match on

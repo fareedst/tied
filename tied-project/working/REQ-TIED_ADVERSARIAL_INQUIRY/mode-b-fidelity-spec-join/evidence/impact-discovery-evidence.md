@@ -1,7 +1,16 @@
-# impact-discovery — mode-b-fidelity-spec-join
+# impact-discovery — pass 2
 
-**Modules:** `specification-from-pseudocode.ts` (new), `project-orchestrator.ts`, `core.ts`, adoption doc, csharp Mode B fixture.
+## Files (build-plan)
 
-**Tokens:** amend `REQ-TIED_ADVERSARIAL_INQUIRY`, `ARCH-TIED_ADVERSARIAL_INQUIRY`, `IMPL-TIED_ADVERSARIAL_INQUIRY`.
+| Path | Change |
+| --- | --- |
+| `mcp-server/src/adversarial-inquiry/specification-from-pseudocode.ts` | Two-phase: detect any S-nn → omit untagged `statement-{n}` |
+| `mcp-server/src/adversarial-inquiry/specification-from-pseudocode.test.ts` | J2, J4 amend; add J7 |
+| `mcp-server/src/adversarial-inquiry/core.test.ts` | K4 mixed sidecar completeness |
+| `docs/adversarial-inquiry-adoption.md` | Tagged sidecar completeness subsection |
+| `tied-project/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY-pseudocode.md` | PARSE_SPECIFICATION_FROM_PSEUDOCODE contract note |
 
-**Capture test:** `core.test.ts` symptom test exists from prior `@debug`; rebuild expectations per [test-strategy.md](../test-strategy.md) K2→K1 at `@build-plan`.
+## Unchanged
+
+- `project-orchestrator.ts` wiring (calls same parser)
+- `compareDirection` / adapters

@@ -1,5 +1,7 @@
-# test-strategy — mode-b-fidelity-spec-join
+# test-strategy — pass 2
 
-**Artifact:** [test-strategy.md](../test-strategy.md)
+**Authoritative:** [../test-strategy.md](../test-strategy.md)
 
-RED suites: J* (parser), K* (classify), F* (fixture). No RED files authored in refine-plan per execution mode.
+**New/amended RED:** J2, J4 (amend), J7, K4.
+
+**No RED in refine-plan** — cases documented only.

@@ -1,0 +1,16 @@
+{
+  "schema_version": "verification-evidence-manifest.v1",
+  "request_token": "REQ-TIED_ADVERSARIAL_INQUIRY",
+  "sub_scope": "mode-b-fidelity-spec-join",
+  "recorded_at": "2026-11-29",
+  "commands": [
+    {
+      "command": "cd mcp-server && npm test -- src/adversarial-inquiry/specification-from-pseudocode.test.ts src/adversarial-inquiry/core.test.ts",
+      "exit_code": 0
+    },
+    {
+      "command": "cd mcp-server && npx tsc -b",
+      "exit_code": 0
+    }
+  ]
+}

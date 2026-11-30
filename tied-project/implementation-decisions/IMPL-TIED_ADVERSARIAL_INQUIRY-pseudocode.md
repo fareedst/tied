@@ -111,6 +111,26 @@ procedure NORMALIZE_FIDELITY_EVIDENCE(): # [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH
 5. Mark unsupported constructs rather than guessing.
 6. RETURN normalized records.
 
+## PARSE_SPECIFICATION_FROM_PSEUDOCODE
+- [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY] How: when string pseudo-code supplies the specification, pre-scan for any S-nn token; tagged sidecar mode emits only S-nn rows and skips statement-{n} on untagged lines.
+
+Contract:
+  INPUT: essence pseudo-code text or structured specification array (array takes precedence in orchestrator)
+  PRE: S-nn tokens match bounded extractStatementTagIds regex
+  OUTPUT: FidelityStatement rows with stable order
+  POST: tagged sidecar mode when body contains ≥1 S-nn; legacy statement-{n} only when body has zero S-nn
+  FAILURE_MODES: none (pure parse)
+  EFFECTS: pure
+  TERMINATION: total
+
+procedure PARSE_SPECIFICATION_FROM_PSEUDOCODE(): # [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY]
+1. IF extractStatementTagIds(entireBody) non-empty THEN set taggedSidecarMode.
+2. FOR each non-blank line: strip list markers; extract line tags.
+3. WHEN line has S-nn tags: emit one row per tag id with behavior kind and line value.
+4. WHEN line has no tags AND NOT taggedSidecarMode: emit statement-{n} for untagged index.
+5. WHEN line has no tags AND taggedSidecarMode: continue without emitting statement-{n}.
+6. RETURN ordered statement rows.
+
 ## CLASSIFY_FIDELITY
 - [IMPL-TIED_ADVERSARIAL_INQUIRY] [ARCH-TIED_ADVERSARIAL_INQUIRY] [REQ-TIED_ADVERSARIAL_INQUIRY] How: compare specification statements with test and production observations in both directions and refuse locus-only PASS.
 

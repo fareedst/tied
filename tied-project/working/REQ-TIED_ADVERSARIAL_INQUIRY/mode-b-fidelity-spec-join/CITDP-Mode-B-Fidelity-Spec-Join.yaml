@@ -1,7 +1,7 @@
 CITDP-Mode-B-Fidelity-Spec-Join:
   change_definition:
     current_behavior: "After statement tag binding, test evidence uses statementId S-nn from test comments. Orchestrator extractSpecification often falls back to implementation pseudocode as a raw string. normalizeFidelityEvidence parseSpecification assigns statement-{lineIndex} ids. compareDirection exact join yields completeness gaps for all spec rows and reliability findings for orphan S-nn evidence. Client PayloadParserTests Mode B remains UNRELIABLE despite 57/57 tests passing."
-    desired_behavior: "Shared specification-from-pseudocode parser extracts S-nn tokens from pseudo-code lines and emits FidelityStatement rows with matching ids; untagged lines keep statement-{n}. Orchestrator and core string normalization use this parser. Structured adversarial_inquiry.specification arrays keep precedence. compareDirection unchanged on value equality. Adoption doc diagnoses statement-* vs S-nn mismatch and documents residual value alignment expectations."
+    desired_behavior: "Shared specification-from-pseudocode parser extracts S-nn tokens from pseudo-code lines and emits FidelityStatement rows with matching ids. When the sidecar body contains any S-nn token (tagged sidecar mode), untagged lines do not emit statement-{n} completeness obligations. When no S-nn appears, untagged lines keep statement-{n} (legacy). Orchestrator and core string normalization use this parser. Structured adversarial_inquiry.specification arrays keep precedence. compareDirection unchanged on value equality. Adoption doc documents tagged sidecar completeness and residual value alignment."
     non_goals:
       - "Client test inlining workarounds"
       - "New REQ token"
@@ -9,14 +9,19 @@ CITDP-Mode-B-Fidelity-Spec-Join:
       - "Relaxing compareDirection value equality"
     sponsor_decisions:
       amend_only: true
-      feedback_trace: "fb-mx0jr2s0-7jzzoy"
+      feedback_trace: "fb-mx2h1asq-p4d5kx"
+      feedback_trace_v1: "fb-mx0jr2s0-7jzzoy"
       id_join: "pseudocode_tag_extraction"
+      leap_proposal_id: "lp-2026-11-29T23-41-50-394Z-fc5ab09f8814"
       structured_spec_precedence: true
+      tagged_sidecar_mode: "omit_statement_n_when_any_s_nn"
       value_equality: "strict"
     success_criteria:
       - "SC-SPEC-JOIN-CLIENT-SMOKE"
       - "SC-SPEC-JOIN-CORE-K1"
+      - "SC-SPEC-JOIN-CORE-K4"
       - "SC-SPEC-JOIN-FIXTURE-S01"
+      - "SC-SPEC-JOIN-PARSER-J7"
       - "SC-SPEC-JOIN-PARSER-UNIT"
       - "SC-SPEC-JOIN-REGRESSION-UNTAGED"
     unchanged_behavior:

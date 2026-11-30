@@ -361,6 +361,60 @@ describe("CLASSIFY_FIDELITY REQ-TIED_ADVERSARIAL_INQUIRY", () => {
     );
   });
 
+  // [REQ-TIED_ADVERSARIAL_INQUIRY] mode-b-fidelity-spec-join P1 (fb-mx2h1asq-p4d5kx): mixed tagged sidecar.
+  it("K4 mixed tagged sidecar emits no completeness for statement-1..statement-6", () => {
+    const untagged = [
+      "Parse header",
+      "Validate checksum",
+      "Reject empty payload",
+      "Normalize encoding",
+      "Apply schema",
+      "Return result",
+    ];
+    const tagged = Array.from({ length: 12 }, (_, index) => {
+      const id = `S-${String(index + 1).padStart(2, "0")}`;
+      return `Behavior for ${id} // ${id}`;
+    });
+    const specification = [...untagged, ...tagged].join("\n");
+    const testEvidence = tagged.flatMap((line, index) => {
+      const id = `S-${String(index + 1).padStart(2, "0")}`;
+      return [
+        {
+          id: `test-${id}`,
+          direction: "test" as const,
+          statementId: id,
+          kind: "behavior" as const,
+          value: line,
+          order: index + 1,
+          reliable: true,
+          source: { location: `Tests.cs:${index + 1}` },
+          provenance: "csharp-adapter",
+          blockRevision: "block-rev-1",
+          evidenceBinding: "statement_tag" as const,
+        },
+      ];
+    });
+
+    const normalized = normalizeFidelityEvidence({
+      blockRevision: "block-rev-1",
+      specification,
+      testEvidence,
+      productionEvidence: [],
+    });
+    const result = classifyFidelity(normalized);
+
+    const orphanStatementCompleteness = result.findings.filter(
+      (finding) =>
+        finding.kind === "completeness"
+        && /^statement-[1-6]$/u.test(finding.statementId ?? ""),
+    );
+    assert.equal(
+      orphanStatementCompleteness.length,
+      0,
+      "tagged sidecar mode must not require evidence for legacy statement-1..6 rows",
+    );
+  });
+
   // [REQ-TIED_AI_MODE_B_TEST_ONLY_COMPLETENESS] B1: skip direction B when test_only.
   it("B1 emits no direction-B completeness under test_only with empty production evidence", () => {
     const normalized = normalizeFidelityEvidence({

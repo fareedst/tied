@@ -11,11 +11,11 @@ describe("PARSE_SPECIFICATION_FROM_PSEUDOCODE REQ-TIED_ADVERSARIAL_INQUIRY", () 
     assert.match(rows[0]?.value ?? "", /Reject invalid schema/);
   });
 
-  it("J2 keeps statement-1 for untagged line and S-01 for tagged line", () => {
+  it("J2 emits only S-01 in tagged sidecar mode (untagged line omitted)", () => {
     const rows = parseSpecificationFromPseudocode("Setup context\n// S-01 verify parse");
     assert.deepEqual(
       rows.map((row) => row.id),
-      ["statement-1", "S-01"],
+      ["S-01"],
     );
   });
 
@@ -32,7 +32,7 @@ describe("PARSE_SPECIFICATION_FROM_PSEUDOCODE REQ-TIED_ADVERSARIAL_INQUIRY", () 
     const rows = parseSpecificationFromPseudocode("1. First\n2. // S-02 second");
     assert.deepEqual(
       rows.map((row) => row.id),
-      ["statement-1", "S-02"],
+      ["S-02"],
     );
   });
 
@@ -47,6 +47,27 @@ describe("PARSE_SPECIFICATION_FROM_PSEUDOCODE REQ-TIED_ADVERSARIAL_INQUIRY", () 
     assert.deepEqual(
       rows.map((row) => row.id),
       ["statement-1", "statement-2"],
+    );
+  });
+
+  it("J7 omits statement-N rows for untagged prose when sidecar has any S-nn", () => {
+    const pseudo = [
+      "Parse header",
+      "Validate checksum",
+      "Reject empty payload",
+      "Normalize encoding",
+      "Apply schema",
+      "Return result",
+      "// S-01 pointer anchor",
+    ].join("\n");
+    const rows = parseSpecificationFromPseudocode(pseudo);
+    assert.deepEqual(
+      rows.map((row) => row.id),
+      ["S-01"],
+    );
+    assert.equal(
+      rows.some((row) => /^statement-\d+$/u.test(row.id)),
+      false,
     );
   });
 });

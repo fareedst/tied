@@ -1,9 +1,12 @@
-copy_hygiene: "Plan-mode tracker for REQ-TIED_ADVERSARIAL_INQUIRY mode-b-fidelity-spec-join (fb-mx0jr2s0-7jzzoy). Build-phase dispositions pending."
+copy_hygiene: "Tracker mode-b-fidelity-spec-join — pass 2 build + client smoke; close-out 2026-11-29."
 execution_evidence:
   close_out_evidence:
-    date: null
-    deferred: []
-    gates: {}
+    date: "2026-11-29"
+    deferred:
+      - slug: "traceable-commit"
+        reason: "parent REQ envelope blocking; scoped commit prepared"
+    gates:
+      close_out_sub_scope: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/close-out-gate-evidence.md"
     master_checklist: ""
   completed:
     - "change-definition"
@@ -12,81 +15,174 @@ execution_evidence:
     - "session-bootstrap"
     - "test-strategy"
     - "translate-sponsor-intent"
+    - "resolve-pseudocode"
+    - "unit-test-red"
+    - "unit-test-green"
+    - "verification-gate"
+    - "gate-pseudocode-validation"
+    - "sub-adversarial-inquiry-pass"
+    - "sync-tied-stack"
+    - "close-out-gate"
   envelope_path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/request-evidence-envelope.v1.json"
   request: "REQ-TIED_ADVERSARIAL_INQUIRY"
 profile:
   change_class: "mode_b_fidelity_spec_join"
   depth_tier: "integrated"
   gate_policy: "advisory"
-  plan_phase: "pre-implementation"
+  plan_phase: "close-out-incomplete"
   sub_scope: "mode-b-fidelity-spec-join"
 references:
   citdp: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/CITDP-Mode-B-Fidelity-Spec-Join.yaml"
+  leap_proposal_id: "lp-2026-11-29T23-41-50-394Z-fc5ab09f8814"
   plan: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/PLAN.md"
   test_strategy: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/test-strategy.md"
 request_token: "REQ-TIED_ADVERSARIAL_INQUIRY"
 steps:
   - disposition: "completed"
     evidence_refs:
-      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/translate-sponsor-intent-evidence.md"
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/translate-sponsor-intent-evidence.md"
     slug: "translate-sponsor-intent"
     tracking:
       evidence_refs:
-        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/translate-sponsor-intent-evidence.md"
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/translate-sponsor-intent-evidence.md"
       status: "completed"
   - disposition: "completed"
     evidence_refs:
-      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/session-bootstrap-evidence.md"
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/session-bootstrap-evidence.md"
     slug: "session-bootstrap"
     tracking:
       evidence_refs:
-        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/session-bootstrap-evidence.md"
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/session-bootstrap-evidence.md"
       status: "completed"
   - disposition: "completed"
     evidence_refs:
-      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/change-definition-evidence.md"
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/change-definition-evidence.md"
     slug: "change-definition"
     tracking:
       evidence_refs:
-        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/change-definition-evidence.md"
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/change-definition-evidence.md"
       status: "completed"
   - disposition: "completed"
     evidence_refs:
-      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/impact-discovery-evidence.md"
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/impact-discovery-evidence.md"
     slug: "impact-discovery"
     tracking:
       evidence_refs:
-        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/impact-discovery-evidence.md"
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/impact-discovery-evidence.md"
       status: "completed"
   - disposition: "completed"
     evidence_refs:
-      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/risk-assessment-evidence.md"
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/risk-assessment-evidence.md"
     slug: "risk-assessment"
     tracking:
       evidence_refs:
-        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/risk-assessment-evidence.md"
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/risk-assessment-evidence.md"
       status: "completed"
   - disposition: "completed"
     evidence_refs:
-      - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/test-strategy-evidence.md"
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/test-strategy-evidence.md"
     slug: "test-strategy"
     tracking:
       evidence_refs:
-        - "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/test-strategy-evidence.md"
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/test-strategy-evidence.md"
       status: "completed"
-  - disposition: "pending"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/sub-adversarial-inquiry-pass-evidence.md"
     slug: "sub-adversarial-inquiry-pass"
     tracking:
-      status: "pending"
-  - disposition: "pending"
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/sub-adversarial-inquiry-pass-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY-pseudocode.md"
     slug: "resolve-pseudocode"
     tracking:
-      status: "pending"
-  - disposition: "pending"
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY-pseudocode.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/build-plan-evidence.md"
     slug: "unit-test-red"
     tracking:
-      status: "pending"
-  - disposition: "pending"
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/build-plan-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/build-plan-evidence.md"
+    slug: "unit-test-green"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/build-plan-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/verification-evidence-manifest.v1.json"
+    slug: "verification-gate"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/verification-evidence-manifest.v1.json"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/gate-pseudocode-validation-evidence.md"
     slug: "gate-pseudocode-validation"
     tracking:
-      status: "pending"
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/gate-pseudocode-validation-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/build-plan-evidence.md"
+    slug: "sync-tied-stack"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/build-plan-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/close-out-gate-evidence.md"
+    slug: "close-out-gate"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/close-out-gate-evidence.md"
+      status: "completed"
+  - disposition: "deferred"
+    rationale: "Parent REQ unified envelope blocking"
+    slug: "traceable-commit"
+    tracking:
+      evidence_refs:
+        - kind: "file_path"
+          path: "tied-project/working/REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/evidence/traceable-commit-evidence.md"
+      status: "deferred"
