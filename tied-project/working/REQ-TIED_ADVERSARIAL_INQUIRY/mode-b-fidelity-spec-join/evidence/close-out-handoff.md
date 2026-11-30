@@ -22,6 +22,6 @@ Details: [close-out-gate-evidence.md](close-out-gate-evidence.md)
 
 ## Commit
 
-**Skipped** (unified gate). Scoped message: [proposed-commit-message.txt](proposed-commit-message.txt).
+**Scoped traceable commit:** `9790fa44` on `main`. LEAP `lp-2026-11-29T23-41-50-394Z-fc5ab09f8814` **mark_applied** after countermeasure.
 
-Reply **commit** to run scoped traceable commit and `tied_leap_proposal_mark_applied` for `lp-2026-11-29T23-41-50-394Z-fc5ab09f8814`.
+Unified machine `close_out` remains **not claimed** (parent envelope).

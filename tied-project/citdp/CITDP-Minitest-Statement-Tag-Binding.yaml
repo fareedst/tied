@@ -5,8 +5,8 @@ CITDP-Minitest-Statement-Tag-Binding:
     non_goals:
       - "Client adversarial_inquiry.specification LEAP"
       - "compareDirection or isTagBoundPolarityContradiction changes"
-      - "New REQ token"
       - "Go adapter statement_tag in same slice (audit only)"
+      - "New REQ token"
     sponsor_decisions:
       amend_only: true
       consumer_req: "REQ-TIED_AI_TAG_BOUND_STATEMENT_MATCH"

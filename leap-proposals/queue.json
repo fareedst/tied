@@ -107,11 +107,11 @@
       "source": {
         "type": "manual"
       },
-      "status": "approved",
+      "status": "applied",
       "suggested_leap_order": "req",
       "summary": "Completeness gaps on statement-1..N alongside tagged S-nn coverage.",
       "title": "Reviewed feedback: Mode B completeness: orphan statement-1..N alongside S-nn after pseudo sidecar tagging",
-      "updated_at": "2026-11-29T23:42:00.156Z"
+      "updated_at": "2026-11-30T02:11:25.868Z"
     },
     {
       "approval_note": "PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB; store fb-mx2h1bus-gzandf; client fb-mx2h1bup-jpvyjo",

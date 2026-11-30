@@ -1,6 +1,6 @@
 # traceable-commit — mode-b-fidelity-spec-join (scoped)
 
-**Status:** **deferred** — unified `close_out` `allowed: false`; sponsor may request **scoped commit** with map below.
+**Status:** **completed** (scoped) — commit `9790fa44` on `main`.
 
 ## Upstream feedback
 

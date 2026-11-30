@@ -6,8 +6,8 @@ CITDP-PLAN-CLIPBOARD-MB-LEAP-RING:
       - "Implementation in this token"
       - "mark_applied on LEAP proposals"
     success_criteria:
-      - "PLAN lists five rows with lp-* and proposed working paths"
       - "P0 minitest-statement-tag-binding named as first refine target"
+      - "PLAN lists five rows with lp-* and proposed working paths"
     unchanged_behavior: "Approved LEAP queue entries unchanged by orchestration PLAN alone."
   record_identity:
     change_request_id: "PLAN-CLIPBOARD-MB-LEAP-RING"

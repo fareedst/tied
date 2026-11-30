@@ -70,7 +70,7 @@
 ## Do next
 
 1. **`@refine-plan`** on P0: `REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/` (see [`PLAN-CLIPBOARD-MB-LEAP-RING/PLAN.md`](../../PLAN-CLIPBOARD-MB-LEAP-RING/PLAN.md)).
-2. Optional: traceable commit SHA recorded below after sponsor commit.
+2. Traceable commit: **`5694bfaa`** — clipboard MB accept + LEAP ring PLAN.
 
 ---
 

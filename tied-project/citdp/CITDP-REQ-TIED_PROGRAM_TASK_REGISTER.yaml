@@ -3,24 +3,24 @@ CITDP-REQ-TIED_PROGRAM_TASK_REGISTER:
     current_behavior: "Multi-REQ TIED clients rely on per-request PLAN.md, checklist trackers, and session handoffs for execution detail. No committed methodology template defines a program-level pending/planned rollup. Sponsors lack a single PRIORITY-ORDERED view; clipboard-file-deployment pilot validated PROGRAM-TASK-REGISTER.md locally (feedback fb-mx2cybzz-mktbjh → store fb-mx2cyc06-sogdw9)."
     desired_behavior: "After tied-install --refresh, clients receive program-task-register.v1.template.md and program-task-register.md in tied-bundle. Clients may copy to tied-project/working/PROGRAM-TASK-REGISTER.md (committed). Checklist exposes advisory sub-program-register-reconcile at close-out via PROC-PROGRAM_TASK_REGISTER. client-development-index routes multi-REQ oversight scenario."
     non_goals:
-      - "Mandatory register file in every client repository"
-      - "Blocking close-out on register freshness"
-      - "tied_project_lint register-vs-working-folder checks in v1"
       - "Auto-generation of register rows from tracker YAML"
+      - "Blocking close-out on register freshness"
+      - "Mandatory register file in every client repository"
       - "Replacing TIQ local queue (tied-bundle/working/)"
+      - "tied_project_lint register-vs-working-folder checks in v1"
     success_criteria:
-      - "SC-TEMPLATE-SHIPS"
+      - "program-task-register-doc.test.mjs green"
+      - "SC-BOOTSTRAP-TEST"
       - "SC-GUIDE-DOC"
+      - "SC-INDEX"
       - "SC-PLACEMENT"
       - "SC-PROC-CHECKLIST"
-      - "SC-INDEX"
-      - "SC-BOOTSTRAP-TEST"
-      - "program-task-register-doc.test.mjs green"
+      - "SC-TEMPLATE-SHIPS"
       - "tied_validate_consistency pass at close-out"
     unchanged_behavior:
+      - "Feedback ingest path for client_originated rows"
       - "Per-REQ working/{REQ}/ authority unchanged"
       - "tied_project_lint default checks unchanged until deferred wave"
-      - "Feedback ingest path for client_originated rows"
   evidence: null
   impact_analysis:
     files:
@@ -38,8 +38,8 @@ CITDP-REQ-TIED_PROGRAM_TASK_REGISTER:
       - "tied-project/vocab/project-operations-mcp.md"
       - "tools/bootstrap/lib/program-task-register-doc.test.mjs"
     modules:
-      - "methodology-docs"
       - "bootstrap-doc-contract"
+      - "methodology-docs"
     modules_or_boundaries: "tied-bundle/ distributable corpus + store tied-project/ REQ stack; no mcp-server runtime change in v1."
     tied_tokens_new:
       - "ARCH-TIED_PROGRAM_TASK_REGISTER"
@@ -48,6 +48,12 @@ CITDP-REQ-TIED_PROGRAM_TASK_REGISTER:
       - "REQ-TIED_PROGRAM_TASK_REGISTER"
   leap_feedback:
     record_status: "complete"
+  pending_decisions:
+    - description: "Extend tied_project_lint with register staleness vs open working/REQ-* folders"
+      owner: "sponsor"
+      reversibility: "reversible"
+      status: "deferred"
+      token: "REQ-TIED_PROJECT_LINT"
   record_identity:
     change_request_id: "REQ-TIED_PROGRAM_TASK_REGISTER"
     depth_tier: "minimal"
@@ -57,8 +63,8 @@ CITDP-REQ-TIED_PROGRAM_TASK_REGISTER:
     title: "Program task register methodology template (client feedback ingest)"
   risk_analysis:
     abuse_cases:
-      - "Register duplicates full handoff changelogs and becomes unmaintainable"
       - "Operators treat register as sole close-out evidence skipping gates"
+      - "Register duplicates full handoff changelogs and becomes unmaintainable"
     adversarial_inquiry:
       assurance_profile: "baseline-functional"
       close_out_inquiry_waiver: null
@@ -113,9 +119,3 @@ CITDP-REQ-TIED_PROGRAM_TASK_REGISTER:
         module: "bootstrap-doc-contract"
         tests: "program-task-register-doc.test.mjs"
     summary: "RED bootstrap test before docs; GREEN after template+guide+checklist; tied_validate_consistency after YAML."
-  pending_decisions:
-    - description: "Extend tied_project_lint with register staleness vs open working/REQ-* folders"
-      owner: "sponsor"
-      reversibility: "reversible"
-      status: "deferred"
-      token: "REQ-TIED_PROJECT_LINT"

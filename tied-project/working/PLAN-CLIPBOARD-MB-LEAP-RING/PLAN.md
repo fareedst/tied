@@ -61,7 +61,8 @@ upstream_accept: PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB
 | Id | Criterion |
 | --- | --- |
 | SC-RING-DOC | This PLAN + CITDP + handoff name all five `lp-*` ids |
-| SC-P0-REFINE-NEXT | P0 row has a dedicated refine working folder or explicit defer note |
+| SC-P0-REFINE-NEXT | P0 row has a dedicated refine working folder or explicit defer note — **satisfied** [`minitest-statement-tag-binding`](../REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/PLAN.md) (shipped `7c373eb9`) |
+| SC-P1-REFINE-NEXT | P1 extend spec-join refine — **satisfied** [`mode-b-fidelity-spec-join`](../REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/PLAN.md) pass 2 |
 
 **Proof boundary:** No product code in this PLAN token.
 
@@ -69,4 +70,4 @@ upstream_accept: PLAN-FEEDBACK-ACCEPT-CLIPBOARD-MB
 
 ## Handoff
 
-**Do next:** `@refine-plan` on P0 path `REQ-TIED_ADVERSARIAL_INQUIRY/minitest-statement-tag-binding/` (attach `lp-2026-11-29T23-41-48-889Z-0019f1b65e86` + inbox witness).
+**Do next:** `@build-plan` on P1 [`mode-b-fidelity-spec-join`](../REQ-TIED_ADVERSARIAL_INQUIRY/mode-b-fidelity-spec-join/PLAN.md) (`lp-2026-11-29T23-41-50-394Z-fc5ab09f8814`, `fb-mx2h1asq-p4d5kx`). P0 shipped `7c373eb9`. P2–P4 refine-only.

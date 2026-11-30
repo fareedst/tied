@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-11-29T18:07:04.021Z",
-  "content_hash": "109c9e13db906d90aa96b092da4d28e3af0768f1c2e23ec957542e6d229f78f9",
+  "built_at": "2026-11-30T02:03:46.932Z",
+  "content_hash": "a3c7e8ff51422388247d155181dc90ef8303e7e814fb441e78a0198335d9270c",
   "edges": [
     {
       "from_symbol_id": "mcp-server/packages/agentstream/src/adherence-evidence-resolve.ts#fileContentHash",
@@ -12723,6 +12723,11 @@
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/ledger-replay.ts#isRecord"
     },
     {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.test.ts#classifyFidelity",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/core.ts#classifyFidelity"
+    },
+    {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.test.ts#describe",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#describe"
@@ -12731,6 +12736,11 @@
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.test.ts#it",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/node:test.ts#it"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.test.ts#normalizeFidelityEvidence",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/core.ts#normalizeFidelityEvidence"
     },
     {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.test.ts#parseMinitestAssertions",
@@ -12746,6 +12756,11 @@
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.ts#observationIdsForStatementIds",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/statement-tag-binding.ts#observationIdsForStatementIds"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.ts#orderFromStatementId",
+      "kind": "imports",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/statement-tag-binding.ts#orderFromStatementId"
     },
     {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.ts#parseMinitestAssertions",
@@ -12781,6 +12796,11 @@
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.ts#parseMinitestAssertions",
       "kind": "calls",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/statement-tag-binding.ts#observationIdsForStatementIds"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.ts#parseMinitestAssertions",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/statement-tag-binding.ts#orderFromStatementId"
     },
     {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/minitest-adapter.ts#parseMinitestAssertions",
@@ -14221,6 +14241,11 @@
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/specification-from-pseudocode.ts#FidelityStatement",
       "kind": "imports",
       "to_symbol_id": "mcp-server/src/adversarial-inquiry/types.ts#FidelityStatement"
+    },
+    {
+      "from_symbol_id": "mcp-server/src/adversarial-inquiry/specification-from-pseudocode.ts#parseSpecificationFromPseudocode",
+      "kind": "calls",
+      "to_symbol_id": "mcp-server/src/adversarial-inquiry/statement-tag-binding.ts#extractStatementTagIds"
     },
     {
       "from_symbol_id": "mcp-server/src/adversarial-inquiry/specification-from-pseudocode.ts#parseSpecificationFromPseudocode",

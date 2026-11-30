@@ -809,7 +809,6 @@ steps:
     tasks:
       - "Advisory diff-scoped change-risk report at traceable-commit when CITDP diff_scoped_crap is true and crap_block is false: warn in commit body if threshold exceeded (same report path convention as verification-gate); do not block commit on change-risk score alone when crap_block is false."
       - "CALL sub-close-out-evidence-sync before close-out gates: never write execution_evidence.completed without matching step dispositions in the same pass (tracker_dual_write is a process gap)."
-      - "When tied-project/working/PROGRAM-TASK-REGISTER.md exists: CALL sub-program-register-reconcile per [PROC-PROGRAM_TASK_REGISTER]; advisory — record N/A when register not adopted."
       - "Do NOT push unless explicitly asked."
       - "IF the driver emits additional turns for sub-yaml-edit-loop, sub-pseudocode-validation-pass, or sub-leap-micro-cycle after this step, those subs were already invoked via CALL during earlier steps—unless you have new mutations, reply with one-line RETURN; do not repeat full procedures."
       - "Include evidence provenance, open (unresolved) finding count, active waivers, and the proof-boundary partition in the commit body or an explicit CITDP cross-reference; this is part of the Touchpoint 3 VALIDATE gate, not optional prose."
@@ -820,6 +819,7 @@ steps:
       - "Unified close-out: traceable-commit requires checklist gate allowed true AND request-evidence-envelope validate with fail_on_error_gaps (zero blocking error gaps) unless each gap code has a documented waiver registry entry; at integrated depth fail_on_error_gaps also blocks process-adherence warn gaps (Wave 6). Advisory inquiry findings remain visible as warn-severity envelope gaps under gate_policy advisory."
       - "When a profile is in scope: validate provenance, open findings, waivers, and missing-data disclosures (not_measured / unknown) against the profile artifact."
       - "When client YAML styling is configured (non-default scalar_style or client_formatter in tied-project/config.yaml), include resolved style policy and formatter version/configuration source in validation evidence or an explicit CITDP cross-reference; styling_status not_configured requires no extra prose."
+      - "When tied-project/working/PROGRAM-TASK-REGISTER.md exists: CALL sub-program-register-reconcile per [PROC-PROGRAM_TASK_REGISTER]; advisory — record N/A when register not adopted."
       - "When tied_verify update:true runs at close_out, CALL sub-checklist-gate-before-verify-update with phase close_out first (same checklist_gate contract as verification-gate; applies to every TIED client layout)."
       - "Write commit message per [PROC-COMMIT_MESSAGES]: header <type>(<scope>): <subject> (≤50 chars); type feat|fix|docs|refactor|test|build|ci|chore|perf|style; scope area affected; subject imperative present tense; body motivation/behavior; footer Closes/Fixes #issue and REQ/ARCH/IMPL tokens touched."
     title: "Commit per PROC-COMMIT_MESSAGES; no push unless asked"
@@ -1214,13 +1214,13 @@ steps:
     preconditions:
       - "Optional tied-project/working/PROGRAM-TASK-REGISTER.md per program-task-register.md"
     references:
-      - "tied-bundle/docs/program-task-register.md"
       - "tied-bundle/docs/processes.md § [PROC-PROGRAM_TASK_REGISTER]"
+      - "tied-bundle/docs/program-task-register.md"
     slug: "sub-program-register-reconcile"
     tasks:
-      - "IF PROGRAM-TASK-REGISTER.md missing: record N/A in traceable-commit evidence and RETURN."
-      - "Compare open tied-project/working/REQ-* and non-tied-plans/* folders to per-scope snapshot rows; add missing rows or note in register."
       - "Archive completed task IDs from pending tables; update Last reviewed and optional git baseline in register header."
+      - "Compare open tied-project/working/REQ-* and non-tied-plans/* folders to per-scope snapshot rows; add missing rows or note in register."
+      - "IF PROGRAM-TASK-REGISTER.md missing: record N/A in traceable-commit evidence and RETURN."
       - "MAY use read-only git log; do not treat register alone as close-out evidence."
     title: "Program register reconcile (advisory)"
     tracking:
