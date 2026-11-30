@@ -50,7 +50,7 @@
 
 ### Optional
 
-- [ ] store-dogfood-register — copy template to `tied-project/working/PROGRAM-TASK-REGISTER.md` for STDD multi-REQ rollup
+- [x] store-dogfood-register — `PROGRAM-TASK-REGISTER.md` + [inventory](store-dogfood-register/evidence/register-inventory.v1.md) (2026-11-29 build-plan)
 - [ ] lint-wave — extend `tied_project_lint` (defer unless sponsor pulls into scope)
 
 ### Changelog (this REQ)

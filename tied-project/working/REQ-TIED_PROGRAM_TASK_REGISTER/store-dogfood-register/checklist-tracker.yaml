@@ -1,0 +1,114 @@
+copy_hygiene: "execution_evidence.request = PLAN-STDD-PROGRAM-REGISTER-DOGFOOD; no inherited parent close-out."
+description: "Tracker for STDD PROGRAM-TASK-REGISTER dogfood bootstrap (operational PLAN under parent REQ-TIED_PROGRAM_TASK_REGISTER)."
+execution_evidence:
+  close_out_evidence:
+    date: null
+    deferred: []
+    gates: {}
+    master_checklist: "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/checklist-tracker.yaml"
+  completed:
+    - "change-definition"
+    - "impact-discovery"
+    - "risk-assessment"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+  envelope_path: "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/evidence/request-evidence-envelope.v1.json"
+  request: "PLAN-STDD-PROGRAM-REGISTER-DOGFOOD"
+record_identity:
+  change_request_id: "PLAN-STDD-PROGRAM-REGISTER-DOGFOOD"
+  citdp_path: "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/CITDP-PLAN-STDD-PROGRAM-REGISTER-DOGFOOD.yaml"
+  gate_policy: "advisory"
+  parent_req: "REQ-TIED_PROGRAM_TASK_REGISTER"
+  profile_depth: "minimal"
+  recorded_at: "2026-11-29"
+  req_token: "PLAN-STDD-PROGRAM-REGISTER-DOGFOOD"
+  title: "STDD program task register dogfood bootstrap"
+risk_snapshot:
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  profile_depth: "minimal"
+steps:
+  - disposition: "completed"
+    evidence_refs:
+      - "file:///Users/fareed/.cursor/plans/stdd_program_register_f8d7edbe.plan.md"
+    slug: "translate-sponsor-intent"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/evidence/translate-sponsor-intent-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/CITDP-PLAN-STDD-PROGRAM-REGISTER-DOGFOOD.yaml"
+    slug: "change-definition"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/CITDP-PLAN-STDD-PROGRAM-REGISTER-DOGFOOD.yaml"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-bundle/docs/program-task-register.md"
+      - "tied-bundle/docs/working-artifact-placement.md"
+    slug: "impact-discovery"
+    tracking:
+      evidence_refs:
+        - "tied-bundle/docs/program-task-register.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/PLAN.md"
+    slug: "risk-assessment"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/evidence/risk-assessment-evidence.md"
+      status: "completed"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/test-strategy.md"
+    slug: "test-strategy"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/test-strategy.md"
+      status: "completed"
+  - disposition: "not_applicable"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/evidence/not-applicable-receipt.v1.json"
+    policy: "minimal-depth-no-inquiry"
+    rationale: "Markdown dogfood only; no behavior-changing product surface."
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      evidence_refs:
+        - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/evidence/not-applicable-receipt.v1.json"
+      status: "not_applicable"
+  - disposition: "not_applicable"
+    policy: "no-impl-pseudocode-change"
+    rationale: "No IMPL or production code."
+    slug: "gate-pseudocode-validation"
+    tracking:
+      status: "not_applicable"
+build_plan_waves:
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/evidence/register-inventory.v1.md"
+    id: "w0-inventory"
+    slug: "build-plan-wave"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/PROGRAM-TASK-REGISTER.md"
+    id: "w1-register-core"
+    slug: "build-plan-wave"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/PROGRAM-TASK-REGISTER.md"
+    id: "w2-priority-snapshot"
+    slug: "build-plan-wave"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/PROGRAM-TASK-REGISTER.md"
+    id: "w3-deps-archive"
+    slug: "build-plan-wave"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/vocab/routing.md"
+      - "README.md"
+    id: "w4-integrate"
+    slug: "build-plan-wave"

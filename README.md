@@ -18,6 +18,7 @@ Choose a path by intent—not every section applies to every reader.
 | Keep product code and `tied-project/` in one git repo | [Primary implementation repository](#primary-implementation-repository) |
 | Drive checklist work from ordered feature specs | [Spec-driven execution (optional)](#spec-driven-execution-optional) |
 | Locate scripts, packages, and directory roles | [Tooling and scripts](#tooling-and-scripts) · [Repository layout](#repository-layout) |
+| See what work is pending across many REQs (store dogfood) | [Program task register](tied-project/working/PROGRAM-TASK-REGISTER.md) · [operator guide](tied-bundle/docs/program-task-register.md) |
 
 Agents: read [AGENTS.md](AGENTS.md) every session. YAML edits: [TIED YAML agent index](tied-bundle/docs/tied-yaml-agent-index.md).
 

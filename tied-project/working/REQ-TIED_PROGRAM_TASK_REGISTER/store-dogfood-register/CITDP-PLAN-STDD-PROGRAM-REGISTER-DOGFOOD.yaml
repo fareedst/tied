@@ -1,0 +1,42 @@
+CITDP-PLAN-STDD-PROGRAM-REGISTER-DOGFOOD:
+  change_request_id: "PLAN-STDD-PROGRAM-REGISTER-DOGFOOD"
+  title: "Bootstrap STDD PROGRAM-TASK-REGISTER.md from curated plan/handoff inventory"
+  analysis:
+    current_behavior: "TIED methodology store ships program-task-register template and operator guide (REQ-TIED_PROGRAM_TASK_REGISTER closed) but has no committed tied-project/working/PROGRAM-TASK-REGISTER.md. Hundreds of per-scope PLAN.md and session-handoff files hold execution truth; sponsors lack a single priority rollup."
+    desired_behavior: "Committed PROGRAM-TASK-REGISTER.md at tied-project/working/ with template sections §1–§8, curated §4 snapshot (15–35 rows), P0–P3 rows from Nov 2026 handoffs, register-inventory.v1.md evidence, parent handoff store-dogfood-register checked, routing.md + README links."
+  adversarial_inquiry:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    integrated_activation: "not_applicable"
+  impact:
+    modules:
+      - name: "process_evidence"
+        paths:
+          - "tied-project/working/PROGRAM-TASK-REGISTER.md"
+          - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/evidence/"
+      - name: "vocab_routing"
+        paths:
+          - "tied-project/vocab/routing.md"
+      - name: "readme"
+        paths:
+          - "README.md"
+    tied_tokens:
+      parent_req: "REQ-TIED_PROGRAM_TASK_REGISTER"
+      process: "PROC-PROGRAM_TASK_REGISTER"
+      new_req_arch_impl: "none"
+  risks:
+    - id: "R1"
+      description: "Register stale within days due to 351 PLAN paths"
+      mitigation: "Curated scope + §6 hygiene note; handoff truth rule; advisory reconcile"
+      consequence_ladder: "reversible"
+    - id: "R2"
+      description: "Over-long register unreadable"
+      mitigation: "Cap rows; link not paste; umbrella rollup for adversarial"
+      consequence_ladder: "reversible"
+  test_strategy_ref: "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/test-strategy.md"
+  build_plan_waves:
+    - "w0-inventory"
+    - "w1-register-core"
+    - "w2-priority-snapshot"
+    - "w3-deps-archive"
+    - "w4-integrate"
