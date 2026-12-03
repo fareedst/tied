@@ -1,0 +1,13 @@
+IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL:
+  cross_references:
+    architecture:
+      - "ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY"
+    requirements:
+      - "REQ-TIED_CLIENT_BOOTSTRAP_SKILLS"
+      - "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL-pseudocode.md"
+  implementation_approach:
+    details: []
+    summary: "tools/bundled-project-overview-skill + client-project-overview-writing.md via BUNDLED_STANDALONE_CLIENT_SKILLS and DOCS_TO_COPY"
+  name: "Client project overview skill bootstrap"
+  status: "Active"

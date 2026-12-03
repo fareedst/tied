@@ -49,6 +49,7 @@
 | — | [config-discovery.md](config-discovery.md) | Layered YAML config, project-local layer, exclude_patterns, `(proposed)` terms |
 | — | [visual-encoding-domains.md](visual-encoding-domains.md) | Visual encoding, `dom.*` semantic domains, term-domain color index, diagram palette, informative-color-coding |
 | — | [term-domain-color-index.md](term-domain-color-index.md) | Term domain color map, glossary term → `dom.*`, diagram coloring, `build-term-index.mjs` |
+| — | [../../tied-bundle/docs/client-project-overview-writing.md](../../tied-bundle/docs/client-project-overview-writing.md) · [project-operations-mcp.md](project-operations-mcp.md) | Project overview, PROJECT_OVERVIEW.md, technical writing, readme link, dom palette, `@project-overview`, client-project-overview checklist |
 
 ---
 

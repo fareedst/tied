@@ -1,0 +1,106 @@
+# Draft CITDP — persist to tied-project/citdp/ on close-out
+CITDP-REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL:
+  change_definition:
+    current_behavior: >-
+      TIED clients inherit documentation-principles and visual-encoding vocab but lack a bundled
+      early-lifecycle path to author docs/PROJECT_OVERVIEW.md with multi-channel visuals and a
+      README link. Bootstrap lists six standalone client skills only; no project-overview skill or
+      inherited client-project-overview-writing guide.
+    desired_behavior: >-
+      Seventh standalone skill project-overview installs via manifest; inherited guide
+      client-project-overview-writing.md and template project-overview.v1.template.md ship on
+      tied-install; procedure writes docs/PROJECT_OVERVIEW.md plus README Project overview
+      link only; six default Mermaid figures, TIED mirror table, dom.* palette; advisory
+      checklist slug client-project-overview; cross-links in client-development-index and vocab.
+    non_goals:
+      - "Promoting store-only readme-information-architecture to clients"
+      - "README full IA rewrite"
+      - "REQ/ARCH/IMPL mint when skill runs on client"
+      - "Product src/ edits"
+      - "Blocking verification-gate on overview completion"
+      - "Copying spotlightd product content into methodology"
+    success_criteria:
+      - "client-skills-catalog.test.mjs expects seven standalone skills including project-overview"
+      - "brownfield-client-doc-stack-contract asserts guide and template in manifest"
+      - "project-overview-skill.test.ts static install and boundary smoke passes"
+      - "client-project-overview-writing.md covers visual channels and facet checklist"
+      - "tied_validate_consistency passes after YAML mint"
+      - "README getting-started step and client-development-index scenario row present"
+    unchanged_behavior:
+      - "Existing six standalone skills except catalog count tests"
+      - "workflow-visualization output paths and procedure"
+      - "Store facilitator skills"
+  completion_criteria:
+    focused_tests: >-
+      tools/bootstrap/lib/client-skills-catalog.test.mjs;
+      mcp-server/src/e2e/project-overview-skill.test.ts;
+      mcp-server/src/e2e/brownfield-client-doc-stack-contract.test.ts
+    persist_policy: "persist CITDP on close-out to tied-project/citdp/"
+    verification: "tied_validate_consistency"
+  evidence:
+    command_seq:
+      - "node --test tools/bootstrap/lib/client-skills-catalog.test.mjs"
+      - "cd mcp-server && npx tsx --test src/e2e/project-overview-skill.test.ts"
+      - "cd mcp-server && npx tsx --test src/e2e/brownfield-client-doc-stack-contract.test.ts"
+    proof_boundaries:
+      - "bootstrap_install_surface_and_static_skill_contract"
+      - "does_not_prove_quality_of_generated_client_project_overview_md"
+  impact_analysis:
+    depends_on:
+      - "REQ-PROMPT_TYPE_GLOBAL_SKILLS"
+      - "REQ-TIED_CLIENT_BOOTSTRAP_SKILLS"
+      - "REQ-TIED_BROWNFIELD_INTENT_ELEVATION"
+      - "REQ-TIED_WORKFLOW_VISUALIZATION_SKILL"
+    files:
+      - "mcp-server/src/e2e/brownfield-client-doc-stack-contract.test.ts"
+      - "mcp-server/src/e2e/feedback-skill.test.ts"
+      - "mcp-server/src/e2e/project-overview-skill.test.ts"
+      - "README.md"
+      - "tied-bundle/docs/agent-req-implementation-checklist.md"
+      - "tied-bundle/docs/agent-req-implementation-checklist.yaml"
+      - "tied-bundle/docs/client-development-index.md"
+      - "tied-bundle/docs/client-project-overview-writing.md"
+      - "tied-bundle/docs/processes.md"
+      - "tied-bundle/templates/project-overview.v1.template.md"
+      - "tied-project/vocab/project-operations-mcp.md"
+      - "tied-project/vocab/routing.md"
+      - "tools/bootstrap/lib/client-skills-catalog.test.mjs"
+      - "tools/bootstrap/manifest.json"
+      - "tools/bundled-project-overview-skill/reference.md"
+      - "tools/bundled-project-overview-skill/SKILL.md"
+      - "tools/bundled-session-handoff-skill/SKILL.md"
+    modules:
+      - "bundled_project_overview_skill"
+      - "client_skills_catalog"
+      - "brownfield_doc_stack"
+    tags:
+      - "bootstrap-skills"
+      - "client-onboarding"
+      - "sponsor-docs"
+    tied_tokens_new:
+      - "ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY"
+      - "IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+      - "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+  leap_feedback:
+    divergences_from_analysis: null
+    propagation: null
+    status: "pending"
+  record_identity:
+    author: "refine-plan"
+    change_request_id: "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+    date: "2026-12-03"
+    title: "Client project overview skill and writing guide"
+  adversarial_inquiry:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    status: "not_applicable"
+  risks:
+    - id: R-001
+      text: Skill expands README edits beyond link subsection
+      mitigation: SKILL invariants and G-009 contract grep
+    - id: R-002
+      text: dom palette drift from visual-encoding-standards
+      mitigation: Template palette comment and G-007 guide links
+    - id: R-003
+      text: Overlap with workflow-visualization confuses sponsors
+      mitigation: PLAN vs table in guide and reference.md

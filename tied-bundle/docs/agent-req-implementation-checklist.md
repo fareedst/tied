@@ -65,6 +65,7 @@ and approval revision. Observed findings do not trigger LEAP.
 | id | slug | Title |
 |---|---|---|
 | session-bootstrap | session-bootstrap | Governed TIED context and skill-routed YAML path; PRELOAD [working-artifact-placement.md](working-artifact-placement.md) when tasks involve working folders or evidence paths |
+| client-project-overview | client-project-overview | Advisory: [client-project-overview-writing.md](client-project-overview-writing.md) and `@project-overview` after install |
 | translate-sponsor-intent | translate-sponsor-intent | Map sponsor wording to checklist phases (planning only) |
 | change-definition | change-definition | Bound problem, non-goals, and measurable success |
 | impact-discovery | impact-discovery | Blast radius, tied_context, IMPL inventory (Phase A) |

@@ -1,0 +1,3 @@
+Add client project overview skill and inherited writing guide.
+
+Ship seventh standalone @project-overview for docs/PROJECT_OVERVIEW.md with README link-only patch, methodology guide, template, and bootstrap contract tests.

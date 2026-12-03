@@ -105,6 +105,7 @@ Invoke `@handoff` only if you need another handoff later.
 | **`/unblock`** | Sponsor costly-choice decisions blocking progress |
 | **`/build-plan`** | Execute a refined linked plan in the **same** or **new** chat after handoff |
 | **`/workflow-visualization`** | Optional sponsor-facing `docs/<project>-workflows.md` after EDPC comprehension |
+| **`/project-overview`** | Optional early `docs/PROJECT_OVERVIEW.md` after `tied-install` (before first REQ) |
 | **DAE `handoffs/{phase}.yaml`** | Criterion evidence only — **not** a substitute for **`session-handoff.md`** |
 
 ## Documentation

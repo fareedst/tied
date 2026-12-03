@@ -276,6 +276,10 @@ If Node or the built server is unavailable, use the documented bootstrap and man
 
 Read [using TIED without MCP](tied-bundle/docs/using-tied-without-mcp.md) before managing project records by hand.
 
+### 4. Project overview (recommended)
+
+After bootstrap on the **client** repo, author `docs/PROJECT_OVERVIEW.md` (product shape, evidence, TIED layout) and add a **Project overview** link on the client root README. Inherited guide: [client-project-overview-writing.md](tied-bundle/docs/client-project-overview-writing.md). Explicit skill: **`@project-overview`**.
+
 ## Primary implementation repository
 
 Use this path when **one git repository** holds both your application and TIED project data (`tied-project/`). That repo is the **primary implementation repository**. The **TIED store** is a separate checkout of this methodology repository (or a pinned clone such as under `tied_versions/`) with a built MCP server (`mcp-server/dist/index.js`) and bundled skills under `tools/bundled-`*.

@@ -15,14 +15,15 @@ import {
 } from "./client-skills-catalog.mjs";
 
 describe("client-skills-catalog [REQ-TIED_CLIENT_BOOTSTRAP_SKILLS]", () => {
-  it("loadStandaloneClientSkills returns xlate, unblock, handoff, clear-workspace, feedback, workflow-visualization", () => {
+  it("loadStandaloneClientSkills returns xlate, unblock, handoff, clear-workspace, feedback, workflow-visualization, project-overview", () => {
     const entries = loadStandaloneClientSkills(TIED_REPO_ROOT);
-    assert.equal(entries.length, 6);
+    assert.equal(entries.length, 7);
     const names = entries.map((e) => e.skillName).sort();
     assert.deepEqual(names, [
       "clear-workspace",
       "feedback",
       "handoff",
+      "project-overview",
       "unblock",
       "workflow-visualization",
       "xlate",
@@ -40,6 +41,7 @@ describe("client-skills-catalog [REQ-TIED_CLIENT_BOOTSTRAP_SKILLS]", () => {
       "clear-workspace",
       "feedback",
       "workflow-visualization",
+      "project-overview",
     ]) {
       const skillPath = path.join(skillsDir, name, "SKILL.md");
       assert.ok(fs.existsSync(skillPath), name);

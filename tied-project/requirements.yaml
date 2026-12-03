@@ -2904,6 +2904,37 @@ REQ-TIED_CLIENT_PATH_ENV_MIGRATION:
       - "tools/bootstrap/lib/mcp-base-path.test.mjs"
       - "tools/bootstrap/lib/mcp-config.test.mjs"
       - "tools/bootstrap/lib/tied-path-env.test.mjs"
+REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL:
+  category: "Tooling"
+  cross_references:
+    architecture:
+      - "ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY"
+    implementation:
+      - "IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+    requirements:
+      - "REQ-PROMPT_TYPE_GLOBAL_SKILLS"
+      - "REQ-TIED_BROWNFIELD_INTENT_ELEVATION"
+      - "REQ-TIED_CLIENT_BOOTSTRAP_SKILLS"
+  description: "Bootstrap-installed @project-overview skill and inherited writing guide; runtime docs-only on target repo."
+  detail_file: "requirements/REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL.yaml"
+  name: "Client project overview skill"
+  satisfaction_criteria:
+    - criterion: "BUNDLED_STANDALONE_CLIENT_SKILLS includes project-overview"
+      criterion_id: "manifest-seventh-skill"
+    - criterion: "client-skills-catalog.test.mjs expects seven standalone skills"
+      criterion_id: "catalog-test"
+    - criterion: "project-overview-skill.test.ts passes"
+      criterion_id: "contract-test"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY"
+    implementation:
+      - "IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+    tests:
+      - "brownfield-client-doc-stack-contract.test.ts"
+      - "client-skills-catalog.test.mjs"
+      - "project-overview-skill.test.ts"
 REQ-TIED_CLIENT_REFRESH_PARITY:
   category: "Functional"
   cross_references:

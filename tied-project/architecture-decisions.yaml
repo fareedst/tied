@@ -2082,6 +2082,22 @@ ARCH-TIED_CLIENT_PATH_ENV_MIGRATION:
       - "IMPL-TIED_CLIENT_PATH_ENV_MIGRATION"
     requirements:
       - "REQ-TIED_CLIENT_PATH_ENV_MIGRATION"
+ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY:
+  consequences:
+    negative:
+      - "Diagram quality depends on static read depth; not validated in CI"
+    positive:
+      - "Discoverable whole-repo overview under docs/"
+  context: "Early client repo maintainer overview after tied-install"
+  cross_references:
+    implementation:
+      - "IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+    requirements:
+      - "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+  decision: "Standalone project-overview skill writes docs/PROJECT_OVERVIEW.md and README link subsection only; inherits guide and template; does not replace workflow-visualization or mint TIED at runtime."
+  detail_file: "architecture-decisions/ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY.yaml"
+  name: "Client project overview skill boundary"
+  status: "Implemented"
 ARCH-TIED_CLIENT_REFRESH_PARITY:
   cross_references:
     - "ARCH-TIED_BOOTSTRAP_CROSS_PLATFORM"

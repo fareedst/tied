@@ -1,0 +1,77 @@
+copy_hygiene: "execution_evidence.request = REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL; close-out 2026-12-03."
+description: "Close-out tracker — REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL."
+execution_evidence:
+  completed:
+    - "translate-sponsor-intent"
+    - "change-definition"
+    - "impact-discovery"
+    - "risk-assessment"
+    - "test-strategy"
+    - "unit-test-red"
+    - "unit-test-green"
+    - "verification-gate"
+    - "persist-citdp-record"
+    - "sync-tied-stack"
+  request: "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+record_identity:
+  change_request_id: "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+  citdp_path: "tied-project/citdp/CITDP-REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL.yaml"
+  gate_policy: "advisory"
+  profile_depth: "minimal"
+  recorded_at: "2026-12-03"
+  req_token: "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+  title: "Client project overview skill and writing guide"
+risk_snapshot:
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  profile_depth: "minimal"
+adversarial_inquiry:
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  status: "not_applicable"
+plan_phase: "close-out"
+steps:
+  - disposition: "completed"
+    slug: "translate-sponsor-intent"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "change-definition"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "impact-discovery"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "risk-assessment"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "test-strategy"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "unit-test-red"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "unit-test-green"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "verification-gate"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "persist-citdp-record"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "sync-tied-stack"
+    tracking:
+      status: "completed"
+  - disposition: "not_applicable"
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      status: "not_applicable"

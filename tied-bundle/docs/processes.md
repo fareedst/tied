@@ -240,6 +240,16 @@ See [context-adaptive-software-engineering.md](../../docs/methodologies/context-
 
 ---
 
+## `[PROC-TIED_CLIENT_PROJECT_OVERVIEW]` Client project overview (advisory)
+
+### Purpose
+After `tied-install`, optionally author **`docs/PROJECT_OVERVIEW.md`** and a README **Project overview** link using inherited [client-project-overview-writing.md](client-project-overview-writing.md) or explicit `@project-overview`. Checklist slug **`client-project-overview`** is advisory and does not block verification-gate.
+
+### Token references
+- `[REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL]`, `[ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY]`, `[IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL]`
+
+---
+
 ## `[PROC-EDPC_COMPREHENSION]` Evidence-Driven Program Comprehension (orchestration v1)
 
 ### Purpose

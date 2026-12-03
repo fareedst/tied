@@ -1,0 +1,15 @@
+ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY:
+  consequences:
+    negative:
+      - "Diagram quality depends on static read depth; not validated in CI"
+    positive:
+      - "Discoverable whole-repo overview under docs/"
+  context: "Early client repo maintainer overview after tied-install"
+  cross_references:
+    implementation:
+      - "IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+    requirements:
+      - "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+  decision: "Standalone project-overview skill writes docs/PROJECT_OVERVIEW.md and README link subsection only; inherits guide and template; does not replace workflow-visualization or mint TIED at runtime."
+  name: "Client project overview skill boundary"
+  status: "Implemented"

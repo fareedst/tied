@@ -18,14 +18,22 @@ describe("AUDIT_BROWNFIELD_CLIENT_DOC_STACK [REQ-TIED_LAYERED_CLIENT_INSTALL]", 
     };
     assert.ok(manifest.DOCS_TO_COPY.includes("brownfield-intent-elevation.md"));
     assert.ok(manifest.DOCS_TO_COPY.includes("working-artifact-placement.md"));
+    assert.ok(manifest.DOCS_TO_COPY.includes("client-project-overview-writing.md"));
     assert.ok(
       manifest.METHODOLOGY_TEMPLATES_TO_COPY.includes("brownfield-evidence-to-intent-matrix.md"),
     );
+    assert.ok(manifest.METHODOLOGY_TEMPLATES_TO_COPY.includes("project-overview.v1.template.md"));
     assert.ok(
       fs.existsSync(path.join(REPO_ROOT, "tied-bundle/docs/brownfield-intent-elevation.md")),
     );
     assert.ok(
       fs.existsSync(path.join(REPO_ROOT, "tied-bundle/docs/working-artifact-placement.md")),
+    );
+    assert.ok(
+      fs.existsSync(path.join(REPO_ROOT, "tied-bundle/docs/client-project-overview-writing.md")),
+    );
+    assert.ok(
+      fs.existsSync(path.join(REPO_ROOT, "tied-bundle/templates/project-overview.v1.template.md")),
     );
     assert.ok(
       fs.existsSync(

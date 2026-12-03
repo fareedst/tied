@@ -1033,6 +1033,14 @@ ARCH-TIED_CLIENT_PATH_ENV_MIGRATION:
     last_updated: "2026-10-29"
   name: "Client path env canonical names and migration seam"
   status: "Accepted"
+ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY:
+  cross_references:
+    - "IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+    - "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+  detail_file: "architecture-decisions/ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY.yaml"
+  name: "Client project overview skill boundary"
+  status: "Active"
+  type: "ARCH"
 ARCH-TIED_CLIENT_REFRESH_PARITY:
   cross_references:
     - "IMPL-TIED_CLIENT_REFRESH_PARITY"
@@ -3131,6 +3139,14 @@ IMPL-TIED_CLIENT_PATH_ENV_MIGRATION:
     last_updated: "2026-10-29"
   name: "tied-path-env pick/strip and mcp-config migration"
   status: "Implemented"
+IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL:
+  cross_references:
+    - "ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY"
+    - "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+  detail_file: "implementation-decisions/IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL.yaml"
+  name: "Client project overview skill bootstrap"
+  status: "Active"
+  type: "IMPL"
 IMPL-TIED_CLIENT_REFRESH_PARITY:
   cross_references:
     - "ARCH-TIED_CLIENT_REFRESH_PARITY"
@@ -5638,6 +5654,15 @@ REQ-TIED_CLIENT_PATH_ENV_MIGRATION:
   name: "Migrate MCP client path env on install refresh"
   source_index: "requirements.yaml"
   status: "Implemented"
+  type: "REQ"
+REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL:
+  cross_references:
+    - "ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY"
+    - "IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+  description: "Bundled @project-overview and inherited client-project-overview-writing guide"
+  detail_file: "requirements/REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL.yaml"
+  name: "Client project overview skill"
+  status: "Active"
   type: "REQ"
 REQ-TIED_CLIENT_REFRESH_PARITY:
   category: "Functional"

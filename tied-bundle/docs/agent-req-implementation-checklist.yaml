@@ -720,7 +720,7 @@ steps:
       branches: []
       calls:
         - "sub-vocabulary-sync"
-      next: "translate-sponsor-intent"
+      next: "client-project-overview"
     goals: "Confirm access to all governing TIED documents; understand current project state and priorities."
     outcomes: "Agent has read all governing documents. Session context is established."
     preconditions:
@@ -750,6 +750,30 @@ steps:
     title: "Governed TIED context and skill-routed YAML path"
     tracking:
       consideration_before_proceeding: "All governing documents read; session context established; vocabulary term map loaded (PRELOAD) or deferral noted; mandatory IMPL→validation→persist→RED→GREEN sequence and implementation freeze understood."
+      retry_count: "0"
+      returned_from: []
+      state_history: []
+      status: "pending"
+  - flow:
+      branches: []
+      calls: []
+      next: "translate-sponsor-intent"
+    goals: "Optional early maintainer overview under docs/ after client bootstrap ([PROC-TIED_CLIENT_PROJECT_OVERVIEW])."
+    outcomes: "docs/PROJECT_OVERVIEW.md exists or skip recorded; README Project overview link when overview written."
+    policy: "advisory"
+    references:
+      - "tied-bundle/docs/client-project-overview-writing.md"
+      - "tied-bundle/templates/project-overview.v1.template.md"
+      - "tools/bundled-project-overview-skill/SKILL.md"
+    slug: "client-project-overview"
+    tasks:
+      - "Advisory only — does not block verification-gate. Skip with one line when docs/PROJECT_OVERVIEW.md and README link exist, or sponsor defers."
+      - "PRELOAD tied-bundle/docs/client-project-overview-writing.md."
+      - "Invoke @project-overview or author from project-overview.v1.template.md with six figures, TIED mirror table, dom.* palette."
+      - "README: Project overview subsection linking to docs/PROJECT_OVERVIEW.md only."
+    title: "Client project overview (advisory)"
+    tracking:
+      consideration_before_proceeding: "Overview present or skip recorded."
       retry_count: "0"
       returned_from: []
       state_history: []
