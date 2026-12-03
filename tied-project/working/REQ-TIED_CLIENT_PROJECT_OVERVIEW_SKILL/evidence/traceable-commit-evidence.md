@@ -24,6 +24,10 @@ cd mcp-server && npx tsx --test src/e2e/project-overview-skill.test.ts src/e2e/b
 
 **N/A** — store feature delivery.
 
+## Commit
+
+**SHA:** `2875d334`
+
 ## Staged scope
 
 REQ/ARCH/IMPL tokens, bundled skill, manifest, checklist slug, vocab, CHANGELOG, tied-bundle guide + template (force-added).

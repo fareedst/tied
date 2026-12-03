@@ -13,7 +13,7 @@
 
 ## Commit
 
-See `proposed-commit-message.txt`; SHA recorded after traceable commit.
+**SHA:** `2875d334` (see `proposed-commit-message.txt`).
 
 ## Do next
 
