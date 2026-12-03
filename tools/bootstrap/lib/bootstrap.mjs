@@ -37,6 +37,7 @@ import {
   verifyPromptTypeMethodology,
   verifyEdpcMethodology,
   verifyQmmMethodology,
+  verifyMultiLanguageClientMethodology,
   verifyQaEvidenceChainMethodology,
   verifyQmmCohortExportMethodology,
   verifyFeatureOrchestrationMethodology,
@@ -289,6 +290,7 @@ export function bootstrapTied(projectRoot, options = {}) {
   verifyPromptTypeMethodology(tiedDir);
   verifyEdpcMethodology(tiedDir);
   verifyQmmMethodology(tiedDir);
+  verifyMultiLanguageClientMethodology(tiedDir);
   verifyQaEvidenceChainMethodology(tiedDir);
   verifyQmmCohortExportMethodology(tiedDir);
   verifyFeatureOrchestrationMethodology(projectRoot, tiedDir, tiedBasePathValue, tiedCliDest);

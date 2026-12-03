@@ -2712,6 +2712,19 @@ ARCH-TIED_METHODOLOGY_VERSION_ON_DEMAND:
   detail_file: "architecture-decisions/ARCH-TIED_METHODOLOGY_VERSION_ON_DEMAND.yaml"
   name: "Methodology version on demand via server_info"
   status: "Accepted"
+ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT:
+  cross_references:
+    - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  detail_file: "architecture-decisions/ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT.yaml"
+  name: "Multi-language client artifact layout"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE"
+    requirements:
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+    tests:
+      - "multi-language-client-methodology-doc.test.mjs"
 ARCH-TIED_NETFLIX_ONTOLOGY_OBSERVABILITY_WAVE3:
   detail_file: "architecture-decisions/ARCH-TIED_NETFLIX_ONTOLOGY_OBSERVABILITY_WAVE3.yaml"
   name: "Netflix ontology observability Wave 3 architecture"

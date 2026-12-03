@@ -1,0 +1,119 @@
+CITDP-REQ-TIED_MULTI_LANGUAGE_CLIENT:
+  change_definition:
+    current_behavior: "TIED client practice assumes one primary implementation spine per feature (single ARCH/IMPL chain and dominant test path). Multi-language support appears only in adversarial-inquiry adapters and TS/JS source-graph tooling—not as an inherited polyglot client posture."
+    desired_behavior: "Methodology ships an inherited guide, glossary, PROC, routing, and bootstrap manifest gate directing clients to share Voice/REQ/behavioral ARCH while maintaining parallel per-language ARCH/IMPL/tests/code in one repo and one tied-project/ tree, with explicit parity classes A/B/C."
+    non_goals:
+      - "Multi-language MCP source graph or unified tied_verify matrix in phase 1"
+      - "Implementing Go in cln-zip as part of store close-out"
+      - "New TIED YAML schema fields for implementation_language"
+      - "Forking tied-project/ per language"
+    success_criteria:
+      - "tied-bundle/docs/multi-language-client-implementation.md exists and is listed in MULTI_LANGUAGE_CLIENT_METHODOLOGY_REQUIRED_FILES"
+      - "client-development-index scenario row points sponsors/agents to the guide"
+      - "verifyMultiLanguageClientMethodology passes on store tied-bundle/"
+      - "tied_validate_consistency passes after REQ/ARCH/IMPL mint"
+    unchanged_behavior: "Single-language clients; Core seven; existing LEAP and checklist spine; methodology read-only bundle policy."
+  completion_criteria:
+    activation:
+      artifact_hashes: {}
+      phase: "verification"
+      project_id: "~"
+      request_token: "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+      run_id: "~"
+      scope: []
+      scope_hash: "~"
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "Store contract tests + tied_validate_consistency"
+  evidence:
+    command_seq:
+      - "node --test tools/bootstrap/lib/verify.test.mjs"
+      - "cd mcp-server && npx tsx --test src/e2e/brownfield-client-doc-stack-contract.test.ts"
+    manifest_reference: "tools/bootstrap/manifest.json"
+    profile_reference: "~"
+    proof_boundaries:
+      - "Guide is doc authority; no new MCP write tools for polyglot layout"
+      - "cln-zip pilot is documentation-only until Go lands"
+  impact_analysis:
+    impl_inventory_notes: "New IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE; extend ARCH-TIED_CLIENT_METHODOLOGY_RESOURCE_MANIFEST pattern optional or cross-ref only"
+    modules_or_boundaries: "tied-bundle/docs, tied-bundle/vocab, tied-bundle/templates, tools/bootstrap/lib/verify.mjs, mcp-server e2e contracts, tied-project requirements/architecture/implementation"
+    tied_tokens_affected:
+      - "IMPL-TIED_FILES"
+      - "ARCH-TIED_CLIENT_METHODOLOGY_RESOURCE_MANIFEST"
+    tied_tokens_new:
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+      - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT"
+      - "IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE"
+  leap_feedback:
+    divergences_from_analysis: "none"
+    record_status: "draft"
+    tied_stack_updates_required:
+      - "Mint REQ/ARCH/IMPL before GREEN on contract tests"
+      - "RECORD methodology vocab multi-language-implementation.md"
+  record_identity:
+    change_request_id: "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+    recorded_at: "2026-12-03"
+    title: "Multi-language client implementation guide"
+  risk_analysis:
+    abuse_cases:
+      - "Agent applies polyglot suffix rules to methodology bundle tokens under tied-bundle/"
+      - "Agent duplicates REQ per language and breaks single-intent traceability"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "Suffix convention applied to inherited REQ-TIED_SETUP in tied-bundle/"
+        - "One IMPL traceability.tests lists both Ruby and Go paths without per-language IMPL tokens"
+        - "Class A criterion asserted only in Ruby tests while Go spine is active"
+      depth_change_waiver: null
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "If verifyMultiLanguageClientMethodology fails on fresh install, guide never reached clients"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT/PLAN.md"
+        - "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT/test-strategy.md"
+        - "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT/evidence/sub-adversarial-inquiry-pass-na.md"
+        - "tools/bootstrap/manifest.json"
+      falsification_questions:
+        - "Can a client inherit the guide without MULTI_LANGUAGE_CLIENT_METHODOLOGY_REQUIRED_FILES?"
+        - "Does the guide forbid mutating tied-bundle/ methodology YAML using language suffixes?"
+      gate_policy: "advisory"
+      integrated_waiver: null
+      not_applicable_policy:
+        slug: "sub-adversarial-inquiry-pass"
+        rationale: "Store build is inherited docs + bootstrap verify only at minimal depth; no product runtime or Mode B witness tests in scope"
+      prior_depth_tier: null
+      rationale: "Inherited documentation + bootstrap verify; minimal depth unless sponsor raises tier at build"
+      research_profile: "integrated-agent"
+      strict_eligibility_prerequisites: []
+    quality_evidence_matrix:
+      - applicability: "applicable"
+        attribute: "bootstrap-manifest-gate"
+        command_or_test: "node --test tools/bootstrap/lib/verify.test.mjs"
+        evidence_method: "unit"
+        limitation: "Does not prove client teams adopt parity classes"
+        owner: "build-plan"
+        rationale: "Fleet must receive guide files after install"
+        result: "pending"
+        risk: "R-005"
+        threshold: "verifyMultiLanguageClientMethodology passes"
+        waiver:
+          expiry: "~"
+          owner: "~"
+          reason: "~"
+          required: "false"
+    quality_profiles: []
+    residual_risk:
+      expiry: "2027-12-31"
+      owner: "Fareed Stevenson"
+      summary: "Parity drift in real polyglot clients remains client-owned until Class C fixtures and Class A criteria are adopted per feature; methodology guide does not auto-enforce cross-language test parity"

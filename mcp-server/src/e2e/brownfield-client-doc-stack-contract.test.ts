@@ -19,6 +19,11 @@ describe("AUDIT_BROWNFIELD_CLIENT_DOC_STACK [REQ-TIED_LAYERED_CLIENT_INSTALL]", 
     assert.ok(manifest.DOCS_TO_COPY.includes("brownfield-intent-elevation.md"));
     assert.ok(manifest.DOCS_TO_COPY.includes("working-artifact-placement.md"));
     assert.ok(manifest.DOCS_TO_COPY.includes("client-project-overview-writing.md"));
+    assert.ok(manifest.DOCS_TO_COPY.includes("multi-language-client-implementation.md"));
+    const mlcRequired =
+      (manifest as { MULTI_LANGUAGE_CLIENT_METHODOLOGY_REQUIRED_FILES?: string[] })
+        .MULTI_LANGUAGE_CLIENT_METHODOLOGY_REQUIRED_FILES ?? [];
+    assert.ok(mlcRequired.includes("docs/multi-language-client-implementation.md"));
     assert.ok(
       manifest.METHODOLOGY_TEMPLATES_TO_COPY.includes("brownfield-evidence-to-intent-matrix.md"),
     );

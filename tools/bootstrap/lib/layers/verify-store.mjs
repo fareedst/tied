@@ -14,6 +14,7 @@ import {
   verifyPromptTypeMethodology,
   verifyEdpcMethodology,
   verifyQmmMethodology,
+  verifyMultiLanguageClientMethodology,
   verifyQaEvidenceChainMethodology,
   verifyQmmCohortExportMethodology,
   verifyFeatureOrchestrationMethodology,
@@ -58,6 +59,7 @@ export function runPostInstallVerification(projectRoot, options) {
     verifyPromptTypeMethodology(bundlePath, verifyOpts);
     verifyEdpcMethodology(bundlePath, verifyOpts);
     verifyQmmMethodology(bundlePath, verifyOpts);
+    verifyMultiLanguageClientMethodology(bundlePath, verifyOpts);
     verifyQaEvidenceChainMethodology(bundlePath, verifyOpts);
     verifyQmmCohortExportMethodology(bundlePath, verifyOpts);
     verifyFeatureOrchestrationMethodology(projectRoot, tiedDir, tiedBasePathValue, tiedCliDest);
@@ -83,6 +85,7 @@ export function runPostInstallVerification(projectRoot, options) {
   verifyPromptTypeMethodology(bundlePath, verifyOpts);
   verifyEdpcMethodology(bundlePath, verifyOpts);
   verifyQmmMethodology(bundlePath, verifyOpts);
+  verifyMultiLanguageClientMethodology(bundlePath, verifyOpts);
   verifyQaEvidenceChainMethodology(bundlePath, verifyOpts);
   verifyQmmCohortExportMethodology(bundlePath, verifyOpts);
   verifyInheritedDetailFiles(bundlePath, loadManifest().INHERITED_DETAIL_REQUIRED ?? [], verifyOpts);

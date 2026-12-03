@@ -1,0 +1,26 @@
+IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE:
+  cross_references:
+    architecture:
+      - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT"
+    requirements:
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+      - "REQ-TIED_QMM_METHODOLOGY_CLIENT_RESOURCES"
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE-pseudocode.md"
+  implementation_approach:
+    details:
+      - "tied-bundle/docs/multi-language-client-implementation.md"
+      - "tied-bundle/vocab/multi-language-implementation.md"
+      - "tools/bootstrap/manifest.json MULTI_LANGUAGE_CLIENT_METHODOLOGY_REQUIRED_FILES"
+      - "tools/bootstrap/lib/verify.mjs verifyMultiLanguageClientMethodology"
+    summary: "Inherited guide, glossary, template, manifest gate, and bootstrap verify hook."
+  name: "Multi-language client guide delivery"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT"
+    requirements:
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+    tests:
+      - "multi-language-client-methodology-doc.test.mjs"
+      - "brownfield-client-doc-stack-contract.test.ts"
+      - "tools/bootstrap/lib/verify.test.mjs"

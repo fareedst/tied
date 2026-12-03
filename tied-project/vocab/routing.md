@@ -50,6 +50,7 @@
 | — | [visual-encoding-domains.md](visual-encoding-domains.md) | Visual encoding, `dom.*` semantic domains, term-domain color index, diagram palette, informative-color-coding |
 | — | [term-domain-color-index.md](term-domain-color-index.md) | Term domain color map, glossary term → `dom.*`, diagram coloring, `build-term-index.mjs` |
 | — | [../../tied-bundle/docs/client-project-overview-writing.md](../../tied-bundle/docs/client-project-overview-writing.md) · [project-operations-mcp.md](project-operations-mcp.md) | Project overview, PROJECT_OVERVIEW.md, technical writing, readme link, dom palette, `@project-overview`, client-project-overview checklist |
+| 5poly | [../../tied-bundle/vocab/multi-language-implementation.md](../../tied-bundle/vocab/multi-language-implementation.md) · [../../tied-bundle/docs/multi-language-client-implementation.md](../../tied-bundle/docs/multi-language-client-implementation.md) | polyglot, multi-language, cohabitation, Go, Ruby, implementation spine, behavioral ARCH, parity class, language suffix, second language |
 
 ---
 

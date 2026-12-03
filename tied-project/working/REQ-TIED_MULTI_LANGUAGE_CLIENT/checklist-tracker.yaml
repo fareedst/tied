@@ -1,0 +1,86 @@
+copy_hygiene: "execution_evidence.request = REQ-TIED_MULTI_LANGUAGE_CLIENT; plan phase only — clear build steps before @build-plan."
+description: "Plan-phase tracker — REQ-TIED_MULTI_LANGUAGE_CLIENT (refine-plan pass 1)."
+execution_evidence:
+  completed:
+    - "translate-sponsor-intent"
+    - "change-definition"
+    - "impact-discovery"
+    - "risk-assessment"
+    - "test-strategy"
+    - "author-requirement"
+    - "unit-test-red"
+    - "unit-test-green"
+    - "sync-tied-stack"
+    - "verification-gate"
+    - "persist-citdp-record"
+  request: "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+record_identity:
+  change_request_id: "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  citdp_path: "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT/citdp-draft.yaml"
+  gate_policy: "advisory"
+  profile_depth: "minimal"
+  recorded_at: "2026-12-03"
+  req_token: "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  title: "Multi-language client implementation guide"
+risk_snapshot:
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  profile_depth: "minimal"
+adversarial_inquiry:
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  status: "not_applicable"
+plan_phase: "post-build"
+steps:
+  - disposition: "completed"
+    slug: "translate-sponsor-intent"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "change-definition"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "impact-discovery"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "risk-assessment"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "test-strategy"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "author-requirement"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "unit-test-red"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "unit-test-green"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "sync-tied-stack"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "verification-gate"
+    tracking:
+      status: "completed"
+  - disposition: "completed"
+    slug: "persist-citdp-record"
+    tracking:
+      status: "completed"
+  - disposition: "not_applicable"
+    policy: "minimal_depth_store_doc_only"
+    rationale: "Inherited methodology guide and bootstrap verify only; no Mode B product tests or phase artifacts at minimal advisory depth."
+    slug: "sub-adversarial-inquiry-pass"
+    tracking:
+      policy: "minimal_depth_store_doc_only"
+      rationale: "Inherited methodology guide and bootstrap verify only; no Mode B product tests or phase artifacts at minimal advisory depth."
+      status: "not_applicable"

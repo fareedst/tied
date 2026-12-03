@@ -250,6 +250,20 @@ After `tied-install`, optionally author **`docs/PROJECT_OVERVIEW.md`** and a REA
 
 ---
 
+## `[PROC-MULTI_LANGUAGE_CLIENT]` Multi-language client implementation
+
+### Purpose
+When a client repo hosts **more than one implementation language**, follow [multi-language-client-implementation.md](multi-language-client-implementation.md): share Voice and REQ; use behavioral ARCH without a language suffix; add per-language ARCH/IMPL with `_RUBY`, `_GO`, or other stable suffixes; apply parity classes A/B/C in REQ and working `test-strategy.md`.
+
+### Scope
+Client `tied-project/` only (never fork project YAML per language). Methodology bundle remains read-only.
+
+### Token references
+- `[REQ-TIED_MULTI_LANGUAGE_CLIENT]`, `[ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT]`, `[IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE]`
+- `[PROC-VOCABULARY_INDEX]`, `[PROC-LEAP]`, `[PROC-AGENT_REQ_CHECKLIST]`
+
+---
+
 ## `[PROC-EDPC_COMPREHENSION]` Evidence-Driven Program Comprehension (orchestration v1)
 
 ### Purpose

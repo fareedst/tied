@@ -186,6 +186,31 @@ export function verifyQmmMethodology(verifyRoot, options = {}) {
  * @param {string} verifyRoot
  * @param {{ bundleLayout?: boolean }} [options]
  */
+export function verifyMultiLanguageClientMethodology(verifyRoot, options = {}) {
+  const relPath = (rel) =>
+    options.bundleLayout ? bundleRelativeVerifyPath(rel) : rel;
+  const requiredRel = loadManifest().MULTI_LANGUAGE_CLIENT_METHODOLOGY_REQUIRED_FILES ?? [];
+  sayWarn("MUST verify multi-language client methodology artifacts before completion.");
+  let missing = 0;
+  for (const rel of requiredRel) {
+    const legacyRel = rel.startsWith("methodology/") ? rel : `methodology/${rel}`;
+    const p = path.join(verifyRoot, relPath(legacyRel));
+    if (!fs.existsSync(p)) {
+      sayErr(`MISSING mandatory multi-language client methodology artifact: ${p}`);
+      missing = 1;
+    }
+  }
+  if (missing) {
+    sayErr("Multi-language client methodology verification failed; client bootstrap is incomplete.");
+    throw new Error("MULTI_LANGUAGE_CLIENT_METHODOLOGY_GATE_FAILED");
+  }
+  sayOk("MUST verify multi-language client methodology artifacts: complete.");
+}
+
+/**
+ * @param {string} verifyRoot
+ * @param {{ bundleLayout?: boolean }} [options]
+ */
 export function verifyQaEvidenceChainMethodology(verifyRoot, options = {}) {
   const relPath = (rel) =>
     options.bundleLayout ? bundleRelativeVerifyPath(rel) : rel;

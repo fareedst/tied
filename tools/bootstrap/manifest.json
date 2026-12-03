@@ -96,6 +96,7 @@
   "METHODOLOGY_TEMPLATES_TO_COPY": [
     "brownfield-evidence-to-intent-matrix.md",
     "project-overview.v1.template.md",
+    "multi-language-test-strategy.v1.template.md",
     "edpc-queues.v1.example.yaml",
     "wf-trial-minimal-checklist-tracker.yaml"
   ],
@@ -126,6 +127,7 @@
     "implementation-order.md",
     "LEAP.md",
     "methodology-migration.md",
+    "multi-language-client-implementation.md",
     "methodology-diagrams.md",
     "processes.md",
     "tied-fidelity-research.md",
@@ -207,6 +209,14 @@
     "implementation-decisions/IMPL-MCP_FEEDBACK_TOOLS-pseudocode.md",
     "implementation-decisions/IMPL-MODULE_VALIDATION.yaml",
     "implementation-decisions/IMPL-MODULE_VALIDATION-pseudocode.md"
+  ],
+  "MULTI_LANGUAGE_CLIENT_METHODOLOGY_REQUIRED_FILES": [
+    "docs/multi-language-client-implementation.md",
+    "vocab/multi-language-implementation.md",
+    "requirements/REQ-TIED_MULTI_LANGUAGE_CLIENT.yaml",
+    "architecture-decisions/ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT.yaml",
+    "implementation-decisions/IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE.yaml",
+    "implementation-decisions/IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE-pseudocode.md"
   ],
   "QMM_METHODOLOGY_REQUIRED_FILES": [
     "requirements/REQ-METHODOLOGY-LEARNING-EXPERIMENT.yaml",

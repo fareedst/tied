@@ -11,6 +11,7 @@ import yaml from "js-yaml";
 import {
   verifyMethodologyPseudocodeTokenRefs,
   verifyPromptTypeMethodology,
+  verifyMultiLanguageClientMethodology,
   verifyQmmMethodology,
   verifyQaEvidenceChainMethodology,
   verifyQmmCohortExportMethodology,
@@ -29,6 +30,24 @@ describe("verifyPromptTypeMethodology [REQ-TIED_METHODOLOGY_BUNDLE_CLOSURE]", ()
     );
 
     assert.throws(() => verifyPromptTypeMethodology(tiedDir), /PROMPT_TYPE_GATE_FAILED/);
+  });
+});
+
+describe("verifyMultiLanguageClientMethodology [REQ-TIED_MULTI_LANGUAGE_CLIENT]", () => {
+  it("throws MULTI_LANGUAGE_CLIENT_METHODOLOGY_GATE_FAILED when a manifest artifact is missing", () => {
+    const tiedDir = fs.mkdtempSync(path.join(os.tmpdir(), "bootstrap-mlc-verify-"));
+    const methodologyDir = path.join(tiedDir, "methodology");
+    fs.mkdirSync(path.join(methodologyDir, "docs"), { recursive: true });
+    fs.writeFileSync(
+      path.join(methodologyDir, "docs", "multi-language-client-implementation.md"),
+      "# stub\n",
+      "utf8",
+    );
+
+    assert.throws(
+      () => verifyMultiLanguageClientMethodology(tiedDir),
+      /MULTI_LANGUAGE_CLIENT_METHODOLOGY_GATE_FAILED/,
+    );
   });
 });
 

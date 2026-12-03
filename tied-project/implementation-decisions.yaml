@@ -3330,6 +3330,23 @@ IMPL-TIED_METHODOLOGY_VERSION_ON_DEMAND:
   detail_file: "implementation-decisions/IMPL-TIED_METHODOLOGY_VERSION_ON_DEMAND.yaml"
   name: "Methodology version on demand implementation"
   status: "Implemented"
+IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE:
+  cross_references:
+    - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT"
+    - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  detail_file: "implementation-decisions/IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE.yaml"
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE-pseudocode.md"
+  name: "Multi-language client guide delivery"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT"
+    requirements:
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+    tests:
+      - "brownfield-client-doc-stack-contract.test.ts"
+      - "multi-language-client-methodology-doc.test.mjs"
+      - "tools/bootstrap/lib/verify.test.mjs"
 IMPL-TIED_NETFLIX_ONTOLOGY_OBSERVABILITY_WAVE3:
   detail_file: "implementation-decisions/IMPL-TIED_NETFLIX_ONTOLOGY_OBSERVABILITY_WAVE3.yaml"
   name: "Netflix ontology observability Wave 3 implementation"

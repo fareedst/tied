@@ -1,0 +1,3 @@
+Add inherited multi-language client implementation guide.
+
+Ship polyglot TIED posture (shared REQ/Voice, per-language ARCH/IMPL), manifest verify gate, PROC, and bootstrap contract tests.
