@@ -4987,6 +4987,13 @@ REQ-TIED_VERIFICATION_EVIDENCE_PROVENANCE:
   name: "Verification evidence manifest provenance"
   priority: "P0"
   status: "Implemented"
+REQ-TIED_VISUALIZATION_REPORT_BACKLOG:
+  category: "Tooling"
+  description: "Prioritized IMPLEMENTATION-BACKLOG beside code-understanding CATALOG; bootstrap path validator; bounded stdd doc dogfood."
+  detail_file: "requirements/REQ-TIED_VISUALIZATION_REPORT_BACKLOG.yaml"
+  name: "Visualization and report implementation backlog"
+  priority: "P2"
+  status: "Implemented"
 REQ-TIED_VOCABULARY_OWNERSHIP:
   category: "Infrastructure"
   cross_references:

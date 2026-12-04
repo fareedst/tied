@@ -1,0 +1,38 @@
+REQ-TIED_VISUALIZATION_REPORT_BACKLOG:
+  category: "Tooling"
+  description: "Maintain IMPLEMENTATION-BACKLOG.md with VRB-* rows linking CATALOG inventory to dogfood status; bootstrap validator for evidence paths; compose with workflow-visualization and project-overview skills without duplicating CATALOG bodies."
+  name: "Visualization and report implementation backlog"
+  priority: "P2"
+  rationale:
+    benefits:
+      - "Automated path validation for shipped/partial rows"
+      - "Linkable backlog rows with proof_note discipline"
+    problems_solved:
+      - "Manual drift between CATALOG inventory and dogfood docs"
+      - "No unified backlog status for comprehension presentation artifacts"
+    why: "Operators need one prioritized queue for which visualizations and reports to generate next on the stdd reference client."
+  related_requirements:
+    depends_on:
+      - "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+      - "REQ-TIED_META_HUB_REPRESENTATION"
+      - "REQ-TIED_WORKFLOW_VISUALIZATION_SKILL"
+    related_to:
+      - "REQ-EVIDENCE_CHAIN_REPORT"
+      - "REQ-TIED_CORPUS_COMPREHENSION"
+      - "REQ-TIED_EDPC_COMPREHENSION"
+      - "REQ-TIED_SOURCE_GRAPH_COMPREHENSION"
+  satisfaction_criteria:
+    - criterion: "CATALOG.md links backlog without new REQ mint prose"
+      metric: "test-strategy TS-3 TS-4"
+    - criterion: "docs/PROJECT_OVERVIEW.md and expanded stdd-workflows sections B1 D1 I2 I3 after P1 slice"
+      metric: "test-strategy TS-6 TS-7"
+    - criterion: "IMPLEMENTATION-BACKLOG.md exists with unique VRB-* and perspective row ids"
+      metric: "visualization-report-backlog-validate.test.mjs"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-TIED_VISUALIZATION_REPORT_BACKLOG"
+    implementation:
+      - "IMPL-TIED_VISUALIZATION_REPORT_BACKLOG"
+    tests:
+      - "visualization-report-backlog-validate.test.mjs"

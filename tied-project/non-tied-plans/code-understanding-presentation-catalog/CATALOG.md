@@ -8,6 +8,8 @@
 
 **Proof boundary:** This document describes **available surfaces** and **claim classes**; it is not a `tied_verify` outcome and does not certify that any comprehension artifact is complete or correct for your engagement.
 
+**Implementation queue:** Prioritized dogfood and generator work lives in [IMPLEMENTATION-BACKLOG.md](./IMPLEMENTATION-BACKLOG.md) ([REQ-TIED_VISUALIZATION_REPORT_BACKLOG](../../requirements/REQ-TIED_VISUALIZATION_REPORT_BACKLOG.yaml) reference only).
+
 ---
 
 ## 1. Executive summary
@@ -273,6 +275,7 @@ These are **generated or composed** for readers who do not invoke MCP directly. 
 | [stdd-vocab-visual-encoding](../stdd-vocab-visual-encoding/PLAN.md) | Term → color encoding |
 | [tied-vs-external-services-visual-comparison](../tied-vs-external-services-visual-comparison/PLAN.md) | Disposition scatter across comparisons |
 | [braedonsaunders-codeflow × TIED](../../../docs/comparisons/braedonsaunders-codeflow-vs-tied-agent-management.md) | Third-party browser architecture map |
+| [IMPLEMENTATION-BACKLOG.md](./IMPLEMENTATION-BACKLOG.md) | Prioritized visualization/report dogfood queue |
 
 **Plan home:** [PLAN.md](./PLAN.md) · **Verification:** [test-strategy.md](./test-strategy.md) · [session-handoff.md](./evidence/session-handoff.md)
 

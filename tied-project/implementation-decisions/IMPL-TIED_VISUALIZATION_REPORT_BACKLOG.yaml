@@ -1,0 +1,31 @@
+IMPL-TIED_VISUALIZATION_REPORT_BACKLOG:
+  code_locations:
+    files:
+      - description: "Backlog table"
+        path: "tied-project/non-tied-plans/code-understanding-presentation-catalog/IMPLEMENTATION-BACKLOG.md"
+      - description: "Parser and path validator"
+        path: "tools/bootstrap/lib/visualization-report-backlog-validate.mjs"
+      - description: "Unit tests"
+        path: "tools/bootstrap/lib/visualization-report-backlog-validate.test.mjs"
+    functions: []
+  cross_references:
+    - "ARCH-TIED_VISUALIZATION_REPORT_BACKLOG"
+    - "REQ-TIED_VISUALIZATION_REPORT_BACKLOG"
+  decision: "Execute PLAN slices 0, P0, P1, then verify per pseudo-code sidecar."
+  essence_pseudocode_path: "tied-project/implementation-decisions/IMPL-TIED_VISUALIZATION_REPORT_BACKLOG-pseudocode.md"
+  implementation_approach:
+    details:
+      - "Slice 0 tokens and pseudo-code"
+      - "Slice F tied_validate_consistency"
+      - "Slice P0 backlog and validator"
+      - "Slice P1 project-overview and stdd-workflows gaps"
+    summary: "RED validator then backlog population then bounded doc dogfood"
+  name: "Visualization report backlog implementation"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-TIED_VISUALIZATION_REPORT_BACKLOG"
+    requirements:
+      - "REQ-TIED_VISUALIZATION_REPORT_BACKLOG"
+    tests:
+      - "visualization-report-backlog-validate.test.mjs"

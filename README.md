@@ -109,6 +109,10 @@ Then follow `[PROC-AGENT_REQ_CHECKLIST]` via the [agent requirement implementati
 
 ---
 
+## Project overview (store dogfood)
+
+Whole-repo mental model for this checkout: [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) (product shape, six figures, TIED mirror). Workflow diagrams: [docs/stdd-workflows.md](docs/stdd-workflows.md). Comprehension inventory vs implementation queue: [CATALOG](tied-project/non-tied-plans/code-understanding-presentation-catalog/CATALOG.md) · [IMPLEMENTATION-BACKLOG](tied-project/non-tied-plans/code-understanding-presentation-catalog/IMPLEMENTATION-BACKLOG.md).
+
 ## Explore TIED
 
 **Context:** You have the store checkout and want **methodology by example**—not install commands. The hub routes sponsors, operators, engineers, and facilitators to the same store-backed story.

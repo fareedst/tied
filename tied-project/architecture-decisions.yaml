@@ -3243,6 +3243,10 @@ ARCH-TIED_VERIFICATION_EVIDENCE_PROVENANCE:
   name: "Verify manifest provenance architecture"
   status: "Active"
   summary: "Intent authority: tied_verify binds passed tokens to verification-evidence-manifest.v1 covered_tokens and freshness."
+ARCH-TIED_VISUALIZATION_REPORT_BACKLOG:
+  detail_file: "architecture-decisions/ARCH-TIED_VISUALIZATION_REPORT_BACKLOG.yaml"
+  name: "Visualization report backlog architecture"
+  status: "Active"
 ARCH-TIED_WORKFLOW_VISUALIZATION_SKILL_BOUNDARY:
   cross_references:
     implementation:

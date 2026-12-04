@@ -1,0 +1,82 @@
+CITDP-REQ-TIED_VISUALIZATION_REPORT_BACKLOG:
+  change_definition:
+    current_behavior: "Code-understanding CATALOG inventories presentation surfaces but there is no prioritized implementation backlog, path validator, or unified dogfood status for visualizations and reports on the stdd store."
+    desired_behavior: "REQ-tracked IMPLEMENTATION-BACKLOG beside the non-TIED CATALOG, bootstrap validator for backlog rows, client-development-index cross-link, and bounded P1 dogfood (PROJECT_OVERVIEW + workflow perspective gaps) without new comprehension MCP or catalog promotion."
+    non_goals:
+      - "Replace CATALOG.md or move it to tied-bundle/docs in v1"
+      - "MCP catalog browser or interactive HTML UI"
+      - "Complete all workflow-visualization perspectives in one REQ"
+      - "Polyglot source-graph generators (defer P3)"
+      - "Imply REQ Implemented status from graph or doc layout"
+    success_criteria:
+      - "IMPLEMENTATION-BACKLOG.md populated with unique VRB-* and perspective rows"
+      - "visualization-report-backlog-validate passes in bootstrap tests"
+      - "REQ/ARCH/IMPL registered; pseudocode_validate and tied_validate_consistency pass after implement"
+      - "P1: docs/PROJECT_OVERVIEW.md and expanded stdd-workflows B1 D1 I2 I3 sections"
+    unchanged_behavior: "CATALOG proof boundaries; tied_verify authority; non-TIED comparison viz publish policy."
+  evidence:
+    command_seq:
+      - "node --test tools/bootstrap/lib/visualization-report-backlog-validate.test.mjs"
+      - "pseudocode_validate IMPL-TIED_VISUALIZATION_REPORT_BACKLOG gate_mode"
+      - "tied_validate_consistency"
+    proof_boundaries:
+      - "backlog_status_not_verify_outcome"
+      - "partial_workflow_hub_not_exhaustive_perspective_proof"
+  impact_analysis:
+    impl_inventory_notes: "tied-project/non-tied-plans/code-understanding-presentation-catalog/; tools/bootstrap/lib; tied-bundle/docs/client-development-index.md; docs/PROJECT_OVERVIEW.md; docs/stdd-workflows.md"
+    modules_or_boundaries: "Backlog markdown; validator parser; optional docs-only skill invocations"
+    tied_tokens_affected:
+      - "REQ-TIED_META_HUB_REPRESENTATION"
+      - "REQ-TIED_WORKFLOW_VISUALIZATION_SKILL"
+      - "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+    tied_tokens_new:
+      - "REQ-TIED_VISUALIZATION_REPORT_BACKLOG"
+      - "ARCH-TIED_VISUALIZATION_REPORT_BACKLOG"
+      - "IMPL-TIED_VISUALIZATION_REPORT_BACKLOG"
+  leap_feedback:
+    divergences_from_analysis: null
+    record_status: "draft"
+    tied_stack_updates_required: []
+  persist_policy: "citdp_record_write after close-out"
+  record_identity:
+    change_request_id: "REQ-TIED_VISUALIZATION_REPORT_BACKLOG"
+    checklist_process: "[PROC-AGENT_REQ_CHECKLIST]"
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    profile_depth: "not_measured"
+    recorded_at: "2026-12-04"
+    title: "Visualization and report implementation backlog"
+    workspace_root: "/Users/fareed/Documents/dev/chatgpt/stdd"
+  risk_analysis:
+    abuse_cases:
+      - "Backlog row status upgraded to shipped without evidence_path"
+      - "CATALOG interpreted as tied_verify substitute"
+      - "Validator breaks when markdown table format drifts"
+      - "P1 scope expands to full A–I perspective suite"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "Operator cites backlog partial as REQ Implemented"
+      depth_change_waiver: null
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "IMPLEMENTATION-BACKLOG omits harness catalogs"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/PLAN.md"
+        - "tied-project/non-tied-plans/code-understanding-presentation-catalog/CATALOG.md"
+        - "tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/risk-assessment-refine-pass2.md"
+      falsification_questions:
+        - "Does every shipped row cite a resolvable path or explicit regenerable marker?"
+      gate_policy: "advisory"
+      integrated_waiver: null
+      prior_depth_tier: null
+      rationale: "Doc + validator scope; no auth or production deploy."
+      research_profile: "read-only"
+      strict_eligibility_prerequisites: []
+      sub_adversarial_inquiry_pass: "not_applicable"
+  test_strategy:
+    red_first: true
+    strategy_ref: "tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/test-strategy.md"
+  request_token: "REQ-TIED_VISUALIZATION_REPORT_BACKLOG"

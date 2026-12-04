@@ -1694,6 +1694,15 @@ ARCH-TIED_UNIFIED_TOOLCHAIN:
 ARCH-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
   description: "Consistency report presentation layer separation"
   type: "architecture"
+ARCH-TIED_VISUALIZATION_REPORT_BACKLOG:
+  cross_references:
+    - "IMPL-TIED_VISUALIZATION_REPORT_BACKLOG"
+    - "REQ-TIED_VISUALIZATION_REPORT_BACKLOG"
+  description: "Backlog markdown plus validator beside non-TIED CATALOG"
+  detail_file: "architecture-decisions/ARCH-TIED_VISUALIZATION_REPORT_BACKLOG.yaml"
+  name: "Visualization report backlog architecture"
+  status: "Active"
+  type: "ARCH"
 ARCH-TIED_VOCABULARY_LAYERS:
   cross_references:
     - "IMPL-TIED_VOCABULARY_REFRESH"
@@ -3897,6 +3906,15 @@ IMPL-TIED_UNIFIED_TOOLCHAIN:
 IMPL-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
   description: "consistency-report-present module and MCP handler wiring"
   type: "implementation"
+IMPL-TIED_VISUALIZATION_REPORT_BACKLOG:
+  cross_references:
+    - "ARCH-TIED_VISUALIZATION_REPORT_BACKLOG"
+    - "REQ-TIED_VISUALIZATION_REPORT_BACKLOG"
+  description: "RED validator, backlog population, bounded P1 doc dogfood"
+  detail_file: "implementation-decisions/IMPL-TIED_VISUALIZATION_REPORT_BACKLOG.yaml"
+  name: "Visualization report backlog implementation"
+  status: "Planned"
+  type: "IMPL"
 IMPL-TIED_VOCABULARY_REFRESH:
   cross_references:
     - "ARCH-TIED_VOCABULARY_LAYERS"
@@ -6388,6 +6406,15 @@ REQ-TIED_UNIFIED_TOOLCHAIN:
 REQ-TIED_VALIDATE_CONSISTENCY_AGENT_OUTPUT:
   description: "Agent-oriented tied_validate_consistency report profiles and spill"
   type: "requirement"
+REQ-TIED_VISUALIZATION_REPORT_BACKLOG:
+  cross_references:
+    - "ARCH-TIED_VISUALIZATION_REPORT_BACKLOG"
+    - "IMPL-TIED_VISUALIZATION_REPORT_BACKLOG"
+  description: "IMPLEMENTATION-BACKLOG beside code-understanding CATALOG with bootstrap validator"
+  detail_file: "requirements/REQ-TIED_VISUALIZATION_REPORT_BACKLOG.yaml"
+  name: "Visualization and report implementation backlog"
+  status: "Planned"
+  type: "REQ"
 REQ-TIED_VOCABULARY_OWNERSHIP:
   cross_references:
     - "ARCH-TIED_VOCABULARY_LAYERS"

@@ -1,0 +1,24 @@
+ARCH-TIED_VISUALIZATION_REPORT_BACKLOG:
+  cross_references:
+    - "REQ-TIED_VISUALIZATION_REPORT_BACKLOG"
+  decision: "Committed backlog markdown beside non-TIED CATALOG plus bootstrap validator; CATALOG remains inventory authority."
+  implementation_approach:
+    details:
+      - "Backlog adjacent to code-understanding-presentation-catalog slug"
+      - "P1 bounded workflow perspective closure only"
+      - "regenerable: path prefix for tied-bundle/reports rows"
+    summary: "IMPLEMENTATION-BACKLOG.md table; visualization-report-backlog-validate.mjs; client-development-index cross-link"
+  name: "Visualization report backlog architecture"
+  rationale:
+    benefits:
+      - "Clear compose contract with EDPC and verify boundaries"
+    problems_solved:
+      - "Inventory/backlog conflation"
+      - "Untracked dogfood gaps for sponsor docs"
+    why: "Separate inventory (what exists) from queue (what to build next) without promoting CATALOG to methodology bundle in v1."
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-TIED_VISUALIZATION_REPORT_BACKLOG"
+    requirements:
+      - "REQ-TIED_VISUALIZATION_REPORT_BACKLOG"

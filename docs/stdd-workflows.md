@@ -140,6 +140,28 @@ flowchart TD
 
 ---
 
+## B1 — Deployment / runtime topology
+
+**Declared** from repository layout only (`toolchain_readonly` tier). This is **not** production deployment truth: no observation window, no hosted-region inventory.
+
+```mermaid
+flowchart TB
+  %% palette: docs/visual-encoding-standards.md
+  classDef domAgentSurface fill:#e0f7fa,stroke:#006064,stroke-width:2px
+  classDef domTiedCorpus fill:#e7f0ff,stroke:#003366,stroke-width:2px
+  dev[Developer_machine]:::domAgentSurface
+  cursor[Cursor_IDE]:::domAgentSurface
+  mcpProc[MCP_stdio_server]:::domTiedCorpus
+  dist[mcp_server_dist]:::domTiedCorpus
+  storeRoot[stdd_repo_root]:::domTiedCorpus
+  dev --> cursor
+  cursor --> mcpProc
+  mcpProc --> dist
+  dist --> storeRoot
+```
+
+**Omission:** B2 configuration/feature-flag plane — not evidenced as a separate runtime control plane in this pass (dashed catalog slot only).
+
 ## B3 — Source-graph hot path (getBasePath)
 
 **Derived** (CL-DOC-003): static trace shows `getBasePath` as hub for MCP YAML I/O, verify, envelope tools, and citdp-writer — dashed edges mark callers not individually cited in this doc.
@@ -166,6 +188,26 @@ flowchart LR
 | Implementation status | `tied_verify` when gated | **Not** inferred here |
 | CITDP drafts | Canonical in `tied-project/citdp/` | 65 duplicate working copies removed (CL-DOC-004) |
 | Code structure | IMPL pseudo-code + tests | Source graph ~646 TS files under `mcp-server/src/` (inventory) |
+
+## D1 — External API / service plane (outbound)
+
+**Derived** static inventory: MCP and bootstrap integrate with **no standalone product SaaS** in the critical path for YAML authority. Outbound edges are **tooling and methodology** references (git hosts, comparison captures) — not runtime coupling in the MCP hot path.
+
+```mermaid
+flowchart LR
+  %% palette: docs/visual-encoding-standards.md
+  classDef domAgentSurface fill:#e0f7fa,stroke:#006064,stroke-width:2px
+  classDef domTiedCorpus fill:#e7f0ff,stroke:#003366,stroke-width:2px
+  mcp[MCP_handlers]:::domTiedCorpus
+  cli[tied_cli_optional]:::domAgentSurface
+  localFs[local_repo_FS]:::domTiedCorpus
+  extDocs[docs_comparisons_external]:::domAgentSurface
+  mcp --> localFs
+  cli --> localFs
+  extDocs -.->|edge.declared_outreach| localFs
+```
+
+**Note:** D2–D6 integrator-specific diagrams deferred; W1/W5 flows cover primary YAML and verify integrators.
 
 ## G1 — Configuration / identity plane
 
@@ -325,6 +367,28 @@ flowchart LR
   cli --> dist
   dist --> tp
 ```
+
+## I2 — Meta: evidence tier / proof boundary
+
+| Tier / surface | What it proves | What it does **not** prove |
+| --- | --- | --- |
+| `toolchain_readonly` (this hub) | Static layout + declared process | Production runtime, REQ **Implemented** |
+| EDPC publish manifest `gaps[]` | Documented comprehension limits | Test pass or verify |
+| Source/corpus graph receipts | Static structure slices | Behavioral coverage |
+| Backlog `status` column | Dogfood queue state | Gate-blocking obligation status |
+
+Linked manifest: [edpc-publish-manifest.v1.json](../tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/edpc/edpc-publish-manifest.v1.json).
+
+## I3 — Meta: claims-to-view traceability
+
+| View | Upstream claim sources | Trace hook |
+| --- | --- | --- |
+| Workflow inventory | Charter W1–W6 | Section anchors in this file |
+| B4 declared vs observed | CL-DOC rows + indexes | [claims-ledger](../tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/edpc/claims-ledger.v1.yaml) |
+| Corpus map | `tied-project/` indexes | [tied-project-corpus-map.md](../tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/reports/tied-project-corpus-map.md) |
+| Implementation backlog | CATALOG inventory | [IMPLEMENTATION-BACKLOG.md](../tied-project/non-tied-plans/code-understanding-presentation-catalog/IMPLEMENTATION-BACKLOG.md) |
+
+**H1 / H2:** No major product UI or multi-channel delivery map — store is methodology + MCP; **not evidenced** (per workflow reference H*).
 
 ## I1 — Meta: corpus navigation
 

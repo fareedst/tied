@@ -3882,6 +3882,10 @@ IMPL-TIED_VERIFICATION_EVIDENCE_PROVENANCE:
   name: "Verify manifest provenance module"
   status: "Active"
   summary: "verification-evidence-provenance.ts + tied_verify hook"
+IMPL-TIED_VISUALIZATION_REPORT_BACKLOG:
+  detail_file: "implementation-decisions/IMPL-TIED_VISUALIZATION_REPORT_BACKLOG.yaml"
+  name: "Visualization report backlog implementation"
+  status: "Active"
 IMPL-TIED_WORKFLOW_VISUALIZATION_SKILL:
   cross_references:
     architecture:
