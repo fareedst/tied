@@ -14,7 +14,7 @@
 
 ### Optional
 
-- [x] **non-tied-close** — Commit `74b1ff0e` — scoped plan folder only; push not requested.
+- [x] **non-tied-close** — Commit `46f6f2c2` — scoped plan folder only; push not requested.
 
 ### Recommendations
 
@@ -28,7 +28,7 @@
 | 2026-12-04 | non-tied-plan | Initial Cursor plan; deliverable plan-folder only |
 | 2026-12-04 | non-tied-refine | PLAN.md + test-strategy + handoff; four-plane model; seven personas; §4a MCP appendix |
 | 2026-12-04 | non-tied-build | `CATALOG.md` authored; T1–T8 pass; link paths fixed to `../../../` for repo root |
-| 2026-12-04 | non-tied-close | Traceable commit `74b1ff0e` (plan folder only; no push) |
+| 2026-12-04 | non-tied-close | Traceable commit `46f6f2c2` (plan folder only; no push) |
 
 ---
 
@@ -62,4 +62,4 @@ Per [documentation-principles.md](../../../tied-bundle/docs/documentation-princi
 
 ## Resume
 
-**Closed** 2026-12-04 — commit `74b1ff0e`. Catalog: `tied-project/non-tied-plans/code-understanding-presentation-catalog/CATALOG.md`.
+**Closed** 2026-12-04 — commit `46f6f2c2`. Catalog: `tied-project/non-tied-plans/code-understanding-presentation-catalog/CATALOG.md`.
