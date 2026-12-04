@@ -98,4 +98,4 @@ steps:
       - kind: "commit_message"
         path: "tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/proposed-commit-message.txt"
     id: "traceable-commit"
-    notes: "Commit 73c8f02."
+    notes: "Commit 7387df4a."

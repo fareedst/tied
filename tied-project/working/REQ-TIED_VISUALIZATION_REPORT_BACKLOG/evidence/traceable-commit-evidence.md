@@ -1,7 +1,7 @@
 # Traceable commit evidence — REQ-TIED_VISUALIZATION_REPORT_BACKLOG
 
 **Date:** 2026-12-04  
-**Commit:** `73c8f02`
+**Commit:** `7387df4a`
 
 ## Completion signals
 

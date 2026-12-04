@@ -1,7 +1,7 @@
 # Close-out handoff — REQ-TIED_VISUALIZATION_REPORT_BACKLOG
 
 **plan_phase:** `closed`  
-**commit:** `73c8f02` — `feat(backlog): viz report implementation queue for stdd`
+**commit:** `7387df4a` — `feat(backlog): viz report implementation queue for stdd`
 
 ### Completion signals
 
