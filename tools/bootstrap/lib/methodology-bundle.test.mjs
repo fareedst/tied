@@ -6,9 +6,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
+import yaml from "js-yaml";
 import {
   resolveStoreMethodologyIndexRoot,
   materializeLinkedMethodologyBundle,
+  refreshLinkedMethodologyBundle,
 } from "./methodology-bundle.mjs";
 import { TIED_REPO_ROOT } from "./constants.mjs";
 
@@ -32,6 +34,24 @@ describe("methodology-bundle [REQ-TIED_TWO_FOLDER_LAYOUT]", () => {
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
+  });
+
+  it("refreshLinkedMethodologyBundle updates stale inherited indexes [REQ-TIED_MULTI_LANGUAGE_CLIENT]", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tied-bundle-refresh-"));
+    const bundleRoot = path.join(tmp, "tied-bundle");
+    fs.mkdirSync(path.join(bundleRoot, "implementation-decisions"), { recursive: true });
+    fs.writeFileSync(
+      path.join(bundleRoot, "implementation-decisions", "IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE-pseudocode.md"),
+      "# [IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE] [ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT] [REQ-TIED_MULTI_LANGUAGE_CLIENT]\n",
+      "utf8",
+    );
+    fs.writeFileSync(path.join(bundleRoot, "requirements.yaml"), yaml.dump({}), "utf8");
+    fs.writeFileSync(path.join(bundleRoot, "architecture-decisions.yaml"), yaml.dump({}), "utf8");
+    fs.writeFileSync(path.join(bundleRoot, "implementation-decisions.yaml"), yaml.dump({}), "utf8");
+
+    refreshLinkedMethodologyBundle(tmp, TIED_REPO_ROOT, "live");
+    const reqText = fs.readFileSync(path.join(bundleRoot, "requirements.yaml"), "utf8");
+    assert.match(reqText, /^REQ-TIED_MULTI_LANGUAGE_CLIENT:/m);
   });
 
   it("resolveStoreMethodologyIndexRoot prefers templates over empty tied/methodology", () => {

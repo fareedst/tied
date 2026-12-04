@@ -1,21 +1,21 @@
 CITDP-program-task-register-2026-10-backfill:
-  change_request_id: "program-task-register-2026-10-backfill"
-  title: "Backfill PROGRAM-TASK-REGISTER with October 2026 curated events"
-  tied_tokens_new: []
   analysis:
     current_behavior: "PROGRAM-TASK-REGISTER.md summarizes Nov 2026 active work (~17 §4 rows). ~58 session-handoffs reference 2026-10; many Oct deliveries are absent from §4 and Completed archive."
     desired_behavior: "Register documents Oct complement: Nov primary + Oct complement §4 subsections, ≥12 Oct rows (rollup LG P1–P4), ≥6 Oct archive lines, hygiene note, register-inventory-2026-10.v1.md with classification column; ≤2 §3 P-row changes."
-  refine_pass_1:
-    row_budget: "12-18"
-    archive_minimum: 6
-    facilitator_wf_oct: "exclude"
-    nested_policy: "rollup under program threads"
-  risks:
-    - id: R1
-      description: "Register becomes unreadable if all 58 Oct scopes added"
-      mitigation: "Cap ~20 new §4 rows; archive for closed Oct work"
   build_waves:
     - "wave-0-oct-inventory"
     - "wave-1-register-edits"
     - "wave-2-cross-links"
+  change_request_id: "program-task-register-2026-10-backfill"
+  refine_pass_1:
+    archive_minimum: 6
+    facilitator_wf_oct: "exclude"
+    nested_policy: "rollup under program threads"
+    row_budget: "12-18"
+  risks:
+    - description: "Register becomes unreadable if all 58 Oct scopes added"
+      id: "R1"
+      mitigation: "Cap ~20 new §4 rows; archive for closed Oct work"
   test_strategy_ref: "tied-project/non-tied-plans/program-task-register-2026-10-backfill/test-strategy.md"
+  tied_tokens_new: []
+  title: "Backfill PROGRAM-TASK-REGISTER with October 2026 curated events"

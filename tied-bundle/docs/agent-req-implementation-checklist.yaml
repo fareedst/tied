@@ -768,8 +768,8 @@ steps:
     slug: "client-project-overview"
     tasks:
       - "Advisory only — does not block verification-gate. Skip with one line when docs/PROJECT_OVERVIEW.md and README link exist, or sponsor defers."
-      - "PRELOAD tied-bundle/docs/client-project-overview-writing.md."
       - "Invoke @project-overview or author from project-overview.v1.template.md with six figures, TIED mirror table, dom.* palette."
+      - "PRELOAD tied-bundle/docs/client-project-overview-writing.md."
       - "README: Project overview subsection linking to docs/PROJECT_OVERVIEW.md only."
     title: "Client project overview (advisory)"
     tracking:

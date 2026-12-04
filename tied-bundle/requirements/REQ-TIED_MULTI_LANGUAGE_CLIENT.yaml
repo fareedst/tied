@@ -6,22 +6,22 @@ REQ-TIED_MULTI_LANGUAGE_CLIENT:
     implementation:
       - "IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE"
     requirements:
-      - "REQ-TIED_QMM_METHODOLOGY_CLIENT_RESOURCES"
       - "REQ-MODULE_VALIDATION"
+      - "REQ-TIED_QMM_METHODOLOGY_CLIENT_RESOURCES"
       - "REQ-TIED_SETUP"
   description: "Inherited methodology guide for polyglot TIED clients: shared Voice and REQ, parallel per-language ARCH/IMPL/tests, explicit parity classes."
   name: "Multi-language client implementation guide"
   priority: "P2"
   satisfaction_criteria:
+    - criterion: "client-development-index links the guide"
+      criterion_id: "index-scenario"
+      metric: "multi_language_client_methodology_doc.test.mjs"
     - criterion: "DOCS_TO_COPY includes multi-language-client-implementation.md"
       criterion_id: "manifest-doc"
       metric: "multi_language_client_methodology_doc.test.mjs"
     - criterion: "MULTI_LANGUAGE_CLIENT_METHODOLOGY_REQUIRED_FILES gate passes"
       criterion_id: "manifest-gate"
       metric: "verifyMultiLanguageClientMethodology"
-    - criterion: "client-development-index links the guide"
-      criterion_id: "index-scenario"
-      metric: "multi_language_client_methodology_doc.test.mjs"
   status: "Implemented"
   traceability:
     architecture:
@@ -29,6 +29,6 @@ REQ-TIED_MULTI_LANGUAGE_CLIENT:
     implementation:
       - "IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE"
     tests:
-      - "multi-language-client-methodology-doc.test.mjs"
       - "brownfield-client-doc-stack-contract.test.ts"
+      - "multi-language-client-methodology-doc.test.mjs"
       - "verify.test.mjs"

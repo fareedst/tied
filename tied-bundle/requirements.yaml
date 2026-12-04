@@ -400,6 +400,22 @@ REQ-TIED_FIDELITY_RESEARCH:
       - "ARCH-TIED_FIDELITY_RESEARCH"
     implementation:
       - "IMPL-TIED_FIDELITY_RESEARCH"
+REQ-TIED_MULTI_LANGUAGE_CLIENT:
+  category: "Tooling"
+  description: "Inherited methodology guide for polyglot TIED clients: shared Voice and REQ, parallel per-language ARCH/IMPL/tests, explicit parity classes."
+  detail_file: "requirements/REQ-TIED_MULTI_LANGUAGE_CLIENT.yaml"
+  name: "Multi-language client implementation guide"
+  priority: "P2"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT"
+    implementation:
+      - "IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE"
+    tests:
+      - "brownfield-client-doc-stack-contract.test.ts"
+      - "multi-language-client-methodology-doc.test.mjs"
+      - "verify.test.mjs"
 REQ-TIED_QMM_METHODOLOGY_CLIENT_RESOURCES:
   category: "Functional"
   detail_file: "requirements/REQ-TIED_QMM_METHODOLOGY_CLIENT_RESOURCES.yaml"

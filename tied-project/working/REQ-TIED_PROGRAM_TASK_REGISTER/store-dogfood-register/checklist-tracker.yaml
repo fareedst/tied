@@ -1,3 +1,30 @@
+build_plan_waves:
+  - disposition: "completed"
+    evidence_refs:
+      - "README.md"
+      - "tied-project/vocab/routing.md"
+    id: "w4-integrate"
+    slug: "build-plan-wave"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/PROGRAM-TASK-REGISTER.md"
+    id: "w1-register-core"
+    slug: "build-plan-wave"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/PROGRAM-TASK-REGISTER.md"
+    id: "w2-priority-snapshot"
+    slug: "build-plan-wave"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/PROGRAM-TASK-REGISTER.md"
+    id: "w3-deps-archive"
+    slug: "build-plan-wave"
+  - disposition: "completed"
+    evidence_refs:
+      - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/evidence/register-inventory.v1.md"
+    id: "w0-inventory"
+    slug: "build-plan-wave"
 copy_hygiene: "execution_evidence.request = PLAN-STDD-PROGRAM-REGISTER-DOGFOOD; no inherited parent close-out."
 description: "Tracker for STDD PROGRAM-TASK-REGISTER dogfood bootstrap (operational PLAN under parent REQ-TIED_PROGRAM_TASK_REGISTER)."
 execution_evidence:
@@ -85,30 +112,3 @@ steps:
     slug: "gate-pseudocode-validation"
     tracking:
       status: "not_applicable"
-build_plan_waves:
-  - disposition: "completed"
-    evidence_refs:
-      - "tied-project/working/REQ-TIED_PROGRAM_TASK_REGISTER/store-dogfood-register/evidence/register-inventory.v1.md"
-    id: "w0-inventory"
-    slug: "build-plan-wave"
-  - disposition: "completed"
-    evidence_refs:
-      - "tied-project/working/PROGRAM-TASK-REGISTER.md"
-    id: "w1-register-core"
-    slug: "build-plan-wave"
-  - disposition: "completed"
-    evidence_refs:
-      - "tied-project/working/PROGRAM-TASK-REGISTER.md"
-    id: "w2-priority-snapshot"
-    slug: "build-plan-wave"
-  - disposition: "completed"
-    evidence_refs:
-      - "tied-project/working/PROGRAM-TASK-REGISTER.md"
-    id: "w3-deps-archive"
-    slug: "build-plan-wave"
-  - disposition: "completed"
-    evidence_refs:
-      - "tied-project/vocab/routing.md"
-      - "README.md"
-    id: "w4-integrate"
-    slug: "build-plan-wave"

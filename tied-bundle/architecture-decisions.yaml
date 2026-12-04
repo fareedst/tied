@@ -379,6 +379,19 @@ ARCH-TIED_FIDELITY_RESEARCH:
       - "IMPL-TIED_FIDELITY_RESEARCH"
     requirements:
       - "REQ-TIED_FIDELITY_RESEARCH"
+ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT:
+  cross_references:
+    - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  detail_file: "architecture-decisions/ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT.yaml"
+  name: "Multi-language client artifact layout"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE"
+    requirements:
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+    tests:
+      - "multi-language-client-methodology-doc.test.mjs"
 ARCH-TIED_SPONSOR_AGENT_RELATIONSHIP:
   cross_references:
     - "REQ-TIED_SPONSOR_AGENT_RELATIONSHIP"

@@ -1,18 +1,23 @@
+adversarial_inquiry:
+  depth_tier: "minimal"
+  gate_policy: "advisory"
+  status: "not_applicable"
 copy_hygiene: "execution_evidence.request = REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL; close-out 2026-12-03."
 description: "Close-out tracker — REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL."
 execution_evidence:
   completed:
-    - "translate-sponsor-intent"
     - "change-definition"
     - "impact-discovery"
-    - "risk-assessment"
-    - "test-strategy"
-    - "unit-test-red"
-    - "unit-test-green"
-    - "verification-gate"
     - "persist-citdp-record"
+    - "risk-assessment"
     - "sync-tied-stack"
+    - "test-strategy"
+    - "translate-sponsor-intent"
+    - "unit-test-green"
+    - "unit-test-red"
+    - "verification-gate"
   request: "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+plan_phase: "close-out"
 record_identity:
   change_request_id: "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
   citdp_path: "tied-project/citdp/CITDP-REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL.yaml"
@@ -25,11 +30,6 @@ risk_snapshot:
   depth_tier: "minimal"
   gate_policy: "advisory"
   profile_depth: "minimal"
-adversarial_inquiry:
-  depth_tier: "minimal"
-  gate_policy: "advisory"
-  status: "not_applicable"
-plan_phase: "close-out"
 steps:
   - disposition: "completed"
     slug: "translate-sponsor-intent"

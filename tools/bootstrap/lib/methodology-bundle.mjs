@@ -99,30 +99,31 @@ function linkPath(target, linkDest) {
 }
 
 /**
+ * Re-link or recopy inherited methodology indexes and detail trees from the store (live or pinned).
+ * [IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE] [REQ-TIED_MULTI_LANGUAGE_CLIENT] — refresh must pick up new index tokens on every --refresh, not only first materialize.
+ *
  * @param {string} projectRoot
  * @param {string} storeRoot
  * @param {"live"|"pinned"} choice
  * @returns {string} Absolute client tied-bundle root (flattened methodology corpus).
  */
-export function materializeLinkedMethodologyBundle(projectRoot, storeRoot, choice) {
+export function refreshLinkedMethodologyBundle(projectRoot, storeRoot, choice) {
   const layout = resolveTiedLayout(projectRoot);
   const bundleRoot = layout.bundleDir;
-  if (fs.existsSync(path.join(bundleRoot, "requirements.yaml"))) {
+  const hasBundle = fs.existsSync(path.join(bundleRoot, "requirements.yaml"));
+  const pinned = path.join(storeRoot, "mcp-server", "methodology-bundle", "corpus");
+  const pinnedReady = fs.existsSync(path.join(pinned, "requirements.yaml"));
+
+  if (choice === "pinned" && pinnedReady && !hasBundle) {
+    fs.mkdirSync(bundleRoot, { recursive: true });
+    for (const name of fs.readdirSync(pinned)) {
+      linkPath(path.join(pinned, name), path.join(bundleRoot, name));
+    }
     return bundleRoot;
   }
 
-  if (choice === "pinned") {
-    const pinned = path.join(storeRoot, "mcp-server", "methodology-bundle", "corpus");
-    if (fs.existsSync(path.join(pinned, "requirements.yaml"))) {
-      fs.mkdirSync(bundleRoot, { recursive: true });
-      for (const name of fs.readdirSync(pinned)) {
-        linkPath(path.join(pinned, name), path.join(bundleRoot, name));
-      }
-      return bundleRoot;
-    }
-  }
-
-  const storeIndexRoot = resolveStoreMethodologyIndexRoot(storeRoot);
+  const storeIndexRoot =
+    choice === "pinned" && pinnedReady ? pinned : resolveStoreMethodologyIndexRoot(storeRoot);
   fs.mkdirSync(bundleRoot, { recursive: true });
 
   const manifest = loadManifest();
@@ -147,6 +148,16 @@ export function materializeLinkedMethodologyBundle(projectRoot, storeRoot, choic
   }
 
   return bundleRoot;
+}
+
+/**
+ * @param {string} projectRoot
+ * @param {string} storeRoot
+ * @param {"live"|"pinned"} choice
+ * @returns {string} Absolute client tied-bundle root (flattened methodology corpus).
+ */
+export function materializeLinkedMethodologyBundle(projectRoot, storeRoot, choice) {
+  return refreshLinkedMethodologyBundle(projectRoot, storeRoot, choice);
 }
 
 /**

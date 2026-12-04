@@ -1,36 +1,28 @@
 CITDP-REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL:
+  adversarial_inquiry:
+    depth_tier: "minimal"
+    gate_policy: "advisory"
+    status: "not_applicable"
   change_definition:
-    current_behavior: >-
-      TIED clients inherit documentation-principles and visual-encoding vocab but lack a bundled
-      early-lifecycle path to author docs/PROJECT_OVERVIEW.md with multi-channel visuals and a
-      README link. Bootstrap lists six standalone client skills only; no project-overview skill or
-      inherited client-project-overview-writing guide.
-    desired_behavior: >-
-      Seventh standalone skill project-overview installs via manifest; inherited guide
-      client-project-overview-writing.md and template project-overview.v1.template.md ship on
-      tied-install; procedure writes docs/PROJECT_OVERVIEW.md plus README Project overview
-      link only; six default Mermaid figures, TIED mirror table, dom.* palette; advisory
-      checklist slug client-project-overview; cross-links in client-development-index and vocab.
+    current_behavior: "TIED clients inherit documentation-principles and visual-encoding vocab but lack a bundled early-lifecycle path to author docs/PROJECT_OVERVIEW.md with multi-channel visuals and a README link. Bootstrap lists six standalone client skills only; no project-overview skill or inherited client-project-overview-writing guide."
+    desired_behavior: "Seventh standalone skill project-overview installs via manifest; inherited guide client-project-overview-writing.md and template project-overview.v1.template.md ship on tied-install; procedure writes docs/PROJECT_OVERVIEW.md plus README Project overview link only; six default Mermaid figures, TIED mirror table, dom.* palette; advisory checklist slug client-project-overview; cross-links in client-development-index and vocab."
     non_goals:
+      - "Blocking verification-gate on overview completion"
+      - "Product src/ edits"
       - "Promoting store-only readme-information-architecture to clients"
       - "README full IA rewrite"
       - "REQ/ARCH/IMPL mint when skill runs on client"
-      - "Product src/ edits"
-      - "Blocking verification-gate on overview completion"
     success_criteria:
-      - "client-skills-catalog.test.mjs expects seven standalone skills including project-overview"
       - "brownfield-client-doc-stack-contract asserts guide and template in manifest"
-      - "project-overview-skill.test.ts static install and boundary smoke passes"
       - "client-project-overview-writing.md covers visual channels and facet checklist"
+      - "client-skills-catalog.test.mjs expects seven standalone skills including project-overview"
+      - "project-overview-skill.test.ts static install and boundary smoke passes"
       - "tied_validate_consistency passes after YAML mint"
     unchanged_behavior:
-      - "workflow-visualization output paths and procedure"
       - "Store facilitator skills"
+      - "workflow-visualization output paths and procedure"
   completion_criteria:
-    focused_tests: >-
-      tools/bootstrap/lib/client-skills-catalog.test.mjs;
-      mcp-server/src/e2e/project-overview-skill.test.ts;
-      mcp-server/src/e2e/brownfield-client-doc-stack-contract.test.ts
+    focused_tests: "tools/bootstrap/lib/client-skills-catalog.test.mjs; mcp-server/src/e2e/project-overview-skill.test.ts; mcp-server/src/e2e/brownfield-client-doc-stack-contract.test.ts"
     persist_policy: "persist CITDP on close-out to tied-project/citdp/"
     verification: "tied_validate_consistency"
   evidence:
@@ -43,21 +35,17 @@ CITDP-REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL:
   impact_analysis:
     depends_on:
       - "REQ-PROMPT_TYPE_GLOBAL_SKILLS"
-      - "REQ-TIED_CLIENT_BOOTSTRAP_SKILLS"
       - "REQ-TIED_BROWNFIELD_INTENT_ELEVATION"
+      - "REQ-TIED_CLIENT_BOOTSTRAP_SKILLS"
       - "REQ-TIED_WORKFLOW_VISUALIZATION_SKILL"
     tied_tokens_new:
-      - "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
       - "ARCH-TIED_CLIENT_PROJECT_OVERVIEW_SKILL_BOUNDARY"
       - "IMPL-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
+      - "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
   leap_feedback:
-    status: "applied"
     propagation: "REQ-TIED_CLIENT_BOOTSTRAP_SKILLS catalog count; seven standalone skills"
+    status: "applied"
   record_identity:
     change_request_id: "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL"
     date: "2026-12-03"
     title: "Client project overview skill and writing guide"
-  adversarial_inquiry:
-    depth_tier: "minimal"
-    gate_policy: "advisory"
-    status: "not_applicable"
