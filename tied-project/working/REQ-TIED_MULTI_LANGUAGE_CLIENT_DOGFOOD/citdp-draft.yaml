@@ -1,0 +1,112 @@
+CITDP-REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD:
+  change_definition:
+    current_behavior: "REQ-TIED_MULTI_LANGUAGE_CLIENT shipped an inherited polyglot guide (2026-12-03) with a worked example that still treats Go as planned and defers cln-zip pilot enrollment. Checklist and pseudocode docs do not yet encode tri-spine harness, metric-aligned witnesses, or Wave A TIED backfill lessons from the cln-zip pilot."
+    desired_behavior: "Store ingests cln-zip tri-spine evidence via formal client feedback upstream, updates inherited methodology and targeted checklist/pseudocode hooks to reflect Ruby+Go+TS reality, and mints REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD with contract tests proving guide/glossary freshness."
+    non_goals:
+      - "cln-zip product code changes from stdd workspace"
+      - "MCP multi-language source graph or unified tied_verify matrix"
+      - "Re-opening REQ-TIED_MULTI_LANGUAGE_CLIENT implementation status"
+      - "Mandatory Wave B *_RUBY rename for all brownfield clients"
+    success_criteria:
+      - "pilot-recommendations.v1.md and feedback receipt manifest exist under working evidence"
+      - "Guide worked example describes tri-spine without Go-planned-only text"
+      - "At least five upstream_to_store feedback observations captured from cln-zip"
+      - "Extended multi-language-client-methodology-doc tests pass"
+      - "tied_validate_consistency passes after dogfood tokens minted"
+    unchanged_behavior: "Single-language clients; parent multi-language manifest gate; methodology read-only bundle policy in clients."
+  completion_criteria:
+    activation:
+      artifact_hashes: {}
+      phase: "verification"
+      project_id: "~"
+      request_token: "REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+      run_id: "~"
+      scope: []
+      scope_hash: "~"
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "Doc contract tests + feedback receipt manifest + tied_validate_consistency"
+  evidence:
+    command_seq:
+      - "node --test tools/bootstrap/lib/multi-language-client-methodology-doc.test.mjs"
+      - "node --test tools/bootstrap/lib/verify.test.mjs"
+      - "cd mcp-server && npx tsx --test src/e2e/client-feedback-capture-contract.test.ts"
+    manifest_reference: "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD/evidence/pilot-evidence-manifest.v1.json"
+    profile_reference: "~"
+    proof_boundaries:
+      - "cln-zip harness execution optional manual on macOS"
+      - "Feedback capture runs from cln-zip TIED_BASE_PATH not store"
+  impact_analysis:
+    impl_inventory_notes: "IMPL-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD sidecar for feedback compose + doc edit steps; content LEAP on parent guide without re-minting REQ-TIED_MULTI_LANGUAGE_CLIENT"
+    modules_or_boundaries: "tied-bundle/docs, tied-project/vocab, tied-bundle/templates, tools/bootstrap tests, tied-project feedback.yaml/inbox, agent-req-implementation-checklist.md source"
+    tied_tokens_affected:
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+      - "IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE"
+    tied_tokens_new:
+      - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+      - "IMPL-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+  leap_feedback:
+    divergences_from_analysis: "none at plan time"
+    record_status: "applied"
+    tied_stack_updates_required:
+      - "Content LEAP on inherited guide/glossary without re-minting parent REQ"
+      - "Mint dogfood REQ/ARCH/IMPL at build-plan"
+  record_identity:
+    change_request_id: "REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+    recorded_at: "2026-12-04"
+    title: "Multi-language client dogfood — cln-zip pilot ingest"
+  risk_analysis:
+    abuse_cases:
+      - "Agent claims methodology updated without feedback receipts"
+      - "Agent edits cln-zip tied-project from store workspace with wrong TIED_BASE_PATH"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "Guide updated but feedback manifest empty"
+        - "Fleet guide embeds sponsor-local file:// paths"
+      depth_change_waiver: null
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "If contract tests still allow Go-planned-only text, pilot loop not closed"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD/PLAN.md"
+        - "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD/test-strategy.md"
+        - "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD/evidence/pilot-recommendations.v1.md"
+      falsification_questions:
+        - "Can close-out pass without upstream_to_store feedback ids?"
+        - "Does the guide still contradict cln-zip README tri-spine section?"
+      gate_policy: "advisory"
+      integrated_waiver: null
+      not_applicable_policy:
+        rationale: "Doc + feedback ingest + static contracts at minimal depth"
+        slug: "sub-adversarial-inquiry-pass"
+      prior_depth_tier: null
+      rationale: "Pilot synthesis and methodology refresh; no Mode B product tests in store build"
+      research_profile: "integrated-agent"
+      strict_eligibility_prerequisites: []
+    quality_evidence_matrix:
+      - applicability: "applicable"
+        artifact_kind: "manifest_ref"
+        path: "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD/evidence/feedback-receipt-manifest.v1.json"
+  test_strategy:
+    composition_notes: "Reuse existing feedback ingest unit/e2e tests; no new harness MCP"
+    e2e_justification: "Not required — doc contracts sufficient"
+    red_sequence:
+      - "Extend multi-language-client-methodology-doc.test.mjs for tri-spine staleness guards"
+    security_notes: "Feedback bodies are witness text only; no secrets"
+  tdd_sequence:
+    composition: "not_applicable"
+    unit_code: "methodology docs and contract tests"
+    unit_test: "multi-language-client-methodology-doc.test.mjs dogfood describe"

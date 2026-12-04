@@ -271,6 +271,7 @@ This section is **optional guidance** only. Checklist order and gating are uncha
      | *(populated per IMPL)* | | | | |
 
      Code files and Test files list **existing** artifacts for discovery only — not permission to create new files. Do not add or modify production source or automated tests in this step; new or changed implementation artifacts begin at `unit-test-red` (tests) and `unit-test-green` (production code) after pseudo-code is validated and persisted.
+   - **A4. Polyglot posture (`[PROC-MULTI_LANGUAGE_CLIENT]`):** When the change touches or adds an implementation spine, list **active spines**, language suffixes (`_RUBY`, `_GO`, `_TS`, …), per-spine harness commands, and whether **Wave A backfill** is required (all prior-spine `*_{LANG}` ARCH/IMPL enrolled in TIED indexes before RED on the next spine). PRELOAD [multi-language-implementation.md](../../tied-project/vocab/multi-language-implementation.md).
 
 6. **Stop expanding** when no new IMPLs share code paths, REQ/ARCH tokens, or `composed_with` links with the current set.
 7. **Async in scope disposition (`async_in_scope`)** — W2 introduces this Tracker field; it does **not** exist before W2 authorization:

@@ -3330,6 +3330,10 @@ IMPL-TIED_METHODOLOGY_VERSION_ON_DEMAND:
   detail_file: "implementation-decisions/IMPL-TIED_METHODOLOGY_VERSION_ON_DEMAND.yaml"
   name: "Methodology version on demand implementation"
   status: "Implemented"
+IMPL-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD:
+  detail_file: "implementation-decisions/IMPL-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD.yaml"
+  name: "Multi-language client dogfood delivery"
+  status: "Active"
 IMPL-TIED_MULTI_LANGUAGE_CLIENT_GUIDE:
   cross_references:
     - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT"

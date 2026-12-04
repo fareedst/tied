@@ -1,0 +1,5 @@
+Ingest cln-zip tri-spine pilot into multi-language methodology.
+
+Close the dogfood loop after cln-zip Ruby/Go/TS success: upstream Kaizen feedback,
+tri-spine guide and vocab refresh, checklist and pseudocode hooks, and
+REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD with contract tests.

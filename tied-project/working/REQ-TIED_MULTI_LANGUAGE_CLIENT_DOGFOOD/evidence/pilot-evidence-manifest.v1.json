@@ -1,0 +1,27 @@
+{
+  "schema": "pilot-evidence-manifest.v1",
+  "request_token": "REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD",
+  "pilot_repo": {
+    "name": "cln-zip",
+    "remote": "https://github.com/fareedst/cln-zip",
+    "local_path": "/Users/fareed/Documents/dev/ruby/cln-zip",
+    "audit_date": "2026-12-04",
+    "git_head": "c02cc57f0206d72636a3a5050feeafa29576ecfd"
+  },
+  "clusters": ["FB-C01", "FB-C02", "FB-C03", "FB-C04", "FB-C05", "FB-C06", "FB-C07"],
+  "paths": [
+    "README.md",
+    "docs/PROJECT_OVERVIEW.md",
+    "scripts/verify-spines.sh",
+    "testdata/archives/",
+    "tied-project/vocab/multi-language-implementation.md",
+    "tied-project/working/REQ-CLN_ZIP_GO_SPINE/PLAN.md",
+    "tied-project/working/REQ-CLN_ZIP_TS_SPINE/PLAN.md",
+    "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/PLAN.md",
+    "tied-project/working/REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL/PLAN.md"
+  ],
+  "store_stale_refs": [
+    "tied-bundle/docs/multi-language-client-implementation.md"
+  ],
+  "recommendations_doc": "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD/evidence/pilot-recommendations.v1.md"
+}

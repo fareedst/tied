@@ -1,0 +1,27 @@
+IMPL-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD:
+  cross_references:
+    architecture:
+      - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+      - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT"
+    requirements:
+      - "REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+  essence_pseudocode_path: "implementation-decisions/IMPL-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD-pseudocode.md"
+  implementation_approach:
+    details:
+      - "tied-bundle/docs/multi-language-client-implementation.md"
+      - "tied-bundle/templates/multi-language-test-strategy.v1.template.md"
+      - "tied-project/vocab/multi-language-implementation.md"
+      - "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD/evidence/feedback-receipt-manifest.v1.json"
+      - "tools/bootstrap/lib/multi-language-client-methodology-doc.test.mjs"
+    summary: "Feedback capture from pilot client, methodology doc LEAP, contract tests."
+  name: "Multi-language client dogfood delivery"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+    requirements:
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+    tests:
+      - "client-feedback-capture-contract.test.ts"
+      - "multi-language-client-methodology-doc.test.mjs"

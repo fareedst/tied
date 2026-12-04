@@ -4,10 +4,15 @@
 
 ## Active implementation spines
 
-| Language | ARCH (layout) | IMPL | Harness command | Mode B test_path |
-| --- | --- | --- | --- | --- |
-| Ruby | | | `ruby -Ilib test/...` | |
-| Go | | | `go test ./...` | |
+| Language | ARCH (layout) | IMPL | Harness command | Mode B test_path | metric / witness id |
+| --- | --- | --- | --- | --- | --- |
+| Ruby | | | `ruby -Ilib test/...` | | Ruby `test_*` suffix |
+| Go | | | `go test ./...` | | `// metric:` suffix |
+| TypeScript | | | `(cd ts && npm test)` | | `// metric:` suffix |
+
+## Combined harness (optional)
+
+Document a fail-fast script (for example `scripts/verify-spines.sh`) that runs each row’s harness in order without mixing test binaries.
 
 ## Parity classes
 

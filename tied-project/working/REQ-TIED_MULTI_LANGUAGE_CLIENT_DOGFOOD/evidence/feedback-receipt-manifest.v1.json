@@ -1,0 +1,36 @@
+{
+  "schema": "feedback-receipt-manifest.v1",
+  "request_token": "REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD",
+  "status": "complete",
+  "minimum_receipts": 5,
+  "tied_store_root_at_capture": "/Users/fareed/Documents/dev/chatgpt/stdd",
+  "clusters": {
+    "FB-C01": {
+      "client_feedback_id": "fb-mx96y9b5-3pbjlp",
+      "store_feedback_id": "fb-mx96y9b7-arbcd8",
+      "upstream_disposition": "ingested"
+    },
+    "FB-C02": {
+      "client_feedback_id": "fb-mx96yeka-t3ur33",
+      "store_feedback_id": "fb-mx96yekb-tarr37",
+      "upstream_disposition": "ingested"
+    },
+    "FB-C03": {
+      "client_feedback_id": "fb-mx96yeiu-nijpbo",
+      "store_feedback_id": "fb-mx96yeiv-hynsir",
+      "upstream_disposition": "ingested"
+    },
+    "FB-C04": {
+      "client_feedback_id": "fb-mx96yekj-n11h7e",
+      "store_feedback_id": "fb-mx96yekk-p0tuqk",
+      "upstream_disposition": "ingested"
+    },
+    "FB-C05": {
+      "client_feedback_id": "fb-mx96yel5-198hjq",
+      "store_feedback_id": "fb-mx96yel7-czz81w",
+      "upstream_disposition": "ingested"
+    },
+    "FB-C06": { "optional": true, "client_feedback_id": null, "store_feedback_id": null },
+    "FB-C07": { "optional": true, "client_feedback_id": null, "store_feedback_id": null }
+  }
+}

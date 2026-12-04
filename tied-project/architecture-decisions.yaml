@@ -2712,6 +2712,10 @@ ARCH-TIED_METHODOLOGY_VERSION_ON_DEMAND:
   detail_file: "architecture-decisions/ARCH-TIED_METHODOLOGY_VERSION_ON_DEMAND.yaml"
   name: "Methodology version on demand via server_info"
   status: "Accepted"
+ARCH-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD:
+  detail_file: "architecture-decisions/ARCH-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD.yaml"
+  name: "Multi-language client dogfood evidence model"
+  status: "Active"
 ARCH-TIED_MULTI_LANGUAGE_CLIENT_LAYOUT:
   cross_references:
     - "REQ-TIED_MULTI_LANGUAGE_CLIENT"

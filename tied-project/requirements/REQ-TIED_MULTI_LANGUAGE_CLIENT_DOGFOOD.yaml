@@ -1,0 +1,41 @@
+REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD:
+  category: "Process"
+  description: "Ingest cln-zip tri-spine pilot evidence via upstream feedback and update inherited multi-language methodology to match Ruby+Go+TS reality."
+  name: "Multi-language client dogfood — cln-zip pilot ingest"
+  priority: "P2"
+  related_requirements:
+    depends_on:
+      - "REQ-FEEDBACK_TO_TIED"
+      - "REQ-TIED_CLIENT_FEEDBACK_CAPTURE"
+      - "REQ-TIED_CLIENT_FEEDBACK_STORE_INGEST"
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+    related_to:
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  satisfaction_criteria:
+    - criterion: "agent-req-implementation-checklist impact-discovery A4 and pseudocode Track C polyglot pointer."
+      id: "SC-CHECKLIST-HOOK"
+    - criterion: "Dogfood describe in multi-language-client-methodology-doc.test.mjs passes."
+      id: "SC-CONTRACTS"
+      metric: "multi-language-client-methodology-doc.test.mjs"
+    - criterion: "feedback-receipt-manifest lists at least five upstream_to_store feedback ids."
+      id: "SC-FEEDBACK-RECEIPT"
+    - criterion: "Inherited guide documents tri-spine, _TS, verify-spines; removes Go-planned-only worked example."
+      id: "SC-GUIDE-TRISPINE"
+      metric: "multi-language-client-methodology-doc.test.mjs"
+    - criterion: "pilot-recommendations.v1.md and pilot-evidence-manifest under working evidence."
+      id: "SC-PILOT-SYNTH"
+    - criterion: "tied-project/vocab/multi-language-implementation.md defines tri-spine, _TS, verify-spines, Wave A/B."
+      id: "SC-GLOSSARY-TS"
+      metric: "multi-language-client-methodology-doc.test.mjs"
+    - criterion: "tied_validate_consistency passes after dogfood tokens mint."
+      id: "SC-TIED-CONSISTENCY"
+      metric: "tied_validate_consistency"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+    implementation:
+      - "IMPL-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+    tests:
+      - "client-feedback-capture-contract.test.ts"
+      - "multi-language-client-methodology-doc.test.mjs"

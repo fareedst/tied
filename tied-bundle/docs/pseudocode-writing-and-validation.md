@@ -112,6 +112,8 @@ Use when **production code and tests already implement the behavior** but **`IMP
 
 **Evidence order for this track:** read **tests and code** → author or refresh **IMPL sidecar** → sync **comments** (and optional full-block copies per policy). Do **not** rewrite passing tests or product logic except to fix comments/traceability or documented bugs.
 
+**Polyglot clients:** maintain one **`IMPL-*_{LANG}`** sidecar per active spine. Brownfield backfill (code and tests already green) may scope to pseudo-code + three-way block-lead alignment only — skip product **unit-test-red** / **unit-test-green** for logic already shipped, per working PLAN and checklist waiver. See [multi-language-client-implementation.md](multi-language-client-implementation.md) and `[PROC-MULTI_LANGUAGE_CLIENT]`.
+
 **Executable agent prompt (copy-paste):** [impl-pseudocode-from-code-agent-prompt.md](impl-pseudocode-from-code-agent-prompt.md).
 
 If REQ/ARCH/IMPL indexes are thin, seed traceability with [PROC-TIED_BOOTSTRAP_FROM_TESTS] in [processes.md](processes.md) before Track C.

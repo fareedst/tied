@@ -1,0 +1,24 @@
+ARCH-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD:
+  consequences:
+    negative:
+      - "Extra close-out steps for pilot ingest features"
+    positive:
+      - "Feedback ids link store inbox rows to working evidence"
+      - "Fleet inherits tri-spine guidance grounded in pilot"
+  context: "Store methodology refresh from first polyglot pilot client"
+  cross_references:
+    implementation:
+      - "IMPL-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+    requirements:
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+  decision: "Pilot evidence is read-only from client repo manifests; Kaizen feedback receipts are mandatory provenance before closing dogfood REQ; methodology edits ship in store tied-bundle/docs and tied-project/vocab."
+  name: "Multi-language client dogfood evidence model"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+    requirements:
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD"
+    tests:
+      - "multi-language-client-methodology-doc.test.mjs"

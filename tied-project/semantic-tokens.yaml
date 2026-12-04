@@ -1447,6 +1447,12 @@ ARCH-TIED_METHODOLOGY_COMPOSITION_MATRIX:
 ARCH-TIED_METHODOLOGY_VERSION_ON_DEMAND:
   description: "server_info extensions namespace for methodology semver"
   type: "architecture"
+ARCH-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD:
+  category: "architecture"
+  description: "Pilot evidence and feedback linkage for multi-language dogfood"
+  source_index: "architecture-decisions.yaml"
+  status: "Active"
+  type: "ARCH"
 ARCH-TIED_NETFLIX_ONTOLOGY_OBSERVABILITY_WAVE3:
   cross_references:
     - "IMPL-TIED_NETFLIX_ONTOLOGY_OBSERVABILITY_WAVE3"
@@ -3657,6 +3663,12 @@ IMPL-TIED_METHODOLOGY_COMPOSITION_MATRIX:
 IMPL-TIED_METHODOLOGY_VERSION_ON_DEMAND:
   description: "Resolver, server_info extension, loader and W7 updates"
   type: "implementation"
+IMPL-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD:
+  category: "implementation"
+  description: "Deliver dogfood methodology refresh and feedback receipts"
+  source_index: "implementation-decisions.yaml"
+  status: "Active"
+  type: "IMPL"
 IMPL-TIED_NETFLIX_ONTOLOGY_OBSERVABILITY_WAVE3:
   cross_references:
     - "ARCH-TIED_NETFLIX_ONTOLOGY_OBSERVABILITY_WAVE3"
@@ -6086,6 +6098,12 @@ REQ-TIED_METHODOLOGY_COMPOSITION_MATRIX:
 REQ-TIED_METHODOLOGY_VERSION_ON_DEMAND:
   description: "Deprecate per-turn TIEDv stamp; expose semver via server_info extensions.tied.methodology"
   type: "requirement"
+REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD:
+  category: "requirements"
+  description: "cln-zip tri-spine pilot ingest into store methodology"
+  source_index: "requirements.yaml"
+  status: "Active"
+  type: "REQ"
 REQ-TIED_NETFLIX_ONTOLOGY_OBSERVABILITY_WAVE3:
   cross_references:
     - "ARCH-TIED_NETFLIX_ONTOLOGY_OBSERVABILITY_WAVE3"

@@ -1,0 +1,14 @@
+{
+  "run_id": "close-out-mlc-dogfood-2026-12-04-final",
+  "merged_decision": {
+    "allowed": true,
+    "gate_allowed": true,
+    "envelope_ok": true,
+    "blocking": false
+  },
+  "envelope": {
+    "blocking_gap_count": 0,
+    "path": "tied-project/working/REQ-TIED_MULTI_LANGUAGE_CLIENT_DOGFOOD/evidence/request-evidence-envelope.v1.json"
+  },
+  "commit": "c2e61398"
+}
