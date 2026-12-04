@@ -22,6 +22,8 @@ REQ-TIED_VISUALIZATION_REPORT_BACKLOG:
       - "REQ-TIED_EDPC_COMPREHENSION"
       - "REQ-TIED_SOURCE_GRAPH_COMPREHENSION"
   satisfaction_criteria:
+    - criterion: "All Sponsor and skills priority P1 backlog rows shipped with resolvable evidence paths"
+      metric: "visualization-report-backlog-validate.test.mjs P1-S3 TS-9"
     - criterion: "CATALOG.md links backlog without new REQ mint prose"
       metric: "test-strategy TS-3 TS-4"
     - criterion: "docs/PROJECT_OVERVIEW.md and expanded stdd-workflows sections B1 D1 I2 I3 after P1 slice"

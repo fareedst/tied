@@ -4,7 +4,7 @@
 
 **Proof boundary:** Row `status` is dogfood/operator queue state — not `tied_verify` and not REQ **Implemented**.
 
-**Updated:** 2026-12-04 (`@non-tied-build` P0 shipped gate).
+**Updated:** 2026-12-04 (`@build-plan` P1b Sponsor/skills shipped gate).
 
 ---
 
@@ -54,34 +54,34 @@ Table header (frozen for validator):
 | id | title | class | status | priority | generator | evidence_path | owner | proof_note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | VRB-S-001 | Project overview hub | sponsor_markdown | shipped | P1 | `@project-overview` | docs/PROJECT_OVERVIEW.md | REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL | six figures; skill quality not_measured |
-| VRB-S-002 | Workflow hub stdd | sponsor_markdown | partial | P1 | `@workflow-visualization` | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | P1 sections B1 D1 I2 I3 added |
-| VRB-S-003 | Corpus map report | sponsor_markdown | partial | P1 | EDPC manual / MCP | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/reports/tied-project-corpus-map.md | REQ-TIED_META_HUB_REPRESENTATION | tier header |
-| VRB-S-004 | Code-to-token map | sponsor_markdown | partial | P1 | EDPC manual | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/reports/code-to-token-map.md | REQ-TIED_META_HUB_REPRESENTATION | sample rows |
+| VRB-S-002 | Workflow hub stdd | sponsor_markdown | shipped | P1 | `@workflow-visualization` | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | P1 perspective set shipped; P2 slots open |
+| VRB-S-003 | Corpus map report | sponsor_markdown | shipped | P1 | EDPC manual / MCP | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/reports/tied-project-corpus-map.md | REQ-TIED_META_HUB_REPRESENTATION | baseline aa31f817; tier header |
+| VRB-S-004 | Code-to-token map | sponsor_markdown | shipped | P1 | EDPC manual | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/reports/code-to-token-map.md | REQ-TIED_META_HUB_REPRESENTATION | sample rows + VRB validator |
 | VRB-S-005 | Harness size catalog | harness_catalog | shipped | P1 | committed doc | docs/agent-harness-evaluation/catalogs/catalog-tied-size-and-trial-statistics.md | REQ-TIED_PROJECT_SIZE_OPERATIONAL_UTF8_MASS | cohort policy |
 | VRB-S-006 | WF trial prompts catalog | harness_catalog | shipped | P1 | committed doc | docs/agent-harness-evaluation/catalogs/catalog-traditional-workflow-trial-prompts.md | REQ-WF_TRIAL_MODEL_CATALOG_RESOLVE | trial inventory |
 | VRB-S-007 | Harness metering catalog | harness_catalog | shipped | P1 | committed doc | docs/agent-harness-evaluation/catalogs/catalog-harness-metering-lite-workflow.md | REQ-TIED_HARNESS_METERING_CANARY | wf-meter-01 |
-| WF-A1 | Perspective system context | sponsor_markdown | partial | P1 | workflow reference A1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | section present |
-| WF-A2 | Perspective solution topology | sponsor_markdown | partial | P1 | workflow reference A2 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | section present |
-| WF-A3 | Perspective layer dependencies | sponsor_markdown | partial | P1 | workflow reference A3 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | section present |
-| WF-A4 | Perspective operator path | sponsor_markdown | partial | P1 | workflow reference A4 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | section present |
-| WF-B1 | Perspective deployment topology | sponsor_markdown | partial | P1 | workflow reference B1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | P1 build adds section |
+| WF-A1 | Perspective system context | sponsor_markdown | shipped | P1 | workflow reference A1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | hub section + diagram |
+| WF-A2 | Perspective solution topology | sponsor_markdown | shipped | P1 | workflow reference A2 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | hub section + diagram |
+| WF-A3 | Perspective layer dependencies | sponsor_markdown | shipped | P1 | workflow reference A3 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | hub section + diagram |
+| WF-A4 | Perspective operator path | sponsor_markdown | shipped | P1 | workflow reference A4 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | hub section + diagram |
+| WF-B1 | Perspective deployment topology | sponsor_markdown | shipped | P1 | workflow reference B1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | declared deployment diagram |
 | WF-B2 | Perspective config plane flags | sponsor_markdown | suggested | P2 | workflow reference B2 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | dashed unless observed |
-| WF-B3 | Perspective source-graph hot path | sponsor_markdown | partial | P1 | workflow reference B3 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | EDPC C |
-| WF-B4 | Perspective declared vs observed | sponsor_markdown | partial | P1 | workflow reference B4 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | SCM table |
-| WF-D1 | Perspective external API plane | sponsor_markdown | partial | P1 | workflow reference D1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | P1 build adds section |
+| WF-B3 | Perspective source-graph hot path | sponsor_markdown | shipped | P1 | workflow reference B3 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | EDPC C |
+| WF-B4 | Perspective declared vs observed | sponsor_markdown | shipped | P1 | workflow reference B4 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | SCM table |
+| WF-D1 | Perspective external API plane | sponsor_markdown | shipped | P1 | workflow reference D1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | outbound integrator diagram |
 | WF-D2 | Perspective inbound integrators | sponsor_markdown | suggested | P2 | workflow reference D2 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | — |
 | WF-D3 | Perspective async messaging | sponsor_markdown | suggested | P2 | workflow reference D3 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | — |
 | WF-E1 | Perspective OLTP persistence | sponsor_markdown | suggested | P2 | workflow reference E1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | — |
-| WF-F1 | Perspective batch utilities | sponsor_markdown | partial | P1 | workflow reference F1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | CLI plane |
+| WF-F1 | Perspective batch utilities | sponsor_markdown | shipped | P1 | workflow reference F1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | CLI plane |
 | WF-F2 | Perspective failure modes | sponsor_markdown | suggested | P2 | workflow reference F2 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | EDPC D |
-| WF-G1 | Perspective security auth | sponsor_markdown | partial | P1 | workflow reference G1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | config plane |
+| WF-G1 | Perspective security auth | sponsor_markdown | shipped | P1 | workflow reference G1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | config plane |
 | WF-G2 | Perspective authz propagation | sponsor_markdown | suggested | P2 | workflow reference G2 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | — |
 | WF-H1 | Perspective UI module map | sponsor_markdown | suggested | P3 | workflow reference H1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | no product UI |
 | WF-H2 | Perspective multi-channel | sponsor_markdown | suggested | P3 | workflow reference H2 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | omitted H* in P1 |
-| WF-I1 | Perspective EDPC choreography | sponsor_markdown | partial | P1 | workflow reference I1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | meta navigation |
-| WF-I2 | Perspective evidence tier boundary | sponsor_markdown | partial | P1 | workflow reference I2 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | P1 build adds section |
-| WF-I3 | Perspective claims traceability | sponsor_markdown | partial | P1 | workflow reference I3 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | P1 build adds section |
-| WF-I4 | Perspective open questions | sponsor_markdown | partial | P1 | workflow reference I4 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | EDPC queues |
+| WF-I1 | Perspective EDPC choreography | sponsor_markdown | shipped | P1 | workflow reference I1 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | meta navigation |
+| WF-I2 | Perspective evidence tier boundary | sponsor_markdown | shipped | P1 | workflow reference I2 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | tier boundary section |
+| WF-I3 | Perspective claims traceability | sponsor_markdown | shipped | P1 | workflow reference I3 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | claims ↔ views |
+| WF-I4 | Perspective open questions | sponsor_markdown | shipped | P1 | workflow reference I4 | docs/stdd-workflows.md | REQ-TIED_WORKFLOW_VISUALIZATION_SKILL | EDPC queues |
 
 ---
 
@@ -102,10 +102,11 @@ Table header (frozen for validator):
 
 ## Appendix — stdd perspective coverage (reference)
 
-| Reference id | In `docs/stdd-workflows.md` after P1 | Backlog ids |
+| Reference id | In `docs/stdd-workflows.md` (P1 shipped) | Backlog ids |
 | --- | --- | --- |
 | A1–A4 | Yes | WF-A1 … WF-A4 |
-| B1, B3, B4 | Yes (B1 added P1) | WF-B1, WF-B3, WF-B4 |
-| D1 | Yes (P1) | WF-D1 |
-| I1, I2, I3, I4 | Yes (I2/I3 added P1) | WF-I1 … WF-I4 |
-| B2, D2–D6, E*, F2+, G2+, H* | No / deferred | WF-B2, WF-D2+, etc. |
+| B1, B3, B4 | Yes | WF-B1, WF-B3, WF-B4 |
+| D1 | Yes | WF-D1 |
+| F1, G1 | Yes | WF-F1, WF-G1 |
+| I1, I2, I3, I4 | Yes | WF-I1 … WF-I4 |
+| B2, D2–D6, E*, F2+, G2+, H* | No / deferred P2+ | WF-B2, WF-D2+, etc. |

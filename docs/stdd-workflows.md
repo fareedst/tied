@@ -4,7 +4,7 @@
 
 **Stack (Declared):** TypeScript/Node MCP under `mcp-server/`; client install via `tools/bootstrap` (`tied-install.sh`); agent orchestration via `@tied/agentstream` and bundled `.cursor/skills/`; traceability corpus in `tied-project/` + read-only methodology in `tied-bundle/`.
 
-**Comprehension source:** `DOC-STDD-TIED-PROJECT-BROWNFIELD` · **Baseline:** `cf321c96` · **Tier:** `toolchain_readonly` (see [edpc-publish-manifest.v1.json](../tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/edpc/edpc-publish-manifest.v1.json))
+**Comprehension source:** `DOC-STDD-TIED-PROJECT-BROWNFIELD` · **Baseline:** `aa31f817` · **Evidence tier:** `toolchain_readonly` (see [edpc-publish-manifest.v1.json](../tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/edpc/edpc-publish-manifest.v1.json))
 
 Machine evidence: [tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/](../tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/) · Corpus map: [tied-project-corpus-map.md](../tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/reports/tied-project-corpus-map.md)
 

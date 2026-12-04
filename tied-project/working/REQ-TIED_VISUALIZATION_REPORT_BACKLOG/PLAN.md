@@ -11,7 +11,7 @@
 | **depth_tier** | `minimal` |
 | **gate_policy** | `advisory` |
 | **profile_depth** | `not_measured` |
-| **plan_phase** | `closed` (P0–P1 committed; P2+ deferred) |
+| **plan_phase** | `closed` (P1b shipped gate committed) |
 | **refine_pass** | 2 (2026-12-04) |
 
 ---
@@ -201,6 +201,14 @@ Markdown table columns (exact header row for parser):
 
 **Out of P1:** Full D*/E* suite; comparison scatter (P2); polyglot source-graph viz (P3).
 
+### Slice P1b — P1 backlog shipped gate (`@build-plan` 2026-12-04)
+
+| VRB id | Action |
+| --- | --- |
+| VRB-P1b-01 | `assertSponsorSkillsP1Shipped` + test **P1-S3** |
+| VRB-P1b-02 | EDPC exemplar baseline sync (corpus-map, code-to-token, stdd-workflows hub) |
+| VRB-P1b-03 | Promote all **Sponsor and skills** `priority: P1` rows to `shipped`; close-out |
+
 ### Slice P2+ — Long-term waves
 
 | Wave | Items |
@@ -220,6 +228,6 @@ See [test-strategy.md](test-strategy.md).
 
 **plan_phase:** `closed`
 
-**Do next:** P2+ waves (comparison scatter, perspective-diff) as optional follow-on REQ or non-TIED plan extension.
+**Do next:** P2+ waves optional. P1 Sponsor/skills rows enforced by P1-S3.
 
 **Build evidence:** `tools/bootstrap/lib/visualization-report-backlog-validate.test.mjs` green; gates under `gates/`.

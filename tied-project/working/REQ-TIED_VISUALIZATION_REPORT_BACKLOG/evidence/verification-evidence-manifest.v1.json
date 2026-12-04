@@ -2,33 +2,65 @@
   "command_results": [
     {
       "artifacts": [
-        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/quality-manifest/backlog-validator.stderr.txt",
-        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/quality-manifest/backlog-validator.stdout.txt"
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/quality-manifest/citdp-evidence-1.stderr.txt",
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/quality-manifest/citdp-evidence-1.stdout.txt"
       ],
       "command": [
-        "--test",
-        "node",
-        "tools/bootstrap/lib/visualization-report-backlog-validate.test.mjs"
+        "-lc",
+        "bash",
+        "node --test tools/bootstrap/lib/visualization-report-backlog-validate.test.mjs"
       ],
       "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
-      "duration_ms": 153,
+      "duration_ms": 376,
       "exit_code": 0,
-      "id": "backlog-validator",
-      "result": "passed",
-      "threshold": "exit_code=0"
+      "id": "citdp-evidence-1",
+      "result": "passed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/quality-manifest/citdp-evidence-2.stderr.txt",
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/quality-manifest/citdp-evidence-2.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "pseudocode_validate IMPL-TIED_VISUALIZATION_REPORT_BACKLOG gate_mode"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "duration_ms": 131,
+      "exit_code": 127,
+      "id": "citdp-evidence-2",
+      "result": "failed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/quality-manifest/citdp-evidence-3.stderr.txt",
+        "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/quality-manifest/citdp-evidence-3.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "tied_validate_consistency"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "duration_ms": 122,
+      "exit_code": 127,
+      "id": "citdp-evidence-3",
+      "result": "failed"
     }
   ],
-  "commit": "250e448d",
+  "commit": "aa31f81788db46146922c1f0d9b428f1184bfc2c",
   "covered_tokens": [
-    "REQ-TIED_VISUALIZATION_REPORT_BACKLOG"
+    "REQ-TIED_CLIENT_PROJECT_OVERVIEW_SKILL",
+    "REQ-TIED_META_HUB_REPRESENTATION",
+    "REQ-TIED_WORKFLOW_VISUALIZATION_SKILL"
   ],
   "environment": {
-    "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
-    "track": "non-tied-build-p0-shipped-verify"
+    "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd"
   },
   "execution_runner": {
-    "entry": "quality-command-runner",
-    "mode": "in_process"
+    "entry": "/Users/fareed/Documents/dev/chatgpt/stdd/mcp-server/dist/cli/isolated-verification-runner.js",
+    "mode": "isolated_subprocess"
   },
   "human_decisions": {
     "references": [],
@@ -36,19 +68,18 @@
   },
   "proof_boundaries": [
     "backlog_status_not_verify_outcome",
-    "machine_mcp_p0_shipped_sponsor_gate"
+    "partial_workflow_hub_not_exhaustive_perspective_proof"
   ],
   "quality_rows": [
     {
       "applicability": "applicable",
       "attribute": "baseline-functional",
-      "command_or_test": "visualization-report-backlog-validate.test.mjs",
       "evidence_method": "command",
       "id": "baseline-functional",
-      "rationale": "P0 shipped gate + backlog path validator",
-      "result": "passed"
+      "rationale": "CITDP quality profile matrix",
+      "result": "pending"
     }
   ],
-  "run_id": "p0-shipped-verify-2026-12-04",
+  "run_id": "close-out-vrb-p1b-2026-12-04",
   "schema_version": "verification-evidence-manifest.v1"
 }

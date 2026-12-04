@@ -24,6 +24,8 @@
 | TS-6 | Integration | After P1 | `docs/PROJECT_OVERVIEW.md` exists |
 | TS-7 | Integration | After P1 | `stdd-workflows.md` contains `## B1` and `## I2` headings |
 | TS-8 | TIED | Close-out | `pseudocode_validate` + `tied_validate_consistency` green |
+| TS-9 | Unit | P1-S3 | `assertSponsorSkillsP1Shipped` passes; Sponsor/skills P1 row count ≥ 20 |
+| TS-10 | Unit | P1-S2 | `assertP1PerspectiveHeadings` passes for A1–I4 P1 set |
 
 ## RED order
 

@@ -13,6 +13,7 @@ CITDP-REQ-TIED_VISUALIZATION_REPORT_BACKLOG:
       - "visualization-report-backlog-validate passes in bootstrap tests"
       - "REQ/ARCH/IMPL registered; pseudocode_validate and tied_validate_consistency pass after implement"
       - "P1: docs/PROJECT_OVERVIEW.md and expanded stdd-workflows B1 D1 I2 I3 sections"
+      - "P1b: Sponsor/skills P1 rows shipped; assertSponsorSkillsP1Shipped (P1-S3)"
     unchanged_behavior: "CATALOG proof boundaries; tied_verify authority; non-TIED comparison viz publish policy."
   evidence:
     command_seq:

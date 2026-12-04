@@ -29,6 +29,16 @@ Read-only local files; no network; no secrets in catalog examples.
 
 Evidence: [evidence/p0-shipped-audit.md](./evidence/p0-shipped-audit.md)
 
+## P1 shipped gate (Sponsor and skills)
+
+| ID | Check | How | Pass condition |
+| --- | --- | --- | --- |
+| P1-S1 | Sponsor/skills P1 status | Parse `IMPLEMENTATION-BACKLOG.md` § Sponsor and skills | All `priority=P1` rows `status=shipped` |
+| P1-S2 | P1 perspective headings | `assertP1PerspectiveHeadings` | A1–A4, B1, B3, B4, D1, F1, G1, I1–I4 in `docs/stdd-workflows.md` |
+| P1-S3 | Unit gate | `visualization-report-backlog-validate.test.mjs` | `assertSponsorSkillsP1Shipped` passes |
+
+Evidence: [evidence/p1-shipped-audit.md](./evidence/p1-shipped-audit.md)
+
 ## Out of scope
 
 Automated link CI, JSON schema validation of live indexes, promoting catalog to `tied-bundle/docs/`.

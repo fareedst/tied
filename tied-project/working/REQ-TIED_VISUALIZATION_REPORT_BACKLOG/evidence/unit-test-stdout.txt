@@ -1,6 +1,0 @@
-DEBUG: visualization-report-backlog-validate.test.mjs
-✔ validates IMPLEMENTATION-BACKLOG.md rows and wiring
-✔ parses frozen table header
-✔ backlog path is under catalog slug
-ℹ tests 3 pass 3 fail 0
-)

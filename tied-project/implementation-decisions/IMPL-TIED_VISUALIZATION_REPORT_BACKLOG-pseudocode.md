@@ -35,6 +35,19 @@ Grammar-Version: v2
   - TERMINATION: H* perspectives omitted with one-line not evidenced only
   - EFFECTS: Does not complete full A–I reference catalog
 
+## SLICE_P1B_STATUS_GATE
+
+- [IMPL-TIED_VISUALIZATION_REPORT_BACKLOG] [ARCH-TIED_VISUALIZATION_REPORT_BACKLOG] [REQ-TIED_VISUALIZATION_REPORT_BACKLOG] Enforce Sponsor/skills P1 shipped gate and sync EDPC exemplar baselines.
+- Contract:
+  - INPUT: IMPLEMENTATION-BACKLOG.md § Sponsor and skills; docs/stdd-workflows.md; EDPC report paths
+  - PRE: P1 bounded dogfood sections on disk; RED test P1-S3 fails while rows partial
+  - OUTPUT: assertSponsorSkillsP1Shipped ok; assertP1PerspectiveHeadings ok; all P1 sponsor rows status shipped
+  - DATA: parseSponsorSkillsP1Rows; P1_PERSPECTIVE_HEADING_IDS
+  - POST: corpus-map and code-to-token baselines aligned with hub; proof_note column updated
+  - FAILURE_MODES: shipped without resolvable evidence_path → validateVisualizationReportBacklog fail
+  - TERMINATION: P2+ perspective rows remain suggested or gap
+  - EFFECTS: Does not imply tied_verify from backlog status alone
+
 ## SLICE_F_VERIFY_AND_SYNC
 
 - [IMPL-TIED_VISUALIZATION_REPORT_BACKLOG] [ARCH-TIED_VISUALIZATION_REPORT_BACKLOG] [REQ-TIED_VISUALIZATION_REPORT_BACKLOG] Close-out verification and CITDP persist.

@@ -1,7 +1,7 @@
 CITDP-REQ-TIED_VISUALIZATION_REPORT_BACKLOG:
   change_definition:
     current_behavior: "Code-understanding CATALOG inventories presentation surfaces but there is no prioritized implementation backlog, path validator, or unified dogfood status for visualizations and reports on the stdd store."
-    desired_behavior: "REQ-tracked IMPLEMENTATION-BACKLOG beside the non-TIED CATALOG, bootstrap validator for backlog rows, client-development-index cross-link, and bounded P1 dogfood (PROJECT_OVERVIEW + workflow perspective gaps) without new comprehension MCP or catalog promotion."
+    desired_behavior: "REQ-tracked IMPLEMENTATION-BACKLOG with P0 Machine/MCP and P1 Sponsor/skills shipped gates (P0-S3, P1-S3), EDPC exemplar baseline sync, bounded workflow dogfood; no catalog browser."
     non_goals:
       - "Complete all workflow-visualization perspectives in one REQ"
       - "Imply REQ Implemented status from graph or doc layout"
@@ -11,6 +11,7 @@ CITDP-REQ-TIED_VISUALIZATION_REPORT_BACKLOG:
     success_criteria:
       - "IMPLEMENTATION-BACKLOG.md populated with unique VRB-* and perspective rows"
       - "P1: docs/PROJECT_OVERVIEW.md and expanded stdd-workflows B1 D1 I2 I3 sections"
+      - "P1b: Sponsor/skills P1 rows shipped; assertSponsorSkillsP1Shipped (P1-S3)"
       - "REQ/ARCH/IMPL registered; pseudocode_validate and tied_validate_consistency pass after implement"
       - "visualization-report-backlog-validate passes in bootstrap tests"
     unchanged_behavior: "CATALOG proof boundaries; tied_verify authority; non-TIED comparison viz publish policy."

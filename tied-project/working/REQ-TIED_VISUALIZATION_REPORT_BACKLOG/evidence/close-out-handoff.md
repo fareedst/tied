@@ -1,18 +1,18 @@
-# Close-out handoff — REQ-TIED_VISUALIZATION_REPORT_BACKLOG
+# Close-out handoff — REQ-TIED_VISUALIZATION_REPORT_BACKLOG (P1b)
 
 **plan_phase:** `closed`  
-**commit:** `7387df4a` — `feat(backlog): viz report implementation queue for stdd`
+**run_id:** `close-out-vrb-p1b-2026-12-04`
 
 ### Completion signals
 
-- **Machine close-out:** pass — gate close_out allowed=true; envelope blocking_gaps=0
-- **Process contract:** pass — manifest + tracker synced via run-close-out-gates
-- **Adherence ledger:** partial — thin_ledger warn; minimal depth waiver via not_applicable policy
-- **Workspace cleanliness (scoped REQ):** pass — scoped staging only
+- **Machine close-out:** pass — `close_out` allowed; envelope `blocking_gap_count=0`
+- **Process contract:** pass — P1-S3 gate + verification manifest updated
+- **Adherence ledger:** partial — minimal depth; thin_ledger advisory acceptable
+- **Workspace cleanliness:** pass — scoped P1b commit
 
 ### Remaining risks
 
-- P2+ backlog waves (comparison scatter, perspective-diff) not implemented
-- Workflow hub still **partial** for many reference perspectives
+- P2+ perspectives and long-term waves still open in backlog
+- Backlog `shipped` is queue state, not `tied_verify` substitute (proof_note discipline)
 
 **Jev / plan-process adjuncts:** skipped.

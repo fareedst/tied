@@ -2,7 +2,7 @@
 
 **Audience:** Sponsors and agents onboarding to **this** repository.
 
-**Source:** `DOC-STDD-TIED-PROJECT-BROWNFIELD` · **Baseline:** `250e448d` · **Hub:** `tied-project/`
+**Source:** `DOC-STDD-TIED-PROJECT-BROWNFIELD` · **Baseline:** `aa31f817` · **Evidence tier:** `toolchain_readonly` · **Hub:** `tied-project/`
 
 ## Layers
 

@@ -1,6 +1,6 @@
 # Code ↔ token map (sample) — stdd store
 
-**Baseline:** `cf321c96` · **Tier:** `toolchain_readonly` · **Proof boundary:** Sample rows only; not exhaustive REQ coverage.
+**Baseline:** `aa31f817` · **Evidence tier:** `toolchain_readonly` · **Proof boundary:** Sample rows only; not exhaustive REQ coverage.
 
 | Code / module | Primary REQ / ARCH tokens | Evidence |
 | --- | --- | --- |
@@ -11,6 +11,7 @@
 | `mcp-server/src/corpus-graph/*` | `[REQ-TIED_CORPUS_COMPREHENSION]` | `tied_corpus_graph_refresh` receipt (`corpus_graph`) |
 | `mcp-server/src/request-evidence-envelope/*` | `[REQ-REQUEST_EVIDENCE_ENVELOPE]` | Envelope batch + trace callers |
 | `mcp-server/src/tools/index.ts` | MCP surface for EDPC, verify, gates, YAML | Scoped analysis root |
+| `tools/bootstrap/lib/visualization-report-backlog-validate.mjs` | `[REQ-TIED_VISUALIZATION_REPORT_BACKLOG]`, `[IMPL-TIED_VISUALIZATION_REPORT_BACKLOG]` | P0/P1-S3 backlog row gates |
 | `tools/bootstrap/*`, `tied-install.sh` | `[REQ-TIED_LAYERED_CLIENT_INSTALL]`, `[REQ-TIED_CLIENT_BOOTSTRAP_SKILLS]` | Install manifest + README |
 | `tools/bundled-*-skill/` | `[REQ-PROMPT_TYPE_GLOBAL_SKILLS]`, skill-specific REQs | client-skills-catalog tests |
 | `tied-project/working/{REQ}/` | Per-REQ process evidence | [working-artifact-placement.md](../../../tied-bundle/docs/working-artifact-placement.md) |
