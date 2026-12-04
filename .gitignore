@@ -85,6 +85,8 @@ docs/comparisons/*
 !docs/comparisons/hide-this-content-addressed-trust-graph-vs-tied-agent-management.md
 !docs/comparisons/bend-lang-proof-laws-language.md
 !docs/comparisons/bend-lang-proof-laws-language-vs-tied-agent-management.md
+!docs/comparisons/braedonsaunders-codeflow.md
+!docs/comparisons/braedonsaunders-codeflow-vs-tied-agent-management.md
 !docs/comparisons/plannotator-review-inbox.md
 !docs/comparisons/plannotator-review-inbox-vs-tied-agent-management.md
 !docs/comparisons/aws-multi-coding-harness-compare.md
