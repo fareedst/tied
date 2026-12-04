@@ -2,12 +2,15 @@
  * [REQ-TIED_VISUALIZATION_REPORT_BACKLOG] Backlog validator contract tests.
  */
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 import {
+  assertMachineMcpP0Shipped,
   BACKLOG_REL,
   parseBacklogTables,
+  parseMachineMcpP0Rows,
   validateVisualizationReportBacklog,
 } from "./visualization-report-backlog-validate.mjs";
 
@@ -33,5 +36,17 @@ describe("visualization-report-backlog [REQ-TIED_VISUALIZATION_REPORT_BACKLOG]",
 
   it("backlog path is under catalog slug", () => {
     assert.ok(BACKLOG_REL.includes("code-understanding-presentation-catalog"));
+  });
+
+  it("all Machine and MCP P0 rows are shipped [P0-S3]", () => {
+    const markdown = fs.readFileSync(path.join(repoRoot, BACKLOG_REL), "utf8");
+    const p0Rows = parseMachineMcpP0Rows(markdown);
+    assert.equal(p0Rows.length, 20, `expected 20 Machine/MCP P0 rows, got ${p0Rows.length}`);
+    const gate = assertMachineMcpP0Shipped(repoRoot);
+    if (!gate.ok) {
+      assert.fail(
+        `Machine/MCP P0 gate: not shipped: ${gate.partialIds.join(", ") || "(no rows)"}`,
+      );
+    }
   });
 });

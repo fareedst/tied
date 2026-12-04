@@ -1,10 +1,10 @@
 # Non-TIED plan: code understanding presentation catalog
 
 **Slug:** `code-understanding-presentation-catalog`  
-**plan_phase:** `post-build` (`CATALOG.md` + verification 2026-12-04)  
+**plan_phase:** `post-build` + `p0-shipped-verify` (2026-12-04)  
 **Refined:** 2026-12-04 via `@non-tied-refine`  
-**Linked Cursor plan:** `~/.cursor/plans/code_understanding_catalog_50afe0fb.plan.md`  
-**Handoff:** `@non-tied-build` → optional `@non-tied-close`
+**Linked Cursor plan:** `~/.cursor/plans/p0_backlog_shipped_verify_f98bc85a.plan.md`  
+**Handoff:** `@non-tied-close` optional
 
 ---
 
@@ -134,3 +134,17 @@ flowchart TB
 | Generic client vs store-only? | **Closed** — stdd exemplar with generic callouts |
 
 **Gate:** refine complete — `@non-tied-build` may start.
+
+---
+
+## 9. P0 shipped verification (2026-12-04)
+
+**Gate:** All Machine/MCP backlog rows with `priority=P0` are `status=shipped`.
+
+**Evidence:** [evidence/p0-shipped-audit.md](./evidence/p0-shipped-audit.md)
+
+**Build:** RED `assertMachineMcpP0Shipped` → remediate VRB-M-006–008, M-010, M-011, M-015 → flip statuses → P0-S1–S3 green.
+
+**Stricter than** IMPL `SLICE_P0_POPULATE_AND_VALIDATE` (partial allowed there).
+
+**Handoff:** `@non-tied-close` optional — validator, backlog, and working evidence paths if sponsor requests commit.

@@ -1,5 +1,6 @@
+# Dogfood refresh: 2026-12-04 (@non-tied-build p0-shipped-verify) · stdd store tied-project/ scope
 minimum_fields:
-  baseline_revision: "cf321c96"
+  baseline_revision: "250e448d"
   request_token: "DOC-STDD-TIED-PROJECT-BROWNFIELD"
   tier: "toolchain_readonly"
 receipt_refs:

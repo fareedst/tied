@@ -19,6 +19,16 @@
 
 Read-only local files; no network; no secrets in catalog examples.
 
+## P0 shipped gate (Machine and MCP)
+
+| ID | Check | How | Pass condition |
+| --- | --- | --- | --- |
+| P0-S1 | Machine/MCP P0 status | Parse `IMPLEMENTATION-BACKLOG.md` § Machine and MCP | 20 rows, all `status=shipped` |
+| P0-S2 | Validator paths | `validateVisualizationReportBacklog` | `ok: true` |
+| P0-S3 | Unit gate | `visualization-report-backlog-validate.test.mjs` | `assertMachineMcpP0Shipped` passes |
+
+Evidence: [evidence/p0-shipped-audit.md](./evidence/p0-shipped-audit.md)
+
 ## Out of scope
 
 Automated link CI, JSON schema validation of live indexes, promoting catalog to `tied-bundle/docs/`.

@@ -4,7 +4,7 @@
 
 **Proof boundary:** Row `status` is dogfood/operator queue state — not `tied_verify` and not REQ **Implemented**.
 
-**Updated:** 2026-12-04 (`@build-plan`).
+**Updated:** 2026-12-04 (`@non-tied-build` P0 shipped gate).
 
 ---
 
@@ -31,16 +31,16 @@ Table header (frozen for validator):
 | VRB-M-003 | Corpus graph index | machine_json | shipped | P0 | `tied_corpus_graph_refresh` | regenerable:tied-bundle/reports/corpus-graph/ | REQ-TIED_CORPUS_COMPREHENSION | advisory corpus scan |
 | VRB-M-004 | Corpus graph receipt | machine_json | shipped | P0 | `tied_corpus_graph_trace` | mcp-server/src/corpus-graph/types.ts | REQ-TIED_CORPUS_COMPREHENSION | no REQ satisfaction |
 | VRB-M-005 | EASAR inventory | machine_json | shipped | P0 | `tied_easar_inventory_receipt_build` | docs/methodologies/evidence-assured-software-architecture-recovery.md | REQ-TIED_EASAR_RECOVERY | inventory.v1 |
-| VRB-M-006 | SCM snapshot shell | machine_json | partial | P0 | EDPC publish | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/edpc/scm-snapshot-shell.v1.yaml | REQ-TIED_EDPC_COMPREHENSION | exemplar only |
-| VRB-M-007 | Claims ledger | machine_json | partial | P0 | EDPC SCM | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/edpc/claims-ledger.v1.yaml | REQ-TIED_EDPC_COMPREHENSION | not adversarial ledger |
-| VRB-M-008 | EDPC publish manifest | machine_json | partial | P0 | `tied_edpc_publish_build` | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/edpc/edpc-publish-manifest.v1.json | REQ-TIED_EDPC_COMPREHENSION | gaps[] literacy |
+| VRB-M-006 | SCM snapshot shell | machine_json | shipped | P0 | EDPC publish | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/edpc/scm-snapshot-shell.v1.yaml | REQ-TIED_EDPC_COMPREHENSION | stdd store shell baseline 250e448d |
+| VRB-M-007 | Claims ledger | machine_json | shipped | P0 | EDPC SCM | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/edpc/claims-ledger.v1.yaml | REQ-TIED_EDPC_COMPREHENSION | SCM ledger; not adversarial quartet |
+| VRB-M-008 | EDPC publish manifest | machine_json | shipped | P0 | `tied_edpc_publish_build` | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/edpc/edpc-publish-manifest.v1.json | REQ-TIED_EDPC_COMPREHENSION | sponsor-readable gaps[] |
 | VRB-M-009 | Pseudocode analysis report | machine_json | shipped | P0 | `pseudocode_analyze` | tied-bundle/docs/pseudocode-writing-and-validation.md | PROC-PSEUDOCODE_VALIDATION | Layer C when gate_mode |
-| VRB-M-010 | Request evidence envelope | machine_json | partial | P0 | envelope tools | tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/request-evidence-envelope.v1.json | REQ-REQUEST_EVIDENCE_ENVELOPE | close-out index |
-| VRB-M-011 | Verification evidence manifest | machine_json | partial | P0 | `quality_evidence_collect_manifest` | tied-bundle/docs/quality-evidence-manifest.md | REQ-QUALITY_ASSURANCE_EVIDENCE | close-out paths |
+| VRB-M-010 | Request evidence envelope | machine_json | shipped | P0 | envelope tools | tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/request-evidence-envelope.v1.json | REQ-REQUEST_EVIDENCE_ENVELOPE | close-out index refreshed 2026-12-04 |
+| VRB-M-011 | Verification evidence manifest | machine_json | shipped | P0 | `quality_evidence_collect_manifest` | tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/verification-evidence-manifest.v1.json | REQ-QUALITY_ASSURANCE_EVIDENCE | committed manifest v1 at close-out |
 | VRB-M-012 | Adversarial inquiry quartet | machine_json | shipped | P0 | `tied_adversarial_inquiry_run` | tied-bundle/docs/processes.md | REQ-TIED_ADVERSARIAL_INQUIRY | review-gated |
 | VRB-M-013 | YAML index read | mcp_live | shipped | P0 | `yaml_index_read` | mcp-server/src/tools/index.ts | REQ-TIED_MCP_INDEX_READ_INTROSPECTION | merged read view |
 | VRB-M-014 | TIED consistency report | mcp_live | shipped | P0 | `tied_validate_consistency` | mcp-server/src/consistency-validator.ts | REQ-TIED_SETUP | post-edit gate |
-| VRB-M-015 | Corpus map build | mcp_live | partial | P0 | `tied_corpus_map_build` | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/reports/tied-project-corpus-map.md | REQ-TIED_META_HUB_REPRESENTATION | refresh at P1 |
+| VRB-M-015 | Corpus map build | mcp_live | shipped | P0 | `tied_corpus_map_build` | tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/reports/tied-project-corpus-map.md | REQ-TIED_META_HUB_REPRESENTATION | baseline 250e448d via MCP build |
 | VRB-M-016 | CITDP reconcile ledger | mcp_live | shipped | P0 | `tied_citdp_reconcile_run` | tied-bundle/docs/edpc-meta-hub-engagement.md | REQ-TIED_META_HUB_REPRESENTATION | meta-hub hygiene |
 | VRB-M-017 | Evidence chain profile | mcp_live | shipped | P0 | `evidence_chain_profile_generate` | tied-bundle/docs/evidence-chain-profile.md | REQ-EVIDENCE_CHAIN_PROFILE | often not_measured |
 | VRB-M-018 | Evidence chain statistics report | sponsor_markdown | shipped | P0 | CLI report | tied-bundle/docs/client-development-index.md | REQ-EVIDENCE_CHAIN_REPORT | methodology doc pointer |

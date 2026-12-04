@@ -1,7 +1,7 @@
 # Session handoff — code-understanding-presentation-catalog
 
 **Slug:** `code-understanding-presentation-catalog`  
-**Updated:** 2026-12-04 (`@non-tied-build`)
+**Updated:** 2026-12-04 (`@non-tied-build` P0 shipped gate)
 
 ---
 
@@ -11,6 +11,7 @@
 
 - [x] **author-catalog** — Write `../CATALOG.md` per PLAN.md §3 (sections 1–8 + §4a MCP appendix).
 - [x] **verify-catalog** — Run `test-strategy.md` T1–T8; note results below.
+- [x] **verify-p0-shipped** — P0-S1–S3; audit [p0-shipped-audit.md](./p0-shipped-audit.md).
 
 ### Optional
 
@@ -29,6 +30,7 @@
 | 2026-12-04 | non-tied-refine | PLAN.md + test-strategy + handoff; four-plane model; seven personas; §4a MCP appendix |
 | 2026-12-04 | non-tied-build | `CATALOG.md` authored; T1–T8 pass; link paths fixed to `../../../` for repo root |
 | 2026-12-04 | non-tied-close | Traceable commit `46f6f2c2` (plan folder only; no push) |
+| 2026-12-04 | non-tied-build | P0 shipped gate: 20/20 Machine/MCP; validator assert; EDPC/envelope/corpus refresh |
 
 ---
 
@@ -44,6 +46,9 @@
 | T6 | yes | §2 links both `PROOF_BOUNDARY` source files |
 | T7 | yes | Self-check below |
 | T8 | yes | Appendix tools spot-checked against `tools/index.ts` + meta-hub MCP |
+| P0-S1 | yes | 20 Machine/MCP P0 rows `shipped` |
+| P0-S2 | yes | `validateVisualizationReportBacklog` ok |
+| P0-S3 | yes | Unit test `assertMachineMcpP0Shipped` |
 
 ---
 
@@ -62,4 +67,4 @@ Per [documentation-principles.md](../../../tied-bundle/docs/documentation-princi
 
 ## Resume
 
-**Closed** 2026-12-04 — commit `46f6f2c2`. Catalog: `tied-project/non-tied-plans/code-understanding-presentation-catalog/CATALOG.md`.
+**P0 gate complete** 2026-12-04 @ `250e448d`. Audit: `evidence/p0-shipped-audit.md`. Optional `@non-tied-close` for validator + backlog + working evidence.

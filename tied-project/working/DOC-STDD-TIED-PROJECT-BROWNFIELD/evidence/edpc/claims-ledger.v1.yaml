@@ -1,3 +1,8 @@
+# SCM Workflow F ledger only — not the adversarial inquiry quartet (see VRB-M-012 / processes.md).
+dogfood_refresh:
+  baseline_revision: "250e448d"
+  refreshed: "2026-12-04"
+  engagement: "DOC-STDD-TIED-PROJECT-BROWNFIELD"
 claims:
   - claim_class: "Declared"
     claim_id: "CL-DOC-001"
@@ -49,4 +54,15 @@ claims:
     statement: "Implementation status for each REQ token is authoritative only via tied_verify / indexes, not this EDPC pass."
     subject: "tied-project/requirements.yaml"
     verification_method: "process boundary"
+  - claim_class: "Derived"
+    claim_id: "CL-DOC-006"
+    classification: "Derived"
+    confidence: "high"
+    evidence_ids:
+      - "tied-project/non-tied-plans/code-understanding-presentation-catalog/IMPLEMENTATION-BACKLOG.md"
+      - "tools/bootstrap/lib/visualization-report-backlog-validate.mjs"
+    limitations: "Backlog row status is dogfood queue state, not tied_verify."
+    statement: "Machine/MCP P0 visualization backlog rows are path-validated and enforced shipped via assertMachineMcpP0Shipped at baseline 250e448d."
+    subject: "REQ-TIED_VISUALIZATION_REPORT_BACKLOG dogfood"
+    verification_method: "visualization-report-backlog-validate.test.mjs P0-S3"
 schema_version: "claims-ledger.v1"

@@ -2,9 +2,9 @@
   "schema_version": "edpc-publish-manifest.v1",
   "request_token": "DOC-STDD-TIED-PROJECT-BROWNFIELD",
   "tier": "toolchain_readonly",
-  "baseline_revision": "cf321c96",
+  "baseline_revision": "250e448d",
   "gaps": [
-    "comprehension:req_implementation_status_requires_tied_verify"
+    "REQ implementation status requires tied_verify receipts; corpus maps and SCM shells do not imply Implemented."
   ],
   "receipt_refs": {
     "access_validate": "tied-project/working/DOC-STDD-TIED-PROJECT-BROWNFIELD/evidence/receipts/edpc-access-validate.json",

@@ -1,0 +1,33 @@
+{
+  "run_id": "p0-shipped-verify-2026-12-04",
+  "commit": "250e448d",
+  "environment": {
+    "project_root": "/Users/fareed/Documents/dev/chatgpt/stdd",
+    "track": "non-tied-build-p0-shipped-verify"
+  },
+  "commands": [
+    {
+      "id": "backlog-validator",
+      "argv": ["node", "--test", "tools/bootstrap/lib/visualization-report-backlog-validate.test.mjs"],
+      "cwd": "/Users/fareed/Documents/dev/chatgpt/stdd",
+      "artifact_dir": "/Users/fareed/Documents/dev/chatgpt/stdd/tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/quality-manifest",
+      "threshold": "exit_code=0"
+    }
+  ],
+  "quality_rows": [
+    {
+      "id": "baseline-functional",
+      "attribute": "baseline-functional",
+      "applicability": "applicable",
+      "rationale": "P0 shipped gate + backlog path validator",
+      "evidence_method": "command",
+      "command_or_test": "visualization-report-backlog-validate.test.mjs",
+      "result": "passed"
+    }
+  ],
+  "covered_tokens": ["REQ-TIED_VISUALIZATION_REPORT_BACKLOG"],
+  "proof_boundaries": [
+    "backlog_status_not_verify_outcome",
+    "machine_mcp_p0_shipped_sponsor_gate"
+  ]
+}

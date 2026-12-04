@@ -60,6 +60,58 @@ export function parseBacklogTables(markdown) {
   return rows;
 }
 
+/** Machine and MCP section row ids (VRB-M-*). */
+const MACHINE_MCP_ID = /^VRB-M-\d+$/;
+
+/**
+ * Rows from the Machine and MCP backlog section with priority P0.
+ *
+ * @param {string} markdown
+ * @returns {Array<Record<string, string>>}
+ */
+export function parseMachineMcpP0Rows(markdown) {
+  const lines = markdown.split(/\r?\n/);
+  let inMachineSection = false;
+  /** @type {string[]} */
+  const sectionLines = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed === "## Machine and MCP") {
+      inMachineSection = true;
+      continue;
+    }
+    if (inMachineSection && trimmed.startsWith("## ") && trimmed !== "## Machine and MCP") {
+      break;
+    }
+    if (inMachineSection) sectionLines.push(line);
+  }
+  return parseBacklogTables(sectionLines.join("\n")).filter(
+    (row) => row.priority === "P0" && MACHINE_MCP_ID.test(row.id),
+  );
+}
+
+/**
+ * Sponsor gate: all Machine/MCP P0 rows must be shipped.
+ *
+ * @param {string} repoRoot
+ * @param {{ backlogPath?: string }} [opts]
+ * @returns {{ ok: boolean, partialIds: string[], rowCount: number }}
+ */
+export function assertMachineMcpP0Shipped(repoRoot, opts = {}) {
+  const backlogPath = path.join(repoRoot, opts.backlogPath ?? BACKLOG_REL);
+  if (!fs.existsSync(backlogPath)) {
+    return { ok: false, partialIds: [], rowCount: 0 };
+  }
+  const markdown = fs.readFileSync(backlogPath, "utf8");
+  const rows = parseMachineMcpP0Rows(markdown);
+  const partialIds = rows.filter((r) => r.status !== "shipped").map((r) => r.id);
+  return {
+    ok: rows.length > 0 && partialIds.length === 0,
+    partialIds,
+    rowCount: rows.length,
+  };
+}
+
 /**
  * @param {string} repoRoot
  * @param {string} evidencePath
