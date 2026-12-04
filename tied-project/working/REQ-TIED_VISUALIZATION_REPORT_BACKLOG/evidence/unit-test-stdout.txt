@@ -1,0 +1,16 @@
+▶ visualization-report-backlog [REQ-TIED_VISUALIZATION_REPORT_BACKLOG]
+  ✔ validates IMPLEMENTATION-BACKLOG.md rows and wiring (1.360375ms)
+  ✔ parses frozen table header (0.153291ms)
+  ✔ backlog path is under catalog slug (0.043625ms)
+  ✔ P1 perspective headings exist in stdd-workflows [P1-S2] (0.75925ms)
+  ✔ all Sponsor and skills P1 rows are shipped [P1-S3] (0.280917ms)
+  ✔ all Machine and MCP P0 rows are shipped [P0-S3] (0.222375ms)
+✔ visualization-report-backlog [REQ-TIED_VISUALIZATION_REPORT_BACKLOG] (3.351209ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.944042

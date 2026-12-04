@@ -91,6 +91,9 @@ steps:
         path: "tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/verification-evidence-manifest.v1.json"
     id: "verification-gate"
     notes: "P1b tied_verify; manifest run_id=p1-shipped-verify-2026-12-04; sponsor_skills_p1_shipped_gate."
-  - disposition: "pending"
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "commit_evidence"
+        path: "tied-project/working/REQ-TIED_VISUALIZATION_REPORT_BACKLOG/evidence/traceable-commit-evidence.md"
     id: "traceable-commit"
-    notes: "P1b close-out commit pending SHA."
+    notes: "Commit a7a358c9 (P1b)."

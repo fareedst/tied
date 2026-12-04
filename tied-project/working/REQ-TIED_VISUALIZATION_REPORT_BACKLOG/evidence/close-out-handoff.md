@@ -1,7 +1,8 @@
 # Close-out handoff — REQ-TIED_VISUALIZATION_REPORT_BACKLOG (P1b)
 
 **plan_phase:** `closed`  
-**run_id:** `close-out-vrb-p1b-2026-12-04`
+**run_id:** `close-out-vrb-p1b-2026-12-04`  
+**commit:** `a7a358c9`
 
 ### Completion signals
 
