@@ -15,7 +15,7 @@
 
 ### Optional
 
-- [x] **non-tied-close** — Commit `46f6f2c2` — scoped plan folder only; push not requested.
+- [x] **non-tied-close** — Commit `4d912b01` — P0 gate + validator + working evidence; push not requested.
 
 ### Recommendations
 
@@ -31,6 +31,7 @@
 | 2026-12-04 | non-tied-build | `CATALOG.md` authored; T1–T8 pass; link paths fixed to `../../../` for repo root |
 | 2026-12-04 | non-tied-close | Traceable commit `46f6f2c2` (plan folder only; no push) |
 | 2026-12-04 | non-tied-build | P0 shipped gate: 20/20 Machine/MCP; validator assert; EDPC/envelope/corpus refresh |
+| 2026-12-04 | non-tied-close | Traceable commit `4d912b01` (validator, plan folder, working evidence; push not requested) |
 
 ---
 
@@ -67,4 +68,4 @@ Per [documentation-principles.md](../../../tied-bundle/docs/documentation-princi
 
 ## Resume
 
-**P0 gate complete** 2026-12-04 @ `250e448d`. Audit: `evidence/p0-shipped-audit.md`. Optional `@non-tied-close` for validator + backlog + working evidence.
+**Closed** 2026-12-04 — commit `4d912b01` (`p0-shipped-verify`). Audit: `evidence/p0-shipped-audit.md`. Push not requested.
